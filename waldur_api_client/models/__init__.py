@@ -972,6 +972,8 @@ from .effective_route_source_enum import EffectiveRouteSourceEnum
 from .effective_routes_response import EffectiveRoutesResponse
 from .elevated_access_enum import ElevatedAccessEnum
 from .eligibility_check import EligibilityCheck
+from .eligibility_reason import EligibilityReason
+from .eligibility_reason_code_enum import EligibilityReasonCodeEnum
 from .eligible_from_enum import EligibleFromEnum
 from .eligible_project import EligibleProject
 from .email_config import EmailConfig
@@ -5005,6 +5007,8 @@ __all__ = (
     "EffectiveRoutesResponse",
     "ElevatedAccessEnum",
     "EligibilityCheck",
+    "EligibilityReason",
+    "EligibilityReasonCodeEnum",
     "EligibleFromEnum",
     "EligibleProject",
     "EmailConfig",

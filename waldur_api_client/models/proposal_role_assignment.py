@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.call_states import CallStates
 from ..models.proposal_states import ProposalStates
 
 T = TypeVar("T", bound="ProposalRoleAssignment")
@@ -24,6 +25,7 @@ class ProposalRoleAssignment:
         proposal_state (ProposalStates):
         call_uuid (UUID):
         call_name (str):
+        call_state (CallStates):
         role_uuid (UUID):
         role_key (str): Identifier of the role within its call.
         role_name (str):
@@ -55,6 +57,7 @@ class ProposalRoleAssignment:
     proposal_state: ProposalStates
     call_uuid: UUID
     call_name: str
+    call_state: CallStates
     role_uuid: UUID
     role_key: str
     role_name: str
@@ -92,6 +95,8 @@ class ProposalRoleAssignment:
         call_uuid = str(self.call_uuid)
 
         call_name = self.call_name
+
+        call_state = self.call_state.value
 
         role_uuid = str(self.role_uuid)
 
@@ -160,6 +165,7 @@ class ProposalRoleAssignment:
                 "proposal_state": proposal_state,
                 "call_uuid": call_uuid,
                 "call_name": call_name,
+                "call_state": call_state,
                 "role_uuid": role_uuid,
                 "role_key": role_key,
                 "role_name": role_name,
@@ -202,6 +208,8 @@ class ProposalRoleAssignment:
         call_uuid = UUID(d.pop("call_uuid"))
 
         call_name = d.pop("call_name")
+
+        call_state = CallStates(d.pop("call_state"))
 
         role_uuid = UUID(d.pop("role_uuid"))
 
@@ -321,6 +329,7 @@ class ProposalRoleAssignment:
             proposal_state=proposal_state,
             call_uuid=call_uuid,
             call_name=call_name,
+            call_state=call_state,
             role_uuid=role_uuid,
             role_key=role_key,
             role_name=role_name,

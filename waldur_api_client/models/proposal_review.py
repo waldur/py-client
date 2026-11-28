@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
 from ..models.blank_enum import BlankEnum
+from ..models.call_states import CallStates
 from ..models.proposal_review_state_enum import ProposalReviewStateEnum
 from ..models.rejection_cause_enum import RejectionCauseEnum
 from ..types import UNSET, Unset
@@ -55,6 +56,7 @@ class ProposalReview:
             call manager closes it.
         round_start_time (datetime.datetime):
         call_name (str):
+        call_state (CallStates):
         call_uuid (UUID):
         call_slug (str):
         call_managing_organisation_uuid (UUID):
@@ -108,6 +110,7 @@ class ProposalReview:
     round_cutoff_time: Union[None, datetime.datetime]
     round_start_time: datetime.datetime
     call_name: str
+    call_state: CallStates
     call_uuid: UUID
     call_slug: str
     call_managing_organisation_uuid: UUID
@@ -188,6 +191,8 @@ class ProposalReview:
         round_start_time = self.round_start_time.isoformat()
 
         call_name = self.call_name
+
+        call_state = self.call_state.value
 
         call_uuid = str(self.call_uuid)
 
@@ -302,6 +307,7 @@ class ProposalReview:
                 "round_cutoff_time": round_cutoff_time,
                 "round_start_time": round_start_time,
                 "call_name": call_name,
+                "call_state": call_state,
                 "call_uuid": call_uuid,
                 "call_slug": call_slug,
                 "call_managing_organisation_uuid": call_managing_organisation_uuid,
@@ -436,6 +442,8 @@ class ProposalReview:
         round_start_time = isoparse(d.pop("round_start_time"))
 
         call_name = d.pop("call_name")
+
+        call_state = CallStates(d.pop("call_state"))
 
         call_uuid = UUID(d.pop("call_uuid"))
 
@@ -594,6 +602,7 @@ class ProposalReview:
             round_cutoff_time=round_cutoff_time,
             round_start_time=round_start_time,
             call_name=call_name,
+            call_state=call_state,
             call_uuid=call_uuid,
             call_slug=call_slug,
             call_managing_organisation_uuid=call_managing_organisation_uuid,

@@ -7,6 +7,8 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.call_states import CallStates
+
 if TYPE_CHECKING:
     from ..models.my_assignment_item import MyAssignmentItem
 
@@ -21,6 +23,7 @@ class MyAssignmentBatchDetail:
         uuid (UUID):
         call_uuid (UUID):
         call_name (str):
+        call_state (CallStates):
         status (str):
         status_display (str):
         sent_at (datetime.datetime):
@@ -35,6 +38,7 @@ class MyAssignmentBatchDetail:
     uuid: UUID
     call_uuid: UUID
     call_name: str
+    call_state: CallStates
     status: str
     status_display: str
     sent_at: datetime.datetime
@@ -52,6 +56,8 @@ class MyAssignmentBatchDetail:
         call_uuid = str(self.call_uuid)
 
         call_name = self.call_name
+
+        call_state = self.call_state.value
 
         status = self.status
 
@@ -85,6 +91,7 @@ class MyAssignmentBatchDetail:
                 "uuid": uuid,
                 "call_uuid": call_uuid,
                 "call_name": call_name,
+                "call_state": call_state,
                 "status": status,
                 "status_display": status_display,
                 "sent_at": sent_at,
@@ -109,6 +116,8 @@ class MyAssignmentBatchDetail:
         call_uuid = UUID(d.pop("call_uuid"))
 
         call_name = d.pop("call_name")
+
+        call_state = CallStates(d.pop("call_state"))
 
         status = d.pop("status")
 
@@ -150,6 +159,7 @@ class MyAssignmentBatchDetail:
             uuid=uuid,
             call_uuid=call_uuid,
             call_name=call_name,
+            call_state=call_state,
             status=status,
             status_display=status_display,
             sent_at=sent_at,

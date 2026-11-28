@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
 from ..models.blank_enum import BlankEnum
+from ..models.call_states import CallStates
 from ..models.gender_enum import GenderEnum
 from ..models.oecd_fos_2007_code_enum import OecdFos2007CodeEnum
 from ..models.post_award_status_enum import PostAwardStatusEnum
@@ -74,6 +75,7 @@ class Proposal:
         round_ (NestedRound):
         call_uuid (UUID):
         call_name (str):
+        call_state (CallStates):
         call_managing_organisation_uuid (UUID):
         call_adoption_required (bool): Whether the call's round results are adopted, after which a held decision can no
             longer be reopened.
@@ -170,6 +172,7 @@ class Proposal:
     round_: "NestedRound"
     call_uuid: UUID
     call_name: str
+    call_state: CallStates
     call_managing_organisation_uuid: UUID
     call_adoption_required: bool
     oecd_fos_2007_label: str
@@ -308,6 +311,8 @@ class Proposal:
         call_uuid = str(self.call_uuid)
 
         call_name = self.call_name
+
+        call_state = self.call_state.value
 
         call_managing_organisation_uuid = str(self.call_managing_organisation_uuid)
 
@@ -480,6 +485,7 @@ class Proposal:
                 "round": round_,
                 "call_uuid": call_uuid,
                 "call_name": call_name,
+                "call_state": call_state,
                 "call_managing_organisation_uuid": call_managing_organisation_uuid,
                 "call_adoption_required": call_adoption_required,
                 "oecd_fos_2007_label": oecd_fos_2007_label,
@@ -679,6 +685,8 @@ class Proposal:
         call_uuid = UUID(d.pop("call_uuid"))
 
         call_name = d.pop("call_name")
+
+        call_state = CallStates(d.pop("call_state"))
 
         call_managing_organisation_uuid = UUID(d.pop("call_managing_organisation_uuid"))
 
@@ -974,6 +982,7 @@ class Proposal:
             round_=round_,
             call_uuid=call_uuid,
             call_name=call_name,
+            call_state=call_state,
             call_managing_organisation_uuid=call_managing_organisation_uuid,
             call_adoption_required=call_adoption_required,
             oecd_fos_2007_label=oecd_fos_2007_label,
