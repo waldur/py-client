@@ -15,7 +15,6 @@ class PatchedRobotAccountRequest:
     Attributes:
         username (Union[Unset, str]):
         description (Union[Unset, str]):
-        resource (Union[Unset, str]):
         type_ (Union[Unset, str]): Type of the robot account.
         users (Union[Unset, list[str]]): Users who have access to this robot account.
         keys (Union[Unset, list[str]]):
@@ -24,7 +23,6 @@ class PatchedRobotAccountRequest:
 
     username: Union[Unset, str] = UNSET
     description: Union[Unset, str] = UNSET
-    resource: Union[Unset, str] = UNSET
     type_: Union[Unset, str] = UNSET
     users: Union[Unset, list[str]] = UNSET
     keys: Union[Unset, list[str]] = UNSET
@@ -35,8 +33,6 @@ class PatchedRobotAccountRequest:
         username = self.username
 
         description = self.description
-
-        resource = self.resource
 
         type_ = self.type_
 
@@ -61,8 +57,6 @@ class PatchedRobotAccountRequest:
             field_dict["username"] = username
         if description is not UNSET:
             field_dict["description"] = description
-        if resource is not UNSET:
-            field_dict["resource"] = resource
         if type_ is not UNSET:
             field_dict["type"] = type_
         if users is not UNSET:
@@ -80,8 +74,6 @@ class PatchedRobotAccountRequest:
         username = d.pop("username", UNSET)
 
         description = d.pop("description", UNSET)
-
-        resource = d.pop("resource", UNSET)
 
         type_ = d.pop("type", UNSET)
 
@@ -101,7 +93,6 @@ class PatchedRobotAccountRequest:
         patched_robot_account_request = cls(
             username=username,
             description=description,
-            resource=resource,
             type_=type_,
             users=users,
             keys=keys,

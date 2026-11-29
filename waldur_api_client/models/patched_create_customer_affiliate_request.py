@@ -15,16 +15,12 @@ T = TypeVar("T", bound="PatchedCreateCustomerAffiliateRequest")
 class PatchedCreateCustomerAffiliateRequest:
     """
     Attributes:
-        customer (Union[Unset, str]):
-        affiliate (Union[Unset, str]):
         fee_percent (Union[Unset, str]):
         is_active (Union[Unset, bool]):  Default: True.
         start_date (Union[None, Unset, datetime.date]):
         end_date (Union[None, Unset, datetime.date]):
     """
 
-    customer: Union[Unset, str] = UNSET
-    affiliate: Union[Unset, str] = UNSET
     fee_percent: Union[Unset, str] = UNSET
     is_active: Union[Unset, bool] = True
     start_date: Union[None, Unset, datetime.date] = UNSET
@@ -32,10 +28,6 @@ class PatchedCreateCustomerAffiliateRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        customer = self.customer
-
-        affiliate = self.affiliate
-
         fee_percent = self.fee_percent
 
         is_active = self.is_active
@@ -59,10 +51,6 @@ class PatchedCreateCustomerAffiliateRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if customer is not UNSET:
-            field_dict["customer"] = customer
-        if affiliate is not UNSET:
-            field_dict["affiliate"] = affiliate
         if fee_percent is not UNSET:
             field_dict["fee_percent"] = fee_percent
         if is_active is not UNSET:
@@ -77,10 +65,6 @@ class PatchedCreateCustomerAffiliateRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        customer = d.pop("customer", UNSET)
-
-        affiliate = d.pop("affiliate", UNSET)
-
         fee_percent = d.pop("fee_percent", UNSET)
 
         is_active = d.pop("is_active", UNSET)
@@ -120,8 +104,6 @@ class PatchedCreateCustomerAffiliateRequest:
         end_date = _parse_end_date(d.pop("end_date", UNSET))
 
         patched_create_customer_affiliate_request = cls(
-            customer=customer,
-            affiliate=affiliate,
             fee_percent=fee_percent,
             is_active=is_active,
             start_date=start_date,

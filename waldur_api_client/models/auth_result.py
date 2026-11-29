@@ -16,7 +16,6 @@ class AuthResult:
     Attributes:
         uuid (UUID):
         token (str):
-        phone (str):
         message (str): This message will be shown to user.
         state (AuthResultStateEnum):
         error_message (str):
@@ -25,7 +24,6 @@ class AuthResult:
 
     uuid: UUID
     token: str
-    phone: str
     message: str
     state: AuthResultStateEnum
     error_message: str
@@ -36,8 +34,6 @@ class AuthResult:
         uuid = str(self.uuid)
 
         token = self.token
-
-        phone = self.phone
 
         message = self.message
 
@@ -53,7 +49,6 @@ class AuthResult:
             {
                 "uuid": uuid,
                 "token": token,
-                "phone": phone,
                 "message": message,
                 "state": state,
                 "error_message": error_message,
@@ -70,8 +65,6 @@ class AuthResult:
 
         token = d.pop("token")
 
-        phone = d.pop("phone")
-
         message = d.pop("message")
 
         state = AuthResultStateEnum(d.pop("state"))
@@ -83,7 +76,6 @@ class AuthResult:
         auth_result = cls(
             uuid=uuid,
             token=token,
-            phone=phone,
             message=message,
             state=state,
             error_message=error_message,

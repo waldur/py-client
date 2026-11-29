@@ -17,7 +17,6 @@ class PatchedCreateCustomerCreditRequest:
     """
     Attributes:
         value (Union[Unset, str]):
-        customer (Union[Unset, str]):
         offerings (Union[Unset, list[Union[None, str]]]): Offerings the credit may be drawn against. Leave empty to
             allow all offerings: an empty list means unrestricted, not none. Cost on any other offering is invoiced normally
             and is never compensated from this credit.
@@ -29,7 +28,6 @@ class PatchedCreateCustomerCreditRequest:
     """
 
     value: Union[Unset, str] = UNSET
-    customer: Union[Unset, str] = UNSET
     offerings: Union[Unset, list[Union[None, str]]] = UNSET
     end_date: Union[None, Unset, datetime.date] = UNSET
     expected_consumption: Union[Unset, str] = UNSET
@@ -40,8 +38,6 @@ class PatchedCreateCustomerCreditRequest:
 
     def to_dict(self) -> dict[str, Any]:
         value = self.value
-
-        customer = self.customer
 
         offerings: Union[Unset, list[Union[None, str]]] = UNSET
         if not isinstance(self.offerings, Unset):
@@ -74,8 +70,6 @@ class PatchedCreateCustomerCreditRequest:
         field_dict.update({})
         if value is not UNSET:
             field_dict["value"] = value
-        if customer is not UNSET:
-            field_dict["customer"] = customer
         if offerings is not UNSET:
             field_dict["offerings"] = offerings
         if end_date is not UNSET:
@@ -95,8 +89,6 @@ class PatchedCreateCustomerCreditRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         value = d.pop("value", UNSET)
-
-        customer = d.pop("customer", UNSET)
 
         offerings = []
         _offerings = d.pop("offerings", UNSET)
@@ -143,7 +135,6 @@ class PatchedCreateCustomerCreditRequest:
 
         patched_create_customer_credit_request = cls(
             value=value,
-            customer=customer,
             offerings=offerings,
             end_date=end_date,
             expected_consumption=expected_consumption,
