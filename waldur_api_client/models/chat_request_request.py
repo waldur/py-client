@@ -20,12 +20,17 @@ class ChatRequestRequest:
         mode (Union[ChatRequestModeEnum, None, Unset]): 'reload': replace the last assistant response. 'edit': edit a
             user message and re-stream. Omit for normal new-message behavior.
         edit_message_uuid (Union[None, UUID, Unset]): UUID of the user message to edit. Required when mode='edit'.
+        confirmation_token (Union[None, Unset, str]): The confirmation_token of a preview frame (vm_order with
+            status='preview') the user confirmed, from the thread it was shown in. The server performs the previewed action
+            itself, without the model, and streams its result; `input` is then ignored and stored as 'Create', and no token
+            quota is used. Requires thread_uuid; not allowed with mode.
     """
 
     input_: str
     thread_uuid: Union[None, UUID, Unset] = UNSET
     mode: Union[ChatRequestModeEnum, None, Unset] = UNSET
     edit_message_uuid: Union[None, UUID, Unset] = UNSET
+    confirmation_token: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,6 +60,12 @@ class ChatRequestRequest:
         else:
             edit_message_uuid = self.edit_message_uuid
 
+        confirmation_token: Union[None, Unset, str]
+        if isinstance(self.confirmation_token, Unset):
+            confirmation_token = UNSET
+        else:
+            confirmation_token = self.confirmation_token
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -68,6 +79,8 @@ class ChatRequestRequest:
             field_dict["mode"] = mode
         if edit_message_uuid is not UNSET:
             field_dict["edit_message_uuid"] = edit_message_uuid
+        if confirmation_token is not UNSET:
+            field_dict["confirmation_token"] = confirmation_token
 
         return field_dict
 
@@ -127,11 +140,21 @@ class ChatRequestRequest:
 
         edit_message_uuid = _parse_edit_message_uuid(d.pop("edit_message_uuid", UNSET))
 
+        def _parse_confirmation_token(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        confirmation_token = _parse_confirmation_token(d.pop("confirmation_token", UNSET))
+
         chat_request_request = cls(
             input_=input_,
             thread_uuid=thread_uuid,
             mode=mode,
             edit_message_uuid=edit_message_uuid,
+            confirmation_token=confirmation_token,
         )
 
         chat_request_request.additional_properties = d

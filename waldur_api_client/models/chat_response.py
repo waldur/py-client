@@ -1,8 +1,10 @@
+import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -33,7 +35,7 @@ class ChatResponse:
         organization (Union[Unset, str]): Organization/customer name.
         project_uuid (Union[Unset, str]): Project UUID. Present when k='vm_order' or k='resource_list'.
         order_id (Union[Unset, str]): Order UUID (present on success).
-        message (Union[Unset, str]): Success message (present on success).
+        message (Union[None, Unset, str]): Success message (present on success).
         error (Union[Unset, str]): Error detail (present on error).
         flavors (Union[Unset, list[Any]]): Available flavor options [{name, cores, ram}]. Present when status='form'.
         images (Union[Unset, list[Any]]): Available image options [{name, min_disk, min_ram}]. Present when
@@ -43,8 +45,22 @@ class ChatResponse:
         offerings (Union[Unset, list[Any]]): Available offering options [{uuid, name}]. Present when
             status='offering_form'.
         network (Union[Unset, str]): Network name (e.g. 'default'). Present when status='preview'.
-        ssh_key_name (Union[Unset, str]): SSH key name. Present when status='preview'.
+        ssh_key_name (Union[None, Unset, str]): SSH key name. Present when status='preview'.
         system_volume_size (Union[Unset, int]): System volume size in GB. Present when status='preview'.
+        preview_id (Union[Unset, str]): Identifies a vm_order preview card, in the live frame and in stored messages;
+            the success card of its order carries it too. Not a secret.
+        offering (Union[Unset, str]): Offering the VM is ordered from.
+        security_groups (Union[Unset, list[str]]): Security group names attached to the VM.
+        has_user_data (Union[Unset, bool]): True when the VM gets a cloud-init script; show it prominently.
+        user_data (Union[None, Unset, str]): The full cloud-init script.
+        user_data_excerpt (Union[None, Unset, str]): The start of the cloud-init script, ending in '…' when cut.
+        price (Union[None, Unset, str]): Plan price per period, e.g. '10.00 EUR per day', or 'No charge'.
+        price_components (Union[Unset, list[str]]): Each priced plan component, e.g. 'Cores: 1.00 EUR per core'.
+        confirmation_token (Union[None, Unset, str]): Present in the live stream frame when k='vm_order' and
+            status='preview', never in stored messages. Send it back as the stream request's confirmation_token, with the
+            same thread_uuid, when the user confirms the preview; it is single-use and expires.
+        confirmation_expires_at (Union[None, Unset, datetime.datetime]): When confirmation_token expires. Present with
+            confirmation_token.
         customer_uuid (Union[Unset, str]): Customer/organization UUID filter hint. Present when k='resource_list'.
         category_uuid (Union[Unset, str]): Category UUID filter hint. Present when k='resource_list'.
         state (Union[Unset, list[Any]]): State display name filters (e.g. ['OK', 'Erred']). Present when
@@ -67,15 +83,25 @@ class ChatResponse:
     organization: Union[Unset, str] = UNSET
     project_uuid: Union[Unset, str] = UNSET
     order_id: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
+    message: Union[None, Unset, str] = UNSET
     error: Union[Unset, str] = UNSET
     flavors: Union[Unset, list[Any]] = UNSET
     images: Union[Unset, list[Any]] = UNSET
     projects: Union[Unset, list[Any]] = UNSET
     offerings: Union[Unset, list[Any]] = UNSET
     network: Union[Unset, str] = UNSET
-    ssh_key_name: Union[Unset, str] = UNSET
+    ssh_key_name: Union[None, Unset, str] = UNSET
     system_volume_size: Union[Unset, int] = UNSET
+    preview_id: Union[Unset, str] = UNSET
+    offering: Union[Unset, str] = UNSET
+    security_groups: Union[Unset, list[str]] = UNSET
+    has_user_data: Union[Unset, bool] = UNSET
+    user_data: Union[None, Unset, str] = UNSET
+    user_data_excerpt: Union[None, Unset, str] = UNSET
+    price: Union[None, Unset, str] = UNSET
+    price_components: Union[Unset, list[str]] = UNSET
+    confirmation_token: Union[None, Unset, str] = UNSET
+    confirmation_expires_at: Union[None, Unset, datetime.datetime] = UNSET
     customer_uuid: Union[Unset, str] = UNSET
     category_uuid: Union[Unset, str] = UNSET
     state: Union[Unset, list[Any]] = UNSET
@@ -116,7 +142,11 @@ class ChatResponse:
 
         order_id = self.order_id
 
-        message = self.message
+        message: Union[None, Unset, str]
+        if isinstance(self.message, Unset):
+            message = UNSET
+        else:
+            message = self.message
 
         error = self.error
 
@@ -138,9 +168,59 @@ class ChatResponse:
 
         network = self.network
 
-        ssh_key_name = self.ssh_key_name
+        ssh_key_name: Union[None, Unset, str]
+        if isinstance(self.ssh_key_name, Unset):
+            ssh_key_name = UNSET
+        else:
+            ssh_key_name = self.ssh_key_name
 
         system_volume_size = self.system_volume_size
+
+        preview_id = self.preview_id
+
+        offering = self.offering
+
+        security_groups: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.security_groups, Unset):
+            security_groups = self.security_groups
+
+        has_user_data = self.has_user_data
+
+        user_data: Union[None, Unset, str]
+        if isinstance(self.user_data, Unset):
+            user_data = UNSET
+        else:
+            user_data = self.user_data
+
+        user_data_excerpt: Union[None, Unset, str]
+        if isinstance(self.user_data_excerpt, Unset):
+            user_data_excerpt = UNSET
+        else:
+            user_data_excerpt = self.user_data_excerpt
+
+        price: Union[None, Unset, str]
+        if isinstance(self.price, Unset):
+            price = UNSET
+        else:
+            price = self.price
+
+        price_components: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.price_components, Unset):
+            price_components = self.price_components
+
+        confirmation_token: Union[None, Unset, str]
+        if isinstance(self.confirmation_token, Unset):
+            confirmation_token = UNSET
+        else:
+            confirmation_token = self.confirmation_token
+
+        confirmation_expires_at: Union[None, Unset, str]
+        if isinstance(self.confirmation_expires_at, Unset):
+            confirmation_expires_at = UNSET
+        elif isinstance(self.confirmation_expires_at, datetime.datetime):
+            confirmation_expires_at = self.confirmation_expires_at.isoformat()
+        else:
+            confirmation_expires_at = self.confirmation_expires_at
 
         customer_uuid = self.customer_uuid
 
@@ -203,6 +283,26 @@ class ChatResponse:
             field_dict["ssh_key_name"] = ssh_key_name
         if system_volume_size is not UNSET:
             field_dict["system_volume_size"] = system_volume_size
+        if preview_id is not UNSET:
+            field_dict["preview_id"] = preview_id
+        if offering is not UNSET:
+            field_dict["offering"] = offering
+        if security_groups is not UNSET:
+            field_dict["security_groups"] = security_groups
+        if has_user_data is not UNSET:
+            field_dict["has_user_data"] = has_user_data
+        if user_data is not UNSET:
+            field_dict["user_data"] = user_data
+        if user_data_excerpt is not UNSET:
+            field_dict["user_data_excerpt"] = user_data_excerpt
+        if price is not UNSET:
+            field_dict["price"] = price
+        if price_components is not UNSET:
+            field_dict["price_components"] = price_components
+        if confirmation_token is not UNSET:
+            field_dict["confirmation_token"] = confirmation_token
+        if confirmation_expires_at is not UNSET:
+            field_dict["confirmation_expires_at"] = confirmation_expires_at
         if customer_uuid is not UNSET:
             field_dict["customer_uuid"] = customer_uuid
         if category_uuid is not UNSET:
@@ -254,7 +354,14 @@ class ChatResponse:
 
         order_id = d.pop("order_id", UNSET)
 
-        message = d.pop("message", UNSET)
+        def _parse_message(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        message = _parse_message(d.pop("message", UNSET))
 
         error = d.pop("error", UNSET)
 
@@ -268,9 +375,79 @@ class ChatResponse:
 
         network = d.pop("network", UNSET)
 
-        ssh_key_name = d.pop("ssh_key_name", UNSET)
+        def _parse_ssh_key_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        ssh_key_name = _parse_ssh_key_name(d.pop("ssh_key_name", UNSET))
 
         system_volume_size = d.pop("system_volume_size", UNSET)
+
+        preview_id = d.pop("preview_id", UNSET)
+
+        offering = d.pop("offering", UNSET)
+
+        security_groups = cast(list[str], d.pop("security_groups", UNSET))
+
+        has_user_data = d.pop("has_user_data", UNSET)
+
+        def _parse_user_data(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        user_data = _parse_user_data(d.pop("user_data", UNSET))
+
+        def _parse_user_data_excerpt(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        user_data_excerpt = _parse_user_data_excerpt(d.pop("user_data_excerpt", UNSET))
+
+        def _parse_price(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        price = _parse_price(d.pop("price", UNSET))
+
+        price_components = cast(list[str], d.pop("price_components", UNSET))
+
+        def _parse_confirmation_token(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        confirmation_token = _parse_confirmation_token(d.pop("confirmation_token", UNSET))
+
+        def _parse_confirmation_expires_at(data: object) -> Union[None, Unset, datetime.datetime]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                confirmation_expires_at_type_0 = isoparse(data)
+
+                return confirmation_expires_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.datetime], data)
+
+        confirmation_expires_at = _parse_confirmation_expires_at(d.pop("confirmation_expires_at", UNSET))
 
         customer_uuid = d.pop("customer_uuid", UNSET)
 
@@ -304,6 +481,16 @@ class ChatResponse:
             network=network,
             ssh_key_name=ssh_key_name,
             system_volume_size=system_volume_size,
+            preview_id=preview_id,
+            offering=offering,
+            security_groups=security_groups,
+            has_user_data=has_user_data,
+            user_data=user_data,
+            user_data_excerpt=user_data_excerpt,
+            price=price,
+            price_components=price_components,
+            confirmation_token=confirmation_token,
+            confirmation_expires_at=confirmation_expires_at,
             customer_uuid=customer_uuid,
             category_uuid=category_uuid,
             state=state,
