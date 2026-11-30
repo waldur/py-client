@@ -26,6 +26,8 @@ class ServiceProvider:
         created (Union[Unset, datetime.datetime]):
         description (Union[Unset, str]):
         enable_notifications (Union[Unset, bool]):
+        show_supplier_details (Union[Unset, bool]): Show the provider organization's contact details (name, address,
+            phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
         customer (Union[Unset, str]):
         customer_name (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
@@ -47,6 +49,7 @@ class ServiceProvider:
     created: Union[Unset, datetime.datetime] = UNSET
     description: Union[Unset, str] = UNSET
     enable_notifications: Union[Unset, bool] = UNSET
+    show_supplier_details: Union[Unset, bool] = UNSET
     customer: Union[Unset, str] = UNSET
     customer_name: Union[Unset, str] = UNSET
     customer_uuid: Union[Unset, UUID] = UNSET
@@ -76,6 +79,8 @@ class ServiceProvider:
         description = self.description
 
         enable_notifications = self.enable_notifications
+
+        show_supplier_details = self.show_supplier_details
 
         customer = self.customer
 
@@ -131,6 +136,8 @@ class ServiceProvider:
             field_dict["description"] = description
         if enable_notifications is not UNSET:
             field_dict["enable_notifications"] = enable_notifications
+        if show_supplier_details is not UNSET:
+            field_dict["show_supplier_details"] = show_supplier_details
         if customer is not UNSET:
             field_dict["customer"] = customer
         if customer_name is not UNSET:
@@ -186,6 +193,8 @@ class ServiceProvider:
 
         enable_notifications = d.pop("enable_notifications", UNSET)
 
+        show_supplier_details = d.pop("show_supplier_details", UNSET)
+
         customer = d.pop("customer", UNSET)
 
         customer_name = d.pop("customer_name", UNSET)
@@ -240,6 +249,7 @@ class ServiceProvider:
             created=created,
             description=description,
             enable_notifications=enable_notifications,
+            show_supplier_details=show_supplier_details,
             customer=customer,
             customer_name=customer_name,
             customer_uuid=customer_uuid,

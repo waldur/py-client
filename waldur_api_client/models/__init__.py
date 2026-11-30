@@ -3712,6 +3712,7 @@ from .suggested_reviewer_invitation import SuggestedReviewerInvitation
 from .suggested_reviewer_invitation_outcome_enum import SuggestedReviewerInvitationOutcomeEnum
 from .suggested_reviewers_action_request import SuggestedReviewersActionRequest
 from .suggestion_reject_request import SuggestionRejectRequest
+from .supplier_details import SupplierDetails
 from .support_feedback_report_retrieve_response_200 import SupportFeedbackReportRetrieveResponse200
 from .support_stats import SupportStats
 from .support_user import SupportUser
@@ -7605,6 +7606,7 @@ __all__ = (
     "SuggestedReviewerInvitationOutcomeEnum",
     "SuggestedReviewersActionRequest",
     "SuggestionRejectRequest",
+    "SupplierDetails",
     "SupportedCountriesResponse",
     "SupportFeedbackReportRetrieveResponse200",
     "SupportStats",

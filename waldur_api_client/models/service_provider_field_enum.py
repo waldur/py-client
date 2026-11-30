@@ -18,6 +18,7 @@ class ServiceProviderFieldEnum(str, Enum):
     IMAGE = "image"
     OFFERING_COUNT = "offering_count"
     ORGANIZATION_GROUPS = "organization_groups"
+    SHOW_SUPPLIER_DETAILS = "show_supplier_details"
     URL = "url"
     UUID = "uuid"
 

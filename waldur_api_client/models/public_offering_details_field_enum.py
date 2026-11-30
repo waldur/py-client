@@ -83,6 +83,7 @@ class PublicOfferingDetailsFieldEnum(str, Enum):
     SLUG = "slug"
     SOFTWARE_CATALOGS = "software_catalogs"
     STATE = "state"
+    SUPPLIER_DETAILS = "supplier_details"
     TAGS = "tags"
     THUMBNAIL = "thumbnail"
     TOTAL_COST = "total_cost"

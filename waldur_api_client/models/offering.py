@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from ..models.offering_options import OfferingOptions
     from ..models.organization_group import OrganizationGroup
     from ..models.quota import Quota
+    from ..models.supplier_details import SupplierDetails
 
 
 T = TypeVar("T", bound="Offering")
@@ -134,6 +135,10 @@ class Offering:
         user_has_offering_user (Union[Unset, bool]):
         is_accessible (Union[Unset, bool]):
         open_for_proposals (Union[Unset, bool]):
+        supplier_details (Union['SupplierDetails', None, Unset]): The provider organization's contact details (name,
+            address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The
+            service provider chooses to show them to every signed-in user who can see its offerings; null when it does not,
+            and for anonymous visitors.
     """
 
     url: Union[Unset, str] = UNSET
@@ -223,10 +228,12 @@ class Offering:
     user_has_offering_user: Union[Unset, bool] = UNSET
     is_accessible: Union[Unset, bool] = UNSET
     open_for_proposals: Union[Unset, bool] = UNSET
+    supplier_details: Union["SupplierDetails", None, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.offering_compliance_checklist import OfferingComplianceChecklist
+        from ..models.supplier_details import SupplierDetails
 
         url = self.url
 
@@ -630,6 +637,14 @@ class Offering:
 
         open_for_proposals = self.open_for_proposals
 
+        supplier_details: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.supplier_details, Unset):
+            supplier_details = UNSET
+        elif isinstance(self.supplier_details, SupplierDetails):
+            supplier_details = self.supplier_details.to_dict()
+        else:
+            supplier_details = self.supplier_details
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -807,6 +822,8 @@ class Offering:
             field_dict["is_accessible"] = is_accessible
         if open_for_proposals is not UNSET:
             field_dict["open_for_proposals"] = open_for_proposals
+        if supplier_details is not UNSET:
+            field_dict["supplier_details"] = supplier_details
 
         return field_dict
 
@@ -832,6 +849,7 @@ class Offering:
         from ..models.offering_options import OfferingOptions
         from ..models.organization_group import OrganizationGroup
         from ..models.quota import Quota
+        from ..models.supplier_details import SupplierDetails
 
         d = dict(src_dict)
         url = d.pop("url", UNSET)
@@ -1419,6 +1437,23 @@ class Offering:
 
         open_for_proposals = d.pop("open_for_proposals", UNSET)
 
+        def _parse_supplier_details(data: object) -> Union["SupplierDetails", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                supplier_details_type_1 = SupplierDetails.from_dict(data)
+
+                return supplier_details_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["SupplierDetails", None, Unset], data)
+
+        supplier_details = _parse_supplier_details(d.pop("supplier_details", UNSET))
+
         offering = cls(
             url=url,
             uuid=uuid,
@@ -1507,6 +1542,7 @@ class Offering:
             user_has_offering_user=user_has_offering_user,
             is_accessible=is_accessible,
             open_for_proposals=open_for_proposals,
+            supplier_details=supplier_details,
         )
 
         offering.additional_properties = d

@@ -112,8 +112,12 @@ class OrderDetails:
         old_plan_billing_mode (Union[None, Unset, str]):
         new_plan_billing_mode (Union[None, Unset, str]):
         old_cost_estimate (Union[Unset, float]): Cost estimate for the old limits, snapshotted when the order was
-            created.
-        new_cost_estimate (Union[None, Unset, str]):
+            created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it
+            charges.
+        new_cost_estimate (Union[None, Unset, str]): Cost estimate for the new limits. For a renewal it is what the
+            order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the
+            one-off prepaid charge plus the estimated change of the recurring cost of the other components;
+            old_cost_estimate is then 0.
         can_terminate (Union[Unset, bool]):
         fixed_price (Union[Unset, float]):
         activation_price (Union[Unset, float]):

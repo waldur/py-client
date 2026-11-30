@@ -12,8 +12,12 @@ class OrderStatsSummary:
     """
     Attributes:
         total (int): Total number of orders
-        total_cost (Union[None, str]): Total cost of orders
-        total_revenue (Union[None, str]): Total revenue from create/update orders
+        total_cost (Union[None, str]): Total cost of orders. A renewal counts its charge; a limit change of prepaid
+            components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated
+            change of the recurring cost of its other components.
+        total_revenue (Union[None, str]): Total revenue from create/update orders. A renewal counts its charge; a limit
+            change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus
+            the estimated change of the recurring cost of its other components.
         pending (int): Number of pending orders
         executing (int): Number of executing orders
         done (int): Number of completed orders

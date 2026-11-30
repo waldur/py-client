@@ -23,6 +23,8 @@ class ServiceProviderRequestMultipart:
         customer (str):
         description (Union[Unset, str]):
         enable_notifications (Union[Unset, bool]):
+        show_supplier_details (Union[Unset, bool]): Show the provider organization's contact details (name, address,
+            phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
         image (Union[File, None, Unset]):
         allowed_domains (Union[Unset, list[str]]): List of allowed domains for offering endpoints. Only staff can modify
             this field.
@@ -32,6 +34,7 @@ class ServiceProviderRequestMultipart:
     customer: str
     description: Union[Unset, str] = UNSET
     enable_notifications: Union[Unset, bool] = UNSET
+    show_supplier_details: Union[Unset, bool] = UNSET
     image: Union[File, None, Unset] = UNSET
     allowed_domains: Union[Unset, list[str]] = UNSET
     account_options: Union[Unset, "ProviderAccountOptionsRequest"] = UNSET
@@ -43,6 +46,8 @@ class ServiceProviderRequestMultipart:
         description = self.description
 
         enable_notifications = self.enable_notifications
+
+        show_supplier_details = self.show_supplier_details
 
         image: Union[None, Unset, types.FileTypes]
         if isinstance(self.image, Unset):
@@ -72,6 +77,8 @@ class ServiceProviderRequestMultipart:
             field_dict["description"] = description
         if enable_notifications is not UNSET:
             field_dict["enable_notifications"] = enable_notifications
+        if show_supplier_details is not UNSET:
+            field_dict["show_supplier_details"] = show_supplier_details
         if image is not UNSET:
             field_dict["image"] = image
         if allowed_domains is not UNSET:
@@ -91,6 +98,9 @@ class ServiceProviderRequestMultipart:
 
         if not isinstance(self.enable_notifications, Unset):
             files.append(("enable_notifications", (None, str(self.enable_notifications).encode(), "text/plain")))
+
+        if not isinstance(self.show_supplier_details, Unset):
+            files.append(("show_supplier_details", (None, str(self.show_supplier_details).encode(), "text/plain")))
 
         if not isinstance(self.image, Unset):
             if isinstance(self.image, File):
@@ -123,6 +133,8 @@ class ServiceProviderRequestMultipart:
 
         enable_notifications = d.pop("enable_notifications", UNSET)
 
+        show_supplier_details = d.pop("show_supplier_details", UNSET)
+
         def _parse_image(data: object) -> Union[File, None, Unset]:
             if data is None:
                 return data
@@ -153,6 +165,7 @@ class ServiceProviderRequestMultipart:
             customer=customer,
             description=description,
             enable_notifications=enable_notifications,
+            show_supplier_details=show_supplier_details,
             image=image,
             allowed_domains=allowed_domains,
             account_options=account_options,

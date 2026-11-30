@@ -20,8 +20,12 @@ class DailyOrderStats:
     Attributes:
         date (datetime.date): Date of the statistics
         total (int): Total number of orders
-        total_cost (Union[None, str]): Total cost of orders
-        revenue (Union[None, str]): Revenue from create/update orders
+        total_cost (Union[None, str]): Total cost of orders. A renewal counts its charge; a limit change of prepaid
+            components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated
+            change of the recurring cost of its other components.
+        revenue (Union[None, str]): Revenue from create/update orders. A renewal counts its charge; a limit change of
+            prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the
+            estimated change of the recurring cost of its other components.
         by_state (DailyOrderStatsByState): Order counts grouped by state
         by_type (DailyOrderStatsByType): Order counts grouped by type
     """
