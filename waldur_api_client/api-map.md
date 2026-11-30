@@ -2104,6 +2104,7 @@ Module: `waldur_api_client.api.marketplace_resources`
 - `marketplace_resources_adjust_dates` POST `/api/marketplace-resources/{uuid}/adjust_dates/` — Adjust resource start and end dates (staff only) (path: uuid | request body)
 - `marketplace_resources_delete_user` POST `/api/marketplace-resources/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
 - `marketplace_resources_details_retrieve` GET `/api/marketplace-resources/{uuid}/details/` — Get resource details (path: uuid)
+- `marketplace_resources_estimate_limit_change` POST `/api/marketplace-resources/{uuid}/estimate_limit_change/` — Estimate the charge for a prepaid limit change (path: uuid | request body)
 - `marketplace_resources_estimate_renewal` POST `/api/marketplace-resources/{uuid}/estimate_renewal/` — Estimate renewal cost breakdown (path: uuid | request body)
 - `marketplace_resources_history_list` GET `/api/marketplace-resources/{uuid}/history/` — Get version history (path: uuid | 48 query params)
 - `marketplace_resources_history_at_retrieve` GET `/api/marketplace-resources/{uuid}/history/at/` — Get object state at a specific timestamp (path: uuid | 1 query param)

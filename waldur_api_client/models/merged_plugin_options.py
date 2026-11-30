@@ -11,6 +11,7 @@ from ..models.billing_source_enum import BillingSourceEnum
 from ..models.blank_enum import BlankEnum
 from ..models.deployment_mode_enum import DeploymentModeEnum
 from ..models.instance_metrics_enum import InstanceMetricsEnum
+from ..models.limit_decrease_policy_enum import LimitDecreasePolicyEnum
 from ..models.posix_id_source_enum import PosixIdSourceEnum
 from ..models.renewal_limit_decrease_policy_enum import RenewalLimitDecreasePolicyEnum
 from ..models.resource_projects_limit_policy_enum import ResourceProjectsLimitPolicyEnum
@@ -136,6 +137,11 @@ class MergedPluginOptions:
             resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each
             resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource
             project limits must be within the parent limit).
+        limit_decrease_policy (Union[LimitDecreasePolicyEnum, None, Unset]): What lowering a prepaid limit outside a
+            renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the
+            months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x
+            the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal
+            duration). Staff only.
         renewal_limit_decrease_policy (Union[None, RenewalLimitDecreasePolicyEnum, Unset]): What a renewal that only
             lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower
             limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the
@@ -354,6 +360,7 @@ class MergedPluginOptions:
     enable_resource_access_subnets: Union[Unset, bool] = UNSET
     conceal_subnet_restricted_resources: Union[Unset, bool] = UNSET
     resource_projects_limit_policy: Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset] = UNSET
+    limit_decrease_policy: Union[LimitDecreasePolicyEnum, None, Unset] = UNSET
     renewal_limit_decrease_policy: Union[None, RenewalLimitDecreasePolicyEnum, Unset] = UNSET
     auto_ok_resource_projects: Union[Unset, bool] = UNSET
     resource_projects_limits_required: Union[Unset, bool] = UNSET
@@ -574,6 +581,14 @@ class MergedPluginOptions:
             resource_projects_limit_policy = self.resource_projects_limit_policy.value
         else:
             resource_projects_limit_policy = self.resource_projects_limit_policy
+
+        limit_decrease_policy: Union[None, Unset, str]
+        if isinstance(self.limit_decrease_policy, Unset):
+            limit_decrease_policy = UNSET
+        elif isinstance(self.limit_decrease_policy, LimitDecreasePolicyEnum):
+            limit_decrease_policy = self.limit_decrease_policy.value
+        else:
+            limit_decrease_policy = self.limit_decrease_policy
 
         renewal_limit_decrease_policy: Union[None, Unset, str]
         if isinstance(self.renewal_limit_decrease_policy, Unset):
@@ -927,6 +942,8 @@ class MergedPluginOptions:
             field_dict["conceal_subnet_restricted_resources"] = conceal_subnet_restricted_resources
         if resource_projects_limit_policy is not UNSET:
             field_dict["resource_projects_limit_policy"] = resource_projects_limit_policy
+        if limit_decrease_policy is not UNSET:
+            field_dict["limit_decrease_policy"] = limit_decrease_policy
         if renewal_limit_decrease_policy is not UNSET:
             field_dict["renewal_limit_decrease_policy"] = renewal_limit_decrease_policy
         if auto_ok_resource_projects is not UNSET:
@@ -1311,6 +1328,23 @@ class MergedPluginOptions:
         resource_projects_limit_policy = _parse_resource_projects_limit_policy(
             d.pop("resource_projects_limit_policy", UNSET)
         )
+
+        def _parse_limit_decrease_policy(data: object) -> Union[LimitDecreasePolicyEnum, None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                limit_decrease_policy_type_0 = LimitDecreasePolicyEnum(data)
+
+                return limit_decrease_policy_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[LimitDecreasePolicyEnum, None, Unset], data)
+
+        limit_decrease_policy = _parse_limit_decrease_policy(d.pop("limit_decrease_policy", UNSET))
 
         def _parse_renewal_limit_decrease_policy(data: object) -> Union[None, RenewalLimitDecreasePolicyEnum, Unset]:
             if data is None:
@@ -1711,6 +1745,7 @@ class MergedPluginOptions:
             enable_resource_access_subnets=enable_resource_access_subnets,
             conceal_subnet_restricted_resources=conceal_subnet_restricted_resources,
             resource_projects_limit_policy=resource_projects_limit_policy,
+            limit_decrease_policy=limit_decrease_policy,
             renewal_limit_decrease_policy=renewal_limit_decrease_policy,
             auto_ok_resource_projects=auto_ok_resource_projects,
             resource_projects_limits_required=resource_projects_limits_required,

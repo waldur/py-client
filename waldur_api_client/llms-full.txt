@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.6.dev.20261130101624
+# Version: 8.1.5-rc.6.dev.20261130132604
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -13127,6 +13127,14 @@ Summary: Get resource details
 Description: Returns the detailed representation of the backend resource associated with the marketplace resource. The format of the response depends on the resource type.
 Path parameters:
   - uuid
+
+### marketplace_resources_estimate_limit_change
+POST /api/marketplace-resources/{uuid}/estimate_limit_change/
+Summary: Estimate the charge for a prepaid limit change
+Description: Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+Path parameters:
+  - uuid
+Request body: yes
 
 ### marketplace_resources_estimate_renewal
 POST /api/marketplace-resources/{uuid}/estimate_renewal/

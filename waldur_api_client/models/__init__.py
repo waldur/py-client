@@ -1383,6 +1383,11 @@ from .lexis_link_create_request import LexisLinkCreateRequest
 from .license_suggestion import LicenseSuggestion
 from .lifecycle_state_enum import LifecycleStateEnum
 from .likert_scale_length_enum import LikertScaleLengthEnum
+from .limit_change_estimate_line import LimitChangeEstimateLine
+from .limit_change_estimate_request_request import LimitChangeEstimateRequestRequest
+from .limit_change_estimate_request_request_limits import LimitChangeEstimateRequestRequestLimits
+from .limit_change_estimate_response import LimitChangeEstimateResponse
+from .limit_decrease_policy_enum import LimitDecreasePolicyEnum
 from .limit_period_enum import LimitPeriodEnum
 from .limit_type_enum import LimitTypeEnum
 from .link import Link
@@ -5413,6 +5418,11 @@ __all__ = (
     "LicenseSuggestion",
     "LifecycleStateEnum",
     "LikertScaleLengthEnum",
+    "LimitChangeEstimateLine",
+    "LimitChangeEstimateRequestRequest",
+    "LimitChangeEstimateRequestRequestLimits",
+    "LimitChangeEstimateResponse",
+    "LimitDecreasePolicyEnum",
     "LimitPeriodEnum",
     "LimitTypeEnum",
     "Link",
