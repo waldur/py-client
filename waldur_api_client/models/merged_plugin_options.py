@@ -98,6 +98,9 @@ class MergedPluginOptions:
         enable_purchase_order_upload (Union[Unset, bool]): If set to True, users will be able to upload purchase orders.
         require_purchase_order_upload (Union[Unset, bool]): If set to True, users will be required to upload purchase
             orders.
+        include_purchase_orders_in_operator_report (Union[Unset, bool]): If set to True, the weekly operator report
+            lists this offering's orders with a purchase order and attaches the documents. Only staff can change this
+            option.
         conceal_billing_data (Union[Unset, bool]): If set to True, pricing and components tab would be concealed.
         create_orders_on_resource_option_change (Union[Unset, bool]): If set to True, create orders when options of
             related resources are changed.
@@ -338,6 +341,7 @@ class MergedPluginOptions:
     auto_approve_for_roles: Union[Unset, list[str]] = UNSET
     enable_purchase_order_upload: Union[Unset, bool] = UNSET
     require_purchase_order_upload: Union[Unset, bool] = UNSET
+    include_purchase_orders_in_operator_report: Union[Unset, bool] = UNSET
     conceal_billing_data: Union[Unset, bool] = UNSET
     create_orders_on_resource_option_change: Union[Unset, bool] = UNSET
     enable_resource_end_date_change_requests: Union[Unset, bool] = UNSET
@@ -530,6 +534,8 @@ class MergedPluginOptions:
         enable_purchase_order_upload = self.enable_purchase_order_upload
 
         require_purchase_order_upload = self.require_purchase_order_upload
+
+        include_purchase_orders_in_operator_report = self.include_purchase_orders_in_operator_report
 
         conceal_billing_data = self.conceal_billing_data
 
@@ -895,6 +901,8 @@ class MergedPluginOptions:
             field_dict["enable_purchase_order_upload"] = enable_purchase_order_upload
         if require_purchase_order_upload is not UNSET:
             field_dict["require_purchase_order_upload"] = require_purchase_order_upload
+        if include_purchase_orders_in_operator_report is not UNSET:
+            field_dict["include_purchase_orders_in_operator_report"] = include_purchase_orders_in_operator_report
         if conceal_billing_data is not UNSET:
             field_dict["conceal_billing_data"] = conceal_billing_data
         if create_orders_on_resource_option_change is not UNSET:
@@ -1243,6 +1251,8 @@ class MergedPluginOptions:
         enable_purchase_order_upload = d.pop("enable_purchase_order_upload", UNSET)
 
         require_purchase_order_upload = d.pop("require_purchase_order_upload", UNSET)
+
+        include_purchase_orders_in_operator_report = d.pop("include_purchase_orders_in_operator_report", UNSET)
 
         conceal_billing_data = d.pop("conceal_billing_data", UNSET)
 
@@ -1688,6 +1698,7 @@ class MergedPluginOptions:
             auto_approve_for_roles=auto_approve_for_roles,
             enable_purchase_order_upload=enable_purchase_order_upload,
             require_purchase_order_upload=require_purchase_order_upload,
+            include_purchase_orders_in_operator_report=include_purchase_orders_in_operator_report,
             conceal_billing_data=conceal_billing_data,
             create_orders_on_resource_option_change=create_orders_on_resource_option_change,
             enable_resource_end_date_change_requests=enable_resource_end_date_change_requests,

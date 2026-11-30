@@ -21,6 +21,7 @@ from ..models.notify_system_enum import NotifySystemEnum
 from ..models.offering_type_enum import OfferingTypeEnum
 from ..models.onboarding_validation_enum import OnboardingValidationEnum
 from ..models.openportalmembershipsyncmode_enum import OPENPORTALMEMBERSHIPSYNCMODEEnum
+from ..models.operatorreportdayofweek_enum import OPERATORREPORTDAYOFWEEKEnum
 from ..models.proposal_configurable_field_enum import ProposalConfigurableFieldEnum
 from ..models.restrictedofferingvisibilitymode_enum import RESTRICTEDOFFERINGVISIBILITYMODEEnum
 from ..models.scimusermatchwaldurattribute_enum import SCIMUSERMATCHWALDURATTRIBUTEEnum
@@ -281,6 +282,9 @@ class ConstanceSettingsRequestMultipart:
         disabled_offering_types (Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]]):
         onboarding_validation_methods (Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]]):
         onboarding_verification_expiry_hours (Union[Unset, int]):
+        operator_report_emails (Union[Unset, str]):
+        operator_report_day_of_week (Union[Unset, OPERATORREPORTDAYOFWEEKEnum]):
+        operator_report_max_email_size_mb (Union[Unset, int]):
         onboarding_notification_emails (Union[Unset, str]):
         onboarding_ariregister_base_url (Union[Unset, str]):
         onboarding_ariregister_username (Union[Unset, str]):
@@ -655,6 +659,9 @@ class ConstanceSettingsRequestMultipart:
     disabled_offering_types: Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]] = UNSET
     onboarding_validation_methods: Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]] = UNSET
     onboarding_verification_expiry_hours: Union[Unset, int] = UNSET
+    operator_report_emails: Union[Unset, str] = UNSET
+    operator_report_day_of_week: Union[Unset, OPERATORREPORTDAYOFWEEKEnum] = UNSET
+    operator_report_max_email_size_mb: Union[Unset, int] = UNSET
     onboarding_notification_emails: Union[Unset, str] = UNSET
     onboarding_ariregister_base_url: Union[Unset, str] = UNSET
     onboarding_ariregister_username: Union[Unset, str] = UNSET
@@ -1512,6 +1519,14 @@ class ConstanceSettingsRequestMultipart:
 
         onboarding_verification_expiry_hours = self.onboarding_verification_expiry_hours
 
+        operator_report_emails = self.operator_report_emails
+
+        operator_report_day_of_week: Union[Unset, str] = UNSET
+        if not isinstance(self.operator_report_day_of_week, Unset):
+            operator_report_day_of_week = self.operator_report_day_of_week.value
+
+        operator_report_max_email_size_mb = self.operator_report_max_email_size_mb
+
         onboarding_notification_emails = self.onboarding_notification_emails
 
         onboarding_ariregister_base_url = self.onboarding_ariregister_base_url
@@ -2321,6 +2336,12 @@ class ConstanceSettingsRequestMultipart:
             field_dict["ONBOARDING_VALIDATION_METHODS"] = onboarding_validation_methods
         if onboarding_verification_expiry_hours is not UNSET:
             field_dict["ONBOARDING_VERIFICATION_EXPIRY_HOURS"] = onboarding_verification_expiry_hours
+        if operator_report_emails is not UNSET:
+            field_dict["OPERATOR_REPORT_EMAILS"] = operator_report_emails
+        if operator_report_day_of_week is not UNSET:
+            field_dict["OPERATOR_REPORT_DAY_OF_WEEK"] = operator_report_day_of_week
+        if operator_report_max_email_size_mb is not UNSET:
+            field_dict["OPERATOR_REPORT_MAX_EMAIL_SIZE_MB"] = operator_report_max_email_size_mb
         if onboarding_notification_emails is not UNSET:
             field_dict["ONBOARDING_NOTIFICATION_EMAILS"] = onboarding_notification_emails
         if onboarding_ariregister_base_url is not UNSET:
@@ -3906,6 +3927,25 @@ class ConstanceSettingsRequestMultipart:
                 (
                     "ONBOARDING_VERIFICATION_EXPIRY_HOURS",
                     (None, str(self.onboarding_verification_expiry_hours).encode(), "text/plain"),
+                )
+            )
+
+        if not isinstance(self.operator_report_emails, Unset):
+            files.append(("OPERATOR_REPORT_EMAILS", (None, str(self.operator_report_emails).encode(), "text/plain")))
+
+        if not isinstance(self.operator_report_day_of_week, Unset):
+            files.append(
+                (
+                    "OPERATOR_REPORT_DAY_OF_WEEK",
+                    (None, str(self.operator_report_day_of_week.value).encode(), "text/plain"),
+                )
+            )
+
+        if not isinstance(self.operator_report_max_email_size_mb, Unset):
+            files.append(
+                (
+                    "OPERATOR_REPORT_MAX_EMAIL_SIZE_MB",
+                    (None, str(self.operator_report_max_email_size_mb).encode(), "text/plain"),
                 )
             )
 
@@ -5856,6 +5896,17 @@ class ConstanceSettingsRequestMultipart:
 
         onboarding_verification_expiry_hours = d.pop("ONBOARDING_VERIFICATION_EXPIRY_HOURS", UNSET)
 
+        operator_report_emails = d.pop("OPERATOR_REPORT_EMAILS", UNSET)
+
+        _operator_report_day_of_week = d.pop("OPERATOR_REPORT_DAY_OF_WEEK", UNSET)
+        operator_report_day_of_week: Union[Unset, OPERATORREPORTDAYOFWEEKEnum]
+        if isinstance(_operator_report_day_of_week, Unset):
+            operator_report_day_of_week = UNSET
+        else:
+            operator_report_day_of_week = OPERATORREPORTDAYOFWEEKEnum(_operator_report_day_of_week)
+
+        operator_report_max_email_size_mb = d.pop("OPERATOR_REPORT_MAX_EMAIL_SIZE_MB", UNSET)
+
         onboarding_notification_emails = d.pop("ONBOARDING_NOTIFICATION_EMAILS", UNSET)
 
         onboarding_ariregister_base_url = d.pop("ONBOARDING_ARIREGISTER_BASE_URL", UNSET)
@@ -6475,6 +6526,9 @@ class ConstanceSettingsRequestMultipart:
             disabled_offering_types=disabled_offering_types,
             onboarding_validation_methods=onboarding_validation_methods,
             onboarding_verification_expiry_hours=onboarding_verification_expiry_hours,
+            operator_report_emails=operator_report_emails,
+            operator_report_day_of_week=operator_report_day_of_week,
+            operator_report_max_email_size_mb=operator_report_max_email_size_mb,
             onboarding_notification_emails=onboarding_notification_emails,
             onboarding_ariregister_base_url=onboarding_ariregister_base_url,
             onboarding_ariregister_username=onboarding_ariregister_username,

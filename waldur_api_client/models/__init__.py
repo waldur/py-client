@@ -2182,6 +2182,7 @@ from .openportal_unmanaged_projects_history_at_retrieve_response_404 import (
 from .openportalmembershipsyncmode_enum import OPENPORTALMEMBERSHIPSYNCMODEEnum
 from .openstack_flavors_usage_stats_retrieve_response_200 import OpenstackFlavorsUsageStatsRetrieveResponse200
 from .openstack_tenants_set_quotas_body import OpenstackTenantsSetQuotasBody
+from .operatorreportdayofweek_enum import OPERATORREPORTDAYOFWEEKEnum
 from .option_default_configs import OptionDefaultConfigs
 from .option_default_configs_fixed_openstack_offerings import OptionDefaultConfigsFixedOpenstackOfferings
 from .option_default_configs_request import OptionDefaultConfigsRequest
@@ -6133,6 +6134,7 @@ __all__ = (
     "OpenStackVolumeRetypeRequest",
     "OpenStackVolumeType",
     "OpenStepDiscussionRequest",
+    "OPERATORREPORTDAYOFWEEKEnum",
     "OptionDefaultConfigs",
     "OptionDefaultConfigsFixedOpenstackOfferings",
     "OptionDefaultConfigsRequest",
