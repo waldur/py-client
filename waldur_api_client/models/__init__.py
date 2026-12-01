@@ -981,6 +981,7 @@ from .email_finding import EmailFinding
 from .email_hook import EmailHook
 from .email_hook_request import EmailHookRequest
 from .email_invitation_request import EmailInvitationRequest
+from .email_level_enum import EmailLevelEnum
 from .email_log import EmailLog
 from .email_log_o_enum import EmailLogOEnum
 from .email_probe import EmailProbe
@@ -1566,6 +1567,9 @@ from .matrix_crypto_lease_request_request import MatrixCryptoLeaseRequestRequest
 from .matrix_diagnostic_check import MatrixDiagnosticCheck
 from .matrix_diagnostic_check_metrics import MatrixDiagnosticCheckMetrics
 from .matrix_diagnostics_response import MatrixDiagnosticsResponse
+from .matrix_email_settings import MatrixEmailSettings
+from .matrix_email_unsubscribe_request import MatrixEmailUnsubscribeRequest
+from .matrix_email_unsubscribe_result import MatrixEmailUnsubscribeResult
 from .matrix_exports_download_retrieve_kind import MatrixExportsDownloadRetrieveKind
 from .matrix_external_login_method_enum import MatrixExternalLoginMethodEnum
 from .matrix_history_export import MatrixHistoryExport
@@ -2433,6 +2437,7 @@ from .patched_marketplace_category_request import PatchedMarketplaceCategoryRequ
 from .patched_marketplace_category_request_form import PatchedMarketplaceCategoryRequestForm
 from .patched_marketplace_category_request_multipart import PatchedMarketplaceCategoryRequestMultipart
 from .patched_matching_configuration_request import PatchedMatchingConfigurationRequest
+from .patched_matrix_email_settings_request import PatchedMatrixEmailSettingsRequest
 from .patched_message_template_request import PatchedMessageTemplateRequest
 from .patched_metric_definition_request import PatchedMetricDefinitionRequest
 from .patched_metric_goal_request import PatchedMetricGoalRequest
@@ -5058,6 +5063,7 @@ __all__ = (
     "EmailHook",
     "EmailHookRequest",
     "EmailInvitationRequest",
+    "EmailLevelEnum",
     "EmailLog",
     "EmailLogOEnum",
     "EmailProbe",
@@ -5609,6 +5615,9 @@ __all__ = (
     "MatrixDiagnosticCheck",
     "MatrixDiagnosticCheckMetrics",
     "MatrixDiagnosticsResponse",
+    "MatrixEmailSettings",
+    "MatrixEmailUnsubscribeRequest",
+    "MatrixEmailUnsubscribeResult",
     "MatrixExportsDownloadRetrieveKind",
     "MatrixExternalLoginMethodEnum",
     "MatrixHistoryExport",
@@ -6418,6 +6427,7 @@ __all__ = (
     "PatchedMarketplaceCategoryRequestForm",
     "PatchedMarketplaceCategoryRequestMultipart",
     "PatchedMatchingConfigurationRequest",
+    "PatchedMatrixEmailSettingsRequest",
     "PatchedMessageTemplateRequest",
     "PatchedMetricDefinitionRequest",
     "PatchedMetricGoalRequest",

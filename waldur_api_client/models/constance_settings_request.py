@@ -384,6 +384,7 @@ class ConstanceSettingsRequest:
         vat_taxation_enabled (Union[Unset, bool]):
         vat_oss_enabled (Union[Unset, bool]):
         matrix_enabled (Union[Unset, bool]):
+        matrix_chat_notifications_enabled (Union[Unset, bool]):
         matrix_auto_create_project_rooms (Union[Unset, bool]):
         matrix_homeserver_url (Union[Unset, str]):
         matrix_homeserver_public_url (Union[Unset, str]):
@@ -397,6 +398,7 @@ class ConstanceSettingsRequest:
         matrix_ticket_context_messages (Union[Unset, int]):
         matrix_ticket_draft_ttl_minutes (Union[Unset, int]):
         matrix_history_export_retention_days (Union[Unset, int]):
+        matrix_chat_mail_morning_hour (Union[Unset, int]):
         matrix_user_registration_secret (Union[Unset, str]):
         matrix_user_id_format (Union[Unset, str]):
         matrix_external_login_method (Union[Unset, MatrixExternalLoginMethodEnum]):
@@ -762,6 +764,7 @@ class ConstanceSettingsRequest:
     vat_taxation_enabled: Union[Unset, bool] = UNSET
     vat_oss_enabled: Union[Unset, bool] = UNSET
     matrix_enabled: Union[Unset, bool] = UNSET
+    matrix_chat_notifications_enabled: Union[Unset, bool] = UNSET
     matrix_auto_create_project_rooms: Union[Unset, bool] = UNSET
     matrix_homeserver_url: Union[Unset, str] = UNSET
     matrix_homeserver_public_url: Union[Unset, str] = UNSET
@@ -775,6 +778,7 @@ class ConstanceSettingsRequest:
     matrix_ticket_context_messages: Union[Unset, int] = UNSET
     matrix_ticket_draft_ttl_minutes: Union[Unset, int] = UNSET
     matrix_history_export_retention_days: Union[Unset, int] = UNSET
+    matrix_chat_mail_morning_hour: Union[Unset, int] = UNSET
     matrix_user_registration_secret: Union[Unset, str] = UNSET
     matrix_user_id_format: Union[Unset, str] = UNSET
     matrix_external_login_method: Union[Unset, MatrixExternalLoginMethodEnum] = UNSET
@@ -1780,6 +1784,8 @@ class ConstanceSettingsRequest:
 
         matrix_enabled = self.matrix_enabled
 
+        matrix_chat_notifications_enabled = self.matrix_chat_notifications_enabled
+
         matrix_auto_create_project_rooms = self.matrix_auto_create_project_rooms
 
         matrix_homeserver_url = self.matrix_homeserver_url
@@ -1805,6 +1811,8 @@ class ConstanceSettingsRequest:
         matrix_ticket_draft_ttl_minutes = self.matrix_ticket_draft_ttl_minutes
 
         matrix_history_export_retention_days = self.matrix_history_export_retention_days
+
+        matrix_chat_mail_morning_hour = self.matrix_chat_mail_morning_hour
 
         matrix_user_registration_secret = self.matrix_user_registration_secret
 
@@ -2549,6 +2557,8 @@ class ConstanceSettingsRequest:
             field_dict["VAT_OSS_ENABLED"] = vat_oss_enabled
         if matrix_enabled is not UNSET:
             field_dict["MATRIX_ENABLED"] = matrix_enabled
+        if matrix_chat_notifications_enabled is not UNSET:
+            field_dict["MATRIX_CHAT_NOTIFICATIONS_ENABLED"] = matrix_chat_notifications_enabled
         if matrix_auto_create_project_rooms is not UNSET:
             field_dict["MATRIX_AUTO_CREATE_PROJECT_ROOMS"] = matrix_auto_create_project_rooms
         if matrix_homeserver_url is not UNSET:
@@ -2575,6 +2585,8 @@ class ConstanceSettingsRequest:
             field_dict["MATRIX_TICKET_DRAFT_TTL_MINUTES"] = matrix_ticket_draft_ttl_minutes
         if matrix_history_export_retention_days is not UNSET:
             field_dict["MATRIX_HISTORY_EXPORT_RETENTION_DAYS"] = matrix_history_export_retention_days
+        if matrix_chat_mail_morning_hour is not UNSET:
+            field_dict["MATRIX_CHAT_MAIL_MORNING_HOUR"] = matrix_chat_mail_morning_hour
         if matrix_user_registration_secret is not UNSET:
             field_dict["MATRIX_USER_REGISTRATION_SECRET"] = matrix_user_registration_secret
         if matrix_user_id_format is not UNSET:
@@ -3958,6 +3970,8 @@ class ConstanceSettingsRequest:
 
         matrix_enabled = d.pop("MATRIX_ENABLED", UNSET)
 
+        matrix_chat_notifications_enabled = d.pop("MATRIX_CHAT_NOTIFICATIONS_ENABLED", UNSET)
+
         matrix_auto_create_project_rooms = d.pop("MATRIX_AUTO_CREATE_PROJECT_ROOMS", UNSET)
 
         matrix_homeserver_url = d.pop("MATRIX_HOMESERVER_URL", UNSET)
@@ -3983,6 +3997,8 @@ class ConstanceSettingsRequest:
         matrix_ticket_draft_ttl_minutes = d.pop("MATRIX_TICKET_DRAFT_TTL_MINUTES", UNSET)
 
         matrix_history_export_retention_days = d.pop("MATRIX_HISTORY_EXPORT_RETENTION_DAYS", UNSET)
+
+        matrix_chat_mail_morning_hour = d.pop("MATRIX_CHAT_MAIL_MORNING_HOUR", UNSET)
 
         matrix_user_registration_secret = d.pop("MATRIX_USER_REGISTRATION_SECRET", UNSET)
 
@@ -4376,6 +4392,7 @@ class ConstanceSettingsRequest:
             vat_taxation_enabled=vat_taxation_enabled,
             vat_oss_enabled=vat_oss_enabled,
             matrix_enabled=matrix_enabled,
+            matrix_chat_notifications_enabled=matrix_chat_notifications_enabled,
             matrix_auto_create_project_rooms=matrix_auto_create_project_rooms,
             matrix_homeserver_url=matrix_homeserver_url,
             matrix_homeserver_public_url=matrix_homeserver_public_url,
@@ -4389,6 +4406,7 @@ class ConstanceSettingsRequest:
             matrix_ticket_context_messages=matrix_ticket_context_messages,
             matrix_ticket_draft_ttl_minutes=matrix_ticket_draft_ttl_minutes,
             matrix_history_export_retention_days=matrix_history_export_retention_days,
+            matrix_chat_mail_morning_hour=matrix_chat_mail_morning_hour,
             matrix_user_registration_secret=matrix_user_registration_secret,
             matrix_user_id_format=matrix_user_id_format,
             matrix_external_login_method=matrix_external_login_method,

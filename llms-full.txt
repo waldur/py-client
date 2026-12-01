@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.7.dev.20261201211154
+# Version: 8.1.5-rc.7.dev.20261201213908
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -16703,6 +16703,25 @@ Request body: yes
 POST /api/matrix/crypto/lease/release/
 Summary: Release the lease to set up or reset chat encryption
 Description: Ends the caller's lease once its setup or reset is done, or has failed, so another window need not wait for it to run out. A lease that is no longer held is ignored.
+Request body: yes
+
+### matrix_email_settings_retrieve
+GET /api/matrix/email-settings/
+Summary: Get own chat email settings
+Description: Returns the caller's chat email level and pause, and whether chat mail is switched on at all.
+
+### matrix_email_settings_partial_update
+PATCH /api/matrix/email-settings/
+Summary: Update own chat email settings
+Description: Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+Request body: yes
+
+### matrix_email_unsubscribe
+POST /api/matrix/email-unsubscribe/
+Summary: Unsubscribe from chat mail
+Description: Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+Query parameters (1):
+  - token — The token, for the one-click POST of mail providers (RFC 8058); one in the body is used first.
 Request body: yes
 
 ### matrix_exports_list
