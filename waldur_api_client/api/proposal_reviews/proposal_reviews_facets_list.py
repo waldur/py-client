@@ -7,7 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.facet import Facet
-from ...models.proposal_review_o_enum import ProposalReviewOEnum
+from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
 from ...models.proposal_review_state_enum import ProposalReviewStateEnum
 from ...types import UNSET, Response, Unset
 from ...utils import parse_link_header
@@ -21,7 +21,7 @@ def _get_kwargs(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -133,7 +133,7 @@ def sync_detailed(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -154,7 +154,7 @@ def sync_detailed(
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
@@ -204,7 +204,7 @@ def sync(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -225,7 +225,7 @@ def sync(
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
@@ -270,7 +270,7 @@ async def asyncio_detailed(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -291,7 +291,7 @@ async def asyncio_detailed(
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
@@ -339,7 +339,7 @@ async def asyncio(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -360,7 +360,7 @@ async def asyncio(
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
@@ -407,7 +407,7 @@ def sync_all(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -430,7 +430,7 @@ def sync_all(
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
@@ -519,7 +519,7 @@ async def asyncio_all(
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -542,7 +542,7 @@ async def asyncio_all(
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):

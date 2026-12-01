@@ -60,6 +60,8 @@ class MergedPluginOptionsRequest:
             termination offset in days
         is_resource_termination_date_required (Union[Unset, bool]): If set to True, resource termination date is
             required
+        is_order_start_date_required (Union[Unset, bool]): If set to True, orders for new resources must carry a start
+            date. Takes effect only when ENABLE_ORDER_START_DATE is enabled.
         latest_date_for_resource_termination (Union[Unset, str]): If set, it will be used as a latest date for resource
             termination. Format: YYYY-MM-DD
         auto_approve_in_service_provider_projects (Union[Unset, bool]): Skip approval of public offering belonging to
@@ -333,6 +335,7 @@ class MergedPluginOptionsRequest:
     max_resource_termination_offset_in_days: Union[Unset, int] = UNSET
     default_resource_termination_offset_in_days: Union[Unset, int] = UNSET
     is_resource_termination_date_required: Union[Unset, bool] = UNSET
+    is_order_start_date_required: Union[Unset, bool] = UNSET
     latest_date_for_resource_termination: Union[Unset, str] = UNSET
     auto_approve_in_service_provider_projects: Union[Unset, bool] = UNSET
     disable_autoapprove: Union[Unset, bool] = UNSET
@@ -491,6 +494,8 @@ class MergedPluginOptionsRequest:
         default_resource_termination_offset_in_days = self.default_resource_termination_offset_in_days
 
         is_resource_termination_date_required = self.is_resource_termination_date_required
+
+        is_order_start_date_required = self.is_order_start_date_required
 
         latest_date_for_resource_termination = self.latest_date_for_resource_termination
 
@@ -886,6 +891,8 @@ class MergedPluginOptionsRequest:
             field_dict["default_resource_termination_offset_in_days"] = default_resource_termination_offset_in_days
         if is_resource_termination_date_required is not UNSET:
             field_dict["is_resource_termination_date_required"] = is_resource_termination_date_required
+        if is_order_start_date_required is not UNSET:
+            field_dict["is_order_start_date_required"] = is_order_start_date_required
         if latest_date_for_resource_termination is not UNSET:
             field_dict["latest_date_for_resource_termination"] = latest_date_for_resource_termination
         if auto_approve_in_service_provider_projects is not UNSET:
@@ -1201,6 +1208,8 @@ class MergedPluginOptionsRequest:
         default_resource_termination_offset_in_days = d.pop("default_resource_termination_offset_in_days", UNSET)
 
         is_resource_termination_date_required = d.pop("is_resource_termination_date_required", UNSET)
+
+        is_order_start_date_required = d.pop("is_order_start_date_required", UNSET)
 
         latest_date_for_resource_termination = d.pop("latest_date_for_resource_termination", UNSET)
 
@@ -1722,6 +1731,7 @@ class MergedPluginOptionsRequest:
             max_resource_termination_offset_in_days=max_resource_termination_offset_in_days,
             default_resource_termination_offset_in_days=default_resource_termination_offset_in_days,
             is_resource_termination_date_required=is_resource_termination_date_required,
+            is_order_start_date_required=is_order_start_date_required,
             latest_date_for_resource_termination=latest_date_for_resource_termination,
             auto_approve_in_service_provider_projects=auto_approve_in_service_provider_projects,
             disable_autoapprove=disable_autoapprove,

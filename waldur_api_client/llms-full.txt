@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.6.dev.20261201043053
+# Version: 8.1.5-rc.7.dev.20261201162712
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -4900,6 +4900,142 @@ Description: Allows administrators to enable or disable specific feature flags i
 Request body: yes
 
 ============================================================
+## feedback-collectors  (module: waldur_api_client.api.feedback_collectors)
+============================================================
+
+### feedback_collectors_list
+GET /api/feedback-collectors/
+Query parameters (3):
+  - is_active
+  - name
+  - o — Ordering
+
+### feedback_collectors_count
+HEAD /api/feedback-collectors/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (3):
+  - is_active
+  - name
+  - o — Ordering
+
+### feedback_collectors_create
+POST /api/feedback-collectors/
+Request body: yes
+
+### feedback_collectors_audience_preview
+POST /api/feedback-collectors/audience_preview/
+Summary: Who rules being edited would reach, for collectors and surveys alike, before they are saved
+Description: Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+Request body: yes
+
+### feedback_collectors_available_retrieve
+GET /api/feedback-collectors/available/
+Summary: The collector the current user would send feedback to now, if any
+Description: The collector the current user would send feedback to now, if any.
+
+### feedback_collectors_available_count
+HEAD /api/feedback-collectors/available/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+
+### feedback_collectors_retrieve
+GET /api/feedback-collectors/{uuid}/
+Path parameters:
+  - uuid
+
+### feedback_collectors_update
+PUT /api/feedback-collectors/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### feedback_collectors_partial_update
+PATCH /api/feedback-collectors/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### feedback_collectors_destroy
+DELETE /api/feedback-collectors/{uuid}/
+Path parameters:
+  - uuid
+
+### feedback_collectors_audience_size_retrieve
+GET /api/feedback-collectors/{uuid}/audience_size/
+Path parameters:
+  - uuid
+
+### feedback_collectors_check_user_retrieve
+GET /api/feedback-collectors/{uuid}/check_user/
+Path parameters:
+  - uuid
+Query parameters (1):
+  - user_uuid (required) — The user to check against the audience.
+
+============================================================
+## feedback-reports  (module: waldur_api_client.api.feedback_reports)
+============================================================
+
+### feedback_reports_list
+GET /api/feedback-reports/
+Query parameters (13):
+  - assignee_uuid
+  - collector_uuid
+  - created_after
+  - created_before
+  - customer_uuid
+  - has_screenshot
+  - o — Ordering
+  - query
+  - route_name
+  - sentiment
+  - state
+  - tag
+  - user_uuid
+
+### feedback_reports_count
+HEAD /api/feedback-reports/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (13):
+  - assignee_uuid
+  - collector_uuid
+  - created_after
+  - created_before
+  - customer_uuid
+  - has_screenshot
+  - o — Ordering
+  - query
+  - route_name
+  - sentiment
+  - state
+  - tag
+  - user_uuid
+
+### feedback_reports_create
+POST /api/feedback-reports/
+Request body: yes
+
+### feedback_reports_retrieve
+GET /api/feedback-reports/{uuid}/
+Path parameters:
+  - uuid
+
+### feedback_reports_partial_update
+PATCH /api/feedback-reports/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### feedback_reports_escalate
+POST /api/feedback-reports/{uuid}/escalate/
+Summary: Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report
+Description: Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
+Path parameters:
+  - uuid
+
+============================================================
 ## feedback-requests  (module: waldur_api_client.api.feedback_requests)
 ============================================================
 
@@ -5015,6 +5151,18 @@ Request body: yes
 DELETE /api/feedback-surveys/{uuid}/
 Path parameters:
   - uuid
+
+### feedback_surveys_audience_size_retrieve
+GET /api/feedback-surveys/{uuid}/audience_size/
+Path parameters:
+  - uuid
+
+### feedback_surveys_check_user_retrieve
+GET /api/feedback-surveys/{uuid}/check_user/
+Path parameters:
+  - uuid
+Query parameters (1):
+  - user_uuid (required) — The user to check against the audience.
 
 ### feedback_surveys_summary_retrieve
 GET /api/feedback-surveys/{uuid}/summary/

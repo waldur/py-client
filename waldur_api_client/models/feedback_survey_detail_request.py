@@ -9,7 +9,7 @@ from dateutil.parser import isoparse
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.broadcast_message_query_request import BroadcastMessageQueryRequest
+    from ..models.feedback_audience_rule_request import FeedbackAudienceRuleRequest
     from ..models.survey_question_request import SurveyQuestionRequest
 
 
@@ -23,9 +23,9 @@ class FeedbackSurveyDetailRequest:
         name (str):
         starts_at (datetime.datetime):
         ends_at (datetime.datetime):
-        audience_query (BroadcastMessageQueryRequest):
         intro (Union[Unset, str]): Markdown text shown above the questions.
         is_active (Union[Unset, bool]):
+        audience_rules (Union[Unset, list['FeedbackAudienceRuleRequest']]):
         max_prompts (Union[Unset, int]): How many times a user is prompted at most.
         snooze_days (Union[Unset, int]): Days the prompt stays hidden after it is shown or postponed.
         questions (Union[Unset, list['SurveyQuestionRequest']]):
@@ -34,9 +34,9 @@ class FeedbackSurveyDetailRequest:
     name: str
     starts_at: datetime.datetime
     ends_at: datetime.datetime
-    audience_query: "BroadcastMessageQueryRequest"
     intro: Union[Unset, str] = UNSET
     is_active: Union[Unset, bool] = UNSET
+    audience_rules: Union[Unset, list["FeedbackAudienceRuleRequest"]] = UNSET
     max_prompts: Union[Unset, int] = UNSET
     snooze_days: Union[Unset, int] = UNSET
     questions: Union[Unset, list["SurveyQuestionRequest"]] = UNSET
@@ -49,11 +49,16 @@ class FeedbackSurveyDetailRequest:
 
         ends_at = self.ends_at.isoformat()
 
-        audience_query = self.audience_query.to_dict()
-
         intro = self.intro
 
         is_active = self.is_active
+
+        audience_rules: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.audience_rules, Unset):
+            audience_rules = []
+            for audience_rules_item_data in self.audience_rules:
+                audience_rules_item = audience_rules_item_data.to_dict()
+                audience_rules.append(audience_rules_item)
 
         max_prompts = self.max_prompts
 
@@ -73,13 +78,14 @@ class FeedbackSurveyDetailRequest:
                 "name": name,
                 "starts_at": starts_at,
                 "ends_at": ends_at,
-                "audience_query": audience_query,
             }
         )
         if intro is not UNSET:
             field_dict["intro"] = intro
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
+        if audience_rules is not UNSET:
+            field_dict["audience_rules"] = audience_rules
         if max_prompts is not UNSET:
             field_dict["max_prompts"] = max_prompts
         if snooze_days is not UNSET:
@@ -91,7 +97,7 @@ class FeedbackSurveyDetailRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.broadcast_message_query_request import BroadcastMessageQueryRequest
+        from ..models.feedback_audience_rule_request import FeedbackAudienceRuleRequest
         from ..models.survey_question_request import SurveyQuestionRequest
 
         d = dict(src_dict)
@@ -101,11 +107,16 @@ class FeedbackSurveyDetailRequest:
 
         ends_at = isoparse(d.pop("ends_at"))
 
-        audience_query = BroadcastMessageQueryRequest.from_dict(d.pop("audience_query"))
-
         intro = d.pop("intro", UNSET)
 
         is_active = d.pop("is_active", UNSET)
+
+        audience_rules = []
+        _audience_rules = d.pop("audience_rules", UNSET)
+        for audience_rules_item_data in _audience_rules or []:
+            audience_rules_item = FeedbackAudienceRuleRequest.from_dict(audience_rules_item_data)
+
+            audience_rules.append(audience_rules_item)
 
         max_prompts = d.pop("max_prompts", UNSET)
 
@@ -122,9 +133,9 @@ class FeedbackSurveyDetailRequest:
             name=name,
             starts_at=starts_at,
             ends_at=ends_at,
-            audience_query=audience_query,
             intro=intro,
             is_active=is_active,
+            audience_rules=audience_rules,
             max_prompts=max_prompts,
             snooze_days=snooze_days,
             questions=questions,

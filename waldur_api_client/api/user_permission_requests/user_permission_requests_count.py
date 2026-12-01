@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.proposal_review_o_enum import ProposalReviewOEnum
+from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
 from ...models.remote_project_update_request_state_enum import RemoteProjectUpdateRequestStateEnum
 from ...types import UNSET, Response, Unset
 
@@ -16,7 +16,7 @@ def _get_kwargs(
     created_by: Union[Unset, UUID] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     invitation: Union[Unset, UUID] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     scope: Union[Unset, str] = UNSET,
@@ -106,7 +106,7 @@ def sync_detailed(
     created_by: Union[Unset, UUID] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     invitation: Union[Unset, UUID] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     scope: Union[Unset, str] = UNSET,
@@ -120,7 +120,7 @@ def sync_detailed(
         created_by (Union[Unset, UUID]):
         customer_uuid (Union[Unset, UUID]):
         invitation (Union[Unset, UUID]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         scope (Union[Unset, str]):
@@ -158,7 +158,7 @@ def sync(
     created_by: Union[Unset, UUID] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     invitation: Union[Unset, UUID] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     scope: Union[Unset, str] = UNSET,
@@ -172,7 +172,7 @@ def sync(
         created_by (Union[Unset, UUID]):
         customer_uuid (Union[Unset, UUID]):
         invitation (Union[Unset, UUID]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         scope (Union[Unset, str]):
@@ -205,7 +205,7 @@ async def asyncio_detailed(
     created_by: Union[Unset, UUID] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     invitation: Union[Unset, UUID] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     scope: Union[Unset, str] = UNSET,
@@ -219,7 +219,7 @@ async def asyncio_detailed(
         created_by (Union[Unset, UUID]):
         customer_uuid (Union[Unset, UUID]):
         invitation (Union[Unset, UUID]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         scope (Union[Unset, str]):
@@ -255,7 +255,7 @@ async def asyncio(
     created_by: Union[Unset, UUID] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     invitation: Union[Unset, UUID] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     scope: Union[Unset, str] = UNSET,
@@ -269,7 +269,7 @@ async def asyncio(
         created_by (Union[Unset, UUID]):
         customer_uuid (Union[Unset, UUID]):
         invitation (Union[Unset, UUID]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         scope (Union[Unset, str]):

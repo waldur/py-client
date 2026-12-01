@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.proposal_review_o_enum import ProposalReviewOEnum
+from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
 from ...models.proposal_review_state_enum import ProposalReviewStateEnum
 from ...types import UNSET, Response, Unset
 
@@ -16,7 +16,7 @@ def _get_kwargs(
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -127,7 +127,7 @@ def sync_detailed(
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -144,7 +144,7 @@ def sync_detailed(
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -192,7 +192,7 @@ def sync(
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -209,7 +209,7 @@ def sync(
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -252,7 +252,7 @@ async def asyncio_detailed(
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -269,7 +269,7 @@ async def asyncio_detailed(
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -315,7 +315,7 @@ async def asyncio(
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -332,7 +332,7 @@ async def asyncio(
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[ProposalReviewOEnum]]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):

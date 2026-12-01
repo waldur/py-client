@@ -893,6 +893,32 @@ Module: `waldur_api_client.api.feature_values`
 
 - `feature_values` POST `/api/feature-values/` — Update feature flags (request body)
 
+## feedback-collectors
+Module: `waldur_api_client.api.feedback_collectors`
+
+- `feedback_collectors_list` GET `/api/feedback-collectors/` (3 query params)
+- `feedback_collectors_count` HEAD `/api/feedback-collectors/` — Get number of items in the collection matching the request parameters (3 query params)
+- `feedback_collectors_create` POST `/api/feedback-collectors/` (request body)
+- `feedback_collectors_audience_preview` POST `/api/feedback-collectors/audience_preview/` — Who rules being edited would reach, for collectors and surveys alike, before they are saved (request body)
+- `feedback_collectors_available_retrieve` GET `/api/feedback-collectors/available/` — The collector the current user would send feedback to now, if any (no params)
+- `feedback_collectors_available_count` HEAD `/api/feedback-collectors/available/` — Get number of items in the collection matching the request parameters (no params)
+- `feedback_collectors_retrieve` GET `/api/feedback-collectors/{uuid}/` (path: uuid)
+- `feedback_collectors_update` PUT `/api/feedback-collectors/{uuid}/` (path: uuid | request body)
+- `feedback_collectors_partial_update` PATCH `/api/feedback-collectors/{uuid}/` (path: uuid | request body)
+- `feedback_collectors_destroy` DELETE `/api/feedback-collectors/{uuid}/` (path: uuid)
+- `feedback_collectors_audience_size_retrieve` GET `/api/feedback-collectors/{uuid}/audience_size/` (path: uuid)
+- `feedback_collectors_check_user_retrieve` GET `/api/feedback-collectors/{uuid}/check_user/` (path: uuid | 1 query param)
+
+## feedback-reports
+Module: `waldur_api_client.api.feedback_reports`
+
+- `feedback_reports_list` GET `/api/feedback-reports/` (13 query params)
+- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (13 query params)
+- `feedback_reports_create` POST `/api/feedback-reports/` (request body)
+- `feedback_reports_retrieve` GET `/api/feedback-reports/{uuid}/` (path: uuid)
+- `feedback_reports_partial_update` PATCH `/api/feedback-reports/{uuid}/` (path: uuid | request body)
+- `feedback_reports_escalate` POST `/api/feedback-reports/{uuid}/escalate/` — Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report (path: uuid)
+
 ## feedback-requests
 Module: `waldur_api_client.api.feedback_requests`
 
@@ -916,6 +942,8 @@ Module: `waldur_api_client.api.feedback_surveys`
 - `feedback_surveys_update` PUT `/api/feedback-surveys/{uuid}/` (path: uuid | request body)
 - `feedback_surveys_partial_update` PATCH `/api/feedback-surveys/{uuid}/` (path: uuid | request body)
 - `feedback_surveys_destroy` DELETE `/api/feedback-surveys/{uuid}/` (path: uuid)
+- `feedback_surveys_audience_size_retrieve` GET `/api/feedback-surveys/{uuid}/audience_size/` (path: uuid)
+- `feedback_surveys_check_user_retrieve` GET `/api/feedback-surveys/{uuid}/check_user/` (path: uuid | 1 query param)
 - `feedback_surveys_summary_retrieve` GET `/api/feedback-surveys/{uuid}/summary/` (path: uuid)
 
 ## financial-reports

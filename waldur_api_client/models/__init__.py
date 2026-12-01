@@ -362,7 +362,6 @@ from .broadcast_message_create_request import BroadcastMessageCreateRequest
 from .broadcast_message_emails import BroadcastMessageEmails
 from .broadcast_message_field_enum import BroadcastMessageFieldEnum
 from .broadcast_message_o_enum import BroadcastMessageOEnum
-from .broadcast_message_query import BroadcastMessageQuery
 from .broadcast_message_query_request import BroadcastMessageQueryRequest
 from .broadcast_message_state_enum import BroadcastMessageStateEnum
 from .budget_enforcement_enum import BudgetEnforcementEnum
@@ -1099,12 +1098,42 @@ from .feature_section import FeatureSection
 from .feature_values_body import FeatureValuesBody
 from .federatedidentitydeactivationpolicy_enum import FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum
 from .feedback import Feedback
+from .feedback_audience_check import FeedbackAudienceCheck
+from .feedback_audience_draft_request import FeedbackAudienceDraftRequest
+from .feedback_audience_preview import FeedbackAudiencePreview
+from .feedback_audience_rule import FeedbackAudienceRule
+from .feedback_audience_rule_request import FeedbackAudienceRuleRequest
+from .feedback_audience_rule_request_user_claims import FeedbackAudienceRuleRequestUserClaims
+from .feedback_audience_rule_user_claims import FeedbackAudienceRuleUserClaims
+from .feedback_audience_size import FeedbackAudienceSize
 from .feedback_category_enum import FeedbackCategoryEnum
+from .feedback_collector import FeedbackCollector
+from .feedback_collector_o_enum import FeedbackCollectorOEnum
+from .feedback_collector_public import FeedbackCollectorPublic
+from .feedback_collector_request import FeedbackCollectorRequest
+from .feedback_condition_check import FeedbackConditionCheck
 from .feedback_distribution_item import FeedbackDistributionItem
 from .feedback_prompt import FeedbackPrompt
 from .feedback_question_summary import FeedbackQuestionSummary
+from .feedback_report import FeedbackReport
+from .feedback_report_context import FeedbackReportContext
+from .feedback_report_request import FeedbackReportRequest
+from .feedback_report_request_context import FeedbackReportRequestContext
+from .feedback_report_request_form import FeedbackReportRequestForm
+from .feedback_report_request_form_context import FeedbackReportRequestFormContext
+from .feedback_report_request_multipart import FeedbackReportRequestMultipart
+from .feedback_report_request_multipart_context import FeedbackReportRequestMultipartContext
+from .feedback_report_staff import FeedbackReportStaff
+from .feedback_report_staff_context import FeedbackReportStaffContext
+from .feedback_report_staff_o_enum import FeedbackReportStaffOEnum
+from .feedback_report_staff_organization_uuids import FeedbackReportStaffOrganizationUuids
+from .feedback_report_state_enum import FeedbackReportStateEnum
+from .feedback_report_triage import FeedbackReportTriage
+from .feedback_report_triage_context import FeedbackReportTriageContext
+from .feedback_report_triage_organization_uuids import FeedbackReportTriageOrganizationUuids
 from .feedback_request import FeedbackRequest
 from .feedback_request_o_enum import FeedbackRequestOEnum
+from .feedback_rule_check import FeedbackRuleCheck
 from .feedback_state_enum import FeedbackStateEnum
 from .feedback_survey import FeedbackSurvey
 from .feedback_survey_detail import FeedbackSurveyDetail
@@ -1623,6 +1652,8 @@ from .my_task_summary import MyTaskSummary
 from .name_enum import NameEnum
 from .name_uuid import NameUUID
 from .named_summary import NamedSummary
+from .named_uuid import NamedUuid
+from .named_uuid_request import NamedUuidRequest
 from .needed_enum import NeededEnum
 from .nested_agent_processor import NestedAgentProcessor
 from .nested_agent_service import NestedAgentService
@@ -2380,6 +2411,8 @@ from .patched_external_link_request_form import PatchedExternalLinkRequestForm
 from .patched_external_link_request_multipart import PatchedExternalLinkRequestMultipart
 from .patched_feature_rule_request import PatchedFeatureRuleRequest
 from .patched_feature_rule_request_user_claims import PatchedFeatureRuleRequestUserClaims
+from .patched_feedback_collector_request import PatchedFeedbackCollectorRequest
+from .patched_feedback_report_triage_request import PatchedFeedbackReportTriageRequest
 from .patched_feedback_survey_detail_request import PatchedFeedbackSurveyDetailRequest
 from .patched_group_invitation_update_request import PatchedGroupInvitationUpdateRequest
 from .patched_identity_provider_request import PatchedIdentityProviderRequest
@@ -2796,7 +2829,6 @@ from .proposal_ranking_request_recommended_resources import ProposalRankingReque
 from .proposal_request import ProposalRequest
 from .proposal_review import ProposalReview
 from .proposal_review_criteria_scores import ProposalReviewCriteriaScores
-from .proposal_review_o_enum import ProposalReviewOEnum
 from .proposal_review_request import ProposalReviewRequest
 from .proposal_review_request_criteria_scores import ProposalReviewRequestCriteriaScores
 from .proposal_review_state_enum import ProposalReviewStateEnum
@@ -3503,6 +3535,7 @@ from .send_assignment_batch_request import SendAssignmentBatchRequest
 from .send_assignment_batch_response import SendAssignmentBatchResponse
 from .send_invitations_response import SendInvitationsResponse
 from .send_notification_response import SendNotificationResponse
+from .sentiment_enum import SentimentEnum
 from .server_info import ServerInfo
 from .service_account_state import ServiceAccountState
 from .service_attributes_preview import ServiceAttributesPreview
@@ -3865,6 +3898,7 @@ from .user_info import UserInfo
 from .user_info_request import UserInfoRequest
 from .user_invitation_accept_request import UserInvitationAcceptRequest
 from .user_job_title_count import UserJobTitleCount
+from .user_kinds_enum import UserKindsEnum
 from .user_language_count import UserLanguageCount
 from .user_mapping import UserMapping
 from .user_mapping_map import UserMappingMap
@@ -4415,7 +4449,6 @@ __all__ = (
     "BroadcastMessageEmails",
     "BroadcastMessageFieldEnum",
     "BroadcastMessageOEnum",
-    "BroadcastMessageQuery",
     "BroadcastMessageQueryRequest",
     "BroadcastMessageStateEnum",
     "BudgetEnforcementEnum",
@@ -5138,12 +5171,42 @@ __all__ = (
     "FeatureValuesBody",
     "FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum",
     "Feedback",
+    "FeedbackAudienceCheck",
+    "FeedbackAudienceDraftRequest",
+    "FeedbackAudiencePreview",
+    "FeedbackAudienceRule",
+    "FeedbackAudienceRuleRequest",
+    "FeedbackAudienceRuleRequestUserClaims",
+    "FeedbackAudienceRuleUserClaims",
+    "FeedbackAudienceSize",
     "FeedbackCategoryEnum",
+    "FeedbackCollector",
+    "FeedbackCollectorOEnum",
+    "FeedbackCollectorPublic",
+    "FeedbackCollectorRequest",
+    "FeedbackConditionCheck",
     "FeedbackDistributionItem",
     "FeedbackPrompt",
     "FeedbackQuestionSummary",
+    "FeedbackReport",
+    "FeedbackReportContext",
+    "FeedbackReportRequest",
+    "FeedbackReportRequestContext",
+    "FeedbackReportRequestForm",
+    "FeedbackReportRequestFormContext",
+    "FeedbackReportRequestMultipart",
+    "FeedbackReportRequestMultipartContext",
+    "FeedbackReportStaff",
+    "FeedbackReportStaffContext",
+    "FeedbackReportStaffOEnum",
+    "FeedbackReportStaffOrganizationUuids",
+    "FeedbackReportStateEnum",
+    "FeedbackReportTriage",
+    "FeedbackReportTriageContext",
+    "FeedbackReportTriageOrganizationUuids",
     "FeedbackRequest",
     "FeedbackRequestOEnum",
+    "FeedbackRuleCheck",
     "FeedbackStateEnum",
     "FeedbackSurvey",
     "FeedbackSurveyDetail",
@@ -5630,6 +5693,8 @@ __all__ = (
     "MyTaskDueEnum",
     "MyTaskSummary",
     "NamedSummary",
+    "NamedUuid",
+    "NamedUuidRequest",
     "NameEnum",
     "NameUUID",
     "NeededEnum",
@@ -6333,6 +6398,8 @@ __all__ = (
     "PatchedExternalLinkRequestMultipart",
     "PatchedFeatureRuleRequest",
     "PatchedFeatureRuleRequestUserClaims",
+    "PatchedFeedbackCollectorRequest",
+    "PatchedFeedbackReportTriageRequest",
     "PatchedFeedbackSurveyDetailRequest",
     "PatchedGroupInvitationUpdateRequest",
     "PatchedIdentityProviderRequest",
@@ -6725,7 +6792,6 @@ __all__ = (
     "ProposalReviewerSuggestionCreateRequest",
     "ProposalReviewerSuggestionStatus",
     "ProposalReviewerSuggestionWithdrawRequest",
-    "ProposalReviewOEnum",
     "ProposalReviewRequest",
     "ProposalReviewRequestCriteriaScores",
     "ProposalReviewStateEnum",
@@ -7404,6 +7470,7 @@ __all__ = (
     "SendAssignmentBatchResponse",
     "SendInvitationsResponse",
     "SendNotificationResponse",
+    "SentimentEnum",
     "ServerInfo",
     "SERVICEACCESSMODEEnum",
     "ServiceAccountState",
@@ -7760,6 +7827,7 @@ __all__ = (
     "UserInfoRequest",
     "UserInvitationAcceptRequest",
     "UserJobTitleCount",
+    "UserKindsEnum",
     "UserLanguageCount",
     "UserMapping",
     "UserMappingMap",

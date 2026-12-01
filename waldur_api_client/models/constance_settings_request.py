@@ -406,6 +406,7 @@ class ConstanceSettingsRequest:
         matrix_livekit_url (Union[Unset, str]):
         matrix_livekit_public_url (Union[Unset, str]):
         site_agent_log_max_rows_per_identity (Union[Unset, int]):
+        feedback_screenshot_retention_days (Union[Unset, int]):
         api_token_max_lifetime_minutes (Union[Unset, int]):
         password_failures_per_address_limit (Union[Unset, int]):
         password_failures_per_address_window_minutes (Union[Unset, int]):
@@ -783,6 +784,7 @@ class ConstanceSettingsRequest:
     matrix_livekit_url: Union[Unset, str] = UNSET
     matrix_livekit_public_url: Union[Unset, str] = UNSET
     site_agent_log_max_rows_per_identity: Union[Unset, int] = UNSET
+    feedback_screenshot_retention_days: Union[Unset, int] = UNSET
     api_token_max_lifetime_minutes: Union[Unset, int] = UNSET
     password_failures_per_address_limit: Union[Unset, int] = UNSET
     password_failures_per_address_window_minutes: Union[Unset, int] = UNSET
@@ -1824,6 +1826,8 @@ class ConstanceSettingsRequest:
 
         site_agent_log_max_rows_per_identity = self.site_agent_log_max_rows_per_identity
 
+        feedback_screenshot_retention_days = self.feedback_screenshot_retention_days
+
         api_token_max_lifetime_minutes = self.api_token_max_lifetime_minutes
 
         password_failures_per_address_limit = self.password_failures_per_address_limit
@@ -2589,6 +2593,8 @@ class ConstanceSettingsRequest:
             field_dict["MATRIX_LIVEKIT_PUBLIC_URL"] = matrix_livekit_public_url
         if site_agent_log_max_rows_per_identity is not UNSET:
             field_dict["SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY"] = site_agent_log_max_rows_per_identity
+        if feedback_screenshot_retention_days is not UNSET:
+            field_dict["FEEDBACK_SCREENSHOT_RETENTION_DAYS"] = feedback_screenshot_retention_days
         if api_token_max_lifetime_minutes is not UNSET:
             field_dict["API_TOKEN_MAX_LIFETIME_MINUTES"] = api_token_max_lifetime_minutes
         if password_failures_per_address_limit is not UNSET:
@@ -4001,6 +4007,8 @@ class ConstanceSettingsRequest:
 
         site_agent_log_max_rows_per_identity = d.pop("SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY", UNSET)
 
+        feedback_screenshot_retention_days = d.pop("FEEDBACK_SCREENSHOT_RETENTION_DAYS", UNSET)
+
         api_token_max_lifetime_minutes = d.pop("API_TOKEN_MAX_LIFETIME_MINUTES", UNSET)
 
         password_failures_per_address_limit = d.pop("PASSWORD_FAILURES_PER_ADDRESS_LIMIT", UNSET)
@@ -4390,6 +4398,7 @@ class ConstanceSettingsRequest:
             matrix_livekit_url=matrix_livekit_url,
             matrix_livekit_public_url=matrix_livekit_public_url,
             site_agent_log_max_rows_per_identity=site_agent_log_max_rows_per_identity,
+            feedback_screenshot_retention_days=feedback_screenshot_retention_days,
             api_token_max_lifetime_minutes=api_token_max_lifetime_minutes,
             password_failures_per_address_limit=password_failures_per_address_limit,
             password_failures_per_address_window_minutes=password_failures_per_address_window_minutes,
