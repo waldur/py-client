@@ -38,8 +38,10 @@ class OptionDefaultConfigsRequest:
         default_lb_logs_disk_gb (Union[Unset, int]):
         load_balancer_mode (Union[Unset, LoadBalancerModeEnum]):
         topology_mode (Union[Unset, TopologyModeEnum]):
-        minimal_worker_vcpus (Union[Unset, int]):
-        minimal_worker_ram_gb (Union[Unset, int]):
+        minimal_worker_vcpus (Union[Unset, int]): Smallest vCPU count of a flavor for worker and combined worker +
+            storage node groups.
+        minimal_worker_ram_gb (Union[Unset, int]): Smallest RAM, in GB, of a flavor for worker and combined worker +
+            storage node groups.
         default_worker_data_disk_gb (Union[Unset, int]):
         default_storage_data_disk_gb (Union[Unset, int]):
         default_storage_san_disk_gb (Union[Unset, int]):

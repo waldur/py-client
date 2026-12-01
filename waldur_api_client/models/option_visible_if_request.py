@@ -11,7 +11,8 @@ T = TypeVar("T", bound="OptionVisibleIfRequest")
 class OptionVisibleIfRequest:
     """
     Attributes:
-        field (str): Key of an earlier option whose value controls visibility.
+        field (str): Key of an earlier option whose value controls visibility, or a dotted path to a key inside an
+            earlier Kubernetes cluster option, such as k8s_cluster.install_longhorn.
         values (list[Union[bool, str]]): The option is shown when the referenced option has one of these values. For a
             multi-select option, when any of its selected values is listed.
     """
