@@ -28,7 +28,11 @@ class RenewalEstimateComponent:
         period_description (str):
         period_start (Union[None, datetime.date]):
         period_end (Union[None, datetime.date]):
-        quantity (Union[None, str]): For a prepaid line, the units charged: limit x months.
+        days (Union[None, int]): For the rest of the current term, the days left to period_end. Null for the extension
+            and for limit-based components.
+        months_exact (Union[None, str]): For a prepaid line, the calendar months it is priced for, a partial month as
+            the fraction of its own days: whole months for the extension. Null for limit-based components.
+        quantity (Union[None, str]): For a prepaid line, the units charged: limit x months_exact.
         total (str): The line's price before any volume discount.
         discount_percent (str): The volume discount the invoice will give this line, in percent. 0 when there is none,
             or when it is deferred.
@@ -49,6 +53,8 @@ class RenewalEstimateComponent:
     period_description: str
     period_start: Union[None, datetime.date]
     period_end: Union[None, datetime.date]
+    days: Union[None, int]
+    months_exact: Union[None, str]
     quantity: Union[None, str]
     total: str
     discount_percent: str
@@ -94,6 +100,12 @@ class RenewalEstimateComponent:
         else:
             period_end = self.period_end
 
+        days: Union[None, int]
+        days = self.days
+
+        months_exact: Union[None, str]
+        months_exact = self.months_exact
+
         quantity: Union[None, str]
         quantity = self.quantity
 
@@ -121,6 +133,8 @@ class RenewalEstimateComponent:
                 "period_description": period_description,
                 "period_start": period_start,
                 "period_end": period_end,
+                "days": days,
+                "months_exact": months_exact,
                 "quantity": quantity,
                 "total": total,
                 "discount_percent": discount_percent,
@@ -202,6 +216,20 @@ class RenewalEstimateComponent:
 
         period_end = _parse_period_end(d.pop("period_end"))
 
+        def _parse_days(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        days = _parse_days(d.pop("days"))
+
+        def _parse_months_exact(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        months_exact = _parse_months_exact(d.pop("months_exact"))
+
         def _parse_quantity(data: object) -> Union[None, str]:
             if data is None:
                 return data
@@ -230,6 +258,8 @@ class RenewalEstimateComponent:
             period_description=period_description,
             period_start=period_start,
             period_end=period_end,
+            days=days,
+            months_exact=months_exact,
             quantity=quantity,
             total=total,
             discount_percent=discount_percent,

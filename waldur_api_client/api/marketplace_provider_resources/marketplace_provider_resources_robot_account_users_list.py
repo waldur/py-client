@@ -77,9 +77,10 @@ def sync_detailed(
 ) -> Response[list["BasicUser"]]:
     """List users a robot account on this resource may link
 
-     Returns the project and organization users of this resource that a robot account may link as users
-    or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has
-    active Terms of Service, only users with active consent are returned, for every caller.
+     Returns the project and organization users of this resource, and users with a role on the resource
+    or one of its resource projects, that a robot account may link as users or as the responsible user.
+    When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service,
+    only users with active consent are returned, for every caller.
 
     Args:
         uuid (UUID):
@@ -122,9 +123,10 @@ def sync(
 ) -> list["BasicUser"]:
     """List users a robot account on this resource may link
 
-     Returns the project and organization users of this resource that a robot account may link as users
-    or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has
-    active Terms of Service, only users with active consent are returned, for every caller.
+     Returns the project and organization users of this resource, and users with a role on the resource
+    or one of its resource projects, that a robot account may link as users or as the responsible user.
+    When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service,
+    only users with active consent are returned, for every caller.
 
     Args:
         uuid (UUID):
@@ -162,9 +164,10 @@ async def asyncio_detailed(
 ) -> Response[list["BasicUser"]]:
     """List users a robot account on this resource may link
 
-     Returns the project and organization users of this resource that a robot account may link as users
-    or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has
-    active Terms of Service, only users with active consent are returned, for every caller.
+     Returns the project and organization users of this resource, and users with a role on the resource
+    or one of its resource projects, that a robot account may link as users or as the responsible user.
+    When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service,
+    only users with active consent are returned, for every caller.
 
     Args:
         uuid (UUID):
@@ -205,9 +208,10 @@ async def asyncio(
 ) -> list["BasicUser"]:
     """List users a robot account on this resource may link
 
-     Returns the project and organization users of this resource that a robot account may link as users
-    or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has
-    active Terms of Service, only users with active consent are returned, for every caller.
+     Returns the project and organization users of this resource, and users with a role on the resource
+    or one of its resource projects, that a robot account may link as users or as the responsible user.
+    When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service,
+    only users with active consent are returned, for every caller.
 
     Args:
         uuid (UUID):

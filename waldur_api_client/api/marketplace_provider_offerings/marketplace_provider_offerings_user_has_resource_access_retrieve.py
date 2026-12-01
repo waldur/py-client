@@ -57,9 +57,11 @@ def sync_detailed(
     client: AuthenticatedClient,
     username: str,
 ) -> Response[UserHasResourceAccess]:
-    """Check user access to offering resources
+    """Check whether a user has an offering account
 
-     Checks if a specified user has access to any non-terminated resource of this offering.
+     Checks whether a specified user has an offering account on this offering: a role on a project with a
+    non-terminated resource of it. Roles held only on a resource or a resource project create no
+    offering account and are not counted.
 
     Args:
         uuid (UUID):
@@ -91,9 +93,11 @@ def sync(
     client: AuthenticatedClient,
     username: str,
 ) -> UserHasResourceAccess:
-    """Check user access to offering resources
+    """Check whether a user has an offering account
 
-     Checks if a specified user has access to any non-terminated resource of this offering.
+     Checks whether a specified user has an offering account on this offering: a role on a project with a
+    non-terminated resource of it. Roles held only on a resource or a resource project create no
+    offering account and are not counted.
 
     Args:
         uuid (UUID):
@@ -120,9 +124,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     username: str,
 ) -> Response[UserHasResourceAccess]:
-    """Check user access to offering resources
+    """Check whether a user has an offering account
 
-     Checks if a specified user has access to any non-terminated resource of this offering.
+     Checks whether a specified user has an offering account on this offering: a role on a project with a
+    non-terminated resource of it. Roles held only on a resource or a resource project create no
+    offering account and are not counted.
 
     Args:
         uuid (UUID):
@@ -152,9 +158,11 @@ async def asyncio(
     client: AuthenticatedClient,
     username: str,
 ) -> UserHasResourceAccess:
-    """Check user access to offering resources
+    """Check whether a user has an offering account
 
-     Checks if a specified user has access to any non-terminated resource of this offering.
+     Checks whether a specified user has an offering account on this offering: a role on a project with a
+    non-terminated resource of it. Roles held only on a resource or a resource project create no
+    offering account and are not counted.
 
     Args:
         uuid (UUID):

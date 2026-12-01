@@ -1895,7 +1895,8 @@ Module: `waldur_api_client.api.marketplace_provider_offerings`
 - `marketplace_provider_offerings_update_user` POST `/api/marketplace-provider-offerings/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
 - `marketplace_provider_offerings_upload_markdown_image` POST `/api/marketplace-provider-offerings/{uuid}/upload_markdown_image/` — Upload markdown image (path: uuid | request body)
 - `marketplace_provider_offerings_user_attribute_config_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/user-attribute-config/` — Get user attribute config (path: uuid)
-- `marketplace_provider_offerings_user_has_resource_access_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/user_has_resource_access/` — Check user access to offering resources (path: uuid | 1 query param)
+- `marketplace_provider_offerings_user_has_resource_access_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/user_has_resource_access/` — Check whether a user has an offering account (path: uuid | 1 query param)
+- `marketplace_provider_offerings_user_resource_roles_list` GET `/api/marketplace-provider-offerings/{uuid}/user_resource_roles/` — List a user's roles on the offering's resources (path: uuid | 1 query param)
 
 ## marketplace-provider-resource-projects
 Module: `waldur_api_client.api.marketplace_provider_resource_projects`

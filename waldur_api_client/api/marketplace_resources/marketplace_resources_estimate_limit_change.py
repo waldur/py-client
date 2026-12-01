@@ -63,7 +63,8 @@ def sync_detailed(
     """Estimate the charge for a prepaid limit change
 
      Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference
-    for the months left of the term, with the volume discount known now. A lower limit is a credit.
+    for the calendar months left of the term, a partial month as the fraction of its own days, with the
+    volume discount known now. A lower limit is a credit.
 
     Args:
         uuid (UUID):
@@ -98,7 +99,8 @@ def sync(
     """Estimate the charge for a prepaid limit change
 
      Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference
-    for the months left of the term, with the volume discount known now. A lower limit is a credit.
+    for the calendar months left of the term, a partial month as the fraction of its own days, with the
+    volume discount known now. A lower limit is a credit.
 
     Args:
         uuid (UUID):
@@ -128,7 +130,8 @@ async def asyncio_detailed(
     """Estimate the charge for a prepaid limit change
 
      Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference
-    for the months left of the term, with the volume discount known now. A lower limit is a credit.
+    for the calendar months left of the term, a partial month as the fraction of its own days, with the
+    volume discount known now. A lower limit is a credit.
 
     Args:
         uuid (UUID):
@@ -161,7 +164,8 @@ async def asyncio(
     """Estimate the charge for a prepaid limit change
 
      Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference
-    for the months left of the term, with the volume discount known now. A lower limit is a credit.
+    for the calendar months left of the term, a partial month as the fraction of its own days, with the
+    volume discount known now. A lower limit is a credit.
 
     Args:
         uuid (UUID):

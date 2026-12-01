@@ -18,7 +18,11 @@ class LimitChangeEstimateResponse:
     """
     Attributes:
         lines (list['LimitChangeEstimateLine']):
-        remaining_months (int):
+        remaining_months (int): The months left of the term, a partial month counted as a whole one. Kept for older
+            clients: the change is priced on remaining_months_exact.
+        remaining_months_exact (str): The calendar months left of the term, a partial month as the fraction of its own
+            days, which the change is priced for.
+        remaining_days (int): The days left of the term.
         end_date (Union[None, datetime.date]):
         new_end_date (Union[None, datetime.date]): The end date after the change: later than end_date when the offering
             moves the end date out for a lowered limit instead of crediting it.
@@ -28,6 +32,8 @@ class LimitChangeEstimateResponse:
 
     lines: list["LimitChangeEstimateLine"]
     remaining_months: int
+    remaining_months_exact: str
+    remaining_days: int
     end_date: Union[None, datetime.date]
     new_end_date: Union[None, datetime.date]
     discount_total: str
@@ -41,6 +47,10 @@ class LimitChangeEstimateResponse:
             lines.append(lines_item)
 
         remaining_months = self.remaining_months
+
+        remaining_months_exact = self.remaining_months_exact
+
+        remaining_days = self.remaining_days
 
         end_date: Union[None, str]
         if isinstance(self.end_date, datetime.date):
@@ -64,6 +74,8 @@ class LimitChangeEstimateResponse:
             {
                 "lines": lines,
                 "remaining_months": remaining_months,
+                "remaining_months_exact": remaining_months_exact,
+                "remaining_days": remaining_days,
                 "end_date": end_date,
                 "new_end_date": new_end_date,
                 "discount_total": discount_total,
@@ -86,6 +98,10 @@ class LimitChangeEstimateResponse:
             lines.append(lines_item)
 
         remaining_months = d.pop("remaining_months")
+
+        remaining_months_exact = d.pop("remaining_months_exact")
+
+        remaining_days = d.pop("remaining_days")
 
         def _parse_end_date(data: object) -> Union[None, datetime.date]:
             if data is None:
@@ -124,6 +140,8 @@ class LimitChangeEstimateResponse:
         limit_change_estimate_response = cls(
             lines=lines,
             remaining_months=remaining_months,
+            remaining_months_exact=remaining_months_exact,
+            remaining_days=remaining_days,
             end_date=end_date,
             new_end_date=new_end_date,
             discount_total=discount_total,

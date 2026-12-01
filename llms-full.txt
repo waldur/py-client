@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.6.dev.20261130193847
+# Version: 8.1.5-rc.6.dev.20261201043053
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -11304,12 +11304,21 @@ Path parameters:
 
 ### marketplace_provider_offerings_user_has_resource_access_retrieve
 GET /api/marketplace-provider-offerings/{uuid}/user_has_resource_access/
-Summary: Check user access to offering resources
-Description: Checks if a specified user has access to any non-terminated resource of this offering.
+Summary: Check whether a user has an offering account
+Description: Checks whether a specified user has an offering account on this offering: a role on a project with a non-terminated resource of it. Roles held only on a resource or a resource project create no offering account and are not counted.
 Path parameters:
   - uuid
 Query parameters (1):
   - username (required) — Username of the user to check.
+
+### marketplace_provider_offerings_user_resource_roles_list
+GET /api/marketplace-provider-offerings/{uuid}/user_resource_roles/
+Summary: List a user's roles on the offering's resources
+Description: Active roles the user with the given civil number holds on the offering's non-terminated resources and their resource projects. Meant for an identity provider that turns them into group claims at login. Answers only when the offering exposes civil_number to the provider. Roles that are revoked, e...
+Path parameters:
+  - uuid
+Query parameters (1):
+  - civil_number (required) — Civil number of the user.
 
 ============================================================
 ## marketplace-provider-resource-projects  (module: waldur_api_client.api.marketplace_provider_resource_projects)
@@ -11837,7 +11846,7 @@ Request body: yes
 ### marketplace_provider_resources_robot_account_users_list
 GET /api/marketplace-provider-resources/{uuid}/robot_account_users/
 Summary: List users a robot account on this resource may link
-Description: Returns the project and organization users of this resource that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
+Description: Returns the project and organization users of this resource, and users with a role on the resource or one of its resource projects, that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, o...
 Path parameters:
   - uuid
 Query parameters (2):
@@ -11996,7 +12005,7 @@ Path parameters:
 ### marketplace_provider_resources_team_list
 GET /api/marketplace-provider-resources/{uuid}/team/
 Summary: Get resource team
-Description: Returns project users for this resource from the service provider perspective. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
+Description: Returns the project users of this resource from the service provider perspective; users with a role only on the resource or its resource projects are not listed. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are ret...
 Path parameters:
   - uuid
 Query parameters (1):
@@ -13131,7 +13140,7 @@ Path parameters:
 ### marketplace_resources_estimate_limit_change
 POST /api/marketplace-resources/{uuid}/estimate_limit_change/
 Summary: Estimate the charge for a prepaid limit change
-Description: Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+Description: Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 Path parameters:
   - uuid
 Request body: yes
@@ -13396,7 +13405,7 @@ Request body: yes
 ### marketplace_resources_team_list
 GET /api/marketplace-resources/{uuid}/team/
 Summary: Get resource team
-Description: Returns project users for this resource, including project roles and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
+Description: Returns the resource's team: project users, and users with a role only on the resource or on one of its resource projects. Each row carries the user's project role, or else their resource or resource-project role, and offering-specific usernames. Use has_consent=true to list only users with activ...
 Path parameters:
   - uuid
 Query parameters (1):

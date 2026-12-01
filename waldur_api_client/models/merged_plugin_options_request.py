@@ -141,9 +141,9 @@ class MergedPluginOptionsRequest:
             project limits must be within the parent limit).
         limit_decrease_policy (Union[LimitDecreasePolicyEnum, None, Unset]): What lowering a prepaid limit outside a
             renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the
-            months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x
-            the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal
-            duration). Staff only.
+            calendar months left, a partial month as the fraction of its own days, default) or 'stretch_paid_term' (nothing
+            is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new
+            limits apply, at most by the components' maximum renewal duration). Staff only.
         renewal_limit_decrease_policy (Union[None, RenewalLimitDecreasePolicyEnum, Unset]): What a renewal that only
             lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower
             limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the

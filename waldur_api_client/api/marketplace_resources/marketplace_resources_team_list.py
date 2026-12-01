@@ -65,8 +65,10 @@ def sync_detailed(
 ) -> Response[list["ProjectUser"]]:
     """Get resource team
 
-     Returns project users for this resource, including project roles and offering-specific usernames.
-    Use has_consent=true to list only users with active Terms of Service consent for the offering.
+     Returns the resource's team: project users, and users with a role only on the resource or on one of
+    its resource projects. Each row carries the user's project role, or else their resource or resource-
+    project role, and offering-specific usernames. Use has_consent=true to list only users with active
+    Terms of Service consent for the offering.
 
     Args:
         uuid (UUID):
@@ -100,8 +102,10 @@ def sync(
 ) -> list["ProjectUser"]:
     """Get resource team
 
-     Returns project users for this resource, including project roles and offering-specific usernames.
-    Use has_consent=true to list only users with active Terms of Service consent for the offering.
+     Returns the resource's team: project users, and users with a role only on the resource or on one of
+    its resource projects. Each row carries the user's project role, or else their resource or resource-
+    project role, and offering-specific usernames. Use has_consent=true to list only users with active
+    Terms of Service consent for the offering.
 
     Args:
         uuid (UUID):
@@ -130,8 +134,10 @@ async def asyncio_detailed(
 ) -> Response[list["ProjectUser"]]:
     """Get resource team
 
-     Returns project users for this resource, including project roles and offering-specific usernames.
-    Use has_consent=true to list only users with active Terms of Service consent for the offering.
+     Returns the resource's team: project users, and users with a role only on the resource or on one of
+    its resource projects. Each row carries the user's project role, or else their resource or resource-
+    project role, and offering-specific usernames. Use has_consent=true to list only users with active
+    Terms of Service consent for the offering.
 
     Args:
         uuid (UUID):
@@ -163,8 +169,10 @@ async def asyncio(
 ) -> list["ProjectUser"]:
     """Get resource team
 
-     Returns project users for this resource, including project roles and offering-specific usernames.
-    Use has_consent=true to list only users with active Terms of Service consent for the offering.
+     Returns the resource's team: project users, and users with a role only on the resource or on one of
+    its resource projects. Each row carries the user's project role, or else their resource or resource-
+    project role, and offering-specific usernames. Use has_consent=true to list only users with active
+    Terms of Service consent for the offering.
 
     Args:
         uuid (UUID):

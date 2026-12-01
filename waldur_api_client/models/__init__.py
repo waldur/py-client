@@ -3893,6 +3893,7 @@ from .user_requested_resource_attributes import UserRequestedResourceAttributes
 from .user_requested_resource_limits import UserRequestedResourceLimits
 from .user_requested_resource_o_enum import UserRequestedResourceOEnum
 from .user_residence_country_stats import UserResidenceCountryStats
+from .user_resource_role import UserResourceRole
 from .user_role_create_request import UserRoleCreateRequest
 from .user_role_delete_request import UserRoleDeleteRequest
 from .user_role_details import UserRoleDetails
@@ -7788,6 +7789,7 @@ __all__ = (
     "UserRequestForm",
     "UserRequestMultipart",
     "UserResidenceCountryStats",
+    "UserResourceRole",
     "UserRoleCreateRequest",
     "UserRoleDeleteRequest",
     "UserRoleDetails",

@@ -21,8 +21,12 @@ class LimitChangeEstimateLine:
         measured_unit (str):
         period_start (datetime.date):
         period_end (datetime.date):
-        months (int): The months left of the term, a partial month counted as a whole one.
-        quantity (str): The units charged: the limit difference x months.
+        months (int): The months left of the term, a partial month counted as a whole one. Kept for older clients: the
+            line is priced on months_exact.
+        months_exact (str): The calendar months left of the term, which the line is priced for: whole months counted
+            back from the end date, and the days left over as the fraction of the month they fall in.
+        days (int): The days left of the term.
+        quantity (str): The units charged: the limit difference x months_exact; negative for a credit.
         total (str): The line's price before any volume discount; negative for a credit.
         discount_percent (str):
         discount_total (str): The volume discount on this line, with the line's sign.
@@ -39,6 +43,8 @@ class LimitChangeEstimateLine:
     period_start: datetime.date
     period_end: datetime.date
     months: int
+    months_exact: str
+    days: int
     quantity: str
     total: str
     discount_percent: str
@@ -65,6 +71,10 @@ class LimitChangeEstimateLine:
 
         months = self.months
 
+        months_exact = self.months_exact
+
+        days = self.days
+
         quantity = self.quantity
 
         total = self.total
@@ -88,6 +98,8 @@ class LimitChangeEstimateLine:
                 "period_start": period_start,
                 "period_end": period_end,
                 "months": months,
+                "months_exact": months_exact,
+                "days": days,
                 "quantity": quantity,
                 "total": total,
                 "discount_percent": discount_percent,
@@ -119,6 +131,10 @@ class LimitChangeEstimateLine:
 
         months = d.pop("months")
 
+        months_exact = d.pop("months_exact")
+
+        days = d.pop("days")
+
         quantity = d.pop("quantity")
 
         total = d.pop("total")
@@ -139,6 +155,8 @@ class LimitChangeEstimateLine:
             period_start=period_start,
             period_end=period_end,
             months=months,
+            months_exact=months_exact,
+            days=days,
             quantity=quantity,
             total=total,
             discount_percent=discount_percent,

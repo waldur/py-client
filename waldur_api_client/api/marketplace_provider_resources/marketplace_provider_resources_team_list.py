@@ -65,7 +65,8 @@ def sync_detailed(
 ) -> Response[list["ProjectUser"]]:
     """Get resource team
 
-     Returns project users for this resource from the service provider perspective. When
+     Returns the project users of this resource from the service provider perspective; users with a role
+    only on the resource or its resource projects are not listed. When
     ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only
     users with active consent are returned (staff and support still see the full team).
 
@@ -101,7 +102,8 @@ def sync(
 ) -> list["ProjectUser"]:
     """Get resource team
 
-     Returns project users for this resource from the service provider perspective. When
+     Returns the project users of this resource from the service provider perspective; users with a role
+    only on the resource or its resource projects are not listed. When
     ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only
     users with active consent are returned (staff and support still see the full team).
 
@@ -132,7 +134,8 @@ async def asyncio_detailed(
 ) -> Response[list["ProjectUser"]]:
     """Get resource team
 
-     Returns project users for this resource from the service provider perspective. When
+     Returns the project users of this resource from the service provider perspective; users with a role
+    only on the resource or its resource projects are not listed. When
     ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only
     users with active consent are returned (staff and support still see the full team).
 
@@ -166,7 +169,8 @@ async def asyncio(
 ) -> list["ProjectUser"]:
     """Get resource team
 
-     Returns project users for this resource from the service provider perspective. When
+     Returns the project users of this resource from the service provider perspective; users with a role
+    only on the resource or its resource projects are not listed. When
     ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only
     users with active consent are returned (staff and support still see the full team).
 
