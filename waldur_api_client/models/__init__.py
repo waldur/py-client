@@ -1732,6 +1732,7 @@ from .nested_tag_request import NestedTagRequest
 from .network_rbac_policy import NetworkRBACPolicy
 from .network_rbac_policy_direction_enum import NetworkRBACPolicyDirectionEnum
 from .network_rbac_policy_request import NetworkRBACPolicyRequest
+from .node_configuration_mode_enum import NodeConfigurationModeEnum
 from .node_disk_driver_enum import NodeDiskDriverEnum
 from .note import Note
 from .notification import Notification
@@ -5786,6 +5787,7 @@ __all__ = (
     "NetworkRBACPolicy",
     "NetworkRBACPolicyDirectionEnum",
     "NetworkRBACPolicyRequest",
+    "NodeConfigurationModeEnum",
     "NodeDiskDriverEnum",
     "Note",
     "Notification",

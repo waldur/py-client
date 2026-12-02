@@ -7,6 +7,7 @@ from attrs import field as _attrs_field
 from ..models.cidr_ip_version_enum import CidrIpVersionEnum
 from ..models.infrastructure_mode_enum import InfrastructureModeEnum
 from ..models.load_balancer_mode_enum import LoadBalancerModeEnum
+from ..models.node_configuration_mode_enum import NodeConfigurationModeEnum
 from ..models.option_secret_source_enum import OptionSecretSourceEnum
 from ..models.topology_mode_enum import TopologyModeEnum
 from ..types import UNSET, Unset
@@ -47,6 +48,9 @@ class OptionDefaultConfigsRequest:
             storage node groups.
         minimal_worker_ram_gb (Union[Unset, int]): Smallest RAM, in GB, of a flavor for worker and combined worker +
             storage node groups.
+        node_configuration_mode (Union[Unset, NodeConfigurationModeEnum]):
+        min_workers_per_site (Union[Unset, int]): Fewest workers per site with workers_per_site. 1 when omitted.
+        max_workers_per_site (Union[Unset, int]): Most workers per site with workers_per_site. No limit when omitted.
         maximal_worker_vcpus (Union[Unset, int]): Largest vCPU count of a flavor for worker and combined worker +
             storage node groups. No limit when omitted.
         maximal_worker_ram_gb (Union[Unset, int]): Largest RAM, in GB, of a flavor for worker and combined worker +
@@ -116,6 +120,9 @@ class OptionDefaultConfigsRequest:
     topology_mode: Union[Unset, TopologyModeEnum] = UNSET
     minimal_worker_vcpus: Union[Unset, int] = UNSET
     minimal_worker_ram_gb: Union[Unset, int] = UNSET
+    node_configuration_mode: Union[Unset, NodeConfigurationModeEnum] = UNSET
+    min_workers_per_site: Union[Unset, int] = UNSET
+    max_workers_per_site: Union[Unset, int] = UNSET
     maximal_worker_vcpus: Union[Unset, int] = UNSET
     maximal_worker_ram_gb: Union[Unset, int] = UNSET
     default_worker_data_disk_gb: Union[Unset, int] = UNSET
@@ -191,6 +198,14 @@ class OptionDefaultConfigsRequest:
         minimal_worker_vcpus = self.minimal_worker_vcpus
 
         minimal_worker_ram_gb = self.minimal_worker_ram_gb
+
+        node_configuration_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.node_configuration_mode, Unset):
+            node_configuration_mode = self.node_configuration_mode.value
+
+        min_workers_per_site = self.min_workers_per_site
+
+        max_workers_per_site = self.max_workers_per_site
 
         maximal_worker_vcpus = self.maximal_worker_vcpus
 
@@ -322,6 +337,12 @@ class OptionDefaultConfigsRequest:
             field_dict["minimal_worker_vcpus"] = minimal_worker_vcpus
         if minimal_worker_ram_gb is not UNSET:
             field_dict["minimal_worker_ram_gb"] = minimal_worker_ram_gb
+        if node_configuration_mode is not UNSET:
+            field_dict["node_configuration_mode"] = node_configuration_mode
+        if min_workers_per_site is not UNSET:
+            field_dict["min_workers_per_site"] = min_workers_per_site
+        if max_workers_per_site is not UNSET:
+            field_dict["max_workers_per_site"] = max_workers_per_site
         if maximal_worker_vcpus is not UNSET:
             field_dict["maximal_worker_vcpus"] = maximal_worker_vcpus
         if maximal_worker_ram_gb is not UNSET:
@@ -451,6 +472,17 @@ class OptionDefaultConfigsRequest:
 
         minimal_worker_ram_gb = d.pop("minimal_worker_ram_gb", UNSET)
 
+        _node_configuration_mode = d.pop("node_configuration_mode", UNSET)
+        node_configuration_mode: Union[Unset, NodeConfigurationModeEnum]
+        if isinstance(_node_configuration_mode, Unset):
+            node_configuration_mode = UNSET
+        else:
+            node_configuration_mode = NodeConfigurationModeEnum(_node_configuration_mode)
+
+        min_workers_per_site = d.pop("min_workers_per_site", UNSET)
+
+        max_workers_per_site = d.pop("max_workers_per_site", UNSET)
+
         maximal_worker_vcpus = d.pop("maximal_worker_vcpus", UNSET)
 
         maximal_worker_ram_gb = d.pop("maximal_worker_ram_gb", UNSET)
@@ -577,6 +609,9 @@ class OptionDefaultConfigsRequest:
             topology_mode=topology_mode,
             minimal_worker_vcpus=minimal_worker_vcpus,
             minimal_worker_ram_gb=minimal_worker_ram_gb,
+            node_configuration_mode=node_configuration_mode,
+            min_workers_per_site=min_workers_per_site,
+            max_workers_per_site=max_workers_per_site,
             maximal_worker_vcpus=maximal_worker_vcpus,
             maximal_worker_ram_gb=maximal_worker_ram_gb,
             default_worker_data_disk_gb=default_worker_data_disk_gb,
