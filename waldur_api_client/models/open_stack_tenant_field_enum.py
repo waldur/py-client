@@ -10,6 +10,8 @@ class OpenStackTenantFieldEnum(str, Enum):
     CUSTOMER_NAME = "customer_name"
     CUSTOMER_NATIVE_NAME = "customer_native_name"
     CUSTOMER_UUID = "customer_uuid"
+    DEFAULT_EXTERNAL_NETWORK_ID = "default_external_network_id"
+    DEFAULT_EXTERNAL_NETWORK_SOURCE = "default_external_network_source"
     DEFAULT_VOLUME_TYPE_NAME = "default_volume_type_name"
     DESCRIPTION = "description"
     ERROR_MESSAGE = "error_message"

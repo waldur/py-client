@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
 from ..models.core_states import CoreStates
+from ..models.default_external_network_source_enum import DefaultExternalNetworkSourceEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -55,6 +56,12 @@ class OpenStackTenant:
         external_network_id (Union[Unset, str]): ID of external network connected to OpenStack tenant
         external_network_ref_uuid (Union[Unset, UUID]):
         external_network_ref_name (Union[Unset, str]):  Default: ''.
+        default_external_network_id (Union[None, Unset, str]): Backend ID of the provider's default external network for
+            the tenant's organization on this cloud: the organization's own default, else the cloud's. A router uplink on
+            this network is used for automatic floating IPs even when it is not shared.
+        default_external_network_source (Union[DefaultExternalNetworkSourceEnum, None, Unset]): Where
+            default_external_network_id comes from: 'organization' (the organization's own default on this cloud), 'cloud'
+            (the cloud's default) or null when neither is set.
         user_username (Union[Unset, str]): Username of the tenant user
         user_password (Union[Unset, str]): Password of the tenant user
         quotas (Union[Unset, list['Quota']]):
@@ -107,6 +114,8 @@ class OpenStackTenant:
     external_network_id: Union[Unset, str] = UNSET
     external_network_ref_uuid: Union[Unset, UUID] = UNSET
     external_network_ref_name: Union[Unset, str] = ""
+    default_external_network_id: Union[None, Unset, str] = UNSET
+    default_external_network_source: Union[DefaultExternalNetworkSourceEnum, None, Unset] = UNSET
     user_username: Union[Unset, str] = UNSET
     user_password: Union[Unset, str] = UNSET
     quotas: Union[Unset, list["Quota"]] = UNSET
@@ -219,6 +228,20 @@ class OpenStackTenant:
             external_network_ref_uuid = str(self.external_network_ref_uuid)
 
         external_network_ref_name = self.external_network_ref_name
+
+        default_external_network_id: Union[None, Unset, str]
+        if isinstance(self.default_external_network_id, Unset):
+            default_external_network_id = UNSET
+        else:
+            default_external_network_id = self.default_external_network_id
+
+        default_external_network_source: Union[None, Unset, str]
+        if isinstance(self.default_external_network_source, Unset):
+            default_external_network_source = UNSET
+        elif isinstance(self.default_external_network_source, DefaultExternalNetworkSourceEnum):
+            default_external_network_source = self.default_external_network_source.value
+        else:
+            default_external_network_source = self.default_external_network_source
 
         user_username = self.user_username
 
@@ -368,6 +391,10 @@ class OpenStackTenant:
             field_dict["external_network_ref_uuid"] = external_network_ref_uuid
         if external_network_ref_name is not UNSET:
             field_dict["external_network_ref_name"] = external_network_ref_name
+        if default_external_network_id is not UNSET:
+            field_dict["default_external_network_id"] = default_external_network_id
+        if default_external_network_source is not UNSET:
+            field_dict["default_external_network_source"] = default_external_network_source
         if user_username is not UNSET:
             field_dict["user_username"] = user_username
         if user_password is not UNSET:
@@ -535,6 +562,36 @@ class OpenStackTenant:
 
         external_network_ref_name = d.pop("external_network_ref_name", UNSET)
 
+        def _parse_default_external_network_id(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        default_external_network_id = _parse_default_external_network_id(d.pop("default_external_network_id", UNSET))
+
+        def _parse_default_external_network_source(
+            data: object,
+        ) -> Union[DefaultExternalNetworkSourceEnum, None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_external_network_source_type_0 = DefaultExternalNetworkSourceEnum(data)
+
+                return default_external_network_source_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[DefaultExternalNetworkSourceEnum, None, Unset], data)
+
+        default_external_network_source = _parse_default_external_network_source(
+            d.pop("default_external_network_source", UNSET)
+        )
+
         user_username = d.pop("user_username", UNSET)
 
         user_password = d.pop("user_password", UNSET)
@@ -696,6 +753,8 @@ class OpenStackTenant:
             external_network_id=external_network_id,
             external_network_ref_uuid=external_network_ref_uuid,
             external_network_ref_name=external_network_ref_name,
+            default_external_network_id=default_external_network_id,
+            default_external_network_source=default_external_network_source,
             user_username=user_username,
             user_password=user_password,
             quotas=quotas,
