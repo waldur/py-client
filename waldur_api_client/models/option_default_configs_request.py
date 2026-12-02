@@ -37,16 +37,29 @@ class OptionDefaultConfigsRequest:
         default_lb_system_disk_gb (Union[Unset, int]):
         default_lb_logs_disk_gb (Union[Unset, int]):
         load_balancer_mode (Union[Unset, LoadBalancerModeEnum]):
+        default_firewall_vcpus (Union[Unset, int]):
+        default_firewall_ram_gb (Union[Unset, int]):
+        default_firewall_system_disk_gb (Union[Unset, int]):
+        default_firewall_logs_disk_gb (Union[Unset, int]):
+        firewall_mode (Union[Unset, LoadBalancerModeEnum]):
         topology_mode (Union[Unset, TopologyModeEnum]):
         minimal_worker_vcpus (Union[Unset, int]): Smallest vCPU count of a flavor for worker and combined worker +
             storage node groups.
         minimal_worker_ram_gb (Union[Unset, int]): Smallest RAM, in GB, of a flavor for worker and combined worker +
             storage node groups.
+        maximal_worker_vcpus (Union[Unset, int]): Largest vCPU count of a flavor for worker and combined worker +
+            storage node groups. No limit when omitted.
+        maximal_worker_ram_gb (Union[Unset, int]): Largest RAM, in GB, of a flavor for worker and combined worker +
+            storage node groups. No limit when omitted.
         default_worker_data_disk_gb (Union[Unset, int]):
         default_storage_data_disk_gb (Union[Unset, int]):
         default_storage_san_disk_gb (Union[Unset, int]):
         available_kubernetes_versions (Union[Unset, str]): Comma-separated list of Kubernetes versions (e.g.,
             1.32.0,1.33.0,1.34.0)
+        public_access_rules_enabled (Union[Unset, bool]): Whether customers may give public access rules (inbound
+            traffic to the cluster's services). On when omitted.
+        administrative_access_rules_enabled (Union[Unset, bool]): Whether customers may give administrative access rules
+            (inbound SSH and Kubernetes API access). On when omitted.
         egress_rules_enabled (Union[Unset, bool]): Whether customers may restrict the cluster's outbound traffic to a
             list of destinations (egress_rules). Off when omitted.
         egress_domain_rules_allowed (Union[Unset, bool]): Whether customers' egress rules may name domains; otherwise
@@ -95,13 +108,22 @@ class OptionDefaultConfigsRequest:
     default_lb_system_disk_gb: Union[Unset, int] = UNSET
     default_lb_logs_disk_gb: Union[Unset, int] = UNSET
     load_balancer_mode: Union[Unset, LoadBalancerModeEnum] = UNSET
+    default_firewall_vcpus: Union[Unset, int] = UNSET
+    default_firewall_ram_gb: Union[Unset, int] = UNSET
+    default_firewall_system_disk_gb: Union[Unset, int] = UNSET
+    default_firewall_logs_disk_gb: Union[Unset, int] = UNSET
+    firewall_mode: Union[Unset, LoadBalancerModeEnum] = UNSET
     topology_mode: Union[Unset, TopologyModeEnum] = UNSET
     minimal_worker_vcpus: Union[Unset, int] = UNSET
     minimal_worker_ram_gb: Union[Unset, int] = UNSET
+    maximal_worker_vcpus: Union[Unset, int] = UNSET
+    maximal_worker_ram_gb: Union[Unset, int] = UNSET
     default_worker_data_disk_gb: Union[Unset, int] = UNSET
     default_storage_data_disk_gb: Union[Unset, int] = UNSET
     default_storage_san_disk_gb: Union[Unset, int] = UNSET
     available_kubernetes_versions: Union[Unset, str] = UNSET
+    public_access_rules_enabled: Union[Unset, bool] = UNSET
+    administrative_access_rules_enabled: Union[Unset, bool] = UNSET
     egress_rules_enabled: Union[Unset, bool] = UNSET
     egress_domain_rules_allowed: Union[Unset, bool] = UNSET
     egress_baseline_rules: Union[Unset, list["K8SEgressRuleRequest"]] = UNSET
@@ -150,6 +172,18 @@ class OptionDefaultConfigsRequest:
         if not isinstance(self.load_balancer_mode, Unset):
             load_balancer_mode = self.load_balancer_mode.value
 
+        default_firewall_vcpus = self.default_firewall_vcpus
+
+        default_firewall_ram_gb = self.default_firewall_ram_gb
+
+        default_firewall_system_disk_gb = self.default_firewall_system_disk_gb
+
+        default_firewall_logs_disk_gb = self.default_firewall_logs_disk_gb
+
+        firewall_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.firewall_mode, Unset):
+            firewall_mode = self.firewall_mode.value
+
         topology_mode: Union[Unset, str] = UNSET
         if not isinstance(self.topology_mode, Unset):
             topology_mode = self.topology_mode.value
@@ -158,6 +192,10 @@ class OptionDefaultConfigsRequest:
 
         minimal_worker_ram_gb = self.minimal_worker_ram_gb
 
+        maximal_worker_vcpus = self.maximal_worker_vcpus
+
+        maximal_worker_ram_gb = self.maximal_worker_ram_gb
+
         default_worker_data_disk_gb = self.default_worker_data_disk_gb
 
         default_storage_data_disk_gb = self.default_storage_data_disk_gb
@@ -165,6 +203,10 @@ class OptionDefaultConfigsRequest:
         default_storage_san_disk_gb = self.default_storage_san_disk_gb
 
         available_kubernetes_versions = self.available_kubernetes_versions
+
+        public_access_rules_enabled = self.public_access_rules_enabled
+
+        administrative_access_rules_enabled = self.administrative_access_rules_enabled
 
         egress_rules_enabled = self.egress_rules_enabled
 
@@ -264,12 +306,26 @@ class OptionDefaultConfigsRequest:
             field_dict["default_lb_logs_disk_gb"] = default_lb_logs_disk_gb
         if load_balancer_mode is not UNSET:
             field_dict["load_balancer_mode"] = load_balancer_mode
+        if default_firewall_vcpus is not UNSET:
+            field_dict["default_firewall_vcpus"] = default_firewall_vcpus
+        if default_firewall_ram_gb is not UNSET:
+            field_dict["default_firewall_ram_gb"] = default_firewall_ram_gb
+        if default_firewall_system_disk_gb is not UNSET:
+            field_dict["default_firewall_system_disk_gb"] = default_firewall_system_disk_gb
+        if default_firewall_logs_disk_gb is not UNSET:
+            field_dict["default_firewall_logs_disk_gb"] = default_firewall_logs_disk_gb
+        if firewall_mode is not UNSET:
+            field_dict["firewall_mode"] = firewall_mode
         if topology_mode is not UNSET:
             field_dict["topology_mode"] = topology_mode
         if minimal_worker_vcpus is not UNSET:
             field_dict["minimal_worker_vcpus"] = minimal_worker_vcpus
         if minimal_worker_ram_gb is not UNSET:
             field_dict["minimal_worker_ram_gb"] = minimal_worker_ram_gb
+        if maximal_worker_vcpus is not UNSET:
+            field_dict["maximal_worker_vcpus"] = maximal_worker_vcpus
+        if maximal_worker_ram_gb is not UNSET:
+            field_dict["maximal_worker_ram_gb"] = maximal_worker_ram_gb
         if default_worker_data_disk_gb is not UNSET:
             field_dict["default_worker_data_disk_gb"] = default_worker_data_disk_gb
         if default_storage_data_disk_gb is not UNSET:
@@ -278,6 +334,10 @@ class OptionDefaultConfigsRequest:
             field_dict["default_storage_san_disk_gb"] = default_storage_san_disk_gb
         if available_kubernetes_versions is not UNSET:
             field_dict["available_kubernetes_versions"] = available_kubernetes_versions
+        if public_access_rules_enabled is not UNSET:
+            field_dict["public_access_rules_enabled"] = public_access_rules_enabled
+        if administrative_access_rules_enabled is not UNSET:
+            field_dict["administrative_access_rules_enabled"] = administrative_access_rules_enabled
         if egress_rules_enabled is not UNSET:
             field_dict["egress_rules_enabled"] = egress_rules_enabled
         if egress_domain_rules_allowed is not UNSET:
@@ -365,6 +425,21 @@ class OptionDefaultConfigsRequest:
         else:
             load_balancer_mode = LoadBalancerModeEnum(_load_balancer_mode)
 
+        default_firewall_vcpus = d.pop("default_firewall_vcpus", UNSET)
+
+        default_firewall_ram_gb = d.pop("default_firewall_ram_gb", UNSET)
+
+        default_firewall_system_disk_gb = d.pop("default_firewall_system_disk_gb", UNSET)
+
+        default_firewall_logs_disk_gb = d.pop("default_firewall_logs_disk_gb", UNSET)
+
+        _firewall_mode = d.pop("firewall_mode", UNSET)
+        firewall_mode: Union[Unset, LoadBalancerModeEnum]
+        if isinstance(_firewall_mode, Unset):
+            firewall_mode = UNSET
+        else:
+            firewall_mode = LoadBalancerModeEnum(_firewall_mode)
+
         _topology_mode = d.pop("topology_mode", UNSET)
         topology_mode: Union[Unset, TopologyModeEnum]
         if isinstance(_topology_mode, Unset):
@@ -376,6 +451,10 @@ class OptionDefaultConfigsRequest:
 
         minimal_worker_ram_gb = d.pop("minimal_worker_ram_gb", UNSET)
 
+        maximal_worker_vcpus = d.pop("maximal_worker_vcpus", UNSET)
+
+        maximal_worker_ram_gb = d.pop("maximal_worker_ram_gb", UNSET)
+
         default_worker_data_disk_gb = d.pop("default_worker_data_disk_gb", UNSET)
 
         default_storage_data_disk_gb = d.pop("default_storage_data_disk_gb", UNSET)
@@ -383,6 +462,10 @@ class OptionDefaultConfigsRequest:
         default_storage_san_disk_gb = d.pop("default_storage_san_disk_gb", UNSET)
 
         available_kubernetes_versions = d.pop("available_kubernetes_versions", UNSET)
+
+        public_access_rules_enabled = d.pop("public_access_rules_enabled", UNSET)
+
+        administrative_access_rules_enabled = d.pop("administrative_access_rules_enabled", UNSET)
 
         egress_rules_enabled = d.pop("egress_rules_enabled", UNSET)
 
@@ -486,13 +569,22 @@ class OptionDefaultConfigsRequest:
             default_lb_system_disk_gb=default_lb_system_disk_gb,
             default_lb_logs_disk_gb=default_lb_logs_disk_gb,
             load_balancer_mode=load_balancer_mode,
+            default_firewall_vcpus=default_firewall_vcpus,
+            default_firewall_ram_gb=default_firewall_ram_gb,
+            default_firewall_system_disk_gb=default_firewall_system_disk_gb,
+            default_firewall_logs_disk_gb=default_firewall_logs_disk_gb,
+            firewall_mode=firewall_mode,
             topology_mode=topology_mode,
             minimal_worker_vcpus=minimal_worker_vcpus,
             minimal_worker_ram_gb=minimal_worker_ram_gb,
+            maximal_worker_vcpus=maximal_worker_vcpus,
+            maximal_worker_ram_gb=maximal_worker_ram_gb,
             default_worker_data_disk_gb=default_worker_data_disk_gb,
             default_storage_data_disk_gb=default_storage_data_disk_gb,
             default_storage_san_disk_gb=default_storage_san_disk_gb,
             available_kubernetes_versions=available_kubernetes_versions,
+            public_access_rules_enabled=public_access_rules_enabled,
+            administrative_access_rules_enabled=administrative_access_rules_enabled,
             egress_rules_enabled=egress_rules_enabled,
             egress_domain_rules_allowed=egress_domain_rules_allowed,
             egress_baseline_rules=egress_baseline_rules,

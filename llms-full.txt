@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.7.dev.20261201213908
+# Version: 8.1.5-rc.7.dev.20261202175552
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -7403,6 +7403,50 @@ Query parameters (1):
   - timestamp (required) — ISO 8601 timestamp to query the object state at
 
 ============================================================
+## marketplace-customer-order-auto-approvals  (module: waldur_api_client.api.marketplace_customer_order_auto_approvals)
+============================================================
+
+### marketplace_customer_order_auto_approvals_list
+GET /api/marketplace-customer-order-auto-approvals/
+Query parameters (2):
+  - customer_uuid — Customer UUID
+  - enabled
+
+### marketplace_customer_order_auto_approvals_count
+HEAD /api/marketplace-customer-order-auto-approvals/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - customer_uuid — Customer UUID
+  - enabled
+
+### marketplace_customer_order_auto_approvals_create
+POST /api/marketplace-customer-order-auto-approvals/
+Request body: yes
+
+### marketplace_customer_order_auto_approvals_retrieve
+GET /api/marketplace-customer-order-auto-approvals/{uuid}/
+Path parameters:
+  - uuid
+
+### marketplace_customer_order_auto_approvals_update
+PUT /api/marketplace-customer-order-auto-approvals/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_customer_order_auto_approvals_partial_update
+PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_customer_order_auto_approvals_destroy
+DELETE /api/marketplace-customer-order-auto-approvals/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
 ## marketplace-customer-service-accounts  (module: waldur_api_client.api.marketplace_customer_service_accounts)
 ============================================================
 
@@ -12675,19 +12719,6 @@ Summary: S3 browser: list buckets
 Description: Buckets the key can list, with object count and bytes used where the gateway reports them. Mastermind signs the S3 call itself with the key's stored secret. Open to whoever may reveal the key, on offerings with enable_s3_browser.
 Path parameters:
   - uuid
-Query parameters (12):
-  - customer_uuid — Consumer organization UUID
-  - has_pending_action — Has a pending command
-  - modified_before — Modified before
-  - o — Ordering
-  - offering_uuid — Offering UUID
-  - paused_by_limit — Paused by a spending limit
-  - pending_action — Pending command
-  - project_uuid — Project UUID
-  - provider_uuid — Keys of resources of the offerings of this service provider organization, to callers the provider resource list shows those resources to.
-  - resource_uuid — Resource UUID
-  - state — API key state
-  - user_uuid — Assignee UUID
 
 ### marketplace_resource_api_keys_s3_create_bucket
 POST /api/marketplace-resource-api-keys/{uuid}/s3/create-bucket/

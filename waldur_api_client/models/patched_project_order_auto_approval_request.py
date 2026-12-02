@@ -14,7 +14,9 @@ class PatchedProjectOrderAutoApprovalRequest:
     """
     Attributes:
         project (Union[Unset, str]):
-        monthly_cost_limit (Union[Unset, str]):
+        monthly_cost_limit (Union[Unset, str]): Orders whose estimated monthly cost is at most this are approved on the
+            consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is
+            enabled.
         enabled (Union[Unset, bool]):
     """
 

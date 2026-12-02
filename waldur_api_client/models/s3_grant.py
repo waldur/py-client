@@ -4,7 +4,7 @@ from typing import Any, TypeVar, Union, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.group_enum import GroupEnum
+from ..models.s3_grant_group_enum import S3GrantGroupEnum
 
 T = TypeVar("T", bound="S3Grant")
 
@@ -16,14 +16,14 @@ class S3Grant:
         type_ (str):
         grantee (str):
         display_name (str):
-        group (Union[GroupEnum, None]): Set when the grant is to a public group.
+        group (Union[None, S3GrantGroupEnum]): Set when the grant is to a public group.
         permission (str):
     """
 
     type_: str
     grantee: str
     display_name: str
-    group: Union[GroupEnum, None]
+    group: Union[None, S3GrantGroupEnum]
     permission: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -35,7 +35,7 @@ class S3Grant:
         display_name = self.display_name
 
         group: Union[None, str]
-        if isinstance(self.group, GroupEnum):
+        if isinstance(self.group, S3GrantGroupEnum):
             group = self.group.value
         else:
             group = self.group
@@ -65,18 +65,18 @@ class S3Grant:
 
         display_name = d.pop("display_name")
 
-        def _parse_group(data: object) -> Union[GroupEnum, None]:
+        def _parse_group(data: object) -> Union[None, S3GrantGroupEnum]:
             if data is None:
                 return data
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                group_type_0 = GroupEnum(data)
+                group_type_0 = S3GrantGroupEnum(data)
 
                 return group_type_0
             except:  # noqa: E722
                 pass
-            return cast(Union[GroupEnum, None], data)
+            return cast(Union[None, S3GrantGroupEnum], data)
 
         group = _parse_group(d.pop("group"))
 

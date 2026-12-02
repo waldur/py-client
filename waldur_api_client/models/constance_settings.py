@@ -70,6 +70,7 @@ class ConstanceSettings:
         marketplace_layout_mode (Union[Unset, MARKETPLACELAYOUTMODEEnum]):
         marketplace_card_style (Union[Unset, MARKETPLACECARDSTYLEEnum]):
         enable_stale_resource_notifications (Union[Unset, bool]):
+        send_invoices_on_finalization (Union[Unset, bool]):
         enable_issues_for_user_ssh_key_changes (Union[Unset, bool]):
         telemetry_url (Union[Unset, str]):
         telemetry_version (Union[Unset, int]):
@@ -450,6 +451,7 @@ class ConstanceSettings:
     marketplace_layout_mode: Union[Unset, MARKETPLACELAYOUTMODEEnum] = UNSET
     marketplace_card_style: Union[Unset, MARKETPLACECARDSTYLEEnum] = UNSET
     enable_stale_resource_notifications: Union[Unset, bool] = UNSET
+    send_invoices_on_finalization: Union[Unset, bool] = UNSET
     enable_issues_for_user_ssh_key_changes: Union[Unset, bool] = UNSET
     telemetry_url: Union[Unset, str] = UNSET
     telemetry_version: Union[Unset, int] = UNSET
@@ -868,6 +870,8 @@ class ConstanceSettings:
             marketplace_card_style = self.marketplace_card_style.value
 
         enable_stale_resource_notifications = self.enable_stale_resource_notifications
+
+        send_invoices_on_finalization = self.send_invoices_on_finalization
 
         enable_issues_for_user_ssh_key_changes = self.enable_issues_for_user_ssh_key_changes
 
@@ -1882,6 +1886,8 @@ class ConstanceSettings:
             field_dict["MARKETPLACE_CARD_STYLE"] = marketplace_card_style
         if enable_stale_resource_notifications is not UNSET:
             field_dict["ENABLE_STALE_RESOURCE_NOTIFICATIONS"] = enable_stale_resource_notifications
+        if send_invoices_on_finalization is not UNSET:
+            field_dict["SEND_INVOICES_ON_FINALIZATION"] = send_invoices_on_finalization
         if enable_issues_for_user_ssh_key_changes is not UNSET:
             field_dict["ENABLE_ISSUES_FOR_USER_SSH_KEY_CHANGES"] = enable_issues_for_user_ssh_key_changes
         if telemetry_url is not UNSET:
@@ -2684,6 +2690,8 @@ class ConstanceSettings:
             marketplace_card_style = MARKETPLACECARDSTYLEEnum(_marketplace_card_style)
 
         enable_stale_resource_notifications = d.pop("ENABLE_STALE_RESOURCE_NOTIFICATIONS", UNSET)
+
+        send_invoices_on_finalization = d.pop("SEND_INVOICES_ON_FINALIZATION", UNSET)
 
         enable_issues_for_user_ssh_key_changes = d.pop("ENABLE_ISSUES_FOR_USER_SSH_KEY_CHANGES", UNSET)
 
@@ -3933,6 +3941,7 @@ class ConstanceSettings:
             marketplace_layout_mode=marketplace_layout_mode,
             marketplace_card_style=marketplace_card_style,
             enable_stale_resource_notifications=enable_stale_resource_notifications,
+            send_invoices_on_finalization=send_invoices_on_finalization,
             enable_issues_for_user_ssh_key_changes=enable_issues_for_user_ssh_key_changes,
             telemetry_url=telemetry_url,
             telemetry_version=telemetry_version,

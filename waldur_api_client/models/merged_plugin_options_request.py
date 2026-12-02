@@ -17,6 +17,7 @@ from ..models.renewal_limit_decrease_policy_enum import RenewalLimitDecreasePoli
 from ..models.resource_projects_limit_policy_enum import ResourceProjectsLimitPolicyEnum
 from ..models.s3_browser_flavor_enum import S3BrowserFlavorEnum
 from ..models.storage_mode_enum import StorageModeEnum
+from ..models.ticket_description_format_enum import TicketDescriptionFormatEnum
 from ..models.username_generation_policy_enum import UsernameGenerationPolicyEnum
 from ..types import UNSET, Unset
 
@@ -228,6 +229,7 @@ class MergedPluginOptionsRequest:
         emit_waldur_username (Union[Unset, bool]): Emit the Waldur username as a GLAuth waldurUsername custom attribute,
             alongside the generated POSIX login name. Default: False.
         enable_issues_for_membership_changes (Union[Unset, bool]): Enable issues for membership changes
+        ticket_description_format (Union[Unset, TicketDescriptionFormatEnum]):
         deployment_mode (Union[Unset, DeploymentModeEnum]):
         flavors_regex (Union[Unset, str]): Regular expression to limit flavors list
         openstack_offering_uuid_list (Union[Unset, list[str]]): List of UUID of OpenStack offerings where tenant can be
@@ -408,6 +410,7 @@ class MergedPluginOptionsRequest:
     emit_display_name: Union[Unset, bool] = False
     emit_waldur_username: Union[Unset, bool] = False
     enable_issues_for_membership_changes: Union[Unset, bool] = UNSET
+    ticket_description_format: Union[Unset, TicketDescriptionFormatEnum] = UNSET
     deployment_mode: Union[Unset, DeploymentModeEnum] = UNSET
     flavors_regex: Union[Unset, str] = UNSET
     openstack_offering_uuid_list: Union[Unset, list[str]] = UNSET
@@ -744,6 +747,10 @@ class MergedPluginOptionsRequest:
 
         enable_issues_for_membership_changes = self.enable_issues_for_membership_changes
 
+        ticket_description_format: Union[Unset, str] = UNSET
+        if not isinstance(self.ticket_description_format, Unset):
+            ticket_description_format = self.ticket_description_format.value
+
         deployment_mode: Union[Unset, str] = UNSET
         if not isinstance(self.deployment_mode, Unset):
             deployment_mode = self.deployment_mode.value
@@ -1037,6 +1044,8 @@ class MergedPluginOptionsRequest:
             field_dict["emit_waldur_username"] = emit_waldur_username
         if enable_issues_for_membership_changes is not UNSET:
             field_dict["enable_issues_for_membership_changes"] = enable_issues_for_membership_changes
+        if ticket_description_format is not UNSET:
+            field_dict["ticket_description_format"] = ticket_description_format
         if deployment_mode is not UNSET:
             field_dict["deployment_mode"] = deployment_mode
         if flavors_regex is not UNSET:
@@ -1567,6 +1576,13 @@ class MergedPluginOptionsRequest:
 
         enable_issues_for_membership_changes = d.pop("enable_issues_for_membership_changes", UNSET)
 
+        _ticket_description_format = d.pop("ticket_description_format", UNSET)
+        ticket_description_format: Union[Unset, TicketDescriptionFormatEnum]
+        if isinstance(_ticket_description_format, Unset):
+            ticket_description_format = UNSET
+        else:
+            ticket_description_format = TicketDescriptionFormatEnum(_ticket_description_format)
+
         _deployment_mode = d.pop("deployment_mode", UNSET)
         deployment_mode: Union[Unset, DeploymentModeEnum]
         if isinstance(_deployment_mode, Unset):
@@ -1804,6 +1820,7 @@ class MergedPluginOptionsRequest:
             emit_display_name=emit_display_name,
             emit_waldur_username=emit_waldur_username,
             enable_issues_for_membership_changes=enable_issues_for_membership_changes,
+            ticket_description_format=ticket_description_format,
             deployment_mode=deployment_mode,
             flavors_regex=flavors_regex,
             openstack_offering_uuid_list=openstack_offering_uuid_list,

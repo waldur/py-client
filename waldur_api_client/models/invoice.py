@@ -40,6 +40,8 @@ class Invoice:
         backend_id (Union[Unset, str]):
         payment_url (Union[Unset, str]): URL for initiating payment via payment gateway.
         reference_number (Union[Unset, str]): Reference number associated with the invoice.
+        notification_sent_at (Union[None, Unset, datetime.datetime]): When the invoice was last emailed to its
+            recipients.
         compensations (Union[Unset, float]):
         incurred_costs (Union[Unset, float]):
         volume_discounts (Union[Unset, float]): What the volume discount lines take off, as a negative amount like
@@ -65,6 +67,7 @@ class Invoice:
     backend_id: Union[Unset, str] = UNSET
     payment_url: Union[Unset, str] = UNSET
     reference_number: Union[Unset, str] = UNSET
+    notification_sent_at: Union[None, Unset, datetime.datetime] = UNSET
     compensations: Union[Unset, float] = UNSET
     incurred_costs: Union[Unset, float] = UNSET
     volume_discounts: Union[Unset, float] = UNSET
@@ -132,6 +135,14 @@ class Invoice:
 
         reference_number = self.reference_number
 
+        notification_sent_at: Union[None, Unset, str]
+        if isinstance(self.notification_sent_at, Unset):
+            notification_sent_at = UNSET
+        elif isinstance(self.notification_sent_at, datetime.datetime):
+            notification_sent_at = self.notification_sent_at.isoformat()
+        else:
+            notification_sent_at = self.notification_sent_at
+
         compensations = self.compensations
 
         incurred_costs = self.incurred_costs
@@ -177,6 +188,8 @@ class Invoice:
             field_dict["payment_url"] = payment_url
         if reference_number is not UNSET:
             field_dict["reference_number"] = reference_number
+        if notification_sent_at is not UNSET:
+            field_dict["notification_sent_at"] = notification_sent_at
         if compensations is not UNSET:
             field_dict["compensations"] = compensations
         if incurred_costs is not UNSET:
@@ -283,6 +296,23 @@ class Invoice:
 
         reference_number = d.pop("reference_number", UNSET)
 
+        def _parse_notification_sent_at(data: object) -> Union[None, Unset, datetime.datetime]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                notification_sent_at_type_0 = isoparse(data)
+
+                return notification_sent_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.datetime], data)
+
+        notification_sent_at = _parse_notification_sent_at(d.pop("notification_sent_at", UNSET))
+
         compensations = d.pop("compensations", UNSET)
 
         incurred_costs = d.pop("incurred_costs", UNSET)
@@ -308,6 +338,7 @@ class Invoice:
             backend_id=backend_id,
             payment_url=payment_url,
             reference_number=reference_number,
+            notification_sent_at=notification_sent_at,
             compensations=compensations,
             incurred_costs=incurred_costs,
             volume_discounts=volume_discounts,

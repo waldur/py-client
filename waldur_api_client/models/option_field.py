@@ -4,7 +4,9 @@ from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.blank_enum import BlankEnum
 from ..models.option_field_type_enum import OptionFieldTypeEnum
+from ..models.option_group_enum import OptionGroupEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -31,6 +33,8 @@ class OptionField:
         label (str):
         k8s_config_option (str): For a k8s_egress_rules resource option: the Kubernetes cluster order option it pairs
             with. Set by the server.
+        group (Union[BlankEnum, None, OptionGroupEnum, Unset]): The group the input is shown in; each group is a step of
+            the order form. Inputs without a group are in the main group.
         help_text (Union[Unset, str]):
         required (Union[Unset, bool]):  Default: False.
         choices (Union[Unset, list[str]]):
@@ -60,6 +64,7 @@ class OptionField:
     type_: OptionFieldTypeEnum
     label: str
     k8s_config_option: str
+    group: Union[BlankEnum, None, OptionGroupEnum, Unset] = UNSET
     help_text: Union[Unset, str] = UNSET
     required: Union[Unset, bool] = False
     choices: Union[Unset, list[str]] = UNSET
@@ -89,6 +94,16 @@ class OptionField:
         label = self.label
 
         k8s_config_option = self.k8s_config_option
+
+        group: Union[None, Unset, str]
+        if isinstance(self.group, Unset):
+            group = UNSET
+        elif isinstance(self.group, OptionGroupEnum):
+            group = self.group.value
+        elif isinstance(self.group, BlankEnum):
+            group = self.group.value
+        else:
+            group = self.group
 
         help_text = self.help_text
 
@@ -166,6 +181,8 @@ class OptionField:
                 "k8s_config_option": k8s_config_option,
             }
         )
+        if group is not UNSET:
+            field_dict["group"] = group
         if help_text is not UNSET:
             field_dict["help_text"] = help_text
         if required is not UNSET:
@@ -226,6 +243,31 @@ class OptionField:
         label = d.pop("label")
 
         k8s_config_option = d.pop("k8s_config_option")
+
+        def _parse_group(data: object) -> Union[BlankEnum, None, OptionGroupEnum, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                group_type_0 = OptionGroupEnum(data)
+
+                return group_type_0
+            except:  # noqa: E722
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                group_type_1 = BlankEnum(data)
+
+                return group_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union[BlankEnum, None, OptionGroupEnum, Unset], data)
+
+        group = _parse_group(d.pop("group", UNSET))
 
         help_text = d.pop("help_text", UNSET)
 
@@ -329,6 +371,7 @@ class OptionField:
             type_=type_,
             label=label,
             k8s_config_option=k8s_config_option,
+            group=group,
             help_text=help_text,
             required=required,
             choices=choices,

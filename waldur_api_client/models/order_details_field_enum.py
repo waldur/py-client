@@ -7,6 +7,7 @@ class OrderDetailsFieldEnum(str, Enum):
     ATTACHMENT = "attachment"
     ATTRIBUTES = "attributes"
     AUTO_APPROVED = "auto_approved"
+    AUTO_APPROVED_BY_RULE_SCOPE = "auto_approved_by_rule_scope"
     AUTO_APPROVED_BY_RULE_UUID = "auto_approved_by_rule_uuid"
     AUTO_APPROVED_COST_LIMIT_SNAPSHOT = "auto_approved_cost_limit_snapshot"
     AWARD = "award"

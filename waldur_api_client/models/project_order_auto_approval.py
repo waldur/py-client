@@ -23,7 +23,8 @@ class ProjectOrderAutoApproval:
         project_uuid (UUID):
         customer_name (str):
         customer_uuid (UUID):
-        monthly_cost_limit (str):
+        monthly_cost_limit (str): Orders whose estimated monthly cost is at most this are approved on the consumer side.
+            Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
         created (datetime.datetime):
         modified (datetime.datetime):
         created_by_uuid (UUID):

@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class GroupEnum(str, Enum):
+class S3GrantGroupEnum(str, Enum):
     ALL_USERS = "all_users"
     AUTHENTICATED_USERS = "authenticated_users"
 

@@ -17,11 +17,15 @@ class OpenStackCreateFloatingIPRequest:
         url (Union[Unset, str]):
         ip_address (Union[Unset, str]): Existing floating IP address in selected OpenStack tenant to be assigned to new
             virtual machine
+        external_network (Union[Unset, str]): Backend ID of the external network a new floating IP is allocated from. It
+            must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's
+            gateway IP is used, falling back to the tenant's external network.
     """
 
     subnet: str
     url: Union[Unset, str] = UNSET
     ip_address: Union[Unset, str] = UNSET
+    external_network: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +39,8 @@ class OpenStackCreateFloatingIPRequest:
         else:
             ip_address = self.ip_address
 
+        external_network = self.external_network
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -46,6 +52,8 @@ class OpenStackCreateFloatingIPRequest:
             field_dict["url"] = url
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
+        if external_network is not UNSET:
+            field_dict["external_network"] = external_network
 
         return field_dict
 
@@ -63,10 +71,13 @@ class OpenStackCreateFloatingIPRequest:
 
         ip_address = _parse_ip_address(d.pop("ip_address", UNSET))
 
+        external_network = d.pop("external_network", UNSET)
+
         open_stack_create_floating_ip_request = cls(
             subnet=subnet,
             url=url,
             ip_address=ip_address,
+            external_network=external_network,
         )
 
         open_stack_create_floating_ip_request.additional_properties = d

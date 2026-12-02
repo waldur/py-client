@@ -12,6 +12,7 @@ class InvoiceFieldEnum(str, Enum):
     ISSUER_DETAILS = "issuer_details"
     ITEMS = "items"
     MONTH = "month"
+    NOTIFICATION_SENT_AT = "notification_sent_at"
     NUMBER = "number"
     PAYMENT_URL = "payment_url"
     PRICE = "price"

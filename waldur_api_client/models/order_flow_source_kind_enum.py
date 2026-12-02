@@ -3,6 +3,7 @@ from enum import Enum
 
 class OrderFlowSourceKindEnum(str, Enum):
     CONSTANCE = "constance"
+    CUSTOMER = "customer"
     ENGINE = "engine"
     OFFERING = "offering"
     ORDER = "order"

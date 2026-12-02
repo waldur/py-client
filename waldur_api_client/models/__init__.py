@@ -254,6 +254,7 @@ from .auth_token import AuthToken
 from .auth_token_challenge import AuthTokenChallenge
 from .auth_type_enum import AuthTypeEnum
 from .authorized_via_enum import AuthorizedViaEnum
+from .auto_approved_by_rule_scope_enum import AutoApprovedByRuleScopeEnum
 from .automatic_decision_guard_enum import AutomaticDecisionGuardEnum
 from .availability_zone_response import AvailabilityZoneResponse
 from .available_arrow_customers_response import AvailableArrowCustomersResponse
@@ -788,6 +789,8 @@ from .customer_mapping_suggestion import CustomerMappingSuggestion
 from .customer_member_count import CustomerMemberCount
 from .customer_member_summary import CustomerMemberSummary
 from .customer_oecd_code_stats import CustomerOecdCodeStats
+from .customer_order_auto_approval import CustomerOrderAutoApproval
+from .customer_order_auto_approval_request import CustomerOrderAutoApprovalRequest
 from .customer_permission_review import CustomerPermissionReview
 from .customer_permission_review_o_enum import CustomerPermissionReviewOEnum
 from .customer_quotas import CustomerQuotas
@@ -1186,7 +1189,6 @@ from .global_user_data_access_log_context import GlobalUserDataAccessLogContext
 from .global_user_data_access_log_o_enum import GlobalUserDataAccessLogOEnum
 from .global_user_role_create_request import GlobalUserRoleCreateRequest
 from .good_direction_enum import GoodDirectionEnum
-from .group_enum import GroupEnum
 from .group_invitation import GroupInvitation
 from .group_invitation_request import GroupInvitationRequest
 from .group_invitation_update import GroupInvitationUpdate
@@ -2230,6 +2232,7 @@ from .option_default_configs_request_fixed_openstack_offerings import OptionDefa
 from .option_field import OptionField
 from .option_field_request import OptionFieldRequest
 from .option_field_type_enum import OptionFieldTypeEnum
+from .option_group_enum import OptionGroupEnum
 from .option_secret_source_enum import OptionSecretSourceEnum
 from .option_transform import OptionTransform
 from .option_transform_case import OptionTransformCase
@@ -2404,6 +2407,7 @@ from .patched_customer_component_usage_policy_request import PatchedCustomerComp
 from .patched_customer_component_usage_policy_request_options import PatchedCustomerComponentUsagePolicyRequestOptions
 from .patched_customer_estimated_cost_policy_request import PatchedCustomerEstimatedCostPolicyRequest
 from .patched_customer_estimated_cost_policy_request_options import PatchedCustomerEstimatedCostPolicyRequestOptions
+from .patched_customer_order_auto_approval_request import PatchedCustomerOrderAutoApprovalRequest
 from .patched_customer_request import PatchedCustomerRequest
 from .patched_customer_request_form import PatchedCustomerRequestForm
 from .patched_customer_request_multipart import PatchedCustomerRequestMultipart
@@ -3469,6 +3473,7 @@ from .s3_delete_objects_request_request import S3DeleteObjectsRequestRequest
 from .s3_delete_objects_result import S3DeleteObjectsResult
 from .s3_download_url import S3DownloadUrl
 from .s3_grant import S3Grant
+from .s3_grant_group_enum import S3GrantGroupEnum
 from .s3_lifecycle_rule import S3LifecycleRule
 from .s3_metadata_entry import S3MetadataEntry
 from .s3_object import S3Object
@@ -3817,6 +3822,7 @@ from .thread_session_o_enum import ThreadSessionOEnum
 from .thread_session_request import ThreadSessionRequest
 from .thread_session_scope_enum import ThreadSessionScopeEnum
 from .throttled import Throttled
+from .ticket_description_format_enum import TicketDescriptionFormatEnum
 from .time_series_to_s_data import TimeSeriesToSData
 from .timing_bucket_enum import TimingBucketEnum
 from .to_s_consent_dashboard import ToSConsentDashboard
@@ -4348,6 +4354,7 @@ __all__ = (
     "AuthToken",
     "AuthTokenChallenge",
     "AuthTypeEnum",
+    "AutoApprovedByRuleScopeEnum",
     "AutomaticDecisionGuardEnum",
     "AvailabilityZoneResponse",
     "AvailableArrowCustomersResponse",
@@ -4874,6 +4881,8 @@ __all__ = (
     "CustomerMemberCount",
     "CustomerMemberSummary",
     "CustomerOecdCodeStats",
+    "CustomerOrderAutoApproval",
+    "CustomerOrderAutoApprovalRequest",
     "CustomerPermissionReview",
     "CustomerPermissionReviewOEnum",
     "CustomerQuotas",
@@ -5264,7 +5273,6 @@ __all__ = (
     "GlobalUserDataAccessLogOEnum",
     "GlobalUserRoleCreateRequest",
     "GoodDirectionEnum",
-    "GroupEnum",
     "GroupInvitation",
     "GroupInvitationRequest",
     "GroupInvitationUpdate",
@@ -6228,6 +6236,7 @@ __all__ = (
     "OptionField",
     "OptionFieldRequest",
     "OptionFieldTypeEnum",
+    "OptionGroupEnum",
     "OptionSecretSourceEnum",
     "OptionTransform",
     "OptionTransformCase",
@@ -6396,6 +6405,7 @@ __all__ = (
     "PatchedCustomerComponentUsagePolicyRequestOptions",
     "PatchedCustomerEstimatedCostPolicyRequest",
     "PatchedCustomerEstimatedCostPolicyRequestOptions",
+    "PatchedCustomerOrderAutoApprovalRequest",
     "PatchedCustomerRequest",
     "PatchedCustomerRequestForm",
     "PatchedCustomerRequestMultipart",
@@ -7409,6 +7419,7 @@ __all__ = (
     "S3DeleteObjectsResult",
     "S3DownloadUrl",
     "S3Grant",
+    "S3GrantGroupEnum",
     "S3LifecycleRule",
     "S3MetadataEntry",
     "S3Object",
@@ -7751,6 +7762,7 @@ __all__ = (
     "ThreadSessionRequest",
     "ThreadSessionScopeEnum",
     "Throttled",
+    "TicketDescriptionFormatEnum",
     "TimeSeriesToSData",
     "TimingBucketEnum",
     "TokenExchangeRequest",

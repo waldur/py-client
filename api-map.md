@@ -1358,6 +1358,17 @@ Module: `waldur_api_client.api.marketplace_customer_estimated_cost_policies`
 - `marketplace_customer_estimated_cost_policies_history_list` GET `/api/marketplace-customer-estimated-cost-policies/{uuid}/history/` — Get version history (path: uuid | 6 query params)
 - `marketplace_customer_estimated_cost_policies_history_at_retrieve` GET `/api/marketplace-customer-estimated-cost-policies/{uuid}/history/at/` — Get object state at a specific timestamp (path: uuid | 1 query param)
 
+## marketplace-customer-order-auto-approvals
+Module: `waldur_api_client.api.marketplace_customer_order_auto_approvals`
+
+- `marketplace_customer_order_auto_approvals_list` GET `/api/marketplace-customer-order-auto-approvals/` (2 query params)
+- `marketplace_customer_order_auto_approvals_count` HEAD `/api/marketplace-customer-order-auto-approvals/` — Get number of items in the collection matching the request parameters (2 query params)
+- `marketplace_customer_order_auto_approvals_create` POST `/api/marketplace-customer-order-auto-approvals/` (request body)
+- `marketplace_customer_order_auto_approvals_retrieve` GET `/api/marketplace-customer-order-auto-approvals/{uuid}/` (path: uuid)
+- `marketplace_customer_order_auto_approvals_update` PUT `/api/marketplace-customer-order-auto-approvals/{uuid}/` (path: uuid | request body)
+- `marketplace_customer_order_auto_approvals_partial_update` PATCH `/api/marketplace-customer-order-auto-approvals/{uuid}/` (path: uuid | request body)
+- `marketplace_customer_order_auto_approvals_destroy` DELETE `/api/marketplace-customer-order-auto-approvals/{uuid}/` (path: uuid)
+
 ## marketplace-customer-service-accounts
 Module: `waldur_api_client.api.marketplace_customer_service_accounts`
 
@@ -2054,7 +2065,7 @@ Module: `waldur_api_client.api.marketplace_resource_api_keys`
 - `marketplace_resource_api_keys_reveal` POST `/api/marketplace-resource-api-keys/{uuid}/reveal/` — Reveal an API key (path: uuid)
 - `marketplace_resource_api_keys_rotate` POST `/api/marketplace-resource-api-keys/{uuid}/rotate/` — Rotate an API key (path: uuid)
 - `marketplace_resource_api_keys_s3_bucket_details_retrieve` GET `/api/marketplace-resource-api-keys/{uuid}/s3/bucket-details/` — S3 browser: bucket details (path: uuid | 1 query param)
-- `marketplace_resource_api_keys_s3_buckets_list` GET `/api/marketplace-resource-api-keys/{uuid}/s3/buckets/` — S3 browser: list buckets (path: uuid | 12 query params)
+- `marketplace_resource_api_keys_s3_buckets_list` GET `/api/marketplace-resource-api-keys/{uuid}/s3/buckets/` — S3 browser: list buckets (path: uuid)
 - `marketplace_resource_api_keys_s3_create_bucket` POST `/api/marketplace-resource-api-keys/{uuid}/s3/create-bucket/` — S3 browser: create a bucket (path: uuid | request body)
 - `marketplace_resource_api_keys_s3_delete_bucket` POST `/api/marketplace-resource-api-keys/{uuid}/s3/delete-bucket/` — S3 browser: delete an empty bucket (path: uuid | request body)
 - `marketplace_resource_api_keys_s3_delete_objects` POST `/api/marketplace-resource-api-keys/{uuid}/s3/delete-objects/` — S3 browser: delete objects (path: uuid | request body)

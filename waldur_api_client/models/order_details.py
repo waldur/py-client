@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.auto_approved_by_rule_scope_enum import AutoApprovedByRuleScopeEnum
 from ..models.billing_unit import BillingUnit
 from ..models.order_state import OrderState
 from ..models.request_types import RequestTypes
@@ -134,7 +135,10 @@ class OrderDetails:
         consumer_rejection_comment (Union[Unset, str]):
         provider_rejection_comment (Union[Unset, str]):
         auto_approved (Union[Unset, bool]):
-        auto_approved_by_rule_uuid (Union[None, UUID, Unset]):
+        auto_approved_by_rule_uuid (Union[None, UUID, Unset]): The auto-approval rule that approved the order: the
+            project's or the organization's, as auto_approved_by_rule_scope says.
+        auto_approved_by_rule_scope (Union[AutoApprovedByRuleScopeEnum, None, Unset]): Whose auto-approval rule approved
+            the order: 'project' or 'customer'; null when no rule did.
         auto_approved_cost_limit_snapshot (Union[None, Unset, str]):
         option_secrets (Union[Unset, OrderDetailsOptionSecrets]): Of the order's resource: whether each secret option of
             the offering is set, by option name. Never the value.
@@ -237,6 +241,7 @@ class OrderDetails:
     provider_rejection_comment: Union[Unset, str] = UNSET
     auto_approved: Union[Unset, bool] = UNSET
     auto_approved_by_rule_uuid: Union[None, UUID, Unset] = UNSET
+    auto_approved_by_rule_scope: Union[AutoApprovedByRuleScopeEnum, None, Unset] = UNSET
     auto_approved_cost_limit_snapshot: Union[None, Unset, str] = UNSET
     option_secrets: Union[Unset, "OrderDetailsOptionSecrets"] = UNSET
     issue: Union["IssueReference", None, Unset] = UNSET
@@ -667,6 +672,14 @@ class OrderDetails:
         else:
             auto_approved_by_rule_uuid = self.auto_approved_by_rule_uuid
 
+        auto_approved_by_rule_scope: Union[None, Unset, str]
+        if isinstance(self.auto_approved_by_rule_scope, Unset):
+            auto_approved_by_rule_scope = UNSET
+        elif isinstance(self.auto_approved_by_rule_scope, AutoApprovedByRuleScopeEnum):
+            auto_approved_by_rule_scope = self.auto_approved_by_rule_scope.value
+        else:
+            auto_approved_by_rule_scope = self.auto_approved_by_rule_scope
+
         auto_approved_cost_limit_snapshot: Union[None, Unset, str]
         if isinstance(self.auto_approved_cost_limit_snapshot, Unset):
             auto_approved_cost_limit_snapshot = UNSET
@@ -886,6 +899,8 @@ class OrderDetails:
             field_dict["auto_approved"] = auto_approved
         if auto_approved_by_rule_uuid is not UNSET:
             field_dict["auto_approved_by_rule_uuid"] = auto_approved_by_rule_uuid
+        if auto_approved_by_rule_scope is not UNSET:
+            field_dict["auto_approved_by_rule_scope"] = auto_approved_by_rule_scope
         if auto_approved_cost_limit_snapshot is not UNSET:
             field_dict["auto_approved_cost_limit_snapshot"] = auto_approved_cost_limit_snapshot
         if option_secrets is not UNSET:
@@ -1604,6 +1619,23 @@ class OrderDetails:
 
         auto_approved_by_rule_uuid = _parse_auto_approved_by_rule_uuid(d.pop("auto_approved_by_rule_uuid", UNSET))
 
+        def _parse_auto_approved_by_rule_scope(data: object) -> Union[AutoApprovedByRuleScopeEnum, None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                auto_approved_by_rule_scope_type_0 = AutoApprovedByRuleScopeEnum(data)
+
+                return auto_approved_by_rule_scope_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[AutoApprovedByRuleScopeEnum, None, Unset], data)
+
+        auto_approved_by_rule_scope = _parse_auto_approved_by_rule_scope(d.pop("auto_approved_by_rule_scope", UNSET))
+
         def _parse_auto_approved_cost_limit_snapshot(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1752,6 +1784,7 @@ class OrderDetails:
             provider_rejection_comment=provider_rejection_comment,
             auto_approved=auto_approved,
             auto_approved_by_rule_uuid=auto_approved_by_rule_uuid,
+            auto_approved_by_rule_scope=auto_approved_by_rule_scope,
             auto_approved_cost_limit_snapshot=auto_approved_cost_limit_snapshot,
             option_secrets=option_secrets,
             issue=issue,
