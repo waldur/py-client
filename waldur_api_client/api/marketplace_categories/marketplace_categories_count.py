@@ -13,6 +13,7 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     group_uuid: Union[Unset, UUID] = UNSET,
@@ -28,6 +29,8 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["accessible"] = accessible
+
+    params["collapse_child_offerings"] = collapse_child_offerings
 
     json_customer_uuid: Union[Unset, str] = UNSET
     if not isinstance(customer_uuid, Unset):
@@ -111,6 +114,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     group_uuid: Union[Unset, UUID] = UNSET,
@@ -129,6 +133,7 @@ def sync_detailed(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         group_uuid (Union[Unset, UUID]):
@@ -151,6 +156,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         group_uuid=group_uuid,
@@ -175,6 +181,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     group_uuid: Union[Unset, UUID] = UNSET,
@@ -193,6 +200,7 @@ def sync(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         group_uuid (Union[Unset, UUID]):
@@ -216,6 +224,7 @@ def sync(
     return sync_detailed(
         client=client,
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         group_uuid=group_uuid,
@@ -234,6 +243,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     group_uuid: Union[Unset, UUID] = UNSET,
@@ -252,6 +262,7 @@ async def asyncio_detailed(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         group_uuid (Union[Unset, UUID]):
@@ -274,6 +285,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         group_uuid=group_uuid,
@@ -296,6 +308,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     group_uuid: Union[Unset, UUID] = UNSET,
@@ -314,6 +327,7 @@ async def asyncio(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         group_uuid (Union[Unset, UUID]):
@@ -338,6 +352,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             accessible=accessible,
+            collapse_child_offerings=collapse_child_offerings,
             customer_uuid=customer_uuid,
             customers_offerings_state=customers_offerings_state,
             group_uuid=group_uuid,

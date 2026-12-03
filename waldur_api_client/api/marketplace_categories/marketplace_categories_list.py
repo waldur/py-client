@@ -16,6 +16,7 @@ from ...utils import parse_link_header
 def _get_kwargs(
     *,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -32,6 +33,8 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["accessible"] = accessible
+
+    params["collapse_child_offerings"] = collapse_child_offerings
 
     json_customer_uuid: Union[Unset, str] = UNSET
     if not isinstance(customer_uuid, Unset):
@@ -126,6 +129,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -145,6 +149,7 @@ def sync_detailed(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         field (Union[Unset, list[MarketplaceCategoryFieldEnum]]):
@@ -168,6 +173,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         field=field,
@@ -193,6 +199,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -212,6 +219,7 @@ def sync(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         field (Union[Unset, list[MarketplaceCategoryFieldEnum]]):
@@ -236,6 +244,7 @@ def sync(
     return sync_detailed(
         client=client,
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         field=field,
@@ -255,6 +264,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -274,6 +284,7 @@ async def asyncio_detailed(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         field (Union[Unset, list[MarketplaceCategoryFieldEnum]]):
@@ -297,6 +308,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         field=field,
@@ -320,6 +332,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -339,6 +352,7 @@ async def asyncio(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         field (Union[Unset, list[MarketplaceCategoryFieldEnum]]):
@@ -364,6 +378,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             accessible=accessible,
+            collapse_child_offerings=collapse_child_offerings,
             customer_uuid=customer_uuid,
             customers_offerings_state=customers_offerings_state,
             field=field,
@@ -384,6 +399,7 @@ def sync_all(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -404,6 +420,7 @@ def sync_all(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         field (Union[Unset, list[MarketplaceCategoryFieldEnum]]):
@@ -429,6 +446,7 @@ def sync_all(
     # Get initial request kwargs
     kwargs = _get_kwargs(
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         field=field,
@@ -487,6 +505,7 @@ async def asyncio_all(
     *,
     client: AuthenticatedClient,
     accessible: Union[Unset, bool] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     customers_offerings_state: Union[Unset, list[MaintenanceTypeEnum]] = UNSET,
     field: Union[Unset, list[MarketplaceCategoryFieldEnum]] = UNSET,
@@ -507,6 +526,7 @@ async def asyncio_all(
 
     Args:
         accessible (Union[Unset, bool]):
+        collapse_child_offerings (Union[Unset, bool]):
         customer_uuid (Union[Unset, UUID]):
         customers_offerings_state (Union[Unset, list[MaintenanceTypeEnum]]):
         field (Union[Unset, list[MarketplaceCategoryFieldEnum]]):
@@ -532,6 +552,7 @@ async def asyncio_all(
     # Get initial request kwargs
     kwargs = _get_kwargs(
         accessible=accessible,
+        collapse_child_offerings=collapse_child_offerings,
         customer_uuid=customer_uuid,
         customers_offerings_state=customers_offerings_state,
         field=field,

@@ -26,6 +26,7 @@ def _get_kwargs(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -92,6 +93,8 @@ def _get_kwargs(
     if not isinstance(category_uuid, Unset):
         json_category_uuid = str(category_uuid)
     params["category_uuid"] = json_category_uuid
+
+    params["collapse_child_offerings"] = collapse_child_offerings
 
     json_consumer_customer_uuid: Union[Unset, str] = UNSET
     if not isinstance(consumer_customer_uuid, Unset):
@@ -297,6 +300,7 @@ def sync_detailed(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -351,6 +355,7 @@ def sync_detailed(
         can_create_offering_user (Union[Unset, bool]):
         category_group_uuid (Union[Unset, UUID]):
         category_uuid (Union[Unset, UUID]):
+        collapse_child_offerings (Union[Unset, bool]):
         consumer_customer_uuid (Union[Unset, UUID]):
         created (Union[Unset, datetime.datetime]):
         created_before (Union[Unset, datetime.datetime]):
@@ -409,6 +414,7 @@ def sync_detailed(
         can_create_offering_user=can_create_offering_user,
         category_group_uuid=category_group_uuid,
         category_uuid=category_uuid,
+        collapse_child_offerings=collapse_child_offerings,
         consumer_customer_uuid=consumer_customer_uuid,
         created=created,
         created_before=created_before,
@@ -469,6 +475,7 @@ def sync(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -523,6 +530,7 @@ def sync(
         can_create_offering_user (Union[Unset, bool]):
         category_group_uuid (Union[Unset, UUID]):
         category_uuid (Union[Unset, UUID]):
+        collapse_child_offerings (Union[Unset, bool]):
         consumer_customer_uuid (Union[Unset, UUID]):
         created (Union[Unset, datetime.datetime]):
         created_before (Union[Unset, datetime.datetime]):
@@ -582,6 +590,7 @@ def sync(
         can_create_offering_user=can_create_offering_user,
         category_group_uuid=category_group_uuid,
         category_uuid=category_uuid,
+        collapse_child_offerings=collapse_child_offerings,
         consumer_customer_uuid=consumer_customer_uuid,
         created=created,
         created_before=created_before,
@@ -636,6 +645,7 @@ async def asyncio_detailed(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -690,6 +700,7 @@ async def asyncio_detailed(
         can_create_offering_user (Union[Unset, bool]):
         category_group_uuid (Union[Unset, UUID]):
         category_uuid (Union[Unset, UUID]):
+        collapse_child_offerings (Union[Unset, bool]):
         consumer_customer_uuid (Union[Unset, UUID]):
         created (Union[Unset, datetime.datetime]):
         created_before (Union[Unset, datetime.datetime]):
@@ -748,6 +759,7 @@ async def asyncio_detailed(
         can_create_offering_user=can_create_offering_user,
         category_group_uuid=category_group_uuid,
         category_uuid=category_uuid,
+        collapse_child_offerings=collapse_child_offerings,
         consumer_customer_uuid=consumer_customer_uuid,
         created=created,
         created_before=created_before,
@@ -806,6 +818,7 @@ async def asyncio(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -860,6 +873,7 @@ async def asyncio(
         can_create_offering_user (Union[Unset, bool]):
         category_group_uuid (Union[Unset, UUID]):
         category_uuid (Union[Unset, UUID]):
+        collapse_child_offerings (Union[Unset, bool]):
         consumer_customer_uuid (Union[Unset, UUID]):
         created (Union[Unset, datetime.datetime]):
         created_before (Union[Unset, datetime.datetime]):
@@ -920,6 +934,7 @@ async def asyncio(
             can_create_offering_user=can_create_offering_user,
             category_group_uuid=category_group_uuid,
             category_uuid=category_uuid,
+            collapse_child_offerings=collapse_child_offerings,
             consumer_customer_uuid=consumer_customer_uuid,
             created=created,
             created_before=created_before,
@@ -975,6 +990,7 @@ def sync_all(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -1030,6 +1046,7 @@ def sync_all(
         can_create_offering_user (Union[Unset, bool]):
         category_group_uuid (Union[Unset, UUID]):
         category_uuid (Union[Unset, UUID]):
+        collapse_child_offerings (Union[Unset, bool]):
         consumer_customer_uuid (Union[Unset, UUID]):
         created (Union[Unset, datetime.datetime]):
         created_before (Union[Unset, datetime.datetime]):
@@ -1090,6 +1107,7 @@ def sync_all(
         can_create_offering_user=can_create_offering_user,
         category_group_uuid=category_group_uuid,
         category_uuid=category_uuid,
+        collapse_child_offerings=collapse_child_offerings,
         consumer_customer_uuid=consumer_customer_uuid,
         created=created,
         created_before=created_before,
@@ -1183,6 +1201,7 @@ async def asyncio_all(
     can_create_offering_user: Union[Unset, bool] = UNSET,
     category_group_uuid: Union[Unset, UUID] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
+    collapse_child_offerings: Union[Unset, bool] = UNSET,
     consumer_customer_uuid: Union[Unset, UUID] = UNSET,
     created: Union[Unset, datetime.datetime] = UNSET,
     created_before: Union[Unset, datetime.datetime] = UNSET,
@@ -1238,6 +1257,7 @@ async def asyncio_all(
         can_create_offering_user (Union[Unset, bool]):
         category_group_uuid (Union[Unset, UUID]):
         category_uuid (Union[Unset, UUID]):
+        collapse_child_offerings (Union[Unset, bool]):
         consumer_customer_uuid (Union[Unset, UUID]):
         created (Union[Unset, datetime.datetime]):
         created_before (Union[Unset, datetime.datetime]):
@@ -1298,6 +1318,7 @@ async def asyncio_all(
         can_create_offering_user=can_create_offering_user,
         category_group_uuid=category_group_uuid,
         category_uuid=category_uuid,
+        collapse_child_offerings=collapse_child_offerings,
         consumer_customer_uuid=consumer_customer_uuid,
         created=created,
         created_before=created_before,

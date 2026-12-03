@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.8.dev.20261203153332
+# Version: 8.1.5-rc.8.dev.20261203163742
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -6678,8 +6678,9 @@ Path parameters:
 GET /api/marketplace-categories/
 Summary: List categories
 Description: Returns a paginated list of marketplace categories.
-Query parameters (11):
+Query parameters (12):
   - accessible — Only categories with offerings the current user can order
+  - collapse_child_offerings — Does not filter categories. offering_count counts offerings as the offering list's parameter of the same name lists them.
   - customer_uuid — Customer UUID
   - customers_offerings_state — Customers offerings state
   - field
@@ -6695,8 +6696,9 @@ Query parameters (11):
 HEAD /api/marketplace-categories/
 Summary: List categories
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (10):
+Query parameters (11):
   - accessible — Only categories with offerings the current user can order
+  - collapse_child_offerings — Does not filter categories. offering_count counts offerings as the offering list's parameter of the same name lists them.
   - customer_uuid — Customer UUID
   - customers_offerings_state — Customers offerings state
   - group_uuid — Category group UUID
@@ -10132,7 +10134,7 @@ Query parameters (1):
 GET /api/marketplace-provider-offerings/
 Summary: List provider offerings
 Description: Returns a paginated list of offerings for the provider.
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10141,6 +10143,7 @@ Query parameters (45):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10183,7 +10186,7 @@ Query parameters (45):
 HEAD /api/marketplace-provider-offerings/
 Summary: List provider offerings
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10192,6 +10195,7 @@ Query parameters (44):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10255,7 +10259,7 @@ Query parameters (2):
 GET /api/marketplace-provider-offerings/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (47):
+Query parameters (48):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10264,6 +10268,7 @@ Query parameters (47):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10308,7 +10313,7 @@ Query parameters (47):
 GET /api/marketplace-provider-offerings/groups/
 Summary: List offerings grouped by provider
 Description: Returns a paginated list of active, shared offerings grouped by their service provider. Only offerings the caller may see in the public offerings list are included.
-Query parameters (43):
+Query parameters (44):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10317,6 +10322,7 @@ Query parameters (43):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10357,7 +10363,7 @@ Query parameters (43):
 HEAD /api/marketplace-provider-offerings/groups/
 Summary: List offerings grouped by provider
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (43):
+Query parameters (44):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10366,6 +10372,7 @@ Query parameters (43):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10506,7 +10513,7 @@ Summary: Get statistics for offering components
 Description: Returns monthly usage statistics for the components of an offering within a specified date range. Requires SERVICE_PROVIDER.GET_STATISTICS on the offering's customer or its service provider, or ORDER.LIST on the offering, its customer, or that customer's service provider.
 Path parameters:
   - uuid
-Query parameters (46):
+Query parameters (47):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10515,6 +10522,7 @@ Query parameters (46):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10560,7 +10568,7 @@ Summary: Get costs for an offering
 Description: Returns monthly cost data for an offering within a specified date range.
 Path parameters:
   - uuid
-Query parameters (47):
+Query parameters (48):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - accounting_is_running
@@ -10570,6 +10578,7 @@ Query parameters (47):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10623,7 +10632,7 @@ Summary: Get customers for an offering
 Description: Returns a paginated list of customers who have resources for this offering.
 Path parameters:
   - uuid
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10632,6 +10641,7 @@ Query parameters (45):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10785,7 +10795,7 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10794,6 +10804,7 @@ Query parameters (45):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_after — Filter versions created after this timestamp (ISO 8601)
@@ -10878,7 +10889,7 @@ Summary: List course accounts for an offering
 Description: Returns a paginated list of course accounts for projects that have resources of this offering.
 Path parameters:
   - uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10887,6 +10898,7 @@ Query parameters (44):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -10939,7 +10951,7 @@ Summary: List customer service accounts for an offering
 Description: Returns a paginated list of customer-level service accounts for customers who have resources of this offering.
 Path parameters:
   - uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10948,6 +10960,7 @@ Query parameters (44):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -11000,7 +11013,7 @@ Summary: List project service accounts for an offering
 Description: Returns a paginated list of project-level service accounts for projects that have resources of this offering.
 Path parameters:
   - uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -11009,6 +11022,7 @@ Query parameters (44):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -12274,7 +12288,7 @@ Request body: yes
 GET /api/marketplace-public-offerings/
 Summary: List public offerings
 Description: Returns a paginated list of public offerings. The list is filtered to show only offerings that are active or paused and available for ordering by the current user. If anonymous access is enabled, it shows shared offerings available to unauthenticated users.
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -12283,6 +12297,7 @@ Query parameters (44):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -12324,7 +12339,7 @@ Query parameters (44):
 HEAD /api/marketplace-public-offerings/
 Summary: List public offerings
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (43):
+Query parameters (44):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -12333,6 +12348,7 @@ Query parameters (43):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -12373,7 +12389,7 @@ Query parameters (43):
 GET /api/marketplace-public-offerings/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (46):
+Query parameters (47):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -12382,6 +12398,7 @@ Query parameters (46):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -14455,7 +14472,7 @@ Summary: List offerings of a service provider
 Description: Returns a paginated list of all billable, shared offerings provided by the specified service provider.
 Path parameters:
   - service_provider_uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14464,6 +14481,7 @@ Query parameters (44):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -14507,7 +14525,7 @@ Summary: List offerings of a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (43):
+Query parameters (44):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14516,6 +14534,7 @@ Query parameters (43):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -14558,7 +14577,7 @@ Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
 Path parameters:
   - service_provider_uuid
-Query parameters (46):
+Query parameters (47):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14567,6 +14586,7 @@ Query parameters (46):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -14611,7 +14631,7 @@ GET /api/marketplace-service-providers/{service_provider_uuid}/offerings/types/
 Summary: List distinct offering types for a service provider
 Path parameters:
   - service_provider_uuid
-Query parameters (43):
+Query parameters (44):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14620,6 +14640,7 @@ Query parameters (43):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before
@@ -14662,7 +14683,7 @@ Summary: List distinct offering types for a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (43):
+Query parameters (44):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14671,6 +14692,7 @@ Query parameters (43):
   - can_create_offering_user
   - category_group_uuid — Category group UUID
   - category_uuid — Category UUID
+  - collapse_child_offerings — An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
   - consumer_customer_uuid — Consumer customer UUID
   - created — Created after
   - created_before — Created before

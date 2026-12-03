@@ -95,6 +95,7 @@ class EventMetadataResponseEventGroupsAdditionalPropertyItem(str, Enum):
     MARKETPLACE_OFFERING_RESOURCE_OPTIONS_UPDATED = "marketplace_offering_resource_options_updated"
     MARKETPLACE_OFFERING_UPDATED = "marketplace_offering_updated"
     MARKETPLACE_OFFERING_USER_CREATED = "marketplace_offering_user_created"
+    MARKETPLACE_OFFERING_USER_CREATION_FAILED = "marketplace_offering_user_creation_failed"
     MARKETPLACE_OFFERING_USER_DELETED = "marketplace_offering_user_deleted"
     MARKETPLACE_OFFERING_USER_INITIAL_PASSWORD_CLEARED = "marketplace_offering_user_initial_password_cleared"
     MARKETPLACE_OFFERING_USER_INITIAL_PASSWORD_REVEALED = "marketplace_offering_user_initial_password_revealed"

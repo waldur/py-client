@@ -5,6 +5,7 @@ class PublicOfferingDetailsFieldEnum(str, Enum):
     ACCESS_URL = "access_url"
     ACCOUNT_SETTINGS = "account_settings"
     AGENT_CONFIGURATION = "agent_configuration"
+    AGGREGATED_OFFERING_COUNT = "aggregated_offering_count"
     ATTRIBUTES = "attributes"
     BACKEND_ID = "backend_id"
     BACKEND_METADATA = "backend_metadata"

@@ -141,6 +141,9 @@ class PublicOfferingDetails:
             address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The
             service provider chooses to show them to every signed-in user who can see its offerings; null when it does not,
             and for anonymous visitors.
+        aggregated_offering_count (Union[None, Unset, int]): For an aggregate in a list with collapse_child_offerings:
+            how many of the child offerings it stands for the caller could order, in the organization and project the list
+            is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.
         config_drive_default (Union[Unset, bool]):
         promotion_campaigns (Union[Unset, list['NestedCampaign']]):
     """
@@ -233,6 +236,7 @@ class PublicOfferingDetails:
     is_accessible: Union[Unset, bool] = UNSET
     open_for_proposals: Union[Unset, bool] = UNSET
     supplier_details: Union["SupplierDetails", None, Unset] = UNSET
+    aggregated_offering_count: Union[None, Unset, int] = UNSET
     config_drive_default: Union[Unset, bool] = UNSET
     promotion_campaigns: Union[Unset, list["NestedCampaign"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -651,6 +655,12 @@ class PublicOfferingDetails:
         else:
             supplier_details = self.supplier_details
 
+        aggregated_offering_count: Union[None, Unset, int]
+        if isinstance(self.aggregated_offering_count, Unset):
+            aggregated_offering_count = UNSET
+        else:
+            aggregated_offering_count = self.aggregated_offering_count
+
         config_drive_default = self.config_drive_default
 
         promotion_campaigns: Union[Unset, list[dict[str, Any]]] = UNSET
@@ -839,6 +849,8 @@ class PublicOfferingDetails:
             field_dict["open_for_proposals"] = open_for_proposals
         if supplier_details is not UNSET:
             field_dict["supplier_details"] = supplier_details
+        if aggregated_offering_count is not UNSET:
+            field_dict["aggregated_offering_count"] = aggregated_offering_count
         if config_drive_default is not UNSET:
             field_dict["config_drive_default"] = config_drive_default
         if promotion_campaigns is not UNSET:
@@ -1474,6 +1486,15 @@ class PublicOfferingDetails:
 
         supplier_details = _parse_supplier_details(d.pop("supplier_details", UNSET))
 
+        def _parse_aggregated_offering_count(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        aggregated_offering_count = _parse_aggregated_offering_count(d.pop("aggregated_offering_count", UNSET))
+
         config_drive_default = d.pop("config_drive_default", UNSET)
 
         promotion_campaigns = []
@@ -1572,6 +1593,7 @@ class PublicOfferingDetails:
             is_accessible=is_accessible,
             open_for_proposals=open_for_proposals,
             supplier_details=supplier_details,
+            aggregated_offering_count=aggregated_offering_count,
             config_drive_default=config_drive_default,
             promotion_campaigns=promotion_campaigns,
         )
