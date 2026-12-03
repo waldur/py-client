@@ -262,8 +262,8 @@ class MergedPluginOptions:
         enable_display_of_order_actions_for_service_provider (Union[Unset, bool]): Enable display of order actions for
             service provider Default: True.
         slurm_periodic_policy_enabled (Union[Unset, bool]): Enable SLURM periodic usage policy configuration. When
-            enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent
-            managed SLURM offerings. Default: False.
+            enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-
+            agent managed SLURM offerings. Default: False.
         slurm_maintenance_sync_enabled (Union[Unset, bool]): When enabled, the site agent turns published maintenance
             announcements for this offering into Slurm MAINT reservations (full outage: all nodes; partial outage: the named
             partitions), so the scheduler holds back jobs that would run into them, and imports maintenance reservations

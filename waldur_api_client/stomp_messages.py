@@ -578,7 +578,7 @@ class PeriodicLimitsMessage(_PeriodicLimitsMessageRequired, total=False):
         backend_id: Backend resource identifier (SLURM account name)
         policy_uuid: UUID of the policy
         action: Action: 'apply_periodic_settings'
-        settings: SLURM settings dict (fairshare, limits, thresholds)
+        settings: SLURM settings dict (limits, raw usage reset, thresholds)
         timestamp: ISO 8601 timestamp for the current period
     """
 

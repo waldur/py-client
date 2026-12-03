@@ -371,6 +371,8 @@ class ConstanceSettingsRequestMultipart:
         metrics_archive_grace_days (Union[Unset, int]):
         usage_poll_record_retention_months (Union[Unset, int]):
         slurm_policy_evaluation_log_retention_days (Union[Unset, int]):
+        slurm_policy_command_history_retention_days (Union[Unset, int]):
+        slurm_policy_command_history_max_per_resource (Union[Unset, int]):
         firecrest_allowed_api_urls (Union[Unset, str]):
         slurm_monitor_allowed_api_urls (Union[Unset, str]):
         oidc_token_max_idle_days (Union[Unset, int]):
@@ -752,6 +754,8 @@ class ConstanceSettingsRequestMultipart:
     metrics_archive_grace_days: Union[Unset, int] = UNSET
     usage_poll_record_retention_months: Union[Unset, int] = UNSET
     slurm_policy_evaluation_log_retention_days: Union[Unset, int] = UNSET
+    slurm_policy_command_history_retention_days: Union[Unset, int] = UNSET
+    slurm_policy_command_history_max_per_resource: Union[Unset, int] = UNSET
     firecrest_allowed_api_urls: Union[Unset, str] = UNSET
     slurm_monitor_allowed_api_urls: Union[Unset, str] = UNSET
     oidc_token_max_idle_days: Union[Unset, int] = UNSET
@@ -1711,6 +1715,10 @@ class ConstanceSettingsRequestMultipart:
 
         slurm_policy_evaluation_log_retention_days = self.slurm_policy_evaluation_log_retention_days
 
+        slurm_policy_command_history_retention_days = self.slurm_policy_command_history_retention_days
+
+        slurm_policy_command_history_max_per_resource = self.slurm_policy_command_history_max_per_resource
+
         firecrest_allowed_api_urls = self.firecrest_allowed_api_urls
 
         slurm_monitor_allowed_api_urls = self.slurm_monitor_allowed_api_urls
@@ -2532,6 +2540,10 @@ class ConstanceSettingsRequestMultipart:
             field_dict["USAGE_POLL_RECORD_RETENTION_MONTHS"] = usage_poll_record_retention_months
         if slurm_policy_evaluation_log_retention_days is not UNSET:
             field_dict["SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS"] = slurm_policy_evaluation_log_retention_days
+        if slurm_policy_command_history_retention_days is not UNSET:
+            field_dict["SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS"] = slurm_policy_command_history_retention_days
+        if slurm_policy_command_history_max_per_resource is not UNSET:
+            field_dict["SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE"] = slurm_policy_command_history_max_per_resource
         if firecrest_allowed_api_urls is not UNSET:
             field_dict["FIRECREST_ALLOWED_API_URLS"] = firecrest_allowed_api_urls
         if slurm_monitor_allowed_api_urls is not UNSET:
@@ -4556,6 +4568,22 @@ class ConstanceSettingsRequestMultipart:
                 )
             )
 
+        if not isinstance(self.slurm_policy_command_history_retention_days, Unset):
+            files.append(
+                (
+                    "SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS",
+                    (None, str(self.slurm_policy_command_history_retention_days).encode(), "text/plain"),
+                )
+            )
+
+        if not isinstance(self.slurm_policy_command_history_max_per_resource, Unset):
+            files.append(
+                (
+                    "SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE",
+                    (None, str(self.slurm_policy_command_history_max_per_resource).encode(), "text/plain"),
+                )
+            )
+
         if not isinstance(self.firecrest_allowed_api_urls, Unset):
             files.append(
                 ("FIRECREST_ALLOWED_API_URLS", (None, str(self.firecrest_allowed_api_urls).encode(), "text/plain"))
@@ -6142,6 +6170,10 @@ class ConstanceSettingsRequestMultipart:
 
         slurm_policy_evaluation_log_retention_days = d.pop("SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS", UNSET)
 
+        slurm_policy_command_history_retention_days = d.pop("SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS", UNSET)
+
+        slurm_policy_command_history_max_per_resource = d.pop("SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE", UNSET)
+
         firecrest_allowed_api_urls = d.pop("FIRECREST_ALLOWED_API_URLS", UNSET)
 
         slurm_monitor_allowed_api_urls = d.pop("SLURM_MONITOR_ALLOWED_API_URLS", UNSET)
@@ -6679,6 +6711,8 @@ class ConstanceSettingsRequestMultipart:
             metrics_archive_grace_days=metrics_archive_grace_days,
             usage_poll_record_retention_months=usage_poll_record_retention_months,
             slurm_policy_evaluation_log_retention_days=slurm_policy_evaluation_log_retention_days,
+            slurm_policy_command_history_retention_days=slurm_policy_command_history_retention_days,
+            slurm_policy_command_history_max_per_resource=slurm_policy_command_history_max_per_resource,
             firecrest_allowed_api_urls=firecrest_allowed_api_urls,
             slurm_monitor_allowed_api_urls=slurm_monitor_allowed_api_urls,
             oidc_token_max_idle_days=oidc_token_max_idle_days,
