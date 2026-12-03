@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ..models.option_transform_request import OptionTransformRequest
     from ..models.option_validator_request import OptionValidatorRequest
     from ..models.option_visible_if_request import OptionVisibleIfRequest
+    from ..models.resource_reference_config_request import ResourceReferenceConfigRequest
     from ..models.storage_folder_config_request import StorageFolderConfigRequest
 
 
@@ -45,6 +46,7 @@ class OptionFieldRequest:
         component_sum_config (Union[Unset, ComponentSumConfigRequest]):
         display_limit_config (Union[Unset, DisplayLimitConfigRequest]):
         storage_folder_config (Union[Unset, StorageFolderConfigRequest]):
+        resource_reference_config (Union[Unset, ResourceReferenceConfigRequest]):
         default_configs (Union[Unset, OptionDefaultConfigsRequest]):
         validators (Union[Unset, list['OptionValidatorRequest']]):
         visible_if (Union[Unset, OptionVisibleIfRequest]):
@@ -74,6 +76,7 @@ class OptionFieldRequest:
     component_sum_config: Union[Unset, "ComponentSumConfigRequest"] = UNSET
     display_limit_config: Union[Unset, "DisplayLimitConfigRequest"] = UNSET
     storage_folder_config: Union[Unset, "StorageFolderConfigRequest"] = UNSET
+    resource_reference_config: Union[Unset, "ResourceReferenceConfigRequest"] = UNSET
     default_configs: Union[Unset, "OptionDefaultConfigsRequest"] = UNSET
     validators: Union[Unset, list["OptionValidatorRequest"]] = UNSET
     visible_if: Union[Unset, "OptionVisibleIfRequest"] = UNSET
@@ -138,6 +141,10 @@ class OptionFieldRequest:
         if not isinstance(self.storage_folder_config, Unset):
             storage_folder_config = self.storage_folder_config.to_dict()
 
+        resource_reference_config: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.resource_reference_config, Unset):
+            resource_reference_config = self.resource_reference_config.to_dict()
+
         default_configs: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.default_configs, Unset):
             default_configs = self.default_configs.to_dict()
@@ -201,6 +208,8 @@ class OptionFieldRequest:
             field_dict["display_limit_config"] = display_limit_config
         if storage_folder_config is not UNSET:
             field_dict["storage_folder_config"] = storage_folder_config
+        if resource_reference_config is not UNSET:
+            field_dict["resource_reference_config"] = resource_reference_config
         if default_configs is not UNSET:
             field_dict["default_configs"] = default_configs
         if validators is not UNSET:
@@ -229,6 +238,7 @@ class OptionFieldRequest:
         from ..models.option_transform_request import OptionTransformRequest
         from ..models.option_validator_request import OptionValidatorRequest
         from ..models.option_visible_if_request import OptionVisibleIfRequest
+        from ..models.resource_reference_config_request import ResourceReferenceConfigRequest
         from ..models.storage_folder_config_request import StorageFolderConfigRequest
 
         d = dict(src_dict)
@@ -315,6 +325,13 @@ class OptionFieldRequest:
         else:
             storage_folder_config = StorageFolderConfigRequest.from_dict(_storage_folder_config)
 
+        _resource_reference_config = d.pop("resource_reference_config", UNSET)
+        resource_reference_config: Union[Unset, ResourceReferenceConfigRequest]
+        if isinstance(_resource_reference_config, Unset):
+            resource_reference_config = UNSET
+        else:
+            resource_reference_config = ResourceReferenceConfigRequest.from_dict(_resource_reference_config)
+
         _default_configs = d.pop("default_configs", UNSET)
         default_configs: Union[Unset, OptionDefaultConfigsRequest]
         if isinstance(_default_configs, Unset):
@@ -375,6 +392,7 @@ class OptionFieldRequest:
             component_sum_config=component_sum_config,
             display_limit_config=display_limit_config,
             storage_folder_config=storage_folder_config,
+            resource_reference_config=resource_reference_config,
             default_configs=default_configs,
             validators=validators,
             visible_if=visible_if,

@@ -3297,6 +3297,10 @@ from .resource_reallocate_limits_request_limits import ResourceReallocateLimitsR
 from .resource_reallocate_limits_response import ResourceReallocateLimitsResponse
 from .resource_reallocate_target_request import ResourceReallocateTargetRequest
 from .resource_reallocate_target_request_allocated_limits import ResourceReallocateTargetRequestAllocatedLimits
+from .resource_reference_config import ResourceReferenceConfig
+from .resource_reference_config_request import ResourceReferenceConfigRequest
+from .resource_reference_scope_enum import ResourceReferenceScopeEnum
+from .resource_reference_state_enum import ResourceReferenceStateEnum
 from .resource_renew_request import ResourceRenewRequest
 from .resource_renew_request_form import ResourceRenewRequestForm
 from .resource_renew_request_form_limits import ResourceRenewRequestFormLimits
@@ -7245,6 +7249,10 @@ __all__ = (
     "ResourceReallocateLimitsResponse",
     "ResourceReallocateTargetRequest",
     "ResourceReallocateTargetRequestAllocatedLimits",
+    "ResourceReferenceConfig",
+    "ResourceReferenceConfigRequest",
+    "ResourceReferenceScopeEnum",
+    "ResourceReferenceStateEnum",
     "ResourceRenewalDateType0",
     "ResourceRenewRequest",
     "ResourceRenewRequestForm",

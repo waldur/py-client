@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ..models.option_transform import OptionTransform
     from ..models.option_validator import OptionValidator
     from ..models.option_visible_if import OptionVisibleIf
+    from ..models.resource_reference_config import ResourceReferenceConfig
     from ..models.storage_folder_config import StorageFolderConfig
 
 
@@ -47,6 +48,7 @@ class OptionField:
         component_sum_config (Union[Unset, ComponentSumConfig]):
         display_limit_config (Union[Unset, DisplayLimitConfig]):
         storage_folder_config (Union[Unset, StorageFolderConfig]):
+        resource_reference_config (Union[Unset, ResourceReferenceConfig]):
         default_configs (Union[Unset, OptionDefaultConfigs]):
         validators (Union[Unset, list['OptionValidator']]):
         visible_if (Union[Unset, OptionVisibleIf]):
@@ -77,6 +79,7 @@ class OptionField:
     component_sum_config: Union[Unset, "ComponentSumConfig"] = UNSET
     display_limit_config: Union[Unset, "DisplayLimitConfig"] = UNSET
     storage_folder_config: Union[Unset, "StorageFolderConfig"] = UNSET
+    resource_reference_config: Union[Unset, "ResourceReferenceConfig"] = UNSET
     default_configs: Union[Unset, "OptionDefaultConfigs"] = UNSET
     validators: Union[Unset, list["OptionValidator"]] = UNSET
     visible_if: Union[Unset, "OptionVisibleIf"] = UNSET
@@ -143,6 +146,10 @@ class OptionField:
         if not isinstance(self.storage_folder_config, Unset):
             storage_folder_config = self.storage_folder_config.to_dict()
 
+        resource_reference_config: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.resource_reference_config, Unset):
+            resource_reference_config = self.resource_reference_config.to_dict()
+
         default_configs: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.default_configs, Unset):
             default_configs = self.default_configs.to_dict()
@@ -207,6 +214,8 @@ class OptionField:
             field_dict["display_limit_config"] = display_limit_config
         if storage_folder_config is not UNSET:
             field_dict["storage_folder_config"] = storage_folder_config
+        if resource_reference_config is not UNSET:
+            field_dict["resource_reference_config"] = resource_reference_config
         if default_configs is not UNSET:
             field_dict["default_configs"] = default_configs
         if validators is not UNSET:
@@ -235,6 +244,7 @@ class OptionField:
         from ..models.option_transform import OptionTransform
         from ..models.option_validator import OptionValidator
         from ..models.option_visible_if import OptionVisibleIf
+        from ..models.resource_reference_config import ResourceReferenceConfig
         from ..models.storage_folder_config import StorageFolderConfig
 
         d = dict(src_dict)
@@ -323,6 +333,13 @@ class OptionField:
         else:
             storage_folder_config = StorageFolderConfig.from_dict(_storage_folder_config)
 
+        _resource_reference_config = d.pop("resource_reference_config", UNSET)
+        resource_reference_config: Union[Unset, ResourceReferenceConfig]
+        if isinstance(_resource_reference_config, Unset):
+            resource_reference_config = UNSET
+        else:
+            resource_reference_config = ResourceReferenceConfig.from_dict(_resource_reference_config)
+
         _default_configs = d.pop("default_configs", UNSET)
         default_configs: Union[Unset, OptionDefaultConfigs]
         if isinstance(_default_configs, Unset):
@@ -384,6 +401,7 @@ class OptionField:
             component_sum_config=component_sum_config,
             display_limit_config=display_limit_config,
             storage_folder_config=storage_folder_config,
+            resource_reference_config=resource_reference_config,
             default_configs=default_configs,
             validators=validators,
             visible_if=visible_if,
