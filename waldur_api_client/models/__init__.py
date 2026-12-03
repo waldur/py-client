@@ -850,6 +850,7 @@ from .decidable_workflow_step import DecidableWorkflowStep
 from .decidable_workflow_steps_request_request import DecidableWorkflowStepsRequestRequest
 from .decide_workflow_steps_request import DecideWorkflowStepsRequest
 from .decline_step_contribution_request import DeclineStepContributionRequest
+from .dedicated_user_target_request import DedicatedUserTargetRequest
 from .dedicated_user_token_create_request import DedicatedUserTokenCreateRequest
 from .dedicated_user_token_created import DedicatedUserTokenCreated
 from .default_external_network_source_enum import DefaultExternalNetworkSourceEnum
@@ -3554,6 +3555,7 @@ from .send_notification_response import SendNotificationResponse
 from .sentiment_enum import SentimentEnum
 from .server_info import ServerInfo
 from .service_account_state import ServiceAccountState
+from .service_account_token import ServiceAccountToken
 from .service_attributes_preview import ServiceAttributesPreview
 from .service_attributes_preview_plugin_options import ServiceAttributesPreviewPluginOptions
 from .service_attributes_preview_service_attributes import ServiceAttributesPreviewServiceAttributes
@@ -4946,6 +4948,7 @@ __all__ = (
     "DecidableWorkflowStepsRequestRequest",
     "DecideWorkflowStepsRequest",
     "DeclineStepContributionRequest",
+    "DedicatedUserTargetRequest",
     "DedicatedUserTokenCreated",
     "DedicatedUserTokenCreateRequest",
     "DefaultExternalNetworkSourceEnum",
@@ -7507,6 +7510,7 @@ __all__ = (
     "ServerInfo",
     "SERVICEACCESSMODEEnum",
     "ServiceAccountState",
+    "ServiceAccountToken",
     "ServiceAttributesPreview",
     "ServiceAttributesPreviewPluginOptions",
     "ServiceAttributesPreviewServiceAttributes",

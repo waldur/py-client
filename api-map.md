@@ -4308,6 +4308,17 @@ Module: `waldur_api_client.api.science_sub_domains`
 - `science_sub_domains_partial_update` PATCH `/api/science-sub-domains/{uuid}/` (path: uuid | request body)
 - `science_sub_domains_destroy` DELETE `/api/science-sub-domains/{uuid}/` (path: uuid)
 
+## service-account-tokens
+Module: `waldur_api_client.api.service_account_tokens`
+
+- `service_account_tokens_list` GET `/api/service-account-tokens/` (4 query params)
+- `service_account_tokens_count` HEAD `/api/service-account-tokens/` — Get number of items in the collection matching the request parameters (4 query params)
+- `service_account_tokens_retrieve` GET `/api/service-account-tokens/{uuid}/` (path: uuid)
+- `service_account_tokens_destroy` DELETE `/api/service-account-tokens/{uuid}/` — Revoke a service account's token (path: uuid)
+- `service_account_tokens_add_target` POST `/api/service-account-tokens/{uuid}/add_target/` — Let a service account's token serve another target (path: uuid | request body)
+- `service_account_tokens_remove_target` POST `/api/service-account-tokens/{uuid}/remove_target/` — Stop a service account's token serving a target (path: uuid | request body)
+- `service_account_tokens_rotate` POST `/api/service-account-tokens/{uuid}/rotate/` — Rotate a service account's token (path: uuid)
+
 ## service-settings
 Module: `waldur_api_client.api.service_settings`
 

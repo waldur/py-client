@@ -18,9 +18,11 @@ class DedicatedUserTokenCreateRequest:
     Attributes:
         template (str):
         target_type (str):
-        target_uuid (UUID):
         name (str):
         expires_at (datetime.datetime):
+        target_uuid (Union[Unset, UUID]): A single target; or give target_uuids.
+        target_uuids (Union[Unset, list[UUID]]): Several targets of target_type, such as the offerings one site agent
+            serves: the user gets the role on each, and the token is bound to all of them.
         username (Union[Unset, str]): Of the new user; derived from the target when left out.
         features (Union[Unset, list[str]]): Keys of the template's optional features to add.
         allowed_networks (Union[Unset, list[str]]):
@@ -28,9 +30,10 @@ class DedicatedUserTokenCreateRequest:
 
     template: str
     target_type: str
-    target_uuid: UUID
     name: str
     expires_at: datetime.datetime
+    target_uuid: Union[Unset, UUID] = UNSET
+    target_uuids: Union[Unset, list[UUID]] = UNSET
     username: Union[Unset, str] = UNSET
     features: Union[Unset, list[str]] = UNSET
     allowed_networks: Union[Unset, list[str]] = UNSET
@@ -41,11 +44,20 @@ class DedicatedUserTokenCreateRequest:
 
         target_type = self.target_type
 
-        target_uuid = str(self.target_uuid)
-
         name = self.name
 
         expires_at = self.expires_at.isoformat()
+
+        target_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.target_uuid, Unset):
+            target_uuid = str(self.target_uuid)
+
+        target_uuids: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.target_uuids, Unset):
+            target_uuids = []
+            for target_uuids_item_data in self.target_uuids:
+                target_uuids_item = str(target_uuids_item_data)
+                target_uuids.append(target_uuids_item)
 
         username = self.username
 
@@ -63,11 +75,14 @@ class DedicatedUserTokenCreateRequest:
             {
                 "template": template,
                 "target_type": target_type,
-                "target_uuid": target_uuid,
                 "name": name,
                 "expires_at": expires_at,
             }
         )
+        if target_uuid is not UNSET:
+            field_dict["target_uuid"] = target_uuid
+        if target_uuids is not UNSET:
+            field_dict["target_uuids"] = target_uuids
         if username is not UNSET:
             field_dict["username"] = username
         if features is not UNSET:
@@ -84,11 +99,23 @@ class DedicatedUserTokenCreateRequest:
 
         target_type = d.pop("target_type")
 
-        target_uuid = UUID(d.pop("target_uuid"))
-
         name = d.pop("name")
 
         expires_at = isoparse(d.pop("expires_at"))
+
+        _target_uuid = d.pop("target_uuid", UNSET)
+        target_uuid: Union[Unset, UUID]
+        if isinstance(_target_uuid, Unset):
+            target_uuid = UNSET
+        else:
+            target_uuid = UUID(_target_uuid)
+
+        target_uuids = []
+        _target_uuids = d.pop("target_uuids", UNSET)
+        for target_uuids_item_data in _target_uuids or []:
+            target_uuids_item = UUID(target_uuids_item_data)
+
+            target_uuids.append(target_uuids_item)
 
         username = d.pop("username", UNSET)
 
@@ -99,9 +126,10 @@ class DedicatedUserTokenCreateRequest:
         dedicated_user_token_create_request = cls(
             template=template,
             target_type=target_type,
-            target_uuid=target_uuid,
             name=name,
             expires_at=expires_at,
+            target_uuid=target_uuid,
+            target_uuids=target_uuids,
             username=username,
             features=features,
             allowed_networks=allowed_networks,

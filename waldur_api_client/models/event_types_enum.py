@@ -258,6 +258,7 @@ class EventTypesEnum(str, Enum):
     PASSKEY_REVOKED_BY_STAFF = "passkey_revoked_by_staff"
     PAT_ACCESS_DENIED_FROM_IP = "pat_access_denied_from_ip"
     PAT_AUTHENTICATION_REJECTED = "pat_authentication_rejected"
+    PAT_BINDINGS_UPDATED = "pat_bindings_updated"
     PAT_CREATED = "pat_created"
     PAT_EXPIRED = "pat_expired"
     PAT_NETWORK_ACL_UPDATED = "pat_network_acl_updated"

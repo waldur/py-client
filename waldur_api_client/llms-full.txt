@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.8.dev.20261203125742
+# Version: 8.1.5-rc.8.dev.20261203153332
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -27913,6 +27913,70 @@ Request body: yes
 
 ### science_sub_domains_destroy
 DELETE /api/science-sub-domains/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## service-account-tokens  (module: waldur_api_client.api.service_account_tokens)
+============================================================
+
+### service_account_tokens_list
+GET /api/service-account-tokens/
+Query parameters (4):
+  - is_active
+  - scope_type — Type of the entity in scope_uuid, such as offering.
+  - scope_uuid — Only tokens restricted to this entity; needs scope_type.
+  - user_uuid — User UUID
+
+### service_account_tokens_count
+HEAD /api/service-account-tokens/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (4):
+  - is_active
+  - scope_type — Type of the entity in scope_uuid, such as offering.
+  - scope_uuid — Only tokens restricted to this entity; needs scope_type.
+  - user_uuid — User UUID
+
+### service_account_tokens_retrieve
+GET /api/service-account-tokens/{uuid}/
+Path parameters:
+  - uuid
+
+### service_account_tokens_destroy
+DELETE /api/service-account-tokens/{uuid}/
+Summary: Revoke a service account's token
+Path parameters:
+  - uuid
+
+### service_account_tokens_add_target
+POST /api/service-account-tokens/{uuid}/add_target/
+Summary: Let a service account's token serve another target
+Description: Give the service account the template's role on the target (an
+offering's manager, for a site agent) and bind its token there too.
+The secret does not change. The template's required scopes, and those
+of every optional feature the token carries, must be granted there; it
+widens the token, so it n...
+Path parameters:
+  - uuid
+Request body: yes
+
+### service_account_tokens_remove_target
+POST /api/service-account-tokens/{uuid}/remove_target/
+Summary: Stop a service account's token serving a target
+Description: Unbind the token from the target, and take the template's role
+there from the service account unless another of its active tokens is
+still bound there. The last binding cannot be removed: a token with
+none is unrestricted.
+Path parameters:
+  - uuid
+Request body: yes
+
+### service_account_tokens_rotate
+POST /api/service-account-tokens/{uuid}/rotate/
+Summary: Rotate a service account's token
+Description: Revoke the token and issue a new one for the same service account,
+with the same scopes, bindings, networks and expiry.
 Path parameters:
   - uuid
 

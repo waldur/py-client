@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.8.dev.20261203125742).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.8.dev.20261203153332).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -369,6 +369,7 @@ waldur_api_client/
 - **round-meeting-notes** (11 endpoints)
 - **science-domains** (10 endpoints)
 - **science-sub-domains** (7 endpoints)
+- **service-account-tokens** (7 endpoints)
 - **service-settings** (3 endpoints)
 - **sram-groups** (3 endpoints)
 - **sram-project-rules** (8 endpoints)
