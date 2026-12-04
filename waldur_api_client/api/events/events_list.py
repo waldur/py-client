@@ -155,7 +155,11 @@ def sync_detailed(
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[list["Event"]]:
-    """
+    r"""Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000,
+    the `last` link in the `Link` header carries `capped=\"true\"`, and pages beyond it are not served:
+    narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix
+    seconds; `created_to` is exclusive).
+
     Args:
         auth_method (Union[Unset, str]):
         created_from (Union[Unset, float]):
@@ -228,7 +232,11 @@ def sync(
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["Event"]:
-    """
+    r"""Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000,
+    the `last` link in the `Link` header carries `capped=\"true\"`, and pages beyond it are not served:
+    narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix
+    seconds; `created_to` is exclusive).
+
     Args:
         auth_method (Union[Unset, str]):
         created_from (Union[Unset, float]):
@@ -296,7 +304,11 @@ async def asyncio_detailed(
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[list["Event"]]:
-    """
+    r"""Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000,
+    the `last` link in the `Link` header carries `capped=\"true\"`, and pages beyond it are not served:
+    narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix
+    seconds; `created_to` is exclusive).
+
     Args:
         auth_method (Union[Unset, str]):
         created_from (Union[Unset, float]):
@@ -367,7 +379,11 @@ async def asyncio(
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["Event"]:
-    """
+    r"""Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000,
+    the `last` link in the `Link` header carries `capped=\"true\"`, and pages beyond it are not served:
+    narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix
+    seconds; `created_to` is exclusive).
+
     Args:
         auth_method (Union[Unset, str]):
         created_from (Union[Unset, float]):

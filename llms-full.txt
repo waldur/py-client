@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.8.dev.20261203203134
+# Version: 8.1.5-rc.9.dev.20261204160507
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -4625,6 +4625,8 @@ Request body: yes
 
 ### events_list
 GET /api/events/
+Summary: Events, newest first
+Description: Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000, the `last` link in the `Link` header carries `capped="true"`, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix ...
 Query parameters (14):
   - auth_method — Authentication method
   - created_from

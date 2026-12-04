@@ -836,7 +836,7 @@ Module: `waldur_api_client.api.event_subscriptions`
 ## events
 Module: `waldur_api_client.api.events`
 
-- `events_list` GET `/api/events/` (14 query params)
+- `events_list` GET `/api/events/` — Events, newest first (14 query params)
 - `events_count` HEAD `/api/events/` — Get number of items in the collection matching the request parameters (13 query params)
 - `events_count_retrieve` GET `/api/events/count/` (no params)
 - `events_count_count` HEAD `/api/events/count/` — Get number of items in the collection matching the request parameters (no params)
