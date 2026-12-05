@@ -1,11 +1,15 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.micro_app_mode_enum import MicroAppModeEnum
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.patched_micro_app_setting_request_config import PatchedMicroAppSettingRequestConfig
+
 
 T = TypeVar("T", bound="PatchedMicroAppSettingRequest")
 
@@ -16,10 +20,13 @@ class PatchedMicroAppSettingRequest:
     Attributes:
         name (Union[Unset, str]): The app's directory under apps/ and its path under the portal.
         mode (Union[Unset, MicroAppModeEnum]):
+        config (Union[Unset, PatchedMicroAppSettingRequestConfig]): Values for the settings the app declares, such as
+            the offerings it works with. A setting left out takes the app's default.
     """
 
     name: Union[Unset, str] = UNSET
     mode: Union[Unset, MicroAppModeEnum] = UNSET
+    config: Union[Unset, "PatchedMicroAppSettingRequestConfig"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,6 +36,10 @@ class PatchedMicroAppSettingRequest:
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
+        config: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.config, Unset):
+            config = self.config.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -36,11 +47,15 @@ class PatchedMicroAppSettingRequest:
             field_dict["name"] = name
         if mode is not UNSET:
             field_dict["mode"] = mode
+        if config is not UNSET:
+            field_dict["config"] = config
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.patched_micro_app_setting_request_config import PatchedMicroAppSettingRequestConfig
+
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 
@@ -51,9 +66,17 @@ class PatchedMicroAppSettingRequest:
         else:
             mode = MicroAppModeEnum(_mode)
 
+        _config = d.pop("config", UNSET)
+        config: Union[Unset, PatchedMicroAppSettingRequestConfig]
+        if isinstance(_config, Unset):
+            config = UNSET
+        else:
+            config = PatchedMicroAppSettingRequestConfig.from_dict(_config)
+
         patched_micro_app_setting_request = cls(
             name=name,
             mode=mode,
+            config=config,
         )
 
         patched_micro_app_setting_request.additional_properties = d

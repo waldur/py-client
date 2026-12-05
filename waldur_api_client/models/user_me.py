@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from ..models.user_me_attribute_sources import UserMeAttributeSources
     from ..models.user_me_details import UserMeDetails
     from ..models.user_me_features import UserMeFeatures
+    from ..models.user_me_micro_app_config import UserMeMicroAppConfig
     from ..models.user_me_micro_apps import UserMeMicroApps
 
 
@@ -108,6 +109,8 @@ class UserMe:
             configuration.
         micro_apps (Union[Unset, UserMeMicroApps]): Whether each micro-app with an operator setting is offered to this
             user. An app that is absent has no setting and follows the user.show_micro_apps feature.
+        micro_app_config (Union[Unset, UserMeMicroAppConfig]): The operator's values for the settings of each micro-app
+            this user may open, by app; a setting left out takes the app's default.
     """
 
     url: Union[Unset, str] = UNSET
@@ -178,6 +181,7 @@ class UserMe:
     profile_completeness: Union[Unset, "ProfileCompleteness"] = UNSET
     features: Union[Unset, "UserMeFeatures"] = UNSET
     micro_apps: Union[Unset, "UserMeMicroApps"] = UNSET
+    micro_app_config: Union[Unset, "UserMeMicroAppConfig"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -398,6 +402,10 @@ class UserMe:
         if not isinstance(self.micro_apps, Unset):
             micro_apps = self.micro_apps.to_dict()
 
+        micro_app_config: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.micro_app_config, Unset):
+            micro_app_config = self.micro_app_config.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -537,6 +545,8 @@ class UserMe:
             field_dict["features"] = features
         if micro_apps is not UNSET:
             field_dict["micro_apps"] = micro_apps
+        if micro_app_config is not UNSET:
+            field_dict["micro_app_config"] = micro_app_config
 
         return field_dict
 
@@ -547,6 +557,7 @@ class UserMe:
         from ..models.user_me_attribute_sources import UserMeAttributeSources
         from ..models.user_me_details import UserMeDetails
         from ..models.user_me_features import UserMeFeatures
+        from ..models.user_me_micro_app_config import UserMeMicroAppConfig
         from ..models.user_me_micro_apps import UserMeMicroApps
 
         d = dict(src_dict)
@@ -836,6 +847,13 @@ class UserMe:
         else:
             micro_apps = UserMeMicroApps.from_dict(_micro_apps)
 
+        _micro_app_config = d.pop("micro_app_config", UNSET)
+        micro_app_config: Union[Unset, UserMeMicroAppConfig]
+        if isinstance(_micro_app_config, Unset):
+            micro_app_config = UNSET
+        else:
+            micro_app_config = UserMeMicroAppConfig.from_dict(_micro_app_config)
+
         user_me = cls(
             url=url,
             uuid=uuid,
@@ -905,6 +923,7 @@ class UserMe:
             profile_completeness=profile_completeness,
             features=features,
             micro_apps=micro_apps,
+            micro_app_config=micro_app_config,
         )
 
         user_me.additional_properties = d

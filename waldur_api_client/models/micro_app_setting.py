@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar, Union
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,6 +9,10 @@ from dateutil.parser import isoparse
 
 from ..models.micro_app_mode_enum import MicroAppModeEnum
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.micro_app_setting_config import MicroAppSettingConfig
+
 
 T = TypeVar("T", bound="MicroAppSetting")
 
@@ -25,6 +29,8 @@ class MicroAppSetting:
         created (datetime.datetime):
         modified (datetime.datetime):
         mode (Union[Unset, MicroAppModeEnum]):
+        config (Union[Unset, MicroAppSettingConfig]): Values for the settings the app declares, such as the offerings it
+            works with. A setting left out takes the app's default.
     """
 
     url: str
@@ -35,6 +41,7 @@ class MicroAppSetting:
     created: datetime.datetime
     modified: datetime.datetime
     mode: Union[Unset, MicroAppModeEnum] = UNSET
+    config: Union[Unset, "MicroAppSettingConfig"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,6 +63,10 @@ class MicroAppSetting:
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
+        config: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.config, Unset):
+            config = self.config.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -71,11 +82,15 @@ class MicroAppSetting:
         )
         if mode is not UNSET:
             field_dict["mode"] = mode
+        if config is not UNSET:
+            field_dict["config"] = config
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.micro_app_setting_config import MicroAppSettingConfig
+
         d = dict(src_dict)
         url = d.pop("url")
 
@@ -98,6 +113,13 @@ class MicroAppSetting:
         else:
             mode = MicroAppModeEnum(_mode)
 
+        _config = d.pop("config", UNSET)
+        config: Union[Unset, MicroAppSettingConfig]
+        if isinstance(_config, Unset):
+            config = UNSET
+        else:
+            config = MicroAppSettingConfig.from_dict(_config)
+
         micro_app_setting = cls(
             url=url,
             uuid=uuid,
@@ -107,6 +129,7 @@ class MicroAppSetting:
             created=created,
             modified=modified,
             mode=mode,
+            config=config,
         )
 
         micro_app_setting.additional_properties = d

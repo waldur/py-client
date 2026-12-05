@@ -42,6 +42,7 @@ class UserMeFieldEnum(str, Enum):
     LAST_NAME = "last_name"
     MANAGED_ISDS = "managed_isds"
     MICRO_APPS = "micro_apps"
+    MICRO_APP_CONFIG = "micro_app_config"
     NATIONALITIES = "nationalities"
     NATIONALITY = "nationality"
     NATIVE_NAME = "native_name"

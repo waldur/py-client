@@ -1641,7 +1641,9 @@ from .metric_series_response_aggregate_enum import MetricSeriesResponseAggregate
 from .metric_series_response_granularity_enum import MetricSeriesResponseGranularityEnum
 from .micro_app_mode_enum import MicroAppModeEnum
 from .micro_app_setting import MicroAppSetting
+from .micro_app_setting_config import MicroAppSettingConfig
 from .micro_app_setting_request import MicroAppSettingRequest
+from .micro_app_setting_request_config import MicroAppSettingRequestConfig
 from .migration_create import MigrationCreate
 from .migration_create_request import MigrationCreateRequest
 from .migration_details import MigrationDetails
@@ -2449,6 +2451,7 @@ from .patched_message_template_request import PatchedMessageTemplateRequest
 from .patched_metric_definition_request import PatchedMetricDefinitionRequest
 from .patched_metric_goal_request import PatchedMetricGoalRequest
 from .patched_micro_app_setting_request import PatchedMicroAppSettingRequest
+from .patched_micro_app_setting_request_config import PatchedMicroAppSettingRequestConfig
 from .patched_notification_request import PatchedNotificationRequest
 from .patched_notification_template_detail_serializers_request import (
     PatchedNotificationTemplateDetailSerializersRequest,
@@ -3927,6 +3930,8 @@ from .user_me_details import UserMeDetails
 from .user_me_features import UserMeFeatures
 from .user_me_features_additional_property import UserMeFeaturesAdditionalProperty
 from .user_me_field_enum import UserMeFieldEnum
+from .user_me_micro_app_config import UserMeMicroAppConfig
+from .user_me_micro_app_config_additional_property import UserMeMicroAppConfigAdditionalProperty
 from .user_me_micro_apps import UserMeMicroApps
 from .user_micro_app_state import UserMicroAppState
 from .user_nationality_stats import UserNationalityStats
@@ -5703,7 +5708,9 @@ __all__ = (
     "MetricSeriesResponseGranularityEnum",
     "MicroAppModeEnum",
     "MicroAppSetting",
+    "MicroAppSettingConfig",
     "MicroAppSettingRequest",
+    "MicroAppSettingRequestConfig",
     "MigrationCreate",
     "MigrationCreateRequest",
     "MigrationDetails",
@@ -6453,6 +6460,7 @@ __all__ = (
     "PatchedMetricDefinitionRequest",
     "PatchedMetricGoalRequest",
     "PatchedMicroAppSettingRequest",
+    "PatchedMicroAppSettingRequestConfig",
     "PatchedNotificationRequest",
     "PatchedNotificationTemplateDetailSerializersRequest",
     "PatchedOfferingAccessSubnetRequest",
@@ -7875,6 +7883,8 @@ __all__ = (
     "UserMeFeatures",
     "UserMeFeaturesAdditionalProperty",
     "UserMeFieldEnum",
+    "UserMeMicroAppConfig",
+    "UserMeMicroAppConfigAdditionalProperty",
     "UserMeMicroApps",
     "UserMicroAppState",
     "UsernameGenerationPolicyEnum",
