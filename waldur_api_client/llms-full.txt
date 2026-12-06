@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.9.dev.20261205091754
+# Version: 8.1.5-rc.9.dev.20261206093317
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -4981,13 +4981,14 @@ Query parameters (1):
 
 ### feedback_reports_list
 GET /api/feedback-reports/
-Query parameters (13):
+Query parameters (14):
   - assignee_uuid
   - collector_uuid
   - created_after
   - created_before
   - customer_uuid
   - has_screenshot
+  - micro_app
   - o — Ordering
   - query
   - route_name
@@ -5000,13 +5001,14 @@ Query parameters (13):
 HEAD /api/feedback-reports/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (13):
+Query parameters (14):
   - assignee_uuid
   - collector_uuid
   - created_after
   - created_before
   - customer_uuid
   - has_screenshot
+  - micro_app
   - o — Ordering
   - query
   - route_name

@@ -22,11 +22,14 @@ class PatchedMicroAppSettingRequest:
         mode (Union[Unset, MicroAppModeEnum]):
         config (Union[Unset, PatchedMicroAppSettingRequestConfig]): Values for the settings the app declares, such as
             the offerings it works with. A setting left out takes the app's default.
+        feedback_enabled (Union[Unset, bool]): Whether the app offers its users the feedback launcher, when an open
+            feedback collector targets them.
     """
 
     name: Union[Unset, str] = UNSET
     mode: Union[Unset, MicroAppModeEnum] = UNSET
     config: Union[Unset, "PatchedMicroAppSettingRequestConfig"] = UNSET
+    feedback_enabled: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +43,8 @@ class PatchedMicroAppSettingRequest:
         if not isinstance(self.config, Unset):
             config = self.config.to_dict()
 
+        feedback_enabled = self.feedback_enabled
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -49,6 +54,8 @@ class PatchedMicroAppSettingRequest:
             field_dict["mode"] = mode
         if config is not UNSET:
             field_dict["config"] = config
+        if feedback_enabled is not UNSET:
+            field_dict["feedback_enabled"] = feedback_enabled
 
         return field_dict
 
@@ -73,10 +80,13 @@ class PatchedMicroAppSettingRequest:
         else:
             config = PatchedMicroAppSettingRequestConfig.from_dict(_config)
 
+        feedback_enabled = d.pop("feedback_enabled", UNSET)
+
         patched_micro_app_setting_request = cls(
             name=name,
             mode=mode,
             config=config,
+            feedback_enabled=feedback_enabled,
         )
 
         patched_micro_app_setting_request.additional_properties = d

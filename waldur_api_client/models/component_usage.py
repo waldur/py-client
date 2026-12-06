@@ -38,6 +38,9 @@ class ComponentUsage:
         customer_uuid (Union[Unset, str]):
         billing_period (Union[Unset, datetime.date]):
         modified_by (Union[None, Unset, int]):
+        plan_period_uuid (Union[None, UUID, Unset]): Plan period this usage is billed under.
+        plan_uuid (Union[None, UUID, Unset]): Plan this usage is billed under.
+        plan_name (Union[None, Unset, str]): Name of the plan this usage is billed under.
     """
 
     uuid: Union[Unset, UUID] = UNSET
@@ -60,6 +63,9 @@ class ComponentUsage:
     customer_uuid: Union[Unset, str] = UNSET
     billing_period: Union[Unset, datetime.date] = UNSET
     modified_by: Union[None, Unset, int] = UNSET
+    plan_period_uuid: Union[None, UUID, Unset] = UNSET
+    plan_uuid: Union[None, UUID, Unset] = UNSET
+    plan_name: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -121,6 +127,28 @@ class ComponentUsage:
         else:
             modified_by = self.modified_by
 
+        plan_period_uuid: Union[None, Unset, str]
+        if isinstance(self.plan_period_uuid, Unset):
+            plan_period_uuid = UNSET
+        elif isinstance(self.plan_period_uuid, UUID):
+            plan_period_uuid = str(self.plan_period_uuid)
+        else:
+            plan_period_uuid = self.plan_period_uuid
+
+        plan_uuid: Union[None, Unset, str]
+        if isinstance(self.plan_uuid, Unset):
+            plan_uuid = UNSET
+        elif isinstance(self.plan_uuid, UUID):
+            plan_uuid = str(self.plan_uuid)
+        else:
+            plan_uuid = self.plan_uuid
+
+        plan_name: Union[None, Unset, str]
+        if isinstance(self.plan_name, Unset):
+            plan_name = UNSET
+        else:
+            plan_name = self.plan_name
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -164,6 +192,12 @@ class ComponentUsage:
             field_dict["billing_period"] = billing_period
         if modified_by is not UNSET:
             field_dict["modified_by"] = modified_by
+        if plan_period_uuid is not UNSET:
+            field_dict["plan_period_uuid"] = plan_period_uuid
+        if plan_uuid is not UNSET:
+            field_dict["plan_uuid"] = plan_uuid
+        if plan_name is not UNSET:
+            field_dict["plan_name"] = plan_name
 
         return field_dict
 
@@ -252,6 +286,49 @@ class ComponentUsage:
 
         modified_by = _parse_modified_by(d.pop("modified_by", UNSET))
 
+        def _parse_plan_period_uuid(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                plan_period_uuid_type_0 = UUID(data)
+
+                return plan_period_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        plan_period_uuid = _parse_plan_period_uuid(d.pop("plan_period_uuid", UNSET))
+
+        def _parse_plan_uuid(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                plan_uuid_type_0 = UUID(data)
+
+                return plan_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        plan_uuid = _parse_plan_uuid(d.pop("plan_uuid", UNSET))
+
+        def _parse_plan_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        plan_name = _parse_plan_name(d.pop("plan_name", UNSET))
+
         component_usage = cls(
             uuid=uuid,
             created=created,
@@ -273,6 +350,9 @@ class ComponentUsage:
             customer_uuid=customer_uuid,
             billing_period=billing_period,
             modified_by=modified_by,
+            plan_period_uuid=plan_period_uuid,
+            plan_uuid=plan_uuid,
+            plan_name=plan_name,
         )
 
         component_usage.additional_properties = d

@@ -31,6 +31,8 @@ class MicroAppSetting:
         mode (Union[Unset, MicroAppModeEnum]):
         config (Union[Unset, MicroAppSettingConfig]): Values for the settings the app declares, such as the offerings it
             works with. A setting left out takes the app's default.
+        feedback_enabled (Union[Unset, bool]): Whether the app offers its users the feedback launcher, when an open
+            feedback collector targets them.
     """
 
     url: str
@@ -42,6 +44,7 @@ class MicroAppSetting:
     modified: datetime.datetime
     mode: Union[Unset, MicroAppModeEnum] = UNSET
     config: Union[Unset, "MicroAppSettingConfig"] = UNSET
+    feedback_enabled: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,6 +70,8 @@ class MicroAppSetting:
         if not isinstance(self.config, Unset):
             config = self.config.to_dict()
 
+        feedback_enabled = self.feedback_enabled
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -84,6 +89,8 @@ class MicroAppSetting:
             field_dict["mode"] = mode
         if config is not UNSET:
             field_dict["config"] = config
+        if feedback_enabled is not UNSET:
+            field_dict["feedback_enabled"] = feedback_enabled
 
         return field_dict
 
@@ -120,6 +127,8 @@ class MicroAppSetting:
         else:
             config = MicroAppSettingConfig.from_dict(_config)
 
+        feedback_enabled = d.pop("feedback_enabled", UNSET)
+
         micro_app_setting = cls(
             url=url,
             uuid=uuid,
@@ -130,6 +139,7 @@ class MicroAppSetting:
             modified=modified,
             mode=mode,
             config=config,
+            feedback_enabled=feedback_enabled,
         )
 
         micro_app_setting.additional_properties = d

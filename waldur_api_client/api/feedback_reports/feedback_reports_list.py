@@ -23,6 +23,7 @@ def _get_kwargs(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -61,6 +62,8 @@ def _get_kwargs(
     params["customer_uuid"] = json_customer_uuid
 
     params["has_screenshot"] = has_screenshot
+
+    params["micro_app"] = micro_app
 
     json_o: Union[Unset, list[str]] = UNSET
     if not isinstance(o, Unset):
@@ -152,6 +155,7 @@ def sync_detailed(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -170,6 +174,7 @@ def sync_detailed(
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -195,6 +200,7 @@ def sync_detailed(
         created_before=created_before,
         customer_uuid=customer_uuid,
         has_screenshot=has_screenshot,
+        micro_app=micro_app,
         o=o,
         page=page,
         page_size=page_size,
@@ -222,6 +228,7 @@ def sync(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -240,6 +247,7 @@ def sync(
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -266,6 +274,7 @@ def sync(
         created_before=created_before,
         customer_uuid=customer_uuid,
         has_screenshot=has_screenshot,
+        micro_app=micro_app,
         o=o,
         page=page,
         page_size=page_size,
@@ -287,6 +296,7 @@ async def asyncio_detailed(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -305,6 +315,7 @@ async def asyncio_detailed(
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -330,6 +341,7 @@ async def asyncio_detailed(
         created_before=created_before,
         customer_uuid=customer_uuid,
         has_screenshot=has_screenshot,
+        micro_app=micro_app,
         o=o,
         page=page,
         page_size=page_size,
@@ -355,6 +367,7 @@ async def asyncio(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -373,6 +386,7 @@ async def asyncio(
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -400,6 +414,7 @@ async def asyncio(
             created_before=created_before,
             customer_uuid=customer_uuid,
             has_screenshot=has_screenshot,
+            micro_app=micro_app,
             o=o,
             page=page,
             page_size=page_size,
@@ -422,6 +437,7 @@ def sync_all(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, str] = UNSET,
@@ -444,6 +460,7 @@ def sync_all(
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         query (Union[Unset, str]):
         route_name (Union[Unset, str]):
@@ -471,6 +488,7 @@ def sync_all(
         created_before=created_before,
         customer_uuid=customer_uuid,
         has_screenshot=has_screenshot,
+        micro_app=micro_app,
         o=o,
         query=query,
         route_name=route_name,
@@ -531,6 +549,7 @@ async def asyncio_all(
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, str] = UNSET,
@@ -553,6 +572,7 @@ async def asyncio_all(
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         query (Union[Unset, str]):
         route_name (Union[Unset, str]):
@@ -580,6 +600,7 @@ async def asyncio_all(
         created_before=created_before,
         customer_uuid=customer_uuid,
         has_screenshot=has_screenshot,
+        micro_app=micro_app,
         o=o,
         query=query,
         route_name=route_name,

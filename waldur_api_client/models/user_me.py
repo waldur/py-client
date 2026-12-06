@@ -111,6 +111,7 @@ class UserMe:
             user. An app that is absent has no setting and follows the user.show_micro_apps feature.
         micro_app_config (Union[Unset, UserMeMicroAppConfig]): The operator's values for the settings of each micro-app
             this user may open, by app; a setting left out takes the app's default.
+        micro_app_feedback (Union[Unset, list[str]]): The micro-apps this user may open that collect feedback.
     """
 
     url: Union[Unset, str] = UNSET
@@ -182,6 +183,7 @@ class UserMe:
     features: Union[Unset, "UserMeFeatures"] = UNSET
     micro_apps: Union[Unset, "UserMeMicroApps"] = UNSET
     micro_app_config: Union[Unset, "UserMeMicroAppConfig"] = UNSET
+    micro_app_feedback: Union[Unset, list[str]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -406,6 +408,10 @@ class UserMe:
         if not isinstance(self.micro_app_config, Unset):
             micro_app_config = self.micro_app_config.to_dict()
 
+        micro_app_feedback: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.micro_app_feedback, Unset):
+            micro_app_feedback = self.micro_app_feedback
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -547,6 +553,8 @@ class UserMe:
             field_dict["micro_apps"] = micro_apps
         if micro_app_config is not UNSET:
             field_dict["micro_app_config"] = micro_app_config
+        if micro_app_feedback is not UNSET:
+            field_dict["micro_app_feedback"] = micro_app_feedback
 
         return field_dict
 
@@ -854,6 +862,8 @@ class UserMe:
         else:
             micro_app_config = UserMeMicroAppConfig.from_dict(_micro_app_config)
 
+        micro_app_feedback = cast(list[str], d.pop("micro_app_feedback", UNSET))
+
         user_me = cls(
             url=url,
             uuid=uuid,
@@ -924,6 +934,7 @@ class UserMe:
             features=features,
             micro_apps=micro_apps,
             micro_app_config=micro_app_config,
+            micro_app_feedback=micro_app_feedback,
         )
 
         user_me.additional_properties = d

@@ -912,8 +912,8 @@ Module: `waldur_api_client.api.feedback_collectors`
 ## feedback-reports
 Module: `waldur_api_client.api.feedback_reports`
 
-- `feedback_reports_list` GET `/api/feedback-reports/` (13 query params)
-- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (13 query params)
+- `feedback_reports_list` GET `/api/feedback-reports/` (14 query params)
+- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (14 query params)
 - `feedback_reports_create` POST `/api/feedback-reports/` (request body)
 - `feedback_reports_retrieve` GET `/api/feedback-reports/{uuid}/` (path: uuid)
 - `feedback_reports_partial_update` PATCH `/api/feedback-reports/{uuid}/` (path: uuid | request body)
