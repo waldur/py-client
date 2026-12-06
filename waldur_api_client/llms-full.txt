@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.9.dev.20261206093317
+# Version: 8.1.5-rc.9.dev.20261206133026
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -8711,7 +8711,7 @@ Path parameters:
 GET /api/marketplace-offering-users/
 Summary: List offering users
 Description: Returns a paginated list of users associated with offerings. The visibility of users depends on the role of the authenticated user. Staff and support can see all users. Service providers can see users of their offerings if the user has consented. Regular users can only see their own offering-user...
-Query parameters (24):
+Query parameters (25):
   - created — Created after
   - created_before — Created before
   - field
@@ -8736,12 +8736,13 @@ Query parameters (24):
   - user_username — User username
   - user_uuid — User UUID
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_count
 HEAD /api/marketplace-offering-users/
 Summary: List offering users
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (23):
+Query parameters (24):
   - created — Created after
   - created_before — Created before
   - has_complete_profile — User has complete profile for the offering
@@ -8765,6 +8766,7 @@ Query parameters (23):
   - user_username — User username
   - user_uuid — User UUID
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_create
 POST /api/marketplace-offering-users/
@@ -8776,7 +8778,7 @@ Request body: yes
 GET /api/marketplace-offering-users/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (26):
+Query parameters (27):
   - created — Created after
   - created_before — Created before
   - facet — Comma-separated facet names to compute; all by default.
@@ -8803,12 +8805,13 @@ Query parameters (26):
   - user_username — User username
   - user_uuid — User UUID
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_posix_identities_list
 GET /api/marketplace-offering-users/posix_identities/
 Summary: List a user's POSIX identities across all their offerings
 Description: Consolidated view of one user's POSIX identifiers (UID, primary GID and project group GIDs), one row per pool and namespace: a UID allocated once for the user is reported once, listing every offering that uses it. An offering with its own pool yields its own row. Scoped to the offering users the ...
-Query parameters (23):
+Query parameters (24):
   - created — Created after
   - created_before — Created before
   - has_complete_profile — User has complete profile for the offering
@@ -8832,12 +8835,13 @@ Query parameters (23):
   - user_username — User username
   - user_uuid (required)
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_posix_identities_count
 HEAD /api/marketplace-offering-users/posix_identities/
 Summary: List a user's POSIX identities across all their offerings
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (23):
+Query parameters (24):
   - created — Created after
   - created_before — Created before
   - has_complete_profile — User has complete profile for the offering
@@ -8861,6 +8865,7 @@ Query parameters (23):
   - user_username — User username
   - user_uuid (required)
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_profile_field_warnings_retrieve
 GET /api/marketplace-offering-users/profile_field_warnings/
@@ -8950,7 +8955,7 @@ Summary: List POSIX UID/GID allocations of an offering user
 Description: Returns the user's POSIX identifiers (UID, primary GID) and, for each, the POSIX ID pool that tracks it plus the user's other offerings that resolve to the same pool and therefore carry the very same value. The pool fields are null when the value is not tracked by a pool.
 Path parameters:
   - uuid
-Query parameters (23):
+Query parameters (24):
   - created — Created after
   - created_before — Created before
   - has_complete_profile — User has complete profile for the offering
@@ -8974,6 +8979,7 @@ Query parameters (23):
   - user_username — User username
   - user_uuid — User UUID
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_posix_groups_list
 GET /api/marketplace-offering-users/{uuid}/posix_groups/
@@ -8981,7 +8987,7 @@ Summary: List project group GIDs an offering user belongs to
 Description: Returns the project group GIDs (shared GIDs that appear in the user's GLAuth otherGroups) for this offering user.
 Path parameters:
   - uuid
-Query parameters (23):
+Query parameters (24):
   - created — Created after
   - created_before — Created before
   - has_complete_profile — User has complete profile for the offering
@@ -9005,6 +9011,7 @@ Query parameters (23):
   - user_username — User username
   - user_uuid — User UUID
   - username — Username
+  - warning — Has any of these warnings
 
 ### marketplace_offering_users_request_deletion
 POST /api/marketplace-offering-users/{uuid}/request_deletion/
@@ -11130,6 +11137,13 @@ Description: Moves an offering to a different service provider. Requires staff p
 Path parameters:
   - uuid
 Request body: yes
+
+### marketplace_provider_offerings_offering_user_warnings_retrieve
+GET /api/marketplace-provider-offerings/{uuid}/offering_user_warnings/
+Summary: Warnings about an offering's accounts
+Description: What needs the service provider's attention about the offering's accounts: how many carry each account warning, members expected to hold an account who have none, accounts hidden by profile completeness, offering-level warnings and resources the site agent does not sync.
+Path parameters:
+  - uuid
 
 ### marketplace_provider_offerings_order_flow_description_retrieve
 GET /api/marketplace-provider-offerings/{uuid}/order_flow_description/

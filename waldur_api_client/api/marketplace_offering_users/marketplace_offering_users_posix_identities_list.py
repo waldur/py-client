@@ -11,6 +11,7 @@ from ...models.offering_user_o_enum import OfferingUserOEnum
 from ...models.offering_user_state import OfferingUserState
 from ...models.runtime_state_enum import RuntimeStateEnum
 from ...models.user_posix_identity import UserPosixIdentity
+from ...models.warnings_enum import WarningsEnum
 from ...types import UNSET, Response, Unset
 from ...utils import parse_link_header
 
@@ -42,6 +43,7 @@ def _get_kwargs(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -149,6 +151,15 @@ def _get_kwargs(
 
     params["username"] = username
 
+    json_warning: Union[Unset, list[str]] = UNSET
+    if not isinstance(warning, Unset):
+        json_warning = []
+        for warning_item_data in warning:
+            warning_item = warning_item_data.value
+            json_warning.append(warning_item)
+
+    params["warning"] = json_warning
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
@@ -216,6 +227,7 @@ def sync_detailed(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> Response[list["UserPosixIdentity"]]:
     """List a user's POSIX identities across all their offerings
 
@@ -250,6 +262,7 @@ def sync_detailed(
         user_username (Union[Unset, str]):
         user_uuid (UUID):
         username (Union[Unset, str]):
+        warning (Union[Unset, list[WarningsEnum]]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -285,6 +298,7 @@ def sync_detailed(
         user_username=user_username,
         user_uuid=user_uuid,
         username=username,
+        warning=warning,
     )
 
     response = client.get_httpx_client().request(
@@ -322,6 +336,7 @@ def sync(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> list["UserPosixIdentity"]:
     """List a user's POSIX identities across all their offerings
 
@@ -356,6 +371,7 @@ def sync(
         user_username (Union[Unset, str]):
         user_uuid (UUID):
         username (Union[Unset, str]):
+        warning (Union[Unset, list[WarningsEnum]]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -392,6 +408,7 @@ def sync(
         user_username=user_username,
         user_uuid=user_uuid,
         username=username,
+        warning=warning,
     ).parsed
 
 
@@ -423,6 +440,7 @@ async def asyncio_detailed(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> Response[list["UserPosixIdentity"]]:
     """List a user's POSIX identities across all their offerings
 
@@ -457,6 +475,7 @@ async def asyncio_detailed(
         user_username (Union[Unset, str]):
         user_uuid (UUID):
         username (Union[Unset, str]):
+        warning (Union[Unset, list[WarningsEnum]]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -492,6 +511,7 @@ async def asyncio_detailed(
         user_username=user_username,
         user_uuid=user_uuid,
         username=username,
+        warning=warning,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -527,6 +547,7 @@ async def asyncio(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> list["UserPosixIdentity"]:
     """List a user's POSIX identities across all their offerings
 
@@ -561,6 +582,7 @@ async def asyncio(
         user_username (Union[Unset, str]):
         user_uuid (UUID):
         username (Union[Unset, str]):
+        warning (Union[Unset, list[WarningsEnum]]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -598,6 +620,7 @@ async def asyncio(
             user_username=user_username,
             user_uuid=user_uuid,
             username=username,
+            warning=warning,
         )
     ).parsed
 
@@ -628,6 +651,7 @@ def sync_all(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> list["UserPosixIdentity"]:
     """Get All Pages
 
@@ -660,6 +684,7 @@ def sync_all(
         user_username (Union[Unset, str]):
         user_uuid (UUID):
         username (Union[Unset, str]):
+        warning (Union[Unset, list[WarningsEnum]]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -697,6 +722,7 @@ def sync_all(
         user_username=user_username,
         user_uuid=user_uuid,
         username=username,
+        warning=warning,
     )
 
     # Set page_size to maximum
@@ -767,6 +793,7 @@ async def asyncio_all(
     user_username: Union[Unset, str] = UNSET,
     user_uuid: UUID,
     username: Union[Unset, str] = UNSET,
+    warning: Union[Unset, list[WarningsEnum]] = UNSET,
 ) -> list["UserPosixIdentity"]:
     """Get All Pages (Async)
 
@@ -799,6 +826,7 @@ async def asyncio_all(
         user_username (Union[Unset, str]):
         user_uuid (UUID):
         username (Union[Unset, str]):
+        warning (Union[Unset, list[WarningsEnum]]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -836,6 +864,7 @@ async def asyncio_all(
         user_username=user_username,
         user_uuid=user_uuid,
         username=username,
+        warning=warning,
     )
 
     # Set page_size to maximum

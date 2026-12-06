@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.9.dev.20261206093317).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.9.dev.20261206133026).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -202,7 +202,7 @@ waldur_api_client/
 - **marketplace-project-service-accounts** (8 endpoints)
 - **marketplace-project-update-requests** (5 endpoints)
 - **marketplace-project-usage** (2 endpoints)
-- **marketplace-provider-offerings** (105 endpoints)
+- **marketplace-provider-offerings** (106 endpoints)
 - **marketplace-provider-resource-projects** (13 endpoints)
 - **marketplace-provider-resources** (51 endpoints)
 - **marketplace-public-api** (2 endpoints)

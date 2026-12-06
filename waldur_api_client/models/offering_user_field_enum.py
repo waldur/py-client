@@ -62,6 +62,7 @@ class OfferingUserFieldEnum(str, Enum):
     USER_USERNAME = "user_username"
     USER_UUID = "user_uuid"
     UUID = "uuid"
+    WARNINGS = "warnings"
 
     def __str__(self) -> str:
         return str(self.value)

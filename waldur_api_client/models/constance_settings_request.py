@@ -277,6 +277,7 @@ class ConstanceSettingsRequest:
         maintenance_announcement_notify_system (Union[Unset, list[Union[BlankEnum, NotifySystemEnum]]]):
         enforce_user_consent_for_offerings (Union[Unset, bool]):
         enforce_offering_user_profile_completeness (Union[Unset, bool]):
+        offering_user_stuck_after_hours (Union[Unset, int]):
         disabled_offering_types (Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]]):
         onboarding_validation_methods (Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]]):
         onboarding_verification_expiry_hours (Union[Unset, int]):
@@ -660,6 +661,7 @@ class ConstanceSettingsRequest:
     maintenance_announcement_notify_system: Union[Unset, list[Union[BlankEnum, NotifySystemEnum]]] = UNSET
     enforce_user_consent_for_offerings: Union[Unset, bool] = UNSET
     enforce_offering_user_profile_completeness: Union[Unset, bool] = UNSET
+    offering_user_stuck_after_hours: Union[Unset, int] = UNSET
     disabled_offering_types: Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]] = UNSET
     onboarding_validation_methods: Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]] = UNSET
     onboarding_verification_expiry_hours: Union[Unset, int] = UNSET
@@ -1503,6 +1505,8 @@ class ConstanceSettingsRequest:
         enforce_user_consent_for_offerings = self.enforce_user_consent_for_offerings
 
         enforce_offering_user_profile_completeness = self.enforce_offering_user_profile_completeness
+
+        offering_user_stuck_after_hours = self.offering_user_stuck_after_hours
 
         disabled_offering_types: Union[Unset, list[str]] = UNSET
         if not isinstance(self.disabled_offering_types, Unset):
@@ -2353,6 +2357,8 @@ class ConstanceSettingsRequest:
             field_dict["ENFORCE_USER_CONSENT_FOR_OFFERINGS"] = enforce_user_consent_for_offerings
         if enforce_offering_user_profile_completeness is not UNSET:
             field_dict["ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS"] = enforce_offering_user_profile_completeness
+        if offering_user_stuck_after_hours is not UNSET:
+            field_dict["OFFERING_USER_STUCK_AFTER_HOURS"] = offering_user_stuck_after_hours
         if disabled_offering_types is not UNSET:
             field_dict["DISABLED_OFFERING_TYPES"] = disabled_offering_types
         if onboarding_validation_methods is not UNSET:
@@ -3621,6 +3627,8 @@ class ConstanceSettingsRequest:
 
         enforce_offering_user_profile_completeness = d.pop("ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS", UNSET)
 
+        offering_user_stuck_after_hours = d.pop("OFFERING_USER_STUCK_AFTER_HOURS", UNSET)
+
         disabled_offering_types = []
         _disabled_offering_types = d.pop("DISABLED_OFFERING_TYPES", UNSET)
         for disabled_offering_types_item_data in _disabled_offering_types or []:
@@ -4309,6 +4317,7 @@ class ConstanceSettingsRequest:
             maintenance_announcement_notify_system=maintenance_announcement_notify_system,
             enforce_user_consent_for_offerings=enforce_user_consent_for_offerings,
             enforce_offering_user_profile_completeness=enforce_offering_user_profile_completeness,
+            offering_user_stuck_after_hours=offering_user_stuck_after_hours,
             disabled_offering_types=disabled_offering_types,
             onboarding_validation_methods=onboarding_validation_methods,
             onboarding_verification_expiry_hours=onboarding_verification_expiry_hours,

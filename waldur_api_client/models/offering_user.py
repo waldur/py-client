@@ -11,6 +11,7 @@ from ..models.blank_enum import BlankEnum
 from ..models.gender_enum import GenderEnum
 from ..models.offering_user_state import OfferingUserState
 from ..models.runtime_state_enum import RuntimeStateEnum
+from ..models.warnings_enum import WarningsEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -75,6 +76,8 @@ class OfferingUser:
         is_restricted (Union[Unset, bool]): Signal to service if the user account is restricted or not
         state (Union[Unset, OfferingUserState]):
         runtime_state (Union[Unset, RuntimeStateEnum]):
+        warnings (Union[Unset, list[WarningsEnum]]): What needs the service provider's attention about this account.
+            Shown to staff, support and the offering's service provider; empty for everyone else.
         service_provider_comment (Union[Unset, str]): Additional comment for pending states like validation or account
             linking
         service_provider_comment_url (Union[Unset, str]): URL link for additional information or actions related to
@@ -142,6 +145,7 @@ class OfferingUser:
     is_restricted: Union[Unset, bool] = UNSET
     state: Union[Unset, OfferingUserState] = UNSET
     runtime_state: Union[Unset, RuntimeStateEnum] = UNSET
+    warnings: Union[Unset, list[WarningsEnum]] = UNSET
     service_provider_comment: Union[Unset, str] = UNSET
     service_provider_comment_url: Union[Unset, str] = UNSET
     service_provider_account_uuid: Union[None, UUID, Unset] = UNSET
@@ -305,6 +309,13 @@ class OfferingUser:
         if not isinstance(self.runtime_state, Unset):
             runtime_state = self.runtime_state.value
 
+        warnings: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = []
+            for warnings_item_data in self.warnings:
+                warnings_item = warnings_item_data.value
+                warnings.append(warnings_item)
+
         service_provider_comment = self.service_provider_comment
 
         service_provider_comment_url = self.service_provider_comment_url
@@ -462,6 +473,8 @@ class OfferingUser:
             field_dict["state"] = state
         if runtime_state is not UNSET:
             field_dict["runtime_state"] = runtime_state
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
         if service_provider_comment is not UNSET:
             field_dict["service_provider_comment"] = service_provider_comment
         if service_provider_comment_url is not UNSET:
@@ -696,6 +709,13 @@ class OfferingUser:
         else:
             runtime_state = RuntimeStateEnum(_runtime_state)
 
+        warnings = []
+        _warnings = d.pop("warnings", UNSET)
+        for warnings_item_data in _warnings or []:
+            warnings_item = WarningsEnum(warnings_item_data)
+
+            warnings.append(warnings_item)
+
         service_provider_comment = d.pop("service_provider_comment", UNSET)
 
         service_provider_comment_url = d.pop("service_provider_comment_url", UNSET)
@@ -842,6 +862,7 @@ class OfferingUser:
             is_restricted=is_restricted,
             state=state,
             runtime_state=runtime_state,
+            warnings=warnings,
             service_provider_comment=service_provider_comment,
             service_provider_comment_url=service_provider_comment_url,
             service_provider_account_uuid=service_provider_account_uuid,
