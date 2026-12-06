@@ -5,6 +5,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.limit_type_enum import LimitTypeEnum
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SlurmPolicyPreviewRequestRequest")
@@ -21,6 +22,7 @@ class SlurmPolicyPreviewRequestRequest:
         carryover_factor (Union[Unset, int]): Maximum percentage of base allocation that can carry over (0-100) Default:
             50.
         carryover_enabled (Union[Unset, bool]): Whether unused allocation carries over to next period Default: True.
+        limit_type (Union[Unset, LimitTypeEnum]):
         resource_uuid (Union[None, UUID, Unset]): Optional resource UUID to use for current usage data
         current_usage (Union[Unset, float]): Current usage in this period (manual input or from resource) Default: 0.0.
         daily_usage_rate (Union[Unset, float]): Average daily usage rate for projections Default: 0.0.
@@ -31,6 +33,7 @@ class SlurmPolicyPreviewRequestRequest:
     previous_usage: Union[Unset, float] = 0.0
     carryover_factor: Union[Unset, int] = 50
     carryover_enabled: Union[Unset, bool] = True
+    limit_type: Union[Unset, LimitTypeEnum] = UNSET
     resource_uuid: Union[None, UUID, Unset] = UNSET
     current_usage: Union[Unset, float] = 0.0
     daily_usage_rate: Union[Unset, float] = 0.0
@@ -46,6 +49,10 @@ class SlurmPolicyPreviewRequestRequest:
         carryover_factor = self.carryover_factor
 
         carryover_enabled = self.carryover_enabled
+
+        limit_type: Union[Unset, str] = UNSET
+        if not isinstance(self.limit_type, Unset):
+            limit_type = self.limit_type.value
 
         resource_uuid: Union[None, Unset, str]
         if isinstance(self.resource_uuid, Unset):
@@ -72,6 +79,8 @@ class SlurmPolicyPreviewRequestRequest:
             field_dict["carryover_factor"] = carryover_factor
         if carryover_enabled is not UNSET:
             field_dict["carryover_enabled"] = carryover_enabled
+        if limit_type is not UNSET:
+            field_dict["limit_type"] = limit_type
         if resource_uuid is not UNSET:
             field_dict["resource_uuid"] = resource_uuid
         if current_usage is not UNSET:
@@ -93,6 +102,13 @@ class SlurmPolicyPreviewRequestRequest:
         carryover_factor = d.pop("carryover_factor", UNSET)
 
         carryover_enabled = d.pop("carryover_enabled", UNSET)
+
+        _limit_type = d.pop("limit_type", UNSET)
+        limit_type: Union[Unset, LimitTypeEnum]
+        if isinstance(_limit_type, Unset):
+            limit_type = UNSET
+        else:
+            limit_type = LimitTypeEnum(_limit_type)
 
         def _parse_resource_uuid(data: object) -> Union[None, UUID, Unset]:
             if data is None:
@@ -121,6 +137,7 @@ class SlurmPolicyPreviewRequestRequest:
             previous_usage=previous_usage,
             carryover_factor=carryover_factor,
             carryover_enabled=carryover_enabled,
+            limit_type=limit_type,
             resource_uuid=resource_uuid,
             current_usage=current_usage,
             daily_usage_rate=daily_usage_rate,
