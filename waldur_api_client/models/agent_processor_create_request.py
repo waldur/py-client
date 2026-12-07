@@ -16,11 +16,13 @@ class AgentProcessorCreateRequest:
         name (str):
         backend_type (str): Type of the backend, for example SLURM.
         backend_version (Union[None, Unset, str]):
+        capabilities (Union[Unset, list[str]]):
     """
 
     name: str
     backend_type: str
     backend_version: Union[None, Unset, str] = UNSET
+    capabilities: Union[Unset, list[str]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +36,10 @@ class AgentProcessorCreateRequest:
         else:
             backend_version = self.backend_version
 
+        capabilities: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.capabilities, Unset):
+            capabilities = self.capabilities
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -44,6 +50,8 @@ class AgentProcessorCreateRequest:
         )
         if backend_version is not UNSET:
             field_dict["backend_version"] = backend_version
+        if capabilities is not UNSET:
+            field_dict["capabilities"] = capabilities
 
         return field_dict
 
@@ -63,10 +71,13 @@ class AgentProcessorCreateRequest:
 
         backend_version = _parse_backend_version(d.pop("backend_version", UNSET))
 
+        capabilities = cast(list[str], d.pop("capabilities", UNSET))
+
         agent_processor_create_request = cls(
             name=name,
             backend_type=backend_type,
             backend_version=backend_version,
+            capabilities=capabilities,
         )
 
         agent_processor_create_request.additional_properties = d

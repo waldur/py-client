@@ -1567,6 +1567,17 @@ Module: `waldur_api_client.api.marketplace_offering_referrals`
 - `marketplace_offering_referrals_count` HEAD `/api/marketplace-offering-referrals/` — List Datacite referrals for offerings (2 query params)
 - `marketplace_offering_referrals_retrieve` GET `/api/marketplace-offering-referrals/{uuid}/` — Retrieve a specific Datacite referral (path: uuid)
 
+## marketplace-offering-releases
+Module: `waldur_api_client.api.marketplace_offering_releases`
+
+- `marketplace_offering_releases_list` GET `/api/marketplace-offering-releases/` — List offering releases (4 query params)
+- `marketplace_offering_releases_count` HEAD `/api/marketplace-offering-releases/` — List offering releases (4 query params)
+- `marketplace_offering_releases_create` POST `/api/marketplace-offering-releases/` — Create an offering release (request body)
+- `marketplace_offering_releases_retrieve` GET `/api/marketplace-offering-releases/{uuid}/` — Retrieve an offering release (path: uuid)
+- `marketplace_offering_releases_update` PUT `/api/marketplace-offering-releases/{uuid}/` — Update an offering release (path: uuid | request body)
+- `marketplace_offering_releases_partial_update` PATCH `/api/marketplace-offering-releases/{uuid}/` — Partially update an offering release (path: uuid | request body)
+- `marketplace_offering_releases_destroy` DELETE `/api/marketplace-offering-releases/{uuid}/` — Delete an offering release (path: uuid)
+
 ## marketplace-offering-roles
 Module: `waldur_api_client.api.marketplace_offering_roles`
 
@@ -2158,6 +2169,7 @@ Module: `waldur_api_client.api.marketplace_resources`
 - `marketplace_resources_plan_periods_list` GET `/api/marketplace-resources/{uuid}/plan_periods/` — List resource plan periods (path: uuid)
 - `marketplace_resources_pull` POST `/api/marketplace-resources/{uuid}/pull/` — Pull resource data (path: uuid)
 - `marketplace_resources_reallocate_limits` POST `/api/marketplace-resources/{uuid}/reallocate_limits/` — Reallocate resource limits (path: uuid | request body)
+- `marketplace_resources_release_targets_retrieve` GET `/api/marketplace-resources/{uuid}/release_targets/` — List the releases a resource may move to (path: uuid)
 - `marketplace_resources_renew` POST `/api/marketplace-resources/{uuid}/renew/` — Renew a prepaid resource (path: uuid | request body)
 - `marketplace_resources_restore` POST `/api/marketplace-resources/{uuid}/restore/` (path: uuid | request body)
 - `marketplace_resources_reveal_option_secret` POST `/api/marketplace-resources/{uuid}/reveal_option_secret/` — Reveal the value of a secret option (path: uuid | request body)
@@ -2170,6 +2182,7 @@ Module: `waldur_api_client.api.marketplace_resources`
 - `marketplace_resources_set_slug` POST `/api/marketplace-resources/{uuid}/set_slug/` — Set resource slug (path: uuid | request body)
 - `marketplace_resources_set_spending_limits` POST `/api/marketplace-resources/{uuid}/set_spending_limits/` — Set resource spending limits (path: uuid | request body)
 - `marketplace_resources_switch_plan` POST `/api/marketplace-resources/{uuid}/switch_plan/` — Switch resource plan (path: uuid | request body)
+- `marketplace_resources_switch_release` POST `/api/marketplace-resources/{uuid}/switch_release/` — Move a resource to another release (path: uuid | request body)
 - `marketplace_resources_team_list` GET `/api/marketplace-resources/{uuid}/team/` — Get resource team (path: uuid | 1 query param)
 - `marketplace_resources_team_members_list` GET `/api/marketplace-resources/{uuid}/team_members/` — List team members of a resource (path: uuid | 48 query params)
 - `marketplace_resources_terminate` POST `/api/marketplace-resources/{uuid}/terminate/` — Terminate a resource (path: uuid | request body)

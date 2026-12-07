@@ -47,6 +47,7 @@ class ResourceFieldEnum(str, Enum):
     OFFERING_IMAGE = "offering_image"
     OFFERING_NAME = "offering_name"
     OFFERING_PLUGIN_OPTIONS = "offering_plugin_options"
+    OFFERING_RELEASE_SETTINGS = "offering_release_settings"
     OFFERING_SHARED = "offering_shared"
     OFFERING_SLUG = "offering_slug"
     OFFERING_STATE = "offering_state"

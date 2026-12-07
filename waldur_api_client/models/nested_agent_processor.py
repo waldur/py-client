@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,6 +8,10 @@ from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.nested_agent_processor_capabilities import NestedAgentProcessorCapabilities
+
 
 T = TypeVar("T", bound="NestedAgentProcessor")
 
@@ -24,6 +28,8 @@ class NestedAgentProcessor:
         modified (datetime.datetime):
         last_run (Union[None, Unset, datetime.datetime]):
         backend_version (Union[None, Unset, str]):
+        capabilities (Union[Unset, NestedAgentProcessorCapabilities]): What the processor's backend can carry out, as
+            the agent reported it when it registered, for example release_changes.
     """
 
     uuid: UUID
@@ -34,6 +40,7 @@ class NestedAgentProcessor:
     modified: datetime.datetime
     last_run: Union[None, Unset, datetime.datetime] = UNSET
     backend_version: Union[None, Unset, str] = UNSET
+    capabilities: Union[Unset, "NestedAgentProcessorCapabilities"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -63,6 +70,10 @@ class NestedAgentProcessor:
         else:
             backend_version = self.backend_version
 
+        capabilities: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.capabilities, Unset):
+            capabilities = self.capabilities.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -79,11 +90,15 @@ class NestedAgentProcessor:
             field_dict["last_run"] = last_run
         if backend_version is not UNSET:
             field_dict["backend_version"] = backend_version
+        if capabilities is not UNSET:
+            field_dict["capabilities"] = capabilities
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.nested_agent_processor_capabilities import NestedAgentProcessorCapabilities
+
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
 
@@ -123,6 +138,13 @@ class NestedAgentProcessor:
 
         backend_version = _parse_backend_version(d.pop("backend_version", UNSET))
 
+        _capabilities = d.pop("capabilities", UNSET)
+        capabilities: Union[Unset, NestedAgentProcessorCapabilities]
+        if isinstance(_capabilities, Unset):
+            capabilities = UNSET
+        else:
+            capabilities = NestedAgentProcessorCapabilities.from_dict(_capabilities)
+
         nested_agent_processor = cls(
             uuid=uuid,
             url=url,
@@ -132,6 +154,7 @@ class NestedAgentProcessor:
             modified=modified,
             last_run=last_run,
             backend_version=backend_version,
+            capabilities=capabilities,
         )
 
         nested_agent_processor.additional_properties = d

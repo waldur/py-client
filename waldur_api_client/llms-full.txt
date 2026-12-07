@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.9.dev.20261207155728
+# Version: 8.1.5-rc.9.dev.20261207173140
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -8422,6 +8422,64 @@ Path parameters:
   - uuid
 
 ============================================================
+## marketplace-offering-releases  (module: waldur_api_client.api.marketplace_offering_releases)
+============================================================
+
+### marketplace_offering_releases_list
+GET /api/marketplace-offering-releases/
+Summary: List offering releases
+Description: Returns the releases of offerings, newest first by SemVer precedence. Filter by offering to list one offering's releases.
+Query parameters (4):
+  - offering — Offering URL
+  - offering_uuid — Offering UUID
+  - status
+  - version — Version
+
+### marketplace_offering_releases_count
+HEAD /api/marketplace-offering-releases/
+Summary: List offering releases
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (4):
+  - offering — Offering URL
+  - offering_uuid — Offering UUID
+  - status
+  - version — Version
+
+### marketplace_offering_releases_create
+POST /api/marketplace-offering-releases/
+Summary: Create an offering release
+Description: Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+Request body: yes
+
+### marketplace_offering_releases_retrieve
+GET /api/marketplace-offering-releases/{uuid}/
+Summary: Retrieve an offering release
+Path parameters:
+  - uuid
+
+### marketplace_offering_releases_update
+PUT /api/marketplace-offering-releases/{uuid}/
+Summary: Update an offering release
+Description: Updates a release. Its offering and version cannot change.
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_offering_releases_partial_update
+PATCH /api/marketplace-offering-releases/{uuid}/
+Summary: Partially update an offering release
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_offering_releases_destroy
+DELETE /api/marketplace-offering-releases/{uuid}/
+Summary: Delete an offering release
+Description: Deletes a release that no live resource runs and no unfinished order asks for; deprecate it otherwise.
+Path parameters:
+  - uuid
+
+============================================================
 ## marketplace-offering-roles  (module: waldur_api_client.api.marketplace_offering_roles)
 ============================================================
 
@@ -13522,6 +13580,13 @@ Path parameters:
   - uuid
 Request body: yes
 
+### marketplace_resources_release_targets_retrieve
+GET /api/marketplace-resources/{uuid}/release_targets/
+Summary: List the releases a resource may move to
+Description: Returns the release the resource runs, the offering's release settings, and the releases the offering's rules let it move to, newest first. Each target lists the releases the move brings in, with their changelogs.
+Path parameters:
+  - uuid
+
 ### marketplace_resources_renew
 POST /api/marketplace-resources/{uuid}/renew/
 Summary: Renew a prepaid resource
@@ -13612,6 +13677,14 @@ Request body: yes
 POST /api/marketplace-resources/{uuid}/switch_plan/
 Summary: Switch resource plan
 Description: Creates a marketplace order to switch the billing plan for a resource. This action is asynchronous and may require approval.
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_resources_switch_release
+POST /api/marketplace-resources/{uuid}/switch_release/
+Summary: Move a resource to another release
+Description: Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neith...
 Path parameters:
   - uuid
 Request body: yes

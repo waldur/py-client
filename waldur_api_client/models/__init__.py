@@ -98,6 +98,7 @@ from .agent_plugin import AgentPlugin
 from .agent_plugin_component_schema_type_0 import AgentPluginComponentSchemaType0
 from .agent_plugin_settings_schema_type_0 import AgentPluginSettingsSchemaType0
 from .agent_processor import AgentProcessor
+from .agent_processor_capabilities import AgentProcessorCapabilities
 from .agent_processor_create_request import AgentProcessorCreateRequest
 from .agent_queue_info import AgentQueueInfo
 from .agent_queue_registration_request import AgentQueueRegistrationRequest
@@ -1670,6 +1671,7 @@ from .named_uuid import NamedUuid
 from .named_uuid_request import NamedUuidRequest
 from .needed_enum import NeededEnum
 from .nested_agent_processor import NestedAgentProcessor
+from .nested_agent_processor_capabilities import NestedAgentProcessorCapabilities
 from .nested_agent_service import NestedAgentService
 from .nested_agent_service_request import NestedAgentServiceRequest
 from .nested_agent_service_request_statistics import NestedAgentServiceRequestStatistics
@@ -1927,6 +1929,9 @@ from .offering_qo_s_request import OfferingQoSRequest
 from .offering_reference import OfferingReference
 from .offering_referral import OfferingReferral
 from .offering_referral_o_enum import OfferingReferralOEnum
+from .offering_release import OfferingRelease
+from .offering_release_request import OfferingReleaseRequest
+from .offering_release_status_enum import OfferingReleaseStatusEnum
 from .offering_resource_options_update_request import OfferingResourceOptionsUpdateRequest
 from .offering_role import OfferingRole
 from .offering_role_request import OfferingRoleRequest
@@ -2481,6 +2486,7 @@ from .patched_offering_metric_request import PatchedOfferingMetricRequest
 from .patched_offering_partition_update_request import PatchedOfferingPartitionUpdateRequest
 from .patched_offering_profile_request import PatchedOfferingProfileRequest
 from .patched_offering_qo_s_update_request import PatchedOfferingQoSUpdateRequest
+from .patched_offering_release_request import PatchedOfferingReleaseRequest
 from .patched_offering_role_request import PatchedOfferingRoleRequest
 from .patched_offering_software_catalog_update_request import PatchedOfferingSoftwareCatalogUpdateRequest
 from .patched_offering_template_request import PatchedOfferingTemplateRequest
@@ -3125,7 +3131,10 @@ from .reject_workflow_step_response import RejectWorkflowStepResponse
 from .rejected_point import RejectedPoint
 from .rejection_cause_enum import RejectionCauseEnum
 from .relationship_type_enum import RelationshipTypeEnum
+from .release_changelog import ReleaseChangelog
+from .release_stability_enum import ReleaseStabilityEnum
 from .release_step_report_request import ReleaseStepReportRequest
+from .release_upgrade_policy_enum import ReleaseUpgradePolicyEnum
 from .released_report import ReleasedReport
 from .relevant_when import RelevantWhen
 from .remote_allocation import RemoteAllocation
@@ -3314,6 +3323,10 @@ from .resource_reference_config import ResourceReferenceConfig
 from .resource_reference_config_request import ResourceReferenceConfigRequest
 from .resource_reference_scope_enum import ResourceReferenceScopeEnum
 from .resource_reference_state_enum import ResourceReferenceStateEnum
+from .resource_release import ResourceRelease
+from .resource_release_settings import ResourceReleaseSettings
+from .resource_release_target import ResourceReleaseTarget
+from .resource_release_targets import ResourceReleaseTargets
 from .resource_renew_request import ResourceRenewRequest
 from .resource_renew_request_form import ResourceRenewRequestForm
 from .resource_renew_request_form_limits import ResourceRenewRequestFormLimits
@@ -3334,6 +3347,7 @@ from .resource_state import ResourceState
 from .resource_suggest_name_request import ResourceSuggestNameRequest
 from .resource_suggest_name_request_attributes import ResourceSuggestNameRequestAttributes
 from .resource_switch_plan_request import ResourceSwitchPlanRequest
+from .resource_switch_release_request import ResourceSwitchReleaseRequest
 from .resource_team_member import ResourceTeamMember
 from .resource_team_member_field_enum import ResourceTeamMemberFieldEnum
 from .resource_template_selection_mode_enum import ResourceTemplateSelectionModeEnum
@@ -4224,6 +4238,7 @@ __all__ = (
     "AgentPluginComponentSchemaType0",
     "AgentPluginSettingsSchemaType0",
     "AgentProcessor",
+    "AgentProcessorCapabilities",
     "AgentProcessorCreateRequest",
     "AgentQueueInfo",
     "AgentQueueRegistrationRequest",
@@ -5750,6 +5765,7 @@ __all__ = (
     "NameUUID",
     "NeededEnum",
     "NestedAgentProcessor",
+    "NestedAgentProcessorCapabilities",
     "NestedAgentService",
     "NestedAgentServiceRequest",
     "NestedAgentServiceRequestStatistics",
@@ -6001,6 +6017,9 @@ __all__ = (
     "OfferingReference",
     "OfferingReferral",
     "OfferingReferralOEnum",
+    "OfferingRelease",
+    "OfferingReleaseRequest",
+    "OfferingReleaseStatusEnum",
     "OfferingResourceOptionsUpdateRequest",
     "OfferingRole",
     "OfferingRoleRequest",
@@ -6499,6 +6518,7 @@ __all__ = (
     "PatchedOfferingPartitionUpdateRequest",
     "PatchedOfferingProfileRequest",
     "PatchedOfferingQoSUpdateRequest",
+    "PatchedOfferingReleaseRequest",
     "PatchedOfferingRoleRequest",
     "PatchedOfferingSoftwareCatalogUpdateRequest",
     "PatchedOfferingTemplateRequest",
@@ -7111,8 +7131,11 @@ __all__ = (
     "RejectWorkflowStepRequest",
     "RejectWorkflowStepResponse",
     "RelationshipTypeEnum",
+    "ReleaseChangelog",
     "ReleasedReport",
+    "ReleaseStabilityEnum",
     "ReleaseStepReportRequest",
+    "ReleaseUpgradePolicyEnum",
     "RelevantWhen",
     "RemoteAllocation",
     "RemoteAllocationFieldEnum",
@@ -7286,6 +7309,10 @@ __all__ = (
     "ResourceReferenceConfigRequest",
     "ResourceReferenceScopeEnum",
     "ResourceReferenceStateEnum",
+    "ResourceRelease",
+    "ResourceReleaseSettings",
+    "ResourceReleaseTarget",
+    "ResourceReleaseTargets",
     "ResourceRenewalDateType0",
     "ResourceRenewRequest",
     "ResourceRenewRequestForm",
@@ -7308,6 +7335,7 @@ __all__ = (
     "ResourceSuggestNameRequest",
     "ResourceSuggestNameRequestAttributes",
     "ResourceSwitchPlanRequest",
+    "ResourceSwitchReleaseRequest",
     "ResourceTeamMember",
     "ResourceTeamMemberFieldEnum",
     "ResourceTemplateSelectionModeEnum",

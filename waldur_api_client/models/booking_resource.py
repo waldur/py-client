@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     from ..models.offering_component import OfferingComponent
     from ..models.order_details import OrderDetails
     from ..models.report_section import ReportSection
+    from ..models.resource_release_settings import ResourceReleaseSettings
     from ..models.spending_limit_status import SpendingLimitStatus
 
 
@@ -176,6 +177,7 @@ class BookingResource:
             usage-based components. Display only: not stored in limits, billed or enforced.
         option_secrets (Union[Unset, BookingResourceOptionSecrets]): Whether each secret option of the offering is set,
             by option name. Never the value; the reveal_option_secret action returns it to whom may read it.
+        offering_release_settings (Union[Unset, ResourceReleaseSettings]):
         created_by (Union[Unset, str]):
         created_by_username (Union[Unset, str]): Required. 128 characters or fewer. Lowercase letters, numbers and
             @/./+/-/_ characters
@@ -286,6 +288,7 @@ class BookingResource:
     offering_account_settings: Union[Unset, "OfferingAccountSettings"] = UNSET
     display_limits: Union[Unset, "BookingResourceDisplayLimits"] = UNSET
     option_secrets: Union[Unset, "BookingResourceOptionSecrets"] = UNSET
+    offering_release_settings: Union[Unset, "ResourceReleaseSettings"] = UNSET
     created_by: Union[Unset, str] = UNSET
     created_by_username: Union[Unset, str] = UNSET
     created_by_full_name: Union[Unset, str] = UNSET
@@ -698,6 +701,10 @@ class BookingResource:
         if not isinstance(self.option_secrets, Unset):
             option_secrets = self.option_secrets.to_dict()
 
+        offering_release_settings: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.offering_release_settings, Unset):
+            offering_release_settings = self.offering_release_settings.to_dict()
+
         created_by = self.created_by
 
         created_by_username = self.created_by_username
@@ -918,6 +925,8 @@ class BookingResource:
             field_dict["display_limits"] = display_limits
         if option_secrets is not UNSET:
             field_dict["option_secrets"] = option_secrets
+        if offering_release_settings is not UNSET:
+            field_dict["offering_release_settings"] = offering_release_settings
         if created_by is not UNSET:
             field_dict["created_by"] = created_by
         if created_by_username is not UNSET:
@@ -955,6 +964,7 @@ class BookingResource:
         from ..models.offering_component import OfferingComponent
         from ..models.order_details import OrderDetails
         from ..models.report_section import ReportSection
+        from ..models.resource_release_settings import ResourceReleaseSettings
         from ..models.spending_limit_status import SpendingLimitStatus
 
         d = dict(src_dict)
@@ -1602,6 +1612,13 @@ class BookingResource:
         else:
             option_secrets = BookingResourceOptionSecrets.from_dict(_option_secrets)
 
+        _offering_release_settings = d.pop("offering_release_settings", UNSET)
+        offering_release_settings: Union[Unset, ResourceReleaseSettings]
+        if isinstance(_offering_release_settings, Unset):
+            offering_release_settings = UNSET
+        else:
+            offering_release_settings = ResourceReleaseSettings.from_dict(_offering_release_settings)
+
         created_by = d.pop("created_by", UNSET)
 
         created_by_username = d.pop("created_by_username", UNSET)
@@ -1721,6 +1738,7 @@ class BookingResource:
             offering_account_settings=offering_account_settings,
             display_limits=display_limits,
             option_secrets=option_secrets,
+            offering_release_settings=offering_release_settings,
             created_by=created_by,
             created_by_username=created_by_username,
             created_by_full_name=created_by_full_name,

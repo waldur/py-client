@@ -13,6 +13,8 @@ from ..models.deployment_mode_enum import DeploymentModeEnum
 from ..models.instance_metrics_enum import InstanceMetricsEnum
 from ..models.limit_decrease_policy_enum import LimitDecreasePolicyEnum
 from ..models.posix_id_source_enum import PosixIdSourceEnum
+from ..models.release_stability_enum import ReleaseStabilityEnum
+from ..models.release_upgrade_policy_enum import ReleaseUpgradePolicyEnum
 from ..models.renewal_limit_decrease_policy_enum import RenewalLimitDecreasePolicyEnum
 from ..models.resource_projects_limit_policy_enum import ResourceProjectsLimitPolicyEnum
 from ..models.s3_browser_flavor_enum import S3BrowserFlavorEnum
@@ -33,6 +35,14 @@ T = TypeVar("T", bound="MergedPluginOptions")
 class MergedPluginOptions:
     """
     Attributes:
+        releases_enabled (Union[Unset, bool]): If set to True, the offering publishes releases: an order may name one,
+            and a resource may move to another under the rules below.
+        release_label (Union[Unset, str]): What the UI calls a release, such as 'Platform version'. 'Release' when
+            empty.
+        release_required (Union[Unset, bool]): If set to True, an order must name a release.
+        release_upgrade_policy (Union[Unset, ReleaseUpgradePolicyEnum]):
+        release_allow_downgrade (Union[Unset, bool]): If set to True, a resource may also move to an earlier release.
+        release_minimum_stability (Union[Unset, ReleaseStabilityEnum]):
         account_scope (Union[AccountScope, BlankEnum, Unset]): Where accounts are held: 'offering' keeps one account per
             offering (the historical behavior); 'provider' shares one account per user across the provider's offerings.
         username_generation_policy (Union[BlankEnum, Unset, UsernameGenerationPolicyEnum]): How the usernames of
@@ -321,6 +331,12 @@ class MergedPluginOptions:
             times the months of the order. Ordering, billing and enforcement do not change.
     """
 
+    releases_enabled: Union[Unset, bool] = UNSET
+    release_label: Union[Unset, str] = UNSET
+    release_required: Union[Unset, bool] = UNSET
+    release_upgrade_policy: Union[Unset, ReleaseUpgradePolicyEnum] = UNSET
+    release_allow_downgrade: Union[Unset, bool] = UNSET
+    release_minimum_stability: Union[Unset, ReleaseStabilityEnum] = UNSET
     account_scope: Union[AccountScope, BlankEnum, Unset] = UNSET
     username_generation_policy: Union[BlankEnum, Unset, UsernameGenerationPolicyEnum] = UNSET
     username_anonymized_prefix: Union[Unset, str] = UNSET
@@ -454,6 +470,22 @@ class MergedPluginOptions:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        releases_enabled = self.releases_enabled
+
+        release_label = self.release_label
+
+        release_required = self.release_required
+
+        release_upgrade_policy: Union[Unset, str] = UNSET
+        if not isinstance(self.release_upgrade_policy, Unset):
+            release_upgrade_policy = self.release_upgrade_policy.value
+
+        release_allow_downgrade = self.release_allow_downgrade
+
+        release_minimum_stability: Union[Unset, str] = UNSET
+        if not isinstance(self.release_minimum_stability, Unset):
+            release_minimum_stability = self.release_minimum_stability.value
+
         account_scope: Union[Unset, str]
         if isinstance(self.account_scope, Unset):
             account_scope = UNSET
@@ -868,6 +900,18 @@ class MergedPluginOptions:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if releases_enabled is not UNSET:
+            field_dict["releases_enabled"] = releases_enabled
+        if release_label is not UNSET:
+            field_dict["release_label"] = release_label
+        if release_required is not UNSET:
+            field_dict["release_required"] = release_required
+        if release_upgrade_policy is not UNSET:
+            field_dict["release_upgrade_policy"] = release_upgrade_policy
+        if release_allow_downgrade is not UNSET:
+            field_dict["release_allow_downgrade"] = release_allow_downgrade
+        if release_minimum_stability is not UNSET:
+            field_dict["release_minimum_stability"] = release_minimum_stability
         if account_scope is not UNSET:
             field_dict["account_scope"] = account_scope
         if username_generation_policy is not UNSET:
@@ -1151,6 +1195,27 @@ class MergedPluginOptions:
         from ..models.merged_plugin_options_resource_role_map import MergedPluginOptionsResourceRoleMap
 
         d = dict(src_dict)
+        releases_enabled = d.pop("releases_enabled", UNSET)
+
+        release_label = d.pop("release_label", UNSET)
+
+        release_required = d.pop("release_required", UNSET)
+
+        _release_upgrade_policy = d.pop("release_upgrade_policy", UNSET)
+        release_upgrade_policy: Union[Unset, ReleaseUpgradePolicyEnum]
+        if isinstance(_release_upgrade_policy, Unset):
+            release_upgrade_policy = UNSET
+        else:
+            release_upgrade_policy = ReleaseUpgradePolicyEnum(_release_upgrade_policy)
+
+        release_allow_downgrade = d.pop("release_allow_downgrade", UNSET)
+
+        _release_minimum_stability = d.pop("release_minimum_stability", UNSET)
+        release_minimum_stability: Union[Unset, ReleaseStabilityEnum]
+        if isinstance(_release_minimum_stability, Unset):
+            release_minimum_stability = UNSET
+        else:
+            release_minimum_stability = ReleaseStabilityEnum(_release_minimum_stability)
 
         def _parse_account_scope(data: object) -> Union[AccountScope, BlankEnum, Unset]:
             if isinstance(data, Unset):
@@ -1727,6 +1792,12 @@ class MergedPluginOptions:
         show_order_period_totals = d.pop("show_order_period_totals", UNSET)
 
         merged_plugin_options = cls(
+            releases_enabled=releases_enabled,
+            release_label=release_label,
+            release_required=release_required,
+            release_upgrade_policy=release_upgrade_policy,
+            release_allow_downgrade=release_allow_downgrade,
+            release_minimum_stability=release_minimum_stability,
             account_scope=account_scope,
             username_generation_policy=username_generation_policy,
             username_anonymized_prefix=username_anonymized_prefix,
