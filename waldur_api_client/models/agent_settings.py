@@ -19,12 +19,17 @@ class AgentSettings:
             known as offering users, instead of removing every user not on the resource team.
         omit_anomalous_usage_components (Union[Unset, bool]): Report usage without a decreasing component instead of
             withholding the whole report.
+        release_changes_enabled (Union[Unset, bool]): Carry out the offering's releases: create a resource on the
+            release its order names and move it to another release. Takes effect only with an order-processing backend that
+            supports release changes; the agent then reports the release_changes capability, which lets the offering publish
+            releases.
     """
 
     resource_import_enabled: Union[Unset, bool] = UNSET
     username_reconciliation_enabled: Union[Unset, bool] = UNSET
     preserve_unmanaged_backend_users: Union[Unset, bool] = UNSET
     omit_anomalous_usage_components: Union[Unset, bool] = UNSET
+    release_changes_enabled: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +40,8 @@ class AgentSettings:
         preserve_unmanaged_backend_users = self.preserve_unmanaged_backend_users
 
         omit_anomalous_usage_components = self.omit_anomalous_usage_components
+
+        release_changes_enabled = self.release_changes_enabled
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,6 +54,8 @@ class AgentSettings:
             field_dict["preserve_unmanaged_backend_users"] = preserve_unmanaged_backend_users
         if omit_anomalous_usage_components is not UNSET:
             field_dict["omit_anomalous_usage_components"] = omit_anomalous_usage_components
+        if release_changes_enabled is not UNSET:
+            field_dict["release_changes_enabled"] = release_changes_enabled
 
         return field_dict
 
@@ -61,11 +70,14 @@ class AgentSettings:
 
         omit_anomalous_usage_components = d.pop("omit_anomalous_usage_components", UNSET)
 
+        release_changes_enabled = d.pop("release_changes_enabled", UNSET)
+
         agent_settings = cls(
             resource_import_enabled=resource_import_enabled,
             username_reconciliation_enabled=username_reconciliation_enabled,
             preserve_unmanaged_backend_users=preserve_unmanaged_backend_users,
             omit_anomalous_usage_components=omit_anomalous_usage_components,
+            release_changes_enabled=release_changes_enabled,
         )
 
         agent_settings.additional_properties = d

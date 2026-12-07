@@ -38,6 +38,10 @@ class SiteAgentOfferingSettings:
             known as offering users, instead of removing every user not on the resource team.
         omit_anomalous_usage_components (Union[Unset, bool]): Report usage without a decreasing component instead of
             withholding the whole report.
+        release_changes_enabled (Union[Unset, bool]): Carry out the offering's releases: create a resource on the
+            release its order names and move it to another release. Takes effect only with an order-processing backend that
+            supports release changes; the agent then reports the release_changes capability, which lets the offering publish
+            releases.
         order_processing_backend (Union[Unset, str]):
         membership_sync_backend (Union[Unset, str]):
         reporting_backend (Union[Unset, str]):
@@ -60,6 +64,7 @@ class SiteAgentOfferingSettings:
     username_reconciliation_enabled: Union[Unset, bool] = UNSET
     preserve_unmanaged_backend_users: Union[Unset, bool] = UNSET
     omit_anomalous_usage_components: Union[Unset, bool] = UNSET
+    release_changes_enabled: Union[Unset, bool] = UNSET
     order_processing_backend: Union[Unset, str] = UNSET
     membership_sync_backend: Union[Unset, str] = UNSET
     reporting_backend: Union[Unset, str] = UNSET
@@ -99,6 +104,8 @@ class SiteAgentOfferingSettings:
         preserve_unmanaged_backend_users = self.preserve_unmanaged_backend_users
 
         omit_anomalous_usage_components = self.omit_anomalous_usage_components
+
+        release_changes_enabled = self.release_changes_enabled
 
         order_processing_backend = self.order_processing_backend
 
@@ -142,6 +149,8 @@ class SiteAgentOfferingSettings:
             field_dict["preserve_unmanaged_backend_users"] = preserve_unmanaged_backend_users
         if omit_anomalous_usage_components is not UNSET:
             field_dict["omit_anomalous_usage_components"] = omit_anomalous_usage_components
+        if release_changes_enabled is not UNSET:
+            field_dict["release_changes_enabled"] = release_changes_enabled
         if order_processing_backend is not UNSET:
             field_dict["order_processing_backend"] = order_processing_backend
         if membership_sync_backend is not UNSET:
@@ -199,6 +208,8 @@ class SiteAgentOfferingSettings:
 
         omit_anomalous_usage_components = d.pop("omit_anomalous_usage_components", UNSET)
 
+        release_changes_enabled = d.pop("release_changes_enabled", UNSET)
+
         order_processing_backend = d.pop("order_processing_backend", UNSET)
 
         membership_sync_backend = d.pop("membership_sync_backend", UNSET)
@@ -229,6 +240,7 @@ class SiteAgentOfferingSettings:
             username_reconciliation_enabled=username_reconciliation_enabled,
             preserve_unmanaged_backend_users=preserve_unmanaged_backend_users,
             omit_anomalous_usage_components=omit_anomalous_usage_components,
+            release_changes_enabled=release_changes_enabled,
             order_processing_backend=order_processing_backend,
             membership_sync_backend=membership_sync_backend,
             reporting_backend=reporting_backend,
