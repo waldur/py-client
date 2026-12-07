@@ -21,7 +21,8 @@ class PatchedMicroAppSettingRequest:
         name (Union[Unset, str]): The app's directory under apps/ and its path under the portal.
         mode (Union[Unset, MicroAppModeEnum]):
         config (Union[Unset, PatchedMicroAppSettingRequestConfig]): Values for the settings the app declares, such as
-            the offerings it works with. A setting left out takes the app's default.
+            the offerings it works with. A setting left out takes the app's default. The app's users can read these values,
+            so they must not hold secrets.
         feedback_enabled (Union[Unset, bool]): Whether the app offers its users the feedback launcher, when an open
             feedback collector targets them.
     """

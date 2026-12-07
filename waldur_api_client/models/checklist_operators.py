@@ -5,6 +5,7 @@ class ChecklistOperators(str, Enum):
     CONTAINS = "contains"
     EQUALS = "equals"
     IN = "in"
+    NOT_EMPTY = "not_empty"
     NOT_EQUALS = "not_equals"
     NOT_IN = "not_in"
 

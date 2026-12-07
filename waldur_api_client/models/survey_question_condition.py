@@ -1,10 +1,11 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.checklist_operators import ChecklistOperators
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SurveyQuestionCondition")
 
@@ -15,12 +16,13 @@ class SurveyQuestionCondition:
     Attributes:
         depends_on (str): Key of the question it depends on.
         operator (ChecklistOperators):
-        required_answer_value (Any): For a select question, option keys instead of option UUIDs.
+        required_answer_value (Union[Unset, Any]): For a select question, option keys instead of option UUIDs. Not
+            needed for the not_empty operator.
     """
 
     depends_on: str
     operator: ChecklistOperators
-    required_answer_value: Any
+    required_answer_value: Union[Unset, Any] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,9 +38,10 @@ class SurveyQuestionCondition:
             {
                 "depends_on": depends_on,
                 "operator": operator,
-                "required_answer_value": required_answer_value,
             }
         )
+        if required_answer_value is not UNSET:
+            field_dict["required_answer_value"] = required_answer_value
 
         return field_dict
 
@@ -49,7 +52,7 @@ class SurveyQuestionCondition:
 
         operator = ChecklistOperators(d.pop("operator"))
 
-        required_answer_value = d.pop("required_answer_value")
+        required_answer_value = d.pop("required_answer_value", UNSET)
 
         survey_question_condition = cls(
             depends_on=depends_on,

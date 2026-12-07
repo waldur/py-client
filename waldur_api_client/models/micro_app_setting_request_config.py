@@ -10,7 +10,7 @@ T = TypeVar("T", bound="MicroAppSettingRequestConfig")
 @_attrs_define
 class MicroAppSettingRequestConfig:
     """Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's
-    default.
+    default. The app's users can read these values, so they must not hold secrets.
 
     """
 
