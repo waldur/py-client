@@ -3361,6 +3361,7 @@ from .retention_policy_request import RetentionPolicyRequest
 from .review_comment_request import ReviewCommentRequest
 from .review_criterion import ReviewCriterion
 from .review_reject_request import ReviewRejectRequest
+from .review_scale import ReviewScale
 from .review_submit_request import ReviewSubmitRequest
 from .review_submit_request_criteria_scores import ReviewSubmitRequestCriteriaScores
 from .reviewer_affiliation import ReviewerAffiliation
@@ -7374,6 +7375,7 @@ __all__ = (
     "ReviewerSuggestionTopMatchingProposal",
     "ReviewerSuggestionTopMatchingProposalRequest",
     "ReviewRejectRequest",
+    "ReviewScale",
     "ReviewSubmitRequest",
     "ReviewSubmitRequestCriteriaScores",
     "RichTextToolbarLevelEnum",

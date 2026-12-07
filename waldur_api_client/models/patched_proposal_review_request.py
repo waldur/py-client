@@ -17,11 +17,11 @@ T = TypeVar("T", bound="PatchedProposalReviewRequest")
 class PatchedProposalReviewRequest:
     """
     Attributes:
-        summary_score (Union[Unset, int]): The review's overall score, 1-5 (0 until rated). When the step has criteria,
-            it is their weighted average.
-        criteria_scores (Union[Unset, PatchedProposalReviewRequestCriteriaScores]): Score per criterion, 1-5, keyed by
-            criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half
-            up.
+        summary_score (Union[None, Unset, float]): The review's overall score, on score_scale; null until rated. When
+            the step has criteria, it is their weighted average.
+        criteria_scores (Union[Unset, PatchedProposalReviewRequestCriteriaScores]): Score per criterion, on score_scale,
+            keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average,
+            rounded half up to the nearest score of the scale.
         summary_public_comment (Union[Unset, str]):
         summary_private_comment (Union[Unset, str]):
         comment_project_title (Union[None, Unset, str]):
@@ -34,7 +34,7 @@ class PatchedProposalReviewRequest:
             maximum number of open assignments in the call's reviewer pool. The override is logged.
     """
 
-    summary_score: Union[Unset, int] = UNSET
+    summary_score: Union[None, Unset, float] = UNSET
     criteria_scores: Union[Unset, "PatchedProposalReviewRequestCriteriaScores"] = UNSET
     summary_public_comment: Union[Unset, str] = UNSET
     summary_private_comment: Union[Unset, str] = UNSET
@@ -48,7 +48,11 @@ class PatchedProposalReviewRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        summary_score = self.summary_score
+        summary_score: Union[None, Unset, float]
+        if isinstance(self.summary_score, Unset):
+            summary_score = UNSET
+        else:
+            summary_score = self.summary_score
 
         criteria_scores: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.criteria_scores, Unset):
@@ -129,7 +133,15 @@ class PatchedProposalReviewRequest:
         from ..models.patched_proposal_review_request_criteria_scores import PatchedProposalReviewRequestCriteriaScores
 
         d = dict(src_dict)
-        summary_score = d.pop("summary_score", UNSET)
+
+        def _parse_summary_score(data: object) -> Union[None, Unset, float]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, float], data)
+
+        summary_score = _parse_summary_score(d.pop("summary_score", UNSET))
 
         _criteria_scores = d.pop("criteria_scores", UNSET)
         criteria_scores: Union[Unset, PatchedProposalReviewRequestCriteriaScores]

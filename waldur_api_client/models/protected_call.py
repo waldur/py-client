@@ -131,6 +131,15 @@ class ProtectedCall:
             proposal administrators. Only the proposal's current team is copied. Empty copies nobody.
         target_decision_days (Union[None, Unset, int]): Days from a round's cut-off to its decision the workflow is
             planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
+        review_score_min (Union[Unset, float]): The lowest score of the call's review scale. Cannot be changed once a
+            review of the call is scored.
+        review_score_max (Union[Unset, float]): The highest score of the call's review scale. Cannot be changed once a
+            review of the call is scored.
+        review_score_step (Union[Unset, float]): The step between two scores of the call's review scale: 1 for whole
+            points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a
+            review of the call is scored.
+        has_scored_reviews (Union[Unset, bool]): Whether a review of the call is scored: the review scale can no longer
+            be changed.
         template_uuid (Union[None, UUID, Unset]):
         template_name (Union[None, Unset, str]):
         template_version (Union[None, Unset, int]): Version of the template the call was created from.
@@ -202,6 +211,10 @@ class ProtectedCall:
     budget_enforcement: Union[Unset, BudgetEnforcementEnum] = UNSET
     applicant_cc_roles: Union[Unset, list[str]] = UNSET
     target_decision_days: Union[None, Unset, int] = UNSET
+    review_score_min: Union[Unset, float] = UNSET
+    review_score_max: Union[Unset, float] = UNSET
+    review_score_step: Union[Unset, float] = UNSET
+    has_scored_reviews: Union[Unset, bool] = UNSET
     template_uuid: Union[None, UUID, Unset] = UNSET
     template_name: Union[None, Unset, str] = UNSET
     template_version: Union[None, Unset, int] = UNSET
@@ -506,6 +519,14 @@ class ProtectedCall:
         else:
             target_decision_days = self.target_decision_days
 
+        review_score_min = self.review_score_min
+
+        review_score_max = self.review_score_max
+
+        review_score_step = self.review_score_step
+
+        has_scored_reviews = self.has_scored_reviews
+
         template_uuid: Union[None, Unset, str]
         if isinstance(self.template_uuid, Unset):
             template_uuid = UNSET
@@ -665,6 +686,14 @@ class ProtectedCall:
             field_dict["applicant_cc_roles"] = applicant_cc_roles
         if target_decision_days is not UNSET:
             field_dict["target_decision_days"] = target_decision_days
+        if review_score_min is not UNSET:
+            field_dict["review_score_min"] = review_score_min
+        if review_score_max is not UNSET:
+            field_dict["review_score_max"] = review_score_max
+        if review_score_step is not UNSET:
+            field_dict["review_score_step"] = review_score_step
+        if has_scored_reviews is not UNSET:
+            field_dict["has_scored_reviews"] = has_scored_reviews
         if template_uuid is not UNSET:
             field_dict["template_uuid"] = template_uuid
         if template_name is not UNSET:
@@ -1114,6 +1143,14 @@ class ProtectedCall:
 
         target_decision_days = _parse_target_decision_days(d.pop("target_decision_days", UNSET))
 
+        review_score_min = d.pop("review_score_min", UNSET)
+
+        review_score_max = d.pop("review_score_max", UNSET)
+
+        review_score_step = d.pop("review_score_step", UNSET)
+
+        has_scored_reviews = d.pop("has_scored_reviews", UNSET)
+
         def _parse_template_uuid(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -1224,6 +1261,10 @@ class ProtectedCall:
             budget_enforcement=budget_enforcement,
             applicant_cc_roles=applicant_cc_roles,
             target_decision_days=target_decision_days,
+            review_score_min=review_score_min,
+            review_score_max=review_score_max,
+            review_score_step=review_score_step,
+            has_scored_reviews=has_scored_reviews,
             template_uuid=template_uuid,
             template_name=template_name,
             template_version=template_version,

@@ -250,6 +250,8 @@ class EventTypesEnum(str, Enum):
     OPENSTACK_SUBNET_IMPORTED = "openstack_subnet_imported"
     OPENSTACK_SUBNET_PULLED = "openstack_subnet_pulled"
     OPENSTACK_SUBNET_UPDATED = "openstack_subnet_updated"
+    OPENSTACK_TENANT_FEDERATED_ROLE_GRANTED = "openstack_tenant_federated_role_granted"
+    OPENSTACK_TENANT_FEDERATED_ROLE_REVOKED = "openstack_tenant_federated_role_revoked"
     OPENSTACK_TENANT_QUOTA_LIMIT_UPDATED = "openstack_tenant_quota_limit_updated"
     PASSKEY_AUTHENTICATION_FAILED = "passkey_authentication_failed"
     PASSKEY_AUTHENTICATION_SUCCEEDED = "passkey_authentication_succeeded"

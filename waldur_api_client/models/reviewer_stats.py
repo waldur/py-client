@@ -18,7 +18,10 @@ class ReviewerStats:
         total_reviews_timeout (int): Assignments left unanswered until they expired, and reviews rejected at their
             deadline.
         average_review_time_days (Union[None, float]): Mean days from a review's creation to its submission.
-        average_score_given (Union[None, float]): Mean overall score of the submitted reviews, 1-5.
+        average_score_given (Union[None, float]): Mean overall score of the submitted reviews, in points. Null when they
+            were scored on calls with different scales.
+        average_score_given_percent (Union[None, float]): Mean overall score of the submitted reviews, as a percentage
+            of each review's call scale: 0 for the lowest score, 100 for the highest.
         last_review_date (Union[None, datetime.date]): When the reviewer last submitted a review.
     """
 
@@ -27,6 +30,7 @@ class ReviewerStats:
     total_reviews_timeout: int
     average_review_time_days: Union[None, float]
     average_score_given: Union[None, float]
+    average_score_given_percent: Union[None, float]
     last_review_date: Union[None, datetime.date]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,6 +47,9 @@ class ReviewerStats:
         average_score_given: Union[None, float]
         average_score_given = self.average_score_given
 
+        average_score_given_percent: Union[None, float]
+        average_score_given_percent = self.average_score_given_percent
+
         last_review_date: Union[None, str]
         if isinstance(self.last_review_date, datetime.date):
             last_review_date = self.last_review_date.isoformat()
@@ -58,6 +65,7 @@ class ReviewerStats:
                 "total_reviews_timeout": total_reviews_timeout,
                 "average_review_time_days": average_review_time_days,
                 "average_score_given": average_score_given,
+                "average_score_given_percent": average_score_given_percent,
                 "last_review_date": last_review_date,
             }
         )
@@ -87,6 +95,13 @@ class ReviewerStats:
 
         average_score_given = _parse_average_score_given(d.pop("average_score_given"))
 
+        def _parse_average_score_given_percent(data: object) -> Union[None, float]:
+            if data is None:
+                return data
+            return cast(Union[None, float], data)
+
+        average_score_given_percent = _parse_average_score_given_percent(d.pop("average_score_given_percent"))
+
         def _parse_last_review_date(data: object) -> Union[None, datetime.date]:
             if data is None:
                 return data
@@ -108,6 +123,7 @@ class ReviewerStats:
             total_reviews_timeout=total_reviews_timeout,
             average_review_time_days=average_review_time_days,
             average_score_given=average_score_given,
+            average_score_given_percent=average_score_given_percent,
             last_review_date=last_review_date,
         )
 

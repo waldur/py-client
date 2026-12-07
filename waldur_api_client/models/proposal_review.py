@@ -16,6 +16,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.proposal_review_criteria_scores import ProposalReviewCriteriaScores
     from ..models.review_criterion import ReviewCriterion
+    from ..models.review_scale import ReviewScale
 
 
 T = TypeVar("T", bound="ProposalReview")
@@ -46,9 +47,10 @@ class ProposalReview:
             deadlines. A review created by accepting an assignment is also due no
             earlier than its assignment batch's deadline, so extending the batch
             deadline moves the deadline of the reviews accepted from it.
-        criteria (list['ReviewCriterion']): The criteria of the step the review is given in, each rated 1-5 in
-            criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by
-            its summary_score alone.
+        score_scale (ReviewScale):
+        criteria (list['ReviewCriterion']): The criteria of the step the review is given in, each rated on score_scale
+            in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated
+            by its summary_score alone.
         round_uuid (UUID):
         round_name (str):
         round_slug (str):
@@ -75,10 +77,11 @@ class ProposalReview:
         anonymous_reviewer_name (Union[None, Unset, str]): Generate an anonymous reviewer identifier like 'Reviewer 1',
             'Reviewer 2'.
             Returns None if the review is not associated with a proposal.
-        summary_score (Union[Unset, int]): The review's overall score, 1-5 (0 until rated). When the step has criteria,
-            it is their weighted average.
-        criteria_scores (Union[Unset, ProposalReviewCriteriaScores]): Score per criterion, 1-5, keyed by criterion UUID.
-            Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.
+        summary_score (Union[None, Unset, float]): The review's overall score, on score_scale; null until rated. When
+            the step has criteria, it is their weighted average.
+        criteria_scores (Union[Unset, ProposalReviewCriteriaScores]): Score per criterion, on score_scale, keyed by
+            criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half
+            up to the nearest score of the scale.
         summary_public_comment (Union[Unset, str]):
         summary_private_comment (Union[Unset, str]):
         decline_reason (Union[Unset, str]): Why the reviewer sent the review back, as they gave it. For the call team
@@ -103,6 +106,7 @@ class ProposalReview:
     state: ProposalReviewStateEnum
     rejection_cause: Union[BlankEnum, RejectionCauseEnum]
     review_end_date: Union[None, datetime.datetime]
+    score_scale: "ReviewScale"
     criteria: list["ReviewCriterion"]
     round_uuid: UUID
     round_name: str
@@ -125,7 +129,7 @@ class ProposalReview:
     reviewer_full_name: Union[Unset, str] = UNSET
     reviewer_uuid: Union[Unset, UUID] = UNSET
     anonymous_reviewer_name: Union[None, Unset, str] = UNSET
-    summary_score: Union[Unset, int] = UNSET
+    summary_score: Union[None, Unset, float] = UNSET
     criteria_scores: Union[Unset, "ProposalReviewCriteriaScores"] = UNSET
     summary_public_comment: Union[Unset, str] = UNSET
     summary_private_comment: Union[Unset, str] = UNSET
@@ -170,6 +174,8 @@ class ProposalReview:
             review_end_date = self.review_end_date.isoformat()
         else:
             review_end_date = self.review_end_date
+
+        score_scale = self.score_scale.to_dict()
 
         criteria = []
         for criteria_item_data in self.criteria:
@@ -236,7 +242,11 @@ class ProposalReview:
         else:
             anonymous_reviewer_name = self.anonymous_reviewer_name
 
-        summary_score = self.summary_score
+        summary_score: Union[None, Unset, float]
+        if isinstance(self.summary_score, Unset):
+            summary_score = UNSET
+        else:
+            summary_score = self.summary_score
 
         criteria_scores: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.criteria_scores, Unset):
@@ -300,6 +310,7 @@ class ProposalReview:
                 "state": state,
                 "rejection_cause": rejection_cause,
                 "review_end_date": review_end_date,
+                "score_scale": score_scale,
                 "criteria": criteria,
                 "round_uuid": round_uuid,
                 "round_name": round_name,
@@ -357,6 +368,7 @@ class ProposalReview:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.proposal_review_criteria_scores import ProposalReviewCriteriaScores
         from ..models.review_criterion import ReviewCriterion
+        from ..models.review_scale import ReviewScale
 
         d = dict(src_dict)
         url = d.pop("url")
@@ -410,6 +422,8 @@ class ProposalReview:
             return cast(Union[None, datetime.datetime], data)
 
         review_end_date = _parse_review_end_date(d.pop("review_end_date"))
+
+        score_scale = ReviewScale.from_dict(d.pop("score_scale"))
 
         criteria = []
         _criteria = d.pop("criteria")
@@ -511,7 +525,14 @@ class ProposalReview:
 
         anonymous_reviewer_name = _parse_anonymous_reviewer_name(d.pop("anonymous_reviewer_name", UNSET))
 
-        summary_score = d.pop("summary_score", UNSET)
+        def _parse_summary_score(data: object) -> Union[None, Unset, float]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, float], data)
+
+        summary_score = _parse_summary_score(d.pop("summary_score", UNSET))
 
         _criteria_scores = d.pop("criteria_scores", UNSET)
         criteria_scores: Union[Unset, ProposalReviewCriteriaScores]
@@ -595,6 +616,7 @@ class ProposalReview:
             state=state,
             rejection_cause=rejection_cause,
             review_end_date=review_end_date,
+            score_scale=score_scale,
             criteria=criteria,
             round_uuid=round_uuid,
             round_name=round_name,

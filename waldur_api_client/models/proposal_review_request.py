@@ -19,11 +19,11 @@ class ProposalReviewRequest:
     Attributes:
         proposal (str):
         reviewer (Union[Unset, str]):
-        summary_score (Union[Unset, int]): The review's overall score, 1-5 (0 until rated). When the step has criteria,
-            it is their weighted average.
-        criteria_scores (Union[Unset, ProposalReviewRequestCriteriaScores]): Score per criterion, 1-5, keyed by
-            criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half
-            up.
+        summary_score (Union[None, Unset, float]): The review's overall score, on score_scale; null until rated. When
+            the step has criteria, it is their weighted average.
+        criteria_scores (Union[Unset, ProposalReviewRequestCriteriaScores]): Score per criterion, on score_scale, keyed
+            by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded
+            half up to the nearest score of the scale.
         summary_public_comment (Union[Unset, str]):
         summary_private_comment (Union[Unset, str]):
         comment_project_title (Union[None, Unset, str]):
@@ -38,7 +38,7 @@ class ProposalReviewRequest:
 
     proposal: str
     reviewer: Union[Unset, str] = UNSET
-    summary_score: Union[Unset, int] = UNSET
+    summary_score: Union[None, Unset, float] = UNSET
     criteria_scores: Union[Unset, "ProposalReviewRequestCriteriaScores"] = UNSET
     summary_public_comment: Union[Unset, str] = UNSET
     summary_private_comment: Union[Unset, str] = UNSET
@@ -56,7 +56,11 @@ class ProposalReviewRequest:
 
         reviewer = self.reviewer
 
-        summary_score = self.summary_score
+        summary_score: Union[None, Unset, float]
+        if isinstance(self.summary_score, Unset):
+            summary_score = UNSET
+        else:
+            summary_score = self.summary_score
 
         criteria_scores: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.criteria_scores, Unset):
@@ -147,7 +151,14 @@ class ProposalReviewRequest:
 
         reviewer = d.pop("reviewer", UNSET)
 
-        summary_score = d.pop("summary_score", UNSET)
+        def _parse_summary_score(data: object) -> Union[None, Unset, float]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, float], data)
+
+        summary_score = _parse_summary_score(d.pop("summary_score", UNSET))
 
         _criteria_scores = d.pop("criteria_scores", UNSET)
         criteria_scores: Union[Unset, ProposalReviewRequestCriteriaScores]

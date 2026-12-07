@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,8 +17,7 @@ T = TypeVar("T", bound="ReviewSubmitRequest")
 class ReviewSubmitRequest:
     """
     Attributes:
-        summary_score (Union[Unset, int]): The review's overall score, 1-5 (0 until rated). When the step has criteria,
-            it is their weighted average.
+        summary_score (Union[None, Unset, float]): The review's overall score, on the review's score_scale.
         criteria_scores (Union[Unset, ReviewSubmitRequestCriteriaScores]): Score per criterion, keyed by criterion UUID;
             the review's saved scores when left out. Every criterion of the step must be scored.
         summary_public_comment (Union[Unset, str]):
@@ -26,7 +25,7 @@ class ReviewSubmitRequest:
         coi_confirmed (Union[Unset, bool]): Reviewer confirmed absence of conflict of interest with this proposal.
     """
 
-    summary_score: Union[Unset, int] = UNSET
+    summary_score: Union[None, Unset, float] = UNSET
     criteria_scores: Union[Unset, "ReviewSubmitRequestCriteriaScores"] = UNSET
     summary_public_comment: Union[Unset, str] = UNSET
     summary_private_comment: Union[Unset, str] = UNSET
@@ -34,7 +33,11 @@ class ReviewSubmitRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        summary_score = self.summary_score
+        summary_score: Union[None, Unset, float]
+        if isinstance(self.summary_score, Unset):
+            summary_score = UNSET
+        else:
+            summary_score = self.summary_score
 
         criteria_scores: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.criteria_scores, Unset):
@@ -67,7 +70,15 @@ class ReviewSubmitRequest:
         from ..models.review_submit_request_criteria_scores import ReviewSubmitRequestCriteriaScores
 
         d = dict(src_dict)
-        summary_score = d.pop("summary_score", UNSET)
+
+        def _parse_summary_score(data: object) -> Union[None, Unset, float]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, float], data)
+
+        summary_score = _parse_summary_score(d.pop("summary_score", UNSET))
 
         _criteria_scores = d.pop("criteria_scores", UNSET)
         criteria_scores: Union[Unset, ReviewSubmitRequestCriteriaScores]

@@ -9,12 +9,12 @@ T = TypeVar("T", bound="PatchedProposalReviewRequestCriteriaScores")
 
 @_attrs_define
 class PatchedProposalReviewRequestCriteriaScores:
-    """Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their
-    weighted average, rounded half up.
+    """Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score
+    becomes their weighted average, rounded half up to the nearest score of the scale.
 
     """
 
-    additional_properties: dict[str, Union[None, int]] = _attrs_field(init=False, factory=dict)
+    additional_properties: dict[str, Union[None, float]] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         field_dict: dict[str, Any] = {}
@@ -31,10 +31,10 @@ class PatchedProposalReviewRequestCriteriaScores:
         additional_properties = {}
         for prop_name, prop_dict in d.items():
 
-            def _parse_additional_property(data: object) -> Union[None, int]:
+            def _parse_additional_property(data: object) -> Union[None, float]:
                 if data is None:
                     return data
-                return cast(Union[None, int], data)
+                return cast(Union[None, float], data)
 
             additional_property = _parse_additional_property(prop_dict)
 
@@ -47,10 +47,10 @@ class PatchedProposalReviewRequestCriteriaScores:
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> Union[None, int]:
+    def __getitem__(self, key: str) -> Union[None, float]:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: Union[None, int]) -> None:
+    def __setitem__(self, key: str, value: Union[None, float]) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:
