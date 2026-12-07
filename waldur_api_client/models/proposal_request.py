@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,6 +8,10 @@ from attrs import field as _attrs_field
 from ..models.blank_enum import BlankEnum
 from ..models.oecd_fos_2007_code_enum import OecdFos2007CodeEnum
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.proposal_science_field_request import ProposalScienceFieldRequest
+
 
 T = TypeVar("T", bound="ProposalRequest")
 
@@ -21,7 +25,8 @@ class ProposalRequest:
         description (Union[Unset, str]):
         project_summary (Union[Unset, str]):
         oecd_fos_2007_code (Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]):
-        science_sub_domain (Union[None, UUID, Unset]):
+        science_fields (Union[Unset, list['ProposalScienceFieldRequest']]): The research fields the proposal names, each
+            a science sub-domain with a share, in the applicant's order.
     """
 
     name: str
@@ -29,7 +34,7 @@ class ProposalRequest:
     description: Union[Unset, str] = UNSET
     project_summary: Union[Unset, str] = UNSET
     oecd_fos_2007_code: Union[BlankEnum, None, OecdFos2007CodeEnum, Unset] = UNSET
-    science_sub_domain: Union[None, UUID, Unset] = UNSET
+    science_fields: Union[Unset, list["ProposalScienceFieldRequest"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,13 +56,12 @@ class ProposalRequest:
         else:
             oecd_fos_2007_code = self.oecd_fos_2007_code
 
-        science_sub_domain: Union[None, Unset, str]
-        if isinstance(self.science_sub_domain, Unset):
-            science_sub_domain = UNSET
-        elif isinstance(self.science_sub_domain, UUID):
-            science_sub_domain = str(self.science_sub_domain)
-        else:
-            science_sub_domain = self.science_sub_domain
+        science_fields: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.science_fields, Unset):
+            science_fields = []
+            for science_fields_item_data in self.science_fields:
+                science_fields_item = science_fields_item_data.to_dict()
+                science_fields.append(science_fields_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -73,13 +77,15 @@ class ProposalRequest:
             field_dict["project_summary"] = project_summary
         if oecd_fos_2007_code is not UNSET:
             field_dict["oecd_fos_2007_code"] = oecd_fos_2007_code
-        if science_sub_domain is not UNSET:
-            field_dict["science_sub_domain"] = science_sub_domain
+        if science_fields is not UNSET:
+            field_dict["science_fields"] = science_fields
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.proposal_science_field_request import ProposalScienceFieldRequest
+
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -114,22 +120,12 @@ class ProposalRequest:
 
         oecd_fos_2007_code = _parse_oecd_fos_2007_code(d.pop("oecd_fos_2007_code", UNSET))
 
-        def _parse_science_sub_domain(data: object) -> Union[None, UUID, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                science_sub_domain_type_0 = UUID(data)
+        science_fields = []
+        _science_fields = d.pop("science_fields", UNSET)
+        for science_fields_item_data in _science_fields or []:
+            science_fields_item = ProposalScienceFieldRequest.from_dict(science_fields_item_data)
 
-                return science_sub_domain_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, UUID, Unset], data)
-
-        science_sub_domain = _parse_science_sub_domain(d.pop("science_sub_domain", UNSET))
+            science_fields.append(science_fields_item)
 
         proposal_request = cls(
             name=name,
@@ -137,7 +133,7 @@ class ProposalRequest:
             description=description,
             project_summary=project_summary,
             oecd_fos_2007_code=oecd_fos_2007_code,
-            science_sub_domain=science_sub_domain,
+            science_fields=science_fields,
         )
 
         proposal_request.additional_properties = d

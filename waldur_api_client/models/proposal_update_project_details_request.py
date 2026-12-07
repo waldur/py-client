@@ -1,11 +1,14 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
-from uuid import UUID
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.proposal_science_field_request import ProposalScienceFieldRequest
+
 
 T = TypeVar("T", bound="ProposalUpdateProjectDetailsRequest")
 
@@ -17,7 +20,8 @@ class ProposalUpdateProjectDetailsRequest:
         name (str):
         description (Union[Unset, str]):
         project_summary (Union[Unset, str]):
-        science_sub_domain (Union[None, UUID, Unset]):
+        science_fields (Union[Unset, list['ProposalScienceFieldRequest']]): The proposal's science fields, in order.
+            Replaces those it has; left out, they are kept.
         requested_duration_months (Union[None, Unset, int]): The project length, in months: one of the call's
             allowed_duration_months.
     """
@@ -25,7 +29,7 @@ class ProposalUpdateProjectDetailsRequest:
     name: str
     description: Union[Unset, str] = UNSET
     project_summary: Union[Unset, str] = UNSET
-    science_sub_domain: Union[None, UUID, Unset] = UNSET
+    science_fields: Union[Unset, list["ProposalScienceFieldRequest"]] = UNSET
     requested_duration_months: Union[None, Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -36,13 +40,12 @@ class ProposalUpdateProjectDetailsRequest:
 
         project_summary = self.project_summary
 
-        science_sub_domain: Union[None, Unset, str]
-        if isinstance(self.science_sub_domain, Unset):
-            science_sub_domain = UNSET
-        elif isinstance(self.science_sub_domain, UUID):
-            science_sub_domain = str(self.science_sub_domain)
-        else:
-            science_sub_domain = self.science_sub_domain
+        science_fields: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.science_fields, Unset):
+            science_fields = []
+            for science_fields_item_data in self.science_fields:
+                science_fields_item = science_fields_item_data.to_dict()
+                science_fields.append(science_fields_item)
 
         requested_duration_months: Union[None, Unset, int]
         if isinstance(self.requested_duration_months, Unset):
@@ -61,8 +64,8 @@ class ProposalUpdateProjectDetailsRequest:
             field_dict["description"] = description
         if project_summary is not UNSET:
             field_dict["project_summary"] = project_summary
-        if science_sub_domain is not UNSET:
-            field_dict["science_sub_domain"] = science_sub_domain
+        if science_fields is not UNSET:
+            field_dict["science_fields"] = science_fields
         if requested_duration_months is not UNSET:
             field_dict["requested_duration_months"] = requested_duration_months
 
@@ -70,6 +73,8 @@ class ProposalUpdateProjectDetailsRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.proposal_science_field_request import ProposalScienceFieldRequest
+
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -77,22 +82,12 @@ class ProposalUpdateProjectDetailsRequest:
 
         project_summary = d.pop("project_summary", UNSET)
 
-        def _parse_science_sub_domain(data: object) -> Union[None, UUID, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                science_sub_domain_type_0 = UUID(data)
+        science_fields = []
+        _science_fields = d.pop("science_fields", UNSET)
+        for science_fields_item_data in _science_fields or []:
+            science_fields_item = ProposalScienceFieldRequest.from_dict(science_fields_item_data)
 
-                return science_sub_domain_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, UUID, Unset], data)
-
-        science_sub_domain = _parse_science_sub_domain(d.pop("science_sub_domain", UNSET))
+            science_fields.append(science_fields_item)
 
         def _parse_requested_duration_months(data: object) -> Union[None, Unset, int]:
             if data is None:
@@ -107,7 +102,7 @@ class ProposalUpdateProjectDetailsRequest:
             name=name,
             description=description,
             project_summary=project_summary,
-            science_sub_domain=science_sub_domain,
+            science_fields=science_fields,
             requested_duration_months=requested_duration_months,
         )
 

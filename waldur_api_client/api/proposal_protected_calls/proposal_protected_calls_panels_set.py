@@ -56,8 +56,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CallPanelRequest,
 ) -> Response[CallPanel]:
-    """Add a panel to the call. Proposals are routed to it by their science sub-domain when their
-    evaluation starts.
+    """Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field
+    when their evaluation starts.
 
     Args:
         uuid (UUID):
@@ -89,8 +89,8 @@ def sync(
     client: AuthenticatedClient,
     body: CallPanelRequest,
 ) -> CallPanel:
-    """Add a panel to the call. Proposals are routed to it by their science sub-domain when their
-    evaluation starts.
+    """Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field
+    when their evaluation starts.
 
     Args:
         uuid (UUID):
@@ -117,8 +117,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CallPanelRequest,
 ) -> Response[CallPanel]:
-    """Add a panel to the call. Proposals are routed to it by their science sub-domain when their
-    evaluation starts.
+    """Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field
+    when their evaluation starts.
 
     Args:
         uuid (UUID):
@@ -148,8 +148,8 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CallPanelRequest,
 ) -> CallPanel:
-    """Add a panel to the call. Proposals are routed to it by their science sub-domain when their
-    evaluation starts.
+    """Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field
+    when their evaluation starts.
 
     Args:
         uuid (UUID):

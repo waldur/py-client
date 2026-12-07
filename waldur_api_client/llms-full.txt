@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.9.dev.20261207173140
+# Version: 8.1.5-rc.9.dev.20261207182655
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -22925,7 +22925,7 @@ Query parameters (5):
 
 ### proposal_proposals_list
 GET /api/proposal-proposals/
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -22942,6 +22942,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -22950,7 +22952,7 @@ Query parameters (19):
 HEAD /api/proposal-proposals/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -22967,6 +22969,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -22984,7 +22988,7 @@ Description: Returns counts of the current user's own proposals grouped by state
 GET /api/proposal-proposals/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (22):
+Query parameters (24):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23004,6 +23008,8 @@ Query parameters (22):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -23119,7 +23125,7 @@ Summary: The requests for changes made on the proposal, open and closed, oldest 
 Description: The requests for changes made on the proposal, open and closed, oldest first: the rounds of changes asked of its applicant, and the contributions reopened. Each as far as the caller reads it: the applicant team the requests made to it, the step's actors and the call's managers those, and a reopen...
 Path parameters:
   - uuid
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23136,6 +23142,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -23184,7 +23192,7 @@ Summary: List the contributions to the proposal's workflow steps the caller may 
 Description: List the contributions to the proposal's workflow steps the caller may read: one per person or per requested offering, with status, outcome and conditions.
 Path parameters:
   - uuid
-Query parameters (20):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23201,6 +23209,8 @@ Query parameters (20):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - step_uuid — UUID of the call step; every step when left out.
@@ -23244,7 +23254,7 @@ Summary: Set suggested reviewers aside, unless already invited
 Description: Set suggested reviewers aside, unless already invited.
 Path parameters:
   - uuid
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23261,6 +23271,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -23333,7 +23345,7 @@ Summary: What the proposal's per-offering assessments concluded about each reque
 Description: What the proposal's per-offering assessments concluded about each requested offering -- accepted, conditionally accepted with its conditions, or rejected -- for the allocation decision.
 Path parameters:
   - uuid
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23350,6 +23362,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -23413,7 +23427,7 @@ Summary: The reports of the proposal's steps released to the applicant, such as 
 Description: The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
 Path parameters:
   - uuid
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23430,6 +23444,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -23622,7 +23638,7 @@ Summary: List the contributions to a workflow step with their checklist answers,
 Description: List the contributions to a workflow step with their checklist answers, for the threaded view of the step: one entry per contribution (per person or per requested offering) the caller may read.
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (23):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23639,6 +23655,8 @@ Query parameters (21):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - step — Key of the call step (e.g. technical_assessment). Either this or step_uuid is required.
@@ -23663,7 +23681,7 @@ Summary: What the input steps of one of the proposal's workflow steps produced: 
 Description: What the input steps of one of the proposal's workflow steps produced: their contributions with answers, reviews and outcome. For whoever holds the step's work once it has started -- its contributors and completer, or the applicant team on an applicant step, who read the public parts only -- and ...
 Path parameters:
   - uuid
-Query parameters (20):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23680,6 +23698,8 @@ Query parameters (20):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - step_uuid (required) — UUID of the call step whose inputs are read.
@@ -23718,7 +23738,7 @@ Summary: Submit the changes requested of the applicant, every open request at on
 Description: Submit the changes requested of the applicant, every open request at once: several steps of a stage may each have asked. The parts unlocked are locked again, and each asking step goes back to its actor with its full duration. The proposal keeps its submission time. Returns the requests closed. Fo...
 Path parameters:
   - uuid
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23735,6 +23755,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -23825,7 +23847,7 @@ Summary: List all workflow step instances for this proposal
 Description: List all workflow step instances for this proposal.
 Path parameters:
   - uuid
-Query parameters (19):
+Query parameters (21):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23842,6 +23864,8 @@ Query parameters (19):
   - round_uuid
   - run_phase — Only proposals with a run of this phase
   - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
   - slug — Slug
   - state
   - workflow_step — Multiple values may be separated by commas.
@@ -24526,7 +24550,7 @@ Path parameters:
 ### proposal_protected_calls_panels_set
 POST /api/proposal-protected-calls/{uuid}/panels/
 Summary: Add a panel to the call
-Description: Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+Description: Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 Path parameters:
   - uuid
 Request body: yes

@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from ..models.proposal_change_request import ProposalChangeRequest
     from ..models.proposal_compliance_status import ProposalComplianceStatus
     from ..models.proposal_documentation import ProposalDocumentation
+    from ..models.proposal_science_field import ProposalScienceField
     from ..models.proposal_status_label import ProposalStatusLabel
 
 
@@ -80,9 +81,6 @@ class Proposal:
         call_adoption_required (bool): Whether the call's round results are adopted, after which a held decision can no
             longer be reopened.
         oecd_fos_2007_label (str):
-        science_sub_domain_name (str):
-        science_domain_uuid (UUID):
-        science_domain_name (str):
         panel_uuid (Union[None, UUID]): The call panel evaluating the proposal. Null for whoever may not see who
             evaluates it, the applicant team always.
         panel_name (Union[None, str]): The name of the call panel, as panel_uuid is shown.
@@ -127,7 +125,8 @@ class Proposal:
         description (Union[Unset, str]):
         project_summary (Union[Unset, str]):
         oecd_fos_2007_code (Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]):
-        science_sub_domain (Union[None, UUID, Unset]):
+        science_fields (Union[Unset, list['ProposalScienceField']]): The research fields the proposal names, each a
+            science sub-domain with a share, in the applicant's order.
     """
 
     uuid: UUID
@@ -176,9 +175,6 @@ class Proposal:
     call_managing_organisation_uuid: UUID
     call_adoption_required: bool
     oecd_fos_2007_label: str
-    science_sub_domain_name: str
-    science_domain_uuid: UUID
-    science_domain_name: str
     panel_uuid: Union[None, UUID]
     panel_name: Union[None, str]
     allocation_comment: Union[None, str]
@@ -204,7 +200,7 @@ class Proposal:
     description: Union[Unset, str] = UNSET
     project_summary: Union[Unset, str] = UNSET
     oecd_fos_2007_code: Union[BlankEnum, None, OecdFos2007CodeEnum, Unset] = UNSET
-    science_sub_domain: Union[None, UUID, Unset] = UNSET
+    science_fields: Union[Unset, list["ProposalScienceField"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -320,12 +316,6 @@ class Proposal:
 
         oecd_fos_2007_label = self.oecd_fos_2007_label
 
-        science_sub_domain_name = self.science_sub_domain_name
-
-        science_domain_uuid = str(self.science_domain_uuid)
-
-        science_domain_name = self.science_domain_name
-
         panel_uuid: Union[None, str]
         if isinstance(self.panel_uuid, UUID):
             panel_uuid = str(self.panel_uuid)
@@ -431,13 +421,12 @@ class Proposal:
         else:
             oecd_fos_2007_code = self.oecd_fos_2007_code
 
-        science_sub_domain: Union[None, Unset, str]
-        if isinstance(self.science_sub_domain, Unset):
-            science_sub_domain = UNSET
-        elif isinstance(self.science_sub_domain, UUID):
-            science_sub_domain = str(self.science_sub_domain)
-        else:
-            science_sub_domain = self.science_sub_domain
+        science_fields: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.science_fields, Unset):
+            science_fields = []
+            for science_fields_item_data in self.science_fields:
+                science_fields_item = science_fields_item_data.to_dict()
+                science_fields.append(science_fields_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -489,9 +478,6 @@ class Proposal:
                 "call_managing_organisation_uuid": call_managing_organisation_uuid,
                 "call_adoption_required": call_adoption_required,
                 "oecd_fos_2007_label": oecd_fos_2007_label,
-                "science_sub_domain_name": science_sub_domain_name,
-                "science_domain_uuid": science_domain_uuid,
-                "science_domain_name": science_domain_name,
                 "panel_uuid": panel_uuid,
                 "panel_name": panel_name,
                 "allocation_comment": allocation_comment,
@@ -522,8 +508,8 @@ class Proposal:
             field_dict["project_summary"] = project_summary
         if oecd_fos_2007_code is not UNSET:
             field_dict["oecd_fos_2007_code"] = oecd_fos_2007_code
-        if science_sub_domain is not UNSET:
-            field_dict["science_sub_domain"] = science_sub_domain
+        if science_fields is not UNSET:
+            field_dict["science_fields"] = science_fields
 
         return field_dict
 
@@ -535,6 +521,7 @@ class Proposal:
         from ..models.proposal_change_request import ProposalChangeRequest
         from ..models.proposal_compliance_status import ProposalComplianceStatus
         from ..models.proposal_documentation import ProposalDocumentation
+        from ..models.proposal_science_field import ProposalScienceField
         from ..models.proposal_status_label import ProposalStatusLabel
 
         d = dict(src_dict)
@@ -693,12 +680,6 @@ class Proposal:
         call_adoption_required = d.pop("call_adoption_required")
 
         oecd_fos_2007_label = d.pop("oecd_fos_2007_label")
-
-        science_sub_domain_name = d.pop("science_sub_domain_name")
-
-        science_domain_uuid = UUID(d.pop("science_domain_uuid"))
-
-        science_domain_name = d.pop("science_domain_name")
 
         def _parse_panel_uuid(data: object) -> Union[None, UUID]:
             if data is None:
@@ -922,22 +903,12 @@ class Proposal:
 
         oecd_fos_2007_code = _parse_oecd_fos_2007_code(d.pop("oecd_fos_2007_code", UNSET))
 
-        def _parse_science_sub_domain(data: object) -> Union[None, UUID, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                science_sub_domain_type_0 = UUID(data)
+        science_fields = []
+        _science_fields = d.pop("science_fields", UNSET)
+        for science_fields_item_data in _science_fields or []:
+            science_fields_item = ProposalScienceField.from_dict(science_fields_item_data)
 
-                return science_sub_domain_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, UUID, Unset], data)
-
-        science_sub_domain = _parse_science_sub_domain(d.pop("science_sub_domain", UNSET))
+            science_fields.append(science_fields_item)
 
         proposal = cls(
             uuid=uuid,
@@ -986,9 +957,6 @@ class Proposal:
             call_managing_organisation_uuid=call_managing_organisation_uuid,
             call_adoption_required=call_adoption_required,
             oecd_fos_2007_label=oecd_fos_2007_label,
-            science_sub_domain_name=science_sub_domain_name,
-            science_domain_uuid=science_domain_uuid,
-            science_domain_name=science_domain_name,
             panel_uuid=panel_uuid,
             panel_name=panel_name,
             allocation_comment=allocation_comment,
@@ -1014,7 +982,7 @@ class Proposal:
             description=description,
             project_summary=project_summary,
             oecd_fos_2007_code=oecd_fos_2007_code,
-            science_sub_domain=science_sub_domain,
+            science_fields=science_fields,
         )
 
         proposal.additional_properties = d

@@ -2875,6 +2875,8 @@ from .proposal_run_granted_limits import ProposalRunGrantedLimits
 from .proposal_run_phase_enum import ProposalRunPhaseEnum
 from .proposal_run_requested_limits import ProposalRunRequestedLimits
 from .proposal_run_state_enum import ProposalRunStateEnum
+from .proposal_science_field import ProposalScienceField
+from .proposal_science_field_request import ProposalScienceFieldRequest
 from .proposal_set_panel_request import ProposalSetPanelRequest
 from .proposal_states import ProposalStates
 from .proposal_status_label import ProposalStatusLabel
@@ -6885,6 +6887,8 @@ __all__ = (
     "ProposalRunPhaseEnum",
     "ProposalRunRequestedLimits",
     "ProposalRunStateEnum",
+    "ProposalScienceField",
+    "ProposalScienceFieldRequest",
     "ProposalSetPanelRequest",
     "ProposalStates",
     "ProposalStatusLabel",

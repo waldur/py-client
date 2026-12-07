@@ -38,6 +38,8 @@ def _get_kwargs(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -124,6 +126,16 @@ def _get_kwargs(
 
     params["run_state"] = json_run_state
 
+    json_science_domain_uuid: Union[Unset, str] = UNSET
+    if not isinstance(science_domain_uuid, Unset):
+        json_science_domain_uuid = str(science_domain_uuid)
+    params["science_domain_uuid"] = json_science_domain_uuid
+
+    json_science_sub_domain_uuid: Union[Unset, str] = UNSET
+    if not isinstance(science_sub_domain_uuid, Unset):
+        json_science_sub_domain_uuid = str(science_sub_domain_uuid)
+    params["science_sub_domain_uuid"] = json_science_sub_domain_uuid
+
     params["slug"] = slug
 
     json_state: Union[Unset, list[str]] = UNSET
@@ -202,6 +214,8 @@ def sync_detailed(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -229,6 +243,8 @@ def sync_detailed(
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
         run_state (Union[Unset, ProposalRunStateEnum]):
+        science_domain_uuid (Union[Unset, UUID]):
+        science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[ProposalStates]]):
         workflow_step (Union[Unset, list[str]]):
@@ -261,6 +277,8 @@ def sync_detailed(
         round_uuid=round_uuid,
         run_phase=run_phase,
         run_state=run_state,
+        science_domain_uuid=science_domain_uuid,
+        science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
         state=state,
         workflow_step=workflow_step,
@@ -295,6 +313,8 @@ def sync(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -322,6 +342,8 @@ def sync(
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
         run_state (Union[Unset, ProposalRunStateEnum]):
+        science_domain_uuid (Union[Unset, UUID]):
+        science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[ProposalStates]]):
         workflow_step (Union[Unset, list[str]]):
@@ -355,6 +377,8 @@ def sync(
         round_uuid=round_uuid,
         run_phase=run_phase,
         run_state=run_state,
+        science_domain_uuid=science_domain_uuid,
+        science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
         state=state,
         workflow_step=workflow_step,
@@ -383,6 +407,8 @@ async def asyncio_detailed(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -410,6 +436,8 @@ async def asyncio_detailed(
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
         run_state (Union[Unset, ProposalRunStateEnum]):
+        science_domain_uuid (Union[Unset, UUID]):
+        science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[ProposalStates]]):
         workflow_step (Union[Unset, list[str]]):
@@ -442,6 +470,8 @@ async def asyncio_detailed(
         round_uuid=round_uuid,
         run_phase=run_phase,
         run_state=run_state,
+        science_domain_uuid=science_domain_uuid,
+        science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
         state=state,
         workflow_step=workflow_step,
@@ -474,6 +504,8 @@ async def asyncio(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -501,6 +533,8 @@ async def asyncio(
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
         run_state (Union[Unset, ProposalRunStateEnum]):
+        science_domain_uuid (Union[Unset, UUID]):
+        science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[ProposalStates]]):
         workflow_step (Union[Unset, list[str]]):
@@ -535,6 +569,8 @@ async def asyncio(
             round_uuid=round_uuid,
             run_phase=run_phase,
             run_state=run_state,
+            science_domain_uuid=science_domain_uuid,
+            science_sub_domain_uuid=science_sub_domain_uuid,
             slug=slug,
             state=state,
             workflow_step=workflow_step,
@@ -562,6 +598,8 @@ def sync_all(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -591,6 +629,8 @@ def sync_all(
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
         run_state (Union[Unset, ProposalRunStateEnum]):
+        science_domain_uuid (Union[Unset, UUID]):
+        science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[ProposalStates]]):
         workflow_step (Union[Unset, list[str]]):
@@ -625,6 +665,8 @@ def sync_all(
         round_uuid=round_uuid,
         run_phase=run_phase,
         run_state=run_state,
+        science_domain_uuid=science_domain_uuid,
+        science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
         state=state,
         workflow_step=workflow_step,
@@ -692,6 +734,8 @@ async def asyncio_all(
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
     run_state: Union[Unset, ProposalRunStateEnum] = UNSET,
+    science_domain_uuid: Union[Unset, UUID] = UNSET,
+    science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[ProposalStates]] = UNSET,
     workflow_step: Union[Unset, list[str]] = UNSET,
@@ -721,6 +765,8 @@ async def asyncio_all(
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
         run_state (Union[Unset, ProposalRunStateEnum]):
+        science_domain_uuid (Union[Unset, UUID]):
+        science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[ProposalStates]]):
         workflow_step (Union[Unset, list[str]]):
@@ -755,6 +801,8 @@ async def asyncio_all(
         round_uuid=round_uuid,
         run_phase=run_phase,
         run_state=run_state,
+        science_domain_uuid=science_domain_uuid,
+        science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
         state=state,
         workflow_step=workflow_step,
