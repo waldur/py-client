@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from ..models.question_dependency_info import QuestionDependencyInfo
     from ..models.question_with_answer_reviewer_allowed_file_types import QuestionWithAnswerReviewerAllowedFileTypes
     from ..models.question_with_answer_reviewer_allowed_mime_types import QuestionWithAnswerReviewerAllowedMimeTypes
+    from ..models.repeating_group_child import RepeatingGroupChild
 
 
 T = TypeVar("T", bound="QuestionWithAnswerReviewer")
@@ -34,6 +35,11 @@ class QuestionWithAnswerReviewer:
         order (int):
         existing_answer (Union['Answer', None]):
         question_options (Union[None, list[Any]]):
+        min_items (Union[None, int]): Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one
+            row either way.
+        max_items (Union[None, int]): Most rows a REPEATING_GROUP answer may have.
+        children (list['RepeatingGroupChild']): The questions of a repeating group, one column each. Empty for any other
+            question.
         min_value (Union[None, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
         allowed_file_types (QuestionWithAnswerReviewerAllowedFileTypes): List of allowed file extensions (e.g., ['.pdf',
@@ -66,6 +72,9 @@ class QuestionWithAnswerReviewer:
     order: int
     existing_answer: Union["Answer", None]
     question_options: Union[None, list[Any]]
+    min_items: Union[None, int]
+    max_items: Union[None, int]
+    children: list["RepeatingGroupChild"]
     min_value: Union[None, str]
     max_value: Union[None, str]
     allowed_file_types: "QuestionWithAnswerReviewerAllowedFileTypes"
@@ -113,6 +122,17 @@ class QuestionWithAnswerReviewer:
 
         else:
             question_options = self.question_options
+
+        min_items: Union[None, int]
+        min_items = self.min_items
+
+        max_items: Union[None, int]
+        max_items = self.max_items
+
+        children = []
+        for children_item_data in self.children:
+            children_item = children_item_data.to_dict()
+            children.append(children_item)
 
         min_value: Union[None, str]
         min_value = self.min_value
@@ -177,6 +197,9 @@ class QuestionWithAnswerReviewer:
                 "order": order,
                 "existing_answer": existing_answer,
                 "question_options": question_options,
+                "min_items": min_items,
+                "max_items": max_items,
+                "children": children,
                 "min_value": min_value,
                 "max_value": max_value,
                 "allowed_file_types": allowed_file_types,
@@ -207,6 +230,7 @@ class QuestionWithAnswerReviewer:
         from ..models.question_dependency_info import QuestionDependencyInfo
         from ..models.question_with_answer_reviewer_allowed_file_types import QuestionWithAnswerReviewerAllowedFileTypes
         from ..models.question_with_answer_reviewer_allowed_mime_types import QuestionWithAnswerReviewerAllowedMimeTypes
+        from ..models.repeating_group_child import RepeatingGroupChild
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
@@ -255,6 +279,27 @@ class QuestionWithAnswerReviewer:
             return cast(Union[None, list[Any]], data)
 
         question_options = _parse_question_options(d.pop("question_options"))
+
+        def _parse_min_items(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        min_items = _parse_min_items(d.pop("min_items"))
+
+        def _parse_max_items(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        max_items = _parse_max_items(d.pop("max_items"))
+
+        children = []
+        _children = d.pop("children")
+        for children_item_data in _children:
+            children_item = RepeatingGroupChild.from_dict(children_item_data)
+
+            children.append(children_item)
 
         def _parse_min_value(data: object) -> Union[None, str]:
             if data is None:
@@ -365,6 +410,9 @@ class QuestionWithAnswerReviewer:
             order=order,
             existing_answer=existing_answer,
             question_options=question_options,
+            min_items=min_items,
+            max_items=max_items,
+            children=children,
             min_value=min_value,
             max_value=max_value,
             allowed_file_types=allowed_file_types,

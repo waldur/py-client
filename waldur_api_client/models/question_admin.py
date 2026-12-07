@@ -37,6 +37,11 @@ class QuestionAdmin:
         user_guidance (Union[Unset, str]): Additional guidance text visible to users when answering and reviewing
         question_type (Union[Unset, QuestionTypeEnum]):
         order (Union[Unset, int]):
+        parent (Union[None, UUID, Unset]): Repeating group the question belongs to; its answers are kept per row in the
+            group's answer.
+        min_items (Union[None, Unset, int]): Fewest rows a REPEATING_GROUP answer may have. A required group needs at
+            least one row either way.
+        max_items (Union[None, Unset, int]): Most rows a REPEATING_GROUP answer may have.
         min_value (Union[None, Unset, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, Unset, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
         allowed_file_types (Union[Unset, list[str]]):
@@ -80,6 +85,9 @@ class QuestionAdmin:
     user_guidance: Union[Unset, str] = UNSET
     question_type: Union[Unset, QuestionTypeEnum] = UNSET
     order: Union[Unset, int] = UNSET
+    parent: Union[None, UUID, Unset] = UNSET
+    min_items: Union[None, Unset, int] = UNSET
+    max_items: Union[None, Unset, int] = UNSET
     min_value: Union[None, Unset, str] = UNSET
     max_value: Union[None, Unset, str] = UNSET
     allowed_file_types: Union[Unset, list[str]] = UNSET
@@ -132,6 +140,26 @@ class QuestionAdmin:
             question_type = self.question_type.value
 
         order = self.order
+
+        parent: Union[None, Unset, str]
+        if isinstance(self.parent, Unset):
+            parent = UNSET
+        elif isinstance(self.parent, UUID):
+            parent = str(self.parent)
+        else:
+            parent = self.parent
+
+        min_items: Union[None, Unset, int]
+        if isinstance(self.min_items, Unset):
+            min_items = UNSET
+        else:
+            min_items = self.min_items
+
+        max_items: Union[None, Unset, int]
+        if isinstance(self.max_items, Unset):
+            max_items = UNSET
+        else:
+            max_items = self.max_items
 
         min_value: Union[None, Unset, str]
         if isinstance(self.min_value, Unset):
@@ -250,6 +278,12 @@ class QuestionAdmin:
             field_dict["question_type"] = question_type
         if order is not UNSET:
             field_dict["order"] = order
+        if parent is not UNSET:
+            field_dict["parent"] = parent
+        if min_items is not UNSET:
+            field_dict["min_items"] = min_items
+        if max_items is not UNSET:
+            field_dict["max_items"] = max_items
         if min_value is not UNSET:
             field_dict["min_value"] = min_value
         if max_value is not UNSET:
@@ -330,6 +364,41 @@ class QuestionAdmin:
             question_type = QuestionTypeEnum(_question_type)
 
         order = d.pop("order", UNSET)
+
+        def _parse_parent(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                parent_type_0 = UUID(data)
+
+                return parent_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        parent = _parse_parent(d.pop("parent", UNSET))
+
+        def _parse_min_items(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        min_items = _parse_min_items(d.pop("min_items", UNSET))
+
+        def _parse_max_items(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        max_items = _parse_max_items(d.pop("max_items", UNSET))
 
         def _parse_min_value(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -503,6 +572,9 @@ class QuestionAdmin:
             user_guidance=user_guidance,
             question_type=question_type,
             order=order,
+            parent=parent,
+            min_items=min_items,
+            max_items=max_items,
             min_value=min_value,
             max_value=max_value,
             allowed_file_types=allowed_file_types,

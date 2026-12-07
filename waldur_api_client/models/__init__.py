@@ -3173,6 +3173,7 @@ from .renewal_limit_decrease_policy_enum import RenewalLimitDecreasePolicyEnum
 from .renewal_term_enum import RenewalTermEnum
 from .reopen_contribution_request import ReopenContributionRequest
 from .reopen_decision_request import ReopenDecisionRequest
+from .repeating_group_child import RepeatingGroupChild
 from .replication_stats import ReplicationStats
 from .report_section import ReportSection
 from .report_section_request import ReportSectionRequest
@@ -7156,6 +7157,7 @@ __all__ = (
     "RenewalTermEnum",
     "ReopenContributionRequest",
     "ReopenDecisionRequest",
+    "RepeatingGroupChild",
     "ReplicationStats",
     "ReportSection",
     "ReportSectionRequest",

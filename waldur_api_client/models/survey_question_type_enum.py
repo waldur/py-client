@@ -12,6 +12,7 @@ class SurveyQuestionTypeEnum(str, Enum):
     NUMBER = "number"
     PHONE_NUMBER = "phone_number"
     RATING = "rating"
+    REPEATING_GROUP = "repeating_group"
     RICH_TEXT = "rich_text"
     SINGLE_SELECT = "single_select"
     TEXT_AREA = "text_area"
