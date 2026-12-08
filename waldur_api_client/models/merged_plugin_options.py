@@ -35,11 +35,8 @@ T = TypeVar("T", bound="MergedPluginOptions")
 class MergedPluginOptions:
     """
     Attributes:
-        releases_enabled (Union[Unset, bool]): If set to True, the offering publishes releases: an order may name one,
-            and a resource may move to another under the rules below.
-        release_label (Union[Unset, str]): What the UI calls a release, such as 'Platform version'. 'Release' when
-            empty.
-        release_required (Union[Unset, bool]): If set to True, an order must name a release.
+        releases_enabled (Union[Unset, bool]): If set to True, the offering publishes releases: an order may name one
+            through the offering's release option, and a resource may move to another under the rules below.
         release_upgrade_policy (Union[Unset, ReleaseUpgradePolicyEnum]):
         release_allow_downgrade (Union[Unset, bool]): If set to True, a resource may also move to an earlier release.
         release_minimum_stability (Union[Unset, ReleaseStabilityEnum]):
@@ -332,8 +329,6 @@ class MergedPluginOptions:
     """
 
     releases_enabled: Union[Unset, bool] = UNSET
-    release_label: Union[Unset, str] = UNSET
-    release_required: Union[Unset, bool] = UNSET
     release_upgrade_policy: Union[Unset, ReleaseUpgradePolicyEnum] = UNSET
     release_allow_downgrade: Union[Unset, bool] = UNSET
     release_minimum_stability: Union[Unset, ReleaseStabilityEnum] = UNSET
@@ -471,10 +466,6 @@ class MergedPluginOptions:
 
     def to_dict(self) -> dict[str, Any]:
         releases_enabled = self.releases_enabled
-
-        release_label = self.release_label
-
-        release_required = self.release_required
 
         release_upgrade_policy: Union[Unset, str] = UNSET
         if not isinstance(self.release_upgrade_policy, Unset):
@@ -902,10 +893,6 @@ class MergedPluginOptions:
         field_dict.update({})
         if releases_enabled is not UNSET:
             field_dict["releases_enabled"] = releases_enabled
-        if release_label is not UNSET:
-            field_dict["release_label"] = release_label
-        if release_required is not UNSET:
-            field_dict["release_required"] = release_required
         if release_upgrade_policy is not UNSET:
             field_dict["release_upgrade_policy"] = release_upgrade_policy
         if release_allow_downgrade is not UNSET:
@@ -1196,10 +1183,6 @@ class MergedPluginOptions:
 
         d = dict(src_dict)
         releases_enabled = d.pop("releases_enabled", UNSET)
-
-        release_label = d.pop("release_label", UNSET)
-
-        release_required = d.pop("release_required", UNSET)
 
         _release_upgrade_policy = d.pop("release_upgrade_policy", UNSET)
         release_upgrade_policy: Union[Unset, ReleaseUpgradePolicyEnum]
@@ -1793,8 +1776,6 @@ class MergedPluginOptions:
 
         merged_plugin_options = cls(
             releases_enabled=releases_enabled,
-            release_label=release_label,
-            release_required=release_required,
             release_upgrade_policy=release_upgrade_policy,
             release_allow_downgrade=release_allow_downgrade,
             release_minimum_stability=release_minimum_stability,

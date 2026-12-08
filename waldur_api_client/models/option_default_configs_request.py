@@ -58,6 +58,9 @@ class OptionDefaultConfigsRequest:
         default_worker_data_disk_gb (Union[Unset, int]):
         default_storage_data_disk_gb (Union[Unset, int]):
         default_storage_san_disk_gb (Union[Unset, int]):
+        kubernetes_version_enabled (Union[Unset, bool]): Whether customers pick the cluster's Kubernetes version from
+            available_kubernetes_versions. Turn it off where something else decides the version, such as the release the
+            order names; an order then names none. On when omitted.
         available_kubernetes_versions (Union[Unset, str]): Comma-separated list of Kubernetes versions (e.g.,
             1.32.0,1.33.0,1.34.0)
         public_access_rules_enabled (Union[Unset, bool]): Whether customers may give public access rules (inbound
@@ -128,6 +131,7 @@ class OptionDefaultConfigsRequest:
     default_worker_data_disk_gb: Union[Unset, int] = UNSET
     default_storage_data_disk_gb: Union[Unset, int] = UNSET
     default_storage_san_disk_gb: Union[Unset, int] = UNSET
+    kubernetes_version_enabled: Union[Unset, bool] = UNSET
     available_kubernetes_versions: Union[Unset, str] = UNSET
     public_access_rules_enabled: Union[Unset, bool] = UNSET
     administrative_access_rules_enabled: Union[Unset, bool] = UNSET
@@ -216,6 +220,8 @@ class OptionDefaultConfigsRequest:
         default_storage_data_disk_gb = self.default_storage_data_disk_gb
 
         default_storage_san_disk_gb = self.default_storage_san_disk_gb
+
+        kubernetes_version_enabled = self.kubernetes_version_enabled
 
         available_kubernetes_versions = self.available_kubernetes_versions
 
@@ -353,6 +359,8 @@ class OptionDefaultConfigsRequest:
             field_dict["default_storage_data_disk_gb"] = default_storage_data_disk_gb
         if default_storage_san_disk_gb is not UNSET:
             field_dict["default_storage_san_disk_gb"] = default_storage_san_disk_gb
+        if kubernetes_version_enabled is not UNSET:
+            field_dict["kubernetes_version_enabled"] = kubernetes_version_enabled
         if available_kubernetes_versions is not UNSET:
             field_dict["available_kubernetes_versions"] = available_kubernetes_versions
         if public_access_rules_enabled is not UNSET:
@@ -493,6 +501,8 @@ class OptionDefaultConfigsRequest:
 
         default_storage_san_disk_gb = d.pop("default_storage_san_disk_gb", UNSET)
 
+        kubernetes_version_enabled = d.pop("kubernetes_version_enabled", UNSET)
+
         available_kubernetes_versions = d.pop("available_kubernetes_versions", UNSET)
 
         public_access_rules_enabled = d.pop("public_access_rules_enabled", UNSET)
@@ -617,6 +627,7 @@ class OptionDefaultConfigsRequest:
             default_worker_data_disk_gb=default_worker_data_disk_gb,
             default_storage_data_disk_gb=default_storage_data_disk_gb,
             default_storage_san_disk_gb=default_storage_san_disk_gb,
+            kubernetes_version_enabled=kubernetes_version_enabled,
             available_kubernetes_versions=available_kubernetes_versions,
             public_access_rules_enabled=public_access_rules_enabled,
             administrative_access_rules_enabled=administrative_access_rules_enabled,

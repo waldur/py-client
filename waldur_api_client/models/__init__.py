@@ -2259,6 +2259,7 @@ from .option_validator import OptionValidator
 from .option_validator_request import OptionValidatorRequest
 from .option_validator_type_enum import OptionValidatorTypeEnum
 from .option_visible_if import OptionVisibleIf
+from .option_visible_if_operator_enum import OptionVisibleIfOperatorEnum
 from .option_visible_if_request import OptionVisibleIfRequest
 from .orcid_callback_request import OrcidCallbackRequest
 from .orcid_disconnect_response import OrcidDisconnectResponse
@@ -6305,6 +6306,7 @@ __all__ = (
     "OptionValidatorRequest",
     "OptionValidatorTypeEnum",
     "OptionVisibleIf",
+    "OptionVisibleIfOperatorEnum",
     "OptionVisibleIfRequest",
     "OrcidCallbackRequest",
     "OrcidDisconnectResponse",

@@ -15,6 +15,7 @@ class OptionFieldTypeEnum(str, Enum):
     K8S_CLUSTER_CONFIG = "k8s_cluster_config"
     K8S_EGRESS_RULES = "k8s_egress_rules"
     MONEY = "money"
+    RELEASE = "release"
     RESOURCE_REFERENCE = "resource_reference"
     SECRET = "secret"
     SELECT_MULTIPLE_OPENSTACK_INSTANCES = "select_multiple_openstack_instances"
