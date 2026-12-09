@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.11.dev.20261209131445
+# Version: 8.1.5-rc.11.dev.20261209204430
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -29666,7 +29666,7 @@ Path parameters:
 ### user_invitations_send
 POST /api/user-invitations/{uuid}/send/
 Summary: Resend an invitation
-Description: Resends an email for a pending, expired, or canceled invitation. If the invitation was expired or canceled, its state is reset to 'pending' and its creation time is updated.
+Description: Resends an email for a pending, expired, or canceled invitation. A pending invitation is emailed again and stays pending. An expired or canceled invitation is revived: its creation time is refreshed, and if the project is still waiting for its start date the invitation is held and no email is sen...
 Path parameters:
   - uuid
 

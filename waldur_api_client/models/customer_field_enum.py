@@ -7,6 +7,7 @@ class CustomerFieldEnum(str, Enum):
     ACCOUNTING_START_DATE = "accounting_start_date"
     ADDRESS = "address"
     AGREEMENT_NUMBER = "agreement_number"
+    ALLOW_PROJECT_INVITATIONS_BEFORE_START = "allow_project_invitations_before_start"
     APARTMENT_NR = "apartment_nr"
     ARCHIVED = "archived"
     BACKEND_ID = "backend_id"

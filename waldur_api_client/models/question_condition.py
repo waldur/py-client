@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,17 +16,22 @@ T = TypeVar("T", bound="QuestionCondition")
 class QuestionCondition:
     """
     Attributes:
-        question_description (str):
+        question_uuid (UUID): UUID (hex) of the question this condition depends on. Match the parent by it: descriptions
+            need not be unique.
+        question_description (str): Description of the question this condition depends on, for display.
         operator (str):
         required_value (QuestionConditionRequiredValue):
     """
 
+    question_uuid: UUID
     question_description: str
     operator: str
     required_value: "QuestionConditionRequiredValue"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        question_uuid = str(self.question_uuid)
+
         question_description = self.question_description
 
         operator = self.operator
@@ -36,6 +42,7 @@ class QuestionCondition:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "question_uuid": question_uuid,
                 "question_description": question_description,
                 "operator": operator,
                 "required_value": required_value,
@@ -49,6 +56,8 @@ class QuestionCondition:
         from ..models.question_condition_required_value import QuestionConditionRequiredValue
 
         d = dict(src_dict)
+        question_uuid = UUID(d.pop("question_uuid"))
+
         question_description = d.pop("question_description")
 
         operator = d.pop("operator")
@@ -56,6 +65,7 @@ class QuestionCondition:
         required_value = QuestionConditionRequiredValue.from_dict(d.pop("required_value"))
 
         question_condition = cls(
+            question_uuid=question_uuid,
             question_description=question_description,
             operator=operator,
             required_value=required_value,

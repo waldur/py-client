@@ -36,6 +36,10 @@ class CustomerRequest:
             this organization
         grace_period_days (Union[None, Unset, int]): Number of extra days after project end date before resources are
             terminated
+        allow_project_invitations_before_start (Union[Unset, bool]): When enabled, project invitations are sent and can
+            be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning
+            it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation
+            sent early stays valid until the invitation lifetime has passed after the start date.
         user_email_patterns (Union[Unset, list[str]]):
         user_affiliations (Union[Unset, list[str]]):
         user_identity_sources (Union[Unset, list[str]]):
@@ -91,6 +95,7 @@ class CustomerRequest:
     max_service_accounts: Union[None, Unset, int] = UNSET
     project_metadata_checklist: Union[None, UUID, Unset] = UNSET
     grace_period_days: Union[None, Unset, int] = UNSET
+    allow_project_invitations_before_start: Union[Unset, bool] = UNSET
     user_email_patterns: Union[Unset, list[str]] = UNSET
     user_affiliations: Union[Unset, list[str]] = UNSET
     user_identity_sources: Union[Unset, list[str]] = UNSET
@@ -182,6 +187,8 @@ class CustomerRequest:
             grace_period_days = UNSET
         else:
             grace_period_days = self.grace_period_days
+
+        allow_project_invitations_before_start = self.allow_project_invitations_before_start
 
         user_email_patterns: Union[Unset, list[str]] = UNSET
         if not isinstance(self.user_email_patterns, Unset):
@@ -316,6 +323,8 @@ class CustomerRequest:
             field_dict["project_metadata_checklist"] = project_metadata_checklist
         if grace_period_days is not UNSET:
             field_dict["grace_period_days"] = grace_period_days
+        if allow_project_invitations_before_start is not UNSET:
+            field_dict["allow_project_invitations_before_start"] = allow_project_invitations_before_start
         if user_email_patterns is not UNSET:
             field_dict["user_email_patterns"] = user_email_patterns
         if user_affiliations is not UNSET:
@@ -476,6 +485,8 @@ class CustomerRequest:
 
         grace_period_days = _parse_grace_period_days(d.pop("grace_period_days", UNSET))
 
+        allow_project_invitations_before_start = d.pop("allow_project_invitations_before_start", UNSET)
+
         user_email_patterns = cast(list[str], d.pop("user_email_patterns", UNSET))
 
         user_affiliations = cast(list[str], d.pop("user_affiliations", UNSET))
@@ -600,6 +611,7 @@ class CustomerRequest:
             max_service_accounts=max_service_accounts,
             project_metadata_checklist=project_metadata_checklist,
             grace_period_days=grace_period_days,
+            allow_project_invitations_before_start=allow_project_invitations_before_start,
             user_email_patterns=user_email_patterns,
             user_affiliations=user_affiliations,
             user_identity_sources=user_identity_sources,
