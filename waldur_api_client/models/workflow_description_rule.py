@@ -4,6 +4,8 @@ from typing import Any, TypeVar, Union, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="WorkflowDescriptionRule")
 
 
@@ -20,7 +22,9 @@ class WorkflowDescriptionRule:
         actors (list[str]):
         mail_type (str): The mail type the rule sends.
         variant (str): The audience the mail is worded for: applicant or call_team.
-        customised (bool): Whether the call words this mail itself.
+        customised (bool): Whether the call words this mail itself, for every step or for this one.
+        step_customised (Union[Unset, bool]): Whether this step words the mail for itself, in place of the call's
+            wording. Default: False.
     """
 
     trigger: str
@@ -33,6 +37,7 @@ class WorkflowDescriptionRule:
     mail_type: str
     variant: str
     customised: bool
+    step_customised: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,6 +63,8 @@ class WorkflowDescriptionRule:
 
         customised = self.customised
 
+        step_customised = self.step_customised
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -74,6 +81,8 @@ class WorkflowDescriptionRule:
                 "customised": customised,
             }
         )
+        if step_customised is not UNSET:
+            field_dict["step_customised"] = step_customised
 
         return field_dict
 
@@ -110,6 +119,8 @@ class WorkflowDescriptionRule:
 
         customised = d.pop("customised")
 
+        step_customised = d.pop("step_customised", UNSET)
+
         workflow_description_rule = cls(
             trigger=trigger,
             recipient=recipient,
@@ -121,6 +132,7 @@ class WorkflowDescriptionRule:
             mail_type=mail_type,
             variant=variant,
             customised=customised,
+            step_customised=step_customised,
         )
 
         workflow_description_rule.additional_properties = d

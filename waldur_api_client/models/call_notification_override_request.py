@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,6 +17,8 @@ class CallNotificationOverrideRequest:
         subject (str):
         body_text (str):
         variant (Union[Unset, str]):
+        step (Union[None, Unset, str]): Key of the step whose mail this words, for the step mail only; empty for the
+            call's wording of every step.
         body_html (Union[Unset, str]):
         enabled (Union[Unset, bool]):
     """
@@ -25,6 +27,7 @@ class CallNotificationOverrideRequest:
     subject: str
     body_text: str
     variant: Union[Unset, str] = UNSET
+    step: Union[None, Unset, str] = UNSET
     body_html: Union[Unset, str] = UNSET
     enabled: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -37,6 +40,12 @@ class CallNotificationOverrideRequest:
         body_text = self.body_text
 
         variant = self.variant
+
+        step: Union[None, Unset, str]
+        if isinstance(self.step, Unset):
+            step = UNSET
+        else:
+            step = self.step
 
         body_html = self.body_html
 
@@ -53,6 +62,8 @@ class CallNotificationOverrideRequest:
         )
         if variant is not UNSET:
             field_dict["variant"] = variant
+        if step is not UNSET:
+            field_dict["step"] = step
         if body_html is not UNSET:
             field_dict["body_html"] = body_html
         if enabled is not UNSET:
@@ -71,6 +82,15 @@ class CallNotificationOverrideRequest:
 
         variant = d.pop("variant", UNSET)
 
+        def _parse_step(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        step = _parse_step(d.pop("step", UNSET))
+
         body_html = d.pop("body_html", UNSET)
 
         enabled = d.pop("enabled", UNSET)
@@ -80,6 +100,7 @@ class CallNotificationOverrideRequest:
             subject=subject,
             body_text=body_text,
             variant=variant,
+            step=step,
             body_html=body_html,
             enabled=enabled,
         )

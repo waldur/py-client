@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.10.dev.20261208202925
+# Version: 8.1.5-rc.11.dev.20261209131445
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24395,7 +24395,7 @@ Path parameters:
 ### proposal_protected_calls_notification_overrides_set
 POST /api/proposal-protected-calls/{uuid}/notification_overrides/
 Summary: Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call
-Description: Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+Description: Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it...
 Path parameters:
   - uuid
 Request body: yes
@@ -24444,6 +24444,14 @@ Query parameters (6):
 POST /api/proposal-protected-calls/{uuid}/notification_preview_draft/
 Summary: Preview a draft of the call's wording of a mail
 Description: As notification_preview, in the wording given -- subject, text body and HTML body -- which is validated in the sandbox and not saved. For those who may update the call.
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_protected_calls_notification_preview_send
+POST /api/proposal-protected-calls/{uuid}/notification_preview_send/
+Summary: Mail a preview of a mail of the call to oneself
+Description: Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and name...
 Path parameters:
   - uuid
 Request body: yes

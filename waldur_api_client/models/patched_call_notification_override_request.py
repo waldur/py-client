@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,6 +15,8 @@ class PatchedCallNotificationOverrideRequest:
     Attributes:
         mail_type (Union[Unset, str]):
         variant (Union[Unset, str]):
+        step (Union[None, Unset, str]): Key of the step whose mail this words, for the step mail only; empty for the
+            call's wording of every step.
         subject (Union[Unset, str]):
         body_text (Union[Unset, str]):
         body_html (Union[Unset, str]):
@@ -23,6 +25,7 @@ class PatchedCallNotificationOverrideRequest:
 
     mail_type: Union[Unset, str] = UNSET
     variant: Union[Unset, str] = UNSET
+    step: Union[None, Unset, str] = UNSET
     subject: Union[Unset, str] = UNSET
     body_text: Union[Unset, str] = UNSET
     body_html: Union[Unset, str] = UNSET
@@ -33,6 +36,12 @@ class PatchedCallNotificationOverrideRequest:
         mail_type = self.mail_type
 
         variant = self.variant
+
+        step: Union[None, Unset, str]
+        if isinstance(self.step, Unset):
+            step = UNSET
+        else:
+            step = self.step
 
         subject = self.subject
 
@@ -49,6 +58,8 @@ class PatchedCallNotificationOverrideRequest:
             field_dict["mail_type"] = mail_type
         if variant is not UNSET:
             field_dict["variant"] = variant
+        if step is not UNSET:
+            field_dict["step"] = step
         if subject is not UNSET:
             field_dict["subject"] = subject
         if body_text is not UNSET:
@@ -67,6 +78,15 @@ class PatchedCallNotificationOverrideRequest:
 
         variant = d.pop("variant", UNSET)
 
+        def _parse_step(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        step = _parse_step(d.pop("step", UNSET))
+
         subject = d.pop("subject", UNSET)
 
         body_text = d.pop("body_text", UNSET)
@@ -78,6 +98,7 @@ class PatchedCallNotificationOverrideRequest:
         patched_call_notification_override_request = cls(
             mail_type=mail_type,
             variant=variant,
+            step=step,
             subject=subject,
             body_text=body_text,
             body_html=body_html,

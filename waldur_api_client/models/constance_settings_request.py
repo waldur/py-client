@@ -91,6 +91,7 @@ class ConstanceSettingsRequest:
         k8s_job_timeout (Union[Unset, int]):
         enable_strict_check_accepting_invitation (Union[Unset, bool]):
         invitation_disable_multiple_roles (Union[Unset, bool]):
+        invitation_reminder_hours_before_expiration (Union[Unset, int]):
         only_one_project_manager (Union[Unset, bool]):
         default_idp (Union[BlankEnum, DEFAULTIDPEnum, Unset]):
         docs_url (Union[Unset, str]):
@@ -475,6 +476,7 @@ class ConstanceSettingsRequest:
     k8s_job_timeout: Union[Unset, int] = UNSET
     enable_strict_check_accepting_invitation: Union[Unset, bool] = UNSET
     invitation_disable_multiple_roles: Union[Unset, bool] = UNSET
+    invitation_reminder_hours_before_expiration: Union[Unset, int] = UNSET
     only_one_project_manager: Union[Unset, bool] = UNSET
     default_idp: Union[BlankEnum, DEFAULTIDPEnum, Unset] = UNSET
     docs_url: Union[Unset, str] = UNSET
@@ -918,6 +920,8 @@ class ConstanceSettingsRequest:
         enable_strict_check_accepting_invitation = self.enable_strict_check_accepting_invitation
 
         invitation_disable_multiple_roles = self.invitation_disable_multiple_roles
+
+        invitation_reminder_hours_before_expiration = self.invitation_reminder_hours_before_expiration
 
         only_one_project_manager = self.only_one_project_manager
 
@@ -1977,6 +1981,8 @@ class ConstanceSettingsRequest:
             field_dict["ENABLE_STRICT_CHECK_ACCEPTING_INVITATION"] = enable_strict_check_accepting_invitation
         if invitation_disable_multiple_roles is not UNSET:
             field_dict["INVITATION_DISABLE_MULTIPLE_ROLES"] = invitation_disable_multiple_roles
+        if invitation_reminder_hours_before_expiration is not UNSET:
+            field_dict["INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION"] = invitation_reminder_hours_before_expiration
         if only_one_project_manager is not UNSET:
             field_dict["ONLY_ONE_PROJECT_MANAGER"] = only_one_project_manager
         if default_idp is not UNSET:
@@ -2794,6 +2800,8 @@ class ConstanceSettingsRequest:
         enable_strict_check_accepting_invitation = d.pop("ENABLE_STRICT_CHECK_ACCEPTING_INVITATION", UNSET)
 
         invitation_disable_multiple_roles = d.pop("INVITATION_DISABLE_MULTIPLE_ROLES", UNSET)
+
+        invitation_reminder_hours_before_expiration = d.pop("INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION", UNSET)
 
         only_one_project_manager = d.pop("ONLY_ONE_PROJECT_MANAGER", UNSET)
 
@@ -4131,6 +4139,7 @@ class ConstanceSettingsRequest:
             k8s_job_timeout=k8s_job_timeout,
             enable_strict_check_accepting_invitation=enable_strict_check_accepting_invitation,
             invitation_disable_multiple_roles=invitation_disable_multiple_roles,
+            invitation_reminder_hours_before_expiration=invitation_reminder_hours_before_expiration,
             only_one_project_manager=only_one_project_manager,
             default_idp=default_idp,
             docs_url=docs_url,

@@ -18,7 +18,8 @@ class WorkflowDescriptionNotifications:
     Attributes:
         flags (list['WorkflowDescriptionFlag']):
         always_sent (list['WorkflowDescriptionAlwaysSent']):
-        customised (list[str]): Keys of the mail types the call words itself.
+        customised (list[str]): Keys of the mail types the call words itself; a step's own wording as <mail type
+            key>@<step key>.
     """
 
     flags: list["WorkflowDescriptionFlag"]

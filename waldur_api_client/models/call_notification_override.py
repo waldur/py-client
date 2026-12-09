@@ -19,11 +19,14 @@ class CallNotificationOverride:
         uuid (UUID):
         key (str):
         mail_type (str):
+        step_name (Union[None, str]):
         subject (str):
         body_text (str):
         updated_by_name (Union[None, str]):
         modified (datetime.datetime):
         variant (Union[Unset, str]):
+        step (Union[None, Unset, str]): Key of the step whose mail this words, for the step mail only; empty for the
+            call's wording of every step.
         body_html (Union[Unset, str]):
         enabled (Union[Unset, bool]):
     """
@@ -31,11 +34,13 @@ class CallNotificationOverride:
     uuid: UUID
     key: str
     mail_type: str
+    step_name: Union[None, str]
     subject: str
     body_text: str
     updated_by_name: Union[None, str]
     modified: datetime.datetime
     variant: Union[Unset, str] = UNSET
+    step: Union[None, Unset, str] = UNSET
     body_html: Union[Unset, str] = UNSET
     enabled: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -46,6 +51,9 @@ class CallNotificationOverride:
         key = self.key
 
         mail_type = self.mail_type
+
+        step_name: Union[None, str]
+        step_name = self.step_name
 
         subject = self.subject
 
@@ -58,6 +66,12 @@ class CallNotificationOverride:
 
         variant = self.variant
 
+        step: Union[None, Unset, str]
+        if isinstance(self.step, Unset):
+            step = UNSET
+        else:
+            step = self.step
+
         body_html = self.body_html
 
         enabled = self.enabled
@@ -69,6 +83,7 @@ class CallNotificationOverride:
                 "uuid": uuid,
                 "key": key,
                 "mail_type": mail_type,
+                "step_name": step_name,
                 "subject": subject,
                 "body_text": body_text,
                 "updated_by_name": updated_by_name,
@@ -77,6 +92,8 @@ class CallNotificationOverride:
         )
         if variant is not UNSET:
             field_dict["variant"] = variant
+        if step is not UNSET:
+            field_dict["step"] = step
         if body_html is not UNSET:
             field_dict["body_html"] = body_html
         if enabled is not UNSET:
@@ -93,6 +110,13 @@ class CallNotificationOverride:
 
         mail_type = d.pop("mail_type")
 
+        def _parse_step_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        step_name = _parse_step_name(d.pop("step_name"))
+
         subject = d.pop("subject")
 
         body_text = d.pop("body_text")
@@ -108,6 +132,15 @@ class CallNotificationOverride:
 
         variant = d.pop("variant", UNSET)
 
+        def _parse_step(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        step = _parse_step(d.pop("step", UNSET))
+
         body_html = d.pop("body_html", UNSET)
 
         enabled = d.pop("enabled", UNSET)
@@ -116,11 +149,13 @@ class CallNotificationOverride:
             uuid=uuid,
             key=key,
             mail_type=mail_type,
+            step_name=step_name,
             subject=subject,
             body_text=body_text,
             updated_by_name=updated_by_name,
             modified=modified,
             variant=variant,
+            step=step,
             body_html=body_html,
             enabled=enabled,
         )

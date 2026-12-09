@@ -3697,6 +3697,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_notification_overrides_destroy` DELETE `/api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/` (path: obj_uuid, uuid)
 - `proposal_protected_calls_notification_preview_retrieve` GET `/api/proposal-protected-calls/{uuid}/notification_preview/` — Preview a mail of the call (path: uuid | 6 query params)
 - `proposal_protected_calls_notification_preview_draft` POST `/api/proposal-protected-calls/{uuid}/notification_preview_draft/` — Preview a draft of the call's wording of a mail (path: uuid | request body)
+- `proposal_protected_calls_notification_preview_send` POST `/api/proposal-protected-calls/{uuid}/notification_preview_send/` — Mail a preview of a mail of the call to oneself (path: uuid | request body)
 - `proposal_protected_calls_notify_proposals` POST `/api/proposal-protected-calls/{uuid}/notify-proposals/` — Email the applicants or the reviewers of selected proposals of this call (path: uuid | request body)
 - `proposal_protected_calls_offering_components_list` GET `/api/proposal-protected-calls/{uuid}/offering_components/` — List the call's component rules: per component of a call offering, what a proposal may request of it (path: uuid)
 - `proposal_protected_calls_offering_components_set` POST `/api/proposal-protected-calls/{uuid}/offering_components/` — Set what a proposal may request of a component of a call offering: one billed by its limit that the offering's plan prices (path: uuid | request body)

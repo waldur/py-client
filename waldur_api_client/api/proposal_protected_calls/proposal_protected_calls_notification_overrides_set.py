@@ -61,8 +61,9 @@ def sync_detailed(
     body: CallNotificationOverrideRequest,
 ) -> Response[CallNotificationOverride]:
     """Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for
-    that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering
-    it in the sandbox against an example context; errors are given by field.
+    that mail on this call. With `step`, the step mail is worded for that step only, in place of the
+    call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it
+    in the sandbox against an example context; errors are given by field.
 
     Args:
         uuid (UUID):
@@ -95,8 +96,9 @@ def sync(
     body: CallNotificationOverrideRequest,
 ) -> CallNotificationOverride:
     """Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for
-    that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering
-    it in the sandbox against an example context; errors are given by field.
+    that mail on this call. With `step`, the step mail is worded for that step only, in place of the
+    call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it
+    in the sandbox against an example context; errors are given by field.
 
     Args:
         uuid (UUID):
@@ -124,8 +126,9 @@ async def asyncio_detailed(
     body: CallNotificationOverrideRequest,
 ) -> Response[CallNotificationOverride]:
     """Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for
-    that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering
-    it in the sandbox against an example context; errors are given by field.
+    that mail on this call. With `step`, the step mail is worded for that step only, in place of the
+    call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it
+    in the sandbox against an example context; errors are given by field.
 
     Args:
         uuid (UUID):
@@ -156,8 +159,9 @@ async def asyncio(
     body: CallNotificationOverrideRequest,
 ) -> CallNotificationOverride:
     """Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for
-    that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering
-    it in the sandbox against an example context; errors are given by field.
+    that mail on this call. With `step`, the step mail is worded for that step only, in place of the
+    call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it
+    in the sandbox against an example context; errors are given by field.
 
     Args:
         uuid (UUID):

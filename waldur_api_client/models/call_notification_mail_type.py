@@ -25,7 +25,9 @@ class CallNotificationMailType:
         variables (list['NotificationVariable']):
         portal_wording (NotificationWording):
         portal_overridden (bool): Whether staff reworded this mail for the whole portal.
-        override (Union['CallNotificationOverride', None]):
+        override (Union['CallNotificationOverride', None]): The call's wording, for every step.
+        step_overrides (list['CallNotificationOverride']): The steps' own wording of the step mail, each sent in place
+            of the call's for its step; empty for every other mail.
     """
 
     key: str
@@ -37,6 +39,7 @@ class CallNotificationMailType:
     portal_wording: "NotificationWording"
     portal_overridden: bool
     override: Union["CallNotificationOverride", None]
+    step_overrides: list["CallNotificationOverride"]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,6 +70,11 @@ class CallNotificationMailType:
         else:
             override = self.override
 
+        step_overrides = []
+        for step_overrides_item_data in self.step_overrides:
+            step_overrides_item = step_overrides_item_data.to_dict()
+            step_overrides.append(step_overrides_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -80,6 +88,7 @@ class CallNotificationMailType:
                 "portal_wording": portal_wording,
                 "portal_overridden": portal_overridden,
                 "override": override,
+                "step_overrides": step_overrides,
             }
         )
 
@@ -128,6 +137,13 @@ class CallNotificationMailType:
 
         override = _parse_override(d.pop("override"))
 
+        step_overrides = []
+        _step_overrides = d.pop("step_overrides")
+        for step_overrides_item_data in _step_overrides:
+            step_overrides_item = CallNotificationOverride.from_dict(step_overrides_item_data)
+
+            step_overrides.append(step_overrides_item)
+
         call_notification_mail_type = cls(
             key=key,
             mail_type=mail_type,
@@ -138,6 +154,7 @@ class CallNotificationMailType:
             portal_wording=portal_wording,
             portal_overridden=portal_overridden,
             override=override,
+            step_overrides=step_overrides,
         )
 
         call_notification_mail_type.additional_properties = d

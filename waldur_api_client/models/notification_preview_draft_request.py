@@ -23,6 +23,7 @@ class NotificationPreviewDraftRequest:
         days_before (Union[Unset, int]):
         mail_type (Union[Unset, str]):
         variant (Union[Unset, str]):
+        for_step (Union[Unset, bool]): Whether the draft is the step's own wording, not the call's. Default: False.
         body_html (Union[Unset, str]):  Default: ''.
     """
 
@@ -34,6 +35,7 @@ class NotificationPreviewDraftRequest:
     days_before: Union[Unset, int] = UNSET
     mail_type: Union[Unset, str] = UNSET
     variant: Union[Unset, str] = UNSET
+    for_step: Union[Unset, bool] = False
     body_html: Union[Unset, str] = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -58,6 +60,8 @@ class NotificationPreviewDraftRequest:
 
         variant = self.variant
 
+        for_step = self.for_step
+
         body_html = self.body_html
 
         field_dict: dict[str, Any] = {}
@@ -80,6 +84,8 @@ class NotificationPreviewDraftRequest:
             field_dict["mail_type"] = mail_type
         if variant is not UNSET:
             field_dict["variant"] = variant
+        if for_step is not UNSET:
+            field_dict["for_step"] = for_step
         if body_html is not UNSET:
             field_dict["body_html"] = body_html
 
@@ -114,6 +120,8 @@ class NotificationPreviewDraftRequest:
 
         variant = d.pop("variant", UNSET)
 
+        for_step = d.pop("for_step", UNSET)
+
         body_html = d.pop("body_html", UNSET)
 
         notification_preview_draft_request = cls(
@@ -125,6 +133,7 @@ class NotificationPreviewDraftRequest:
             days_before=days_before,
             mail_type=mail_type,
             variant=variant,
+            for_step=for_step,
             body_html=body_html,
         )
 

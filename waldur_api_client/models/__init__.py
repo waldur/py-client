@@ -1749,6 +1749,8 @@ from .notification import Notification
 from .notification_context_schema import NotificationContextSchema
 from .notification_preview import NotificationPreview
 from .notification_preview_draft_request import NotificationPreviewDraftRequest
+from .notification_preview_send_request import NotificationPreviewSendRequest
+from .notification_preview_send_result import NotificationPreviewSendResult
 from .notification_preview_source_enum import NotificationPreviewSourceEnum
 from .notification_recipient import NotificationRecipient
 from .notification_recipient_customer import NotificationRecipientCustomer
@@ -5846,6 +5848,8 @@ __all__ = (
     "NotificationContextSchema",
     "NotificationPreview",
     "NotificationPreviewDraftRequest",
+    "NotificationPreviewSendRequest",
+    "NotificationPreviewSendResult",
     "NotificationPreviewSourceEnum",
     "NotificationRecipient",
     "NotificationRecipientCustomer",
