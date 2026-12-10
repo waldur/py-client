@@ -5,6 +5,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.proposal_field_state_enum import ProposalFieldStateEnum
+from ..models.supporting_documentation_types_enum import SupportingDocumentationTypesEnum
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="CallProposalFieldConfigRequest")
@@ -20,6 +21,8 @@ class CallProposalFieldConfigRequest:
         field_supporting_documentation (Union[Unset, ProposalFieldStateEnum]):
         minimum_supporting_documents (Union[Unset, int]): How many supporting documents a proposal needs before it can
             be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
+        supporting_documentation_types (Union[Unset, list[SupportingDocumentationTypesEnum]]): The document formats a
+            supporting document may have. Empty accepts every format.
     """
 
     field_project_summary: Union[Unset, ProposalFieldStateEnum] = UNSET
@@ -27,6 +30,7 @@ class CallProposalFieldConfigRequest:
     field_science_fields: Union[Unset, ProposalFieldStateEnum] = UNSET
     field_supporting_documentation: Union[Unset, ProposalFieldStateEnum] = UNSET
     minimum_supporting_documents: Union[Unset, int] = UNSET
+    supporting_documentation_types: Union[Unset, list[SupportingDocumentationTypesEnum]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,6 +52,13 @@ class CallProposalFieldConfigRequest:
 
         minimum_supporting_documents = self.minimum_supporting_documents
 
+        supporting_documentation_types: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.supporting_documentation_types, Unset):
+            supporting_documentation_types = []
+            for supporting_documentation_types_item_data in self.supporting_documentation_types:
+                supporting_documentation_types_item = supporting_documentation_types_item_data.value
+                supporting_documentation_types.append(supporting_documentation_types_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -61,6 +72,8 @@ class CallProposalFieldConfigRequest:
             field_dict["field_supporting_documentation"] = field_supporting_documentation
         if minimum_supporting_documents is not UNSET:
             field_dict["minimum_supporting_documents"] = minimum_supporting_documents
+        if supporting_documentation_types is not UNSET:
+            field_dict["supporting_documentation_types"] = supporting_documentation_types
 
         return field_dict
 
@@ -97,12 +110,22 @@ class CallProposalFieldConfigRequest:
 
         minimum_supporting_documents = d.pop("minimum_supporting_documents", UNSET)
 
+        supporting_documentation_types = []
+        _supporting_documentation_types = d.pop("supporting_documentation_types", UNSET)
+        for supporting_documentation_types_item_data in _supporting_documentation_types or []:
+            supporting_documentation_types_item = SupportingDocumentationTypesEnum(
+                supporting_documentation_types_item_data
+            )
+
+            supporting_documentation_types.append(supporting_documentation_types_item)
+
         call_proposal_field_config_request = cls(
             field_project_summary=field_project_summary,
             field_description=field_description,
             field_science_fields=field_science_fields,
             field_supporting_documentation=field_supporting_documentation,
             minimum_supporting_documents=minimum_supporting_documents,
+            supporting_documentation_types=supporting_documentation_types,
         )
 
         call_proposal_field_config_request.additional_properties = d

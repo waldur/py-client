@@ -2461,6 +2461,7 @@ Module: `waldur_api_client.api.marketplace_software_versions`
 - `marketplace_software_versions_list` GET `/api/marketplace-software-versions/` — List software versions (17 query params)
 - `marketplace_software_versions_count` HEAD `/api/marketplace-software-versions/` — List software versions (17 query params)
 - `marketplace_software_versions_create` POST `/api/marketplace-software-versions/` — Create a software version (no params)
+- `marketplace_software_versions_resolve` POST `/api/marketplace-software-versions/resolve/` — Resolve software module names against an offering's catalogs (request body)
 - `marketplace_software_versions_retrieve` GET `/api/marketplace-software-versions/{uuid}/` — Retrieve a software version (path: uuid)
 - `marketplace_software_versions_update` PUT `/api/marketplace-software-versions/{uuid}/` — Update a software version (path: uuid)
 - `marketplace_software_versions_partial_update` PATCH `/api/marketplace-software-versions/{uuid}/` — Partially update a software version (path: uuid)

@@ -3219,6 +3219,9 @@ from .requested_resource_request_limits import RequestedResourceRequestLimits
 from .requirement_enum import RequirementEnum
 from .reserved_agent_task import ReservedAgentTask
 from .resolution_enum import ResolutionEnum
+from .resolved_software_module import ResolvedSoftwareModule
+from .resolved_software_newer_version import ResolvedSoftwareNewerVersion
+from .resolved_software_version import ResolvedSoftwareVersion
 from .resource import Resource
 from .resource_api_key import ResourceApiKey
 from .resource_api_key_action import ResourceApiKeyAction
@@ -3716,6 +3719,7 @@ from .software_catalog_request import SoftwareCatalogRequest
 from .software_catalog_request_metadata import SoftwareCatalogRequestMetadata
 from .software_catalog_uuid import SoftwareCatalogUUID
 from .software_module import SoftwareModule
+from .software_module_resolve_request import SoftwareModuleResolveRequest
 from .software_package import SoftwarePackage
 from .software_package_o_enum import SoftwarePackageOEnum
 from .software_package_request import SoftwarePackageRequest
@@ -3808,6 +3812,7 @@ from .support_user_merge_request import SupportUserMergeRequest
 from .support_user_o_enum import SupportUserOEnum
 from .support_user_request import SupportUserRequest
 from .supported_countries_response import SupportedCountriesResponse
+from .supporting_documentation_types_enum import SupportingDocumentationTypesEnum
 from .survey_question import SurveyQuestion
 from .survey_question_condition import SurveyQuestionCondition
 from .survey_question_condition_request import SurveyQuestionConditionRequest
@@ -3891,6 +3896,7 @@ from .trigger_coi_detection_request import TriggerCOIDetectionRequest
 from .trigger_consumption_sync_request_request import TriggerConsumptionSyncRequestRequest
 from .trigger_enum import TriggerEnum
 from .trigger_sync_request_request import TriggerSyncRequestRequest
+from .unanswered_compliance_question import UnansweredComplianceQuestion
 from .undecided_at_round_completion_enum import UndecidedAtRoundCompletionEnum
 from .unlockable_parts import UnlockableParts
 from .unresolved_setting import UnresolvedSetting
@@ -7222,6 +7228,9 @@ __all__ = (
     "RequirementEnum",
     "ReservedAgentTask",
     "ResolutionEnum",
+    "ResolvedSoftwareModule",
+    "ResolvedSoftwareNewerVersion",
+    "ResolvedSoftwareVersion",
     "Resource",
     "ResourceApiKey",
     "ResourceApiKeyAction",
@@ -7701,6 +7710,7 @@ __all__ = (
     "SoftwareCatalogRequestMetadata",
     "SoftwareCatalogUUID",
     "SoftwareModule",
+    "SoftwareModuleResolveRequest",
     "SoftwarePackage",
     "SoftwarePackageOEnum",
     "SoftwarePackageRequest",
@@ -7784,6 +7794,7 @@ __all__ = (
     "SupplierDetails",
     "SupportedCountriesResponse",
     "SupportFeedbackReportRetrieveResponse200",
+    "SupportingDocumentationTypesEnum",
     "SupportStats",
     "SupportUser",
     "SupportUserAttachmentBrief",
@@ -7876,6 +7887,7 @@ __all__ = (
     "TriggerConsumptionSyncRequestRequest",
     "TriggerEnum",
     "TriggerSyncRequestRequest",
+    "UnansweredComplianceQuestion",
     "UndecidedAtRoundCompletionEnum",
     "UnlockableParts",
     "UnresolvedSetting",
