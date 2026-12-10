@@ -6,28 +6,36 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.offering_user_initial_password import OfferingUserInitialPassword
+from ...models.round_team_copy_request import RoundTeamCopyRequest
+from ...models.round_team_copy_result import RoundTeamCopyResult
 from ...types import Response
 
 
 def _get_kwargs(
     uuid: UUID,
+    *,
+    body: RoundTeamCopyRequest,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
     _kwargs: dict[str, Any] = {
-        "method": "get",
-        "url": f"/api/marketplace-offering-users/{uuid}/reveal_initial_password/",
+        "method": "post",
+        "url": f"/api/call-rounds/{uuid}/copy_team/",
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> OfferingUserInitialPassword:
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> RoundTeamCopyResult:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
     if response.status_code == 200:
-        response_200 = OfferingUserInitialPassword.from_dict(response.json())
+        response_200 = RoundTeamCopyResult.from_dict(response.json())
 
         return response_200
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
@@ -35,7 +43,7 @@ def _parse_response(
 
 def _build_response(
     *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[OfferingUserInitialPassword]:
+) -> Response[RoundTeamCopyResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -48,27 +56,29 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[OfferingUserInitialPassword]:
-    """Reveal the user's initial password
+    body: RoundTeamCopyRequest,
+) -> Response[RoundTeamCopyResult]:
+    """Copy another round's team to the round
 
-     Returns the password the site agent created the user's account with at the backend. Revealed only to
-    the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff
-    impersonating the user, and to a personal access token. Audit-logged. It is the initial password:
-    once the user changes it at the backend, it no longer works.
+     On a call whose team is per round: grant the round the panel members and reviewers of another round
+    of the call, keeping those it has, and that round's panel chair and vice-chair where the round names
+    none.
 
     Args:
         uuid (UUID):
+        body (RoundTeamCopyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OfferingUserInitialPassword]
+        Response[RoundTeamCopyResult]
     """
 
     kwargs = _get_kwargs(
         uuid=uuid,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -82,28 +92,30 @@ def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-) -> OfferingUserInitialPassword:
-    """Reveal the user's initial password
+    body: RoundTeamCopyRequest,
+) -> RoundTeamCopyResult:
+    """Copy another round's team to the round
 
-     Returns the password the site agent created the user's account with at the backend. Revealed only to
-    the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff
-    impersonating the user, and to a personal access token. Audit-logged. It is the initial password:
-    once the user changes it at the backend, it no longer works.
+     On a call whose team is per round: grant the round the panel members and reviewers of another round
+    of the call, keeping those it has, and that round's panel chair and vice-chair where the round names
+    none.
 
     Args:
         uuid (UUID):
+        body (RoundTeamCopyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OfferingUserInitialPassword
+        RoundTeamCopyResult
     """
 
     return sync_detailed(
         uuid=uuid,
         client=client,
+        body=body,
     ).parsed
 
 
@@ -111,27 +123,29 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[OfferingUserInitialPassword]:
-    """Reveal the user's initial password
+    body: RoundTeamCopyRequest,
+) -> Response[RoundTeamCopyResult]:
+    """Copy another round's team to the round
 
-     Returns the password the site agent created the user's account with at the backend. Revealed only to
-    the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff
-    impersonating the user, and to a personal access token. Audit-logged. It is the initial password:
-    once the user changes it at the backend, it no longer works.
+     On a call whose team is per round: grant the round the panel members and reviewers of another round
+    of the call, keeping those it has, and that round's panel chair and vice-chair where the round names
+    none.
 
     Args:
         uuid (UUID):
+        body (RoundTeamCopyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OfferingUserInitialPassword]
+        Response[RoundTeamCopyResult]
     """
 
     kwargs = _get_kwargs(
         uuid=uuid,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -143,28 +157,30 @@ async def asyncio(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-) -> OfferingUserInitialPassword:
-    """Reveal the user's initial password
+    body: RoundTeamCopyRequest,
+) -> RoundTeamCopyResult:
+    """Copy another round's team to the round
 
-     Returns the password the site agent created the user's account with at the backend. Revealed only to
-    the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff
-    impersonating the user, and to a personal access token. Audit-logged. It is the initial password:
-    once the user changes it at the backend, it no longer works.
+     On a call whose team is per round: grant the round the panel members and reviewers of another round
+    of the call, keeping those it has, and that round's panel chair and vice-chair where the round names
+    none.
 
     Args:
         uuid (UUID):
+        body (RoundTeamCopyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OfferingUserInitialPassword
+        RoundTeamCopyResult
     """
 
     return (
         await asyncio_detailed(
             uuid=uuid,
             client=client,
+            body=body,
         )
     ).parsed

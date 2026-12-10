@@ -51,8 +51,9 @@ class MergedPluginOptions:
         auto_approve_remote_orders (Union[Unset, bool]): If set to True, an order can be processed without approval
         resource_expiration_threshold (Union[Unset, int]): Resource expiration threshold in days. Default: 30.
         resource_expiration_reminders (Union[Unset, list[int]]): Days before a resource's end date on which its users
-            are reminded, by email and on the dashboard. When empty or unset, the email goes out 7 days and 1 day before the
-            end, and the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
+            are reminded, by email and on the dashboard. When empty or unset, the email follows
+            RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the
+            dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
         service_provider_can_create_offering_user (Union[Unset, bool]): Service provider can create offering user
         uses_robot_accounts (Union[Unset, bool]): This offering's identity model is per-resource robot accounts rather
             than automatic offering users. Unset means false. Cannot be combined with

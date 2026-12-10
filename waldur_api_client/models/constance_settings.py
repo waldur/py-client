@@ -69,6 +69,7 @@ class ConstanceSettings:
         marketplace_landing_page (Union[Unset, str]):
         marketplace_layout_mode (Union[Unset, MARKETPLACELAYOUTMODEEnum]):
         marketplace_card_style (Union[Unset, MARKETPLACECARDSTYLEEnum]):
+        resource_ending_email_reminders (Union[Unset, list[str]]):
         enable_stale_resource_notifications (Union[Unset, bool]):
         send_invoices_on_finalization (Union[Unset, bool]):
         enable_issues_for_user_ssh_key_changes (Union[Unset, bool]):
@@ -417,6 +418,7 @@ class ConstanceSettings:
         password_failures_per_address_window_minutes (Union[Unset, int]):
         password_failures_per_address_cooloff_minutes (Union[Unset, int]):
         reauthentication_grant_lifetime_seconds (Union[Unset, int]):
+        reauthentication_reveal_reuse_seconds (Union[Unset, int]):
         pat_enabled (Union[Unset, bool]):
         pat_max_lifetime_days (Union[Unset, int]):
         pat_max_tokens_per_user (Union[Unset, int]):
@@ -454,6 +456,7 @@ class ConstanceSettings:
     marketplace_landing_page: Union[Unset, str] = UNSET
     marketplace_layout_mode: Union[Unset, MARKETPLACELAYOUTMODEEnum] = UNSET
     marketplace_card_style: Union[Unset, MARKETPLACECARDSTYLEEnum] = UNSET
+    resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
     enable_stale_resource_notifications: Union[Unset, bool] = UNSET
     send_invoices_on_finalization: Union[Unset, bool] = UNSET
     enable_issues_for_user_ssh_key_changes: Union[Unset, bool] = UNSET
@@ -802,6 +805,7 @@ class ConstanceSettings:
     password_failures_per_address_window_minutes: Union[Unset, int] = UNSET
     password_failures_per_address_cooloff_minutes: Union[Unset, int] = UNSET
     reauthentication_grant_lifetime_seconds: Union[Unset, int] = UNSET
+    reauthentication_reveal_reuse_seconds: Union[Unset, int] = UNSET
     pat_enabled: Union[Unset, bool] = UNSET
     pat_max_lifetime_days: Union[Unset, int] = UNSET
     pat_max_tokens_per_user: Union[Unset, int] = UNSET
@@ -876,6 +880,10 @@ class ConstanceSettings:
         marketplace_card_style: Union[Unset, str] = UNSET
         if not isinstance(self.marketplace_card_style, Unset):
             marketplace_card_style = self.marketplace_card_style.value
+
+        resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.resource_ending_email_reminders, Unset):
+            resource_ending_email_reminders = self.resource_ending_email_reminders
 
         enable_stale_resource_notifications = self.enable_stale_resource_notifications
 
@@ -1825,6 +1833,8 @@ class ConstanceSettings:
 
         reauthentication_grant_lifetime_seconds = self.reauthentication_grant_lifetime_seconds
 
+        reauthentication_reveal_reuse_seconds = self.reauthentication_reveal_reuse_seconds
+
         pat_enabled = self.pat_enabled
 
         pat_max_lifetime_days = self.pat_max_lifetime_days
@@ -1900,6 +1910,8 @@ class ConstanceSettings:
             field_dict["MARKETPLACE_LAYOUT_MODE"] = marketplace_layout_mode
         if marketplace_card_style is not UNSET:
             field_dict["MARKETPLACE_CARD_STYLE"] = marketplace_card_style
+        if resource_ending_email_reminders is not UNSET:
+            field_dict["RESOURCE_ENDING_EMAIL_REMINDERS"] = resource_ending_email_reminders
         if enable_stale_resource_notifications is not UNSET:
             field_dict["ENABLE_STALE_RESOURCE_NOTIFICATIONS"] = enable_stale_resource_notifications
         if send_invoices_on_finalization is not UNSET:
@@ -2606,6 +2618,8 @@ class ConstanceSettings:
             field_dict["PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES"] = password_failures_per_address_cooloff_minutes
         if reauthentication_grant_lifetime_seconds is not UNSET:
             field_dict["REAUTHENTICATION_GRANT_LIFETIME_SECONDS"] = reauthentication_grant_lifetime_seconds
+        if reauthentication_reveal_reuse_seconds is not UNSET:
+            field_dict["REAUTHENTICATION_REVEAL_REUSE_SECONDS"] = reauthentication_reveal_reuse_seconds
         if pat_enabled is not UNSET:
             field_dict["PAT_ENABLED"] = pat_enabled
         if pat_max_lifetime_days is not UNSET:
@@ -2712,6 +2726,8 @@ class ConstanceSettings:
             marketplace_card_style = UNSET
         else:
             marketplace_card_style = MARKETPLACECARDSTYLEEnum(_marketplace_card_style)
+
+        resource_ending_email_reminders = cast(list[str], d.pop("RESOURCE_ENDING_EMAIL_REMINDERS", UNSET))
 
         enable_stale_resource_notifications = d.pop("ENABLE_STALE_RESOURCE_NOTIFICATIONS", UNSET)
 
@@ -3928,6 +3944,8 @@ class ConstanceSettings:
 
         reauthentication_grant_lifetime_seconds = d.pop("REAUTHENTICATION_GRANT_LIFETIME_SECONDS", UNSET)
 
+        reauthentication_reveal_reuse_seconds = d.pop("REAUTHENTICATION_REVEAL_REUSE_SECONDS", UNSET)
+
         pat_enabled = d.pop("PAT_ENABLED", UNSET)
 
         pat_max_lifetime_days = d.pop("PAT_MAX_LIFETIME_DAYS", UNSET)
@@ -3972,6 +3990,7 @@ class ConstanceSettings:
             marketplace_landing_page=marketplace_landing_page,
             marketplace_layout_mode=marketplace_layout_mode,
             marketplace_card_style=marketplace_card_style,
+            resource_ending_email_reminders=resource_ending_email_reminders,
             enable_stale_resource_notifications=enable_stale_resource_notifications,
             send_invoices_on_finalization=send_invoices_on_finalization,
             enable_issues_for_user_ssh_key_changes=enable_issues_for_user_ssh_key_changes,
@@ -4320,6 +4339,7 @@ class ConstanceSettings:
             password_failures_per_address_window_minutes=password_failures_per_address_window_minutes,
             password_failures_per_address_cooloff_minutes=password_failures_per_address_cooloff_minutes,
             reauthentication_grant_lifetime_seconds=reauthentication_grant_lifetime_seconds,
+            reauthentication_reveal_reuse_seconds=reauthentication_reveal_reuse_seconds,
             pat_enabled=pat_enabled,
             pat_max_lifetime_days=pat_max_lifetime_days,
             pat_max_tokens_per_user=pat_max_tokens_per_user,

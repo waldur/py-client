@@ -13,6 +13,7 @@ from ..models.evaluation_start_enum import EvaluationStartEnum
 from ..models.order_author_enum import OrderAuthorEnum
 from ..models.publish_results_enum import PublishResultsEnum
 from ..models.resource_template_selection_mode_enum import ResourceTemplateSelectionModeEnum
+from ..models.team_scope_enum import TeamScopeEnum
 from ..models.undecided_at_round_completion_enum import UndecidedAtRoundCompletionEnum
 from ..types import UNSET, File, Unset
 
@@ -58,6 +59,10 @@ class PatchedProtectedCallRequestMultipart:
             submission
         panel_chair (Union[None, UUID, Unset]):
         panel_vice_chair (Union[None, UUID, Unset]):
+        team_scope (Union[Unset, TeamScopeEnum]):
+        team_rounds (Union[Unset, list[UUID]]): With team_scope changed to per round: the UUIDs of the call's rounds
+            that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with
+            no team.
         proposal_slug_template (Union[None, Unset, str]): Template for proposal slugs. Supports: {call_slug},
             {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}
         project_description_template (Union[None, Unset, str]): Description given to the project an accepted proposal
@@ -124,6 +129,8 @@ class PatchedProtectedCallRequestMultipart:
     compliance_checklist: Union[None, UUID, Unset] = UNSET
     panel_chair: Union[None, UUID, Unset] = UNSET
     panel_vice_chair: Union[None, UUID, Unset] = UNSET
+    team_scope: Union[Unset, TeamScopeEnum] = UNSET
+    team_rounds: Union[Unset, list[UUID]] = UNSET
     proposal_slug_template: Union[None, Unset, str] = UNSET
     project_description_template: Union[None, Unset, str] = UNSET
     user_email_patterns: Union[Unset, list[str]] = UNSET
@@ -242,6 +249,17 @@ class PatchedProtectedCallRequestMultipart:
             panel_vice_chair = str(self.panel_vice_chair)
         else:
             panel_vice_chair = self.panel_vice_chair
+
+        team_scope: Union[Unset, str] = UNSET
+        if not isinstance(self.team_scope, Unset):
+            team_scope = self.team_scope.value
+
+        team_rounds: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.team_rounds, Unset):
+            team_rounds = []
+            for team_rounds_item_data in self.team_rounds:
+                team_rounds_item = str(team_rounds_item_data)
+                team_rounds.append(team_rounds_item)
 
         proposal_slug_template: Union[None, Unset, str]
         if isinstance(self.proposal_slug_template, Unset):
@@ -380,6 +398,10 @@ class PatchedProtectedCallRequestMultipart:
             field_dict["panel_chair"] = panel_chair
         if panel_vice_chair is not UNSET:
             field_dict["panel_vice_chair"] = panel_vice_chair
+        if team_scope is not UNSET:
+            field_dict["team_scope"] = team_scope
+        if team_rounds is not UNSET:
+            field_dict["team_rounds"] = team_rounds
         if proposal_slug_template is not UNSET:
             field_dict["proposal_slug_template"] = proposal_slug_template
         if project_description_template is not UNSET:
@@ -543,6 +565,13 @@ class PatchedProtectedCallRequestMultipart:
                 files.append(("panel_vice_chair", (None, str(self.panel_vice_chair), "text/plain")))
             else:
                 files.append(("panel_vice_chair", (None, str(self.panel_vice_chair).encode(), "text/plain")))
+
+        if not isinstance(self.team_scope, Unset):
+            files.append(("team_scope", (None, str(self.team_scope.value).encode(), "text/plain")))
+
+        if not isinstance(self.team_rounds, Unset):
+            for team_rounds_item_element in self.team_rounds:
+                files.append(("team_rounds", (None, str(team_rounds_item_element), "text/plain")))
 
         if not isinstance(self.proposal_slug_template, Unset):
             if isinstance(self.proposal_slug_template, str):
@@ -844,6 +873,20 @@ class PatchedProtectedCallRequestMultipart:
 
         panel_vice_chair = _parse_panel_vice_chair(d.pop("panel_vice_chair", UNSET))
 
+        _team_scope = d.pop("team_scope", UNSET)
+        team_scope: Union[Unset, TeamScopeEnum]
+        if isinstance(_team_scope, Unset):
+            team_scope = UNSET
+        else:
+            team_scope = TeamScopeEnum(_team_scope)
+
+        team_rounds = []
+        _team_rounds = d.pop("team_rounds", UNSET)
+        for team_rounds_item_data in _team_rounds or []:
+            team_rounds_item = UUID(team_rounds_item_data)
+
+            team_rounds.append(team_rounds_item)
+
         def _parse_proposal_slug_template(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -992,6 +1035,8 @@ class PatchedProtectedCallRequestMultipart:
             compliance_checklist=compliance_checklist,
             panel_chair=panel_chair,
             panel_vice_chair=panel_vice_chair,
+            team_scope=team_scope,
+            team_rounds=team_rounds,
             proposal_slug_template=proposal_slug_template,
             project_description_template=project_description_template,
             user_email_patterns=user_email_patterns,

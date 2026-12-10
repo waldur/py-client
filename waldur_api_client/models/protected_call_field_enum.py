@@ -62,6 +62,8 @@ class ProtectedCallFieldEnum(str, Enum):
     START_DATE = "start_date"
     STATE = "state"
     TARGET_DECISION_DAYS = "target_decision_days"
+    TEAM_ROUNDS = "team_rounds"
+    TEAM_SCOPE = "team_scope"
     TEMPLATE_LATEST_VERSION = "template_latest_version"
     TEMPLATE_NAME = "template_name"
     TEMPLATE_UUID = "template_uuid"

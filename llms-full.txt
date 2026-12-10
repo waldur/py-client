@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.11.dev.20261210081938
+# Version: 8.1.5-rc.11.dev.20261210195959
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2272,23 +2272,25 @@ Path parameters:
 
 ### call_reviewer_pools_list
 GET /api/call-reviewer-pools/
-Query parameters (5):
+Query parameters (6):
   - call_uuid
   - invitation_status
   - my_invitations
   - o — Ordering
   - reviewer_uuid
+  - round_uuid — The pool of this round: its own entries and those of every round.
 
 ### call_reviewer_pools_count
 HEAD /api/call-reviewer-pools/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (5):
+Query parameters (6):
   - call_uuid
   - invitation_status
   - my_invitations
   - o — Ordering
   - reviewer_uuid
+  - round_uuid — The pool of this round: its own entries and those of every round.
 
 ### call_reviewer_pools_retrieve
 GET /api/call-reviewer-pools/{uuid}/
@@ -2359,12 +2361,90 @@ GET /api/call-rounds/{uuid}/
 Path parameters:
   - uuid
 
+### call_rounds_add_user
+POST /api/call-rounds/{uuid}/add_user/
+Summary: Grant a role to a user
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Path parameters:
+  - uuid
+Request body: yes
+
+### call_rounds_copy_team
+POST /api/call-rounds/{uuid}/copy_team/
+Summary: Copy another round's team to the round
+Description: On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+Path parameters:
+  - uuid
+Request body: yes
+
+### call_rounds_delete_user
+POST /api/call-rounds/{uuid}/delete_user/
+Summary: Revoke a role from a user
+Description: Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+Path parameters:
+  - uuid
+Request body: yes
+
+### call_rounds_list_users_list
+GET /api/call-rounds/{uuid}/list_users/
+Summary: List users and their roles in a scope
+Description: Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
+Path parameters:
+  - uuid
+Query parameters (11):
+  - field — Fields to include in response
+  - full_name — User full name
+  - native_name — User native name
+  - o — Ordering fields
+  - role — Role UUID or name. Repeat to filter by several roles.
+  - role_template — Role name. Matches that role and organization copies of it. Repeat to match several. Omit to leave the role filter unchanged.
+  - search_string — Search string for user
+  - user — User UUID
+  - user_slug — User slug
+  - user_url — User URL
+  - username — User username
+
+### call_rounds_list_users_count
+HEAD /api/call-rounds/{uuid}/list_users/
+Summary: List users and their roles in a scope
+Description: Get number of items in the collection matching the request parameters.
+Path parameters:
+  - uuid
+Query parameters (11):
+  - field — Fields to include in response
+  - full_name — User full name
+  - native_name — User native name
+  - o — Ordering fields
+  - role — Role UUID or name. Repeat to filter by several roles.
+  - role_template — Role name. Matches that role and organization copies of it. Repeat to match several. Omit to leave the role filter unchanged.
+  - search_string — Search string for user
+  - user — User UUID
+  - user_slug — User slug
+  - user_url — User URL
+  - username — User username
+
 ### call_rounds_reviewers_list
 GET /api/call-rounds/{uuid}/reviewers/
 Summary: Return list of reviewers for round
 Description: Return list of reviewers for round.
 Path parameters:
   - uuid
+
+### call_rounds_set_panel_chairs
+POST /api/call-rounds/{uuid}/set_panel_chairs/
+Summary: Set the round's panel chair and vice-chair
+Description: On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+Path parameters:
+  - uuid
+Request body: yes
+
+### call_rounds_update_user
+POST /api/call-rounds/{uuid}/update_user/
+Summary: Update a user's role expiration
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Path parameters:
+  - uuid
+Request body: yes
 
 ============================================================
 ## call-templates  (module: waldur_api_client.api.call_templates)
@@ -9078,10 +9158,10 @@ Description: Initiates the deletion process for an offering user account by tran
 Path parameters:
   - uuid
 
-### marketplace_offering_users_reveal_initial_password_retrieve
-GET /api/marketplace-offering-users/{uuid}/reveal_initial_password/
+### marketplace_offering_users_reveal_initial_password
+POST /api/marketplace-offering-users/{uuid}/reveal_initial_password/
 Summary: Reveal the user's initial password
-Description: Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Audit-logged. It is the initial password: once th...
+Description: Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Signed in with the API token or a session, the re...
 Path parameters:
   - uuid
 
@@ -10952,6 +11032,13 @@ Description: Returns a paginated list of resources that can be imported for this
 Path parameters:
   - uuid
 
+### marketplace_provider_offerings_lint_retrieve
+GET /api/marketplace-provider-offerings/{uuid}/lint/
+Summary: Check the offering's data for what breaks cost estimates
+Description: Findings on the offering's prices, units, billing types and site that make it bill something other than intended. Plans of the provider's other offerings that the caller may list are compared too.
+Path parameters:
+  - uuid
+
 ### marketplace_provider_offerings_list_course_accounts_list
 GET /api/marketplace-provider-offerings/{uuid}/list_course_accounts/
 Summary: List course accounts for an offering
@@ -12779,14 +12866,14 @@ Path parameters:
 ### marketplace_resource_api_keys_reveal_retrieve
 GET /api/marketplace-resource-api-keys/{uuid}/reveal/
 Summary: Reveal an API key (deprecated: use POST)
-Description: Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A persona...
+Description: Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. ...
 Path parameters:
   - uuid
 
 ### marketplace_resource_api_keys_reveal
 POST /api/marketplace-resource-api-keys/{uuid}/reveal/
 Summary: Reveal an API key
-Description: Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A persona...
+Description: Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. ...
 Path parameters:
   - uuid
 
@@ -17171,24 +17258,20 @@ Path parameters:
 
 ### notification_messages_list
 GET /api/notification-messages/
-Query parameters (6):
+Query parameters (4):
   - description
   - is_overridden — Is overridden
   - key
-  - name — Name
-  - name_exact — Name (exact)
   - query — Filter by key or description
 
 ### notification_messages_count
 HEAD /api/notification-messages/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (6):
+Query parameters (4):
   - description
   - is_overridden — Is overridden
   - key
-  - name — Name
-  - name_exact — Name (exact)
   - query — Filter by key or description
 
 ### notification_messages_create
@@ -25038,10 +25121,11 @@ Request body: yes
 
 ### proposal_protected_calls_send_invitations
 POST /api/proposal-protected-calls/{uuid}/send-invitations/
-Summary: Send invitations to all confirmed suggestions
-Description: Send invitations to all confirmed suggestions.
+Summary: Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round
+Description: Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 Path parameters:
   - uuid
+Request body: yes
 
 ### proposal_protected_calls_stats_retrieve
 GET /api/proposal-protected-calls/{uuid}/stats/

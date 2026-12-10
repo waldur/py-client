@@ -9,7 +9,7 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.facet import Facet
 from ...models.offering_state import OfferingState
-from ...models.provider_offering_details_o_enum import ProviderOfferingDetailsOEnum
+from ...models.public_offering_details_o_enum import PublicOfferingDetailsOEnum
 from ...types import UNSET, Response, Unset
 from ...utils import parse_link_header
 
@@ -41,7 +41,7 @@ def _get_kwargs(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -300,7 +300,7 @@ def sync_detailed(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -354,7 +354,7 @@ def sync_detailed(
         modified_before (Union[Unset, datetime.datetime]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
-        o (Union[Unset, list[ProviderOfferingDetailsOEnum]]):
+        o (Union[Unset, list[PublicOfferingDetailsOEnum]]):
         offering_group_uuid (Union[Unset, UUID]):
         open_for_proposals (Union[Unset, bool]):
         organization_group_uuid (Union[Unset, UUID]):
@@ -470,7 +470,7 @@ def sync(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -524,7 +524,7 @@ def sync(
         modified_before (Union[Unset, datetime.datetime]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
-        o (Union[Unset, list[ProviderOfferingDetailsOEnum]]):
+        o (Union[Unset, list[PublicOfferingDetailsOEnum]]):
         offering_group_uuid (Union[Unset, UUID]):
         open_for_proposals (Union[Unset, bool]):
         organization_group_uuid (Union[Unset, UUID]):
@@ -635,7 +635,7 @@ async def asyncio_detailed(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -689,7 +689,7 @@ async def asyncio_detailed(
         modified_before (Union[Unset, datetime.datetime]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
-        o (Union[Unset, list[ProviderOfferingDetailsOEnum]]):
+        o (Union[Unset, list[PublicOfferingDetailsOEnum]]):
         offering_group_uuid (Union[Unset, UUID]):
         open_for_proposals (Union[Unset, bool]):
         organization_group_uuid (Union[Unset, UUID]):
@@ -803,7 +803,7 @@ async def asyncio(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -857,7 +857,7 @@ async def asyncio(
         modified_before (Union[Unset, datetime.datetime]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
-        o (Union[Unset, list[ProviderOfferingDetailsOEnum]]):
+        o (Union[Unset, list[PublicOfferingDetailsOEnum]]):
         offering_group_uuid (Union[Unset, UUID]):
         open_for_proposals (Union[Unset, bool]):
         organization_group_uuid (Union[Unset, UUID]):
@@ -970,7 +970,7 @@ def sync_all(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -1026,7 +1026,7 @@ def sync_all(
         modified_before (Union[Unset, datetime.datetime]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
-        o (Union[Unset, list[ProviderOfferingDetailsOEnum]]):
+        o (Union[Unset, list[PublicOfferingDetailsOEnum]]):
         offering_group_uuid (Union[Unset, UUID]):
         open_for_proposals (Union[Unset, bool]):
         organization_group_uuid (Union[Unset, UUID]):
@@ -1181,7 +1181,7 @@ async def asyncio_all(
     modified_before: Union[Unset, datetime.datetime] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
-    o: Union[Unset, list[ProviderOfferingDetailsOEnum]] = UNSET,
+    o: Union[Unset, list[PublicOfferingDetailsOEnum]] = UNSET,
     offering_group_uuid: Union[Unset, UUID] = UNSET,
     open_for_proposals: Union[Unset, bool] = UNSET,
     organization_group_uuid: Union[Unset, UUID] = UNSET,
@@ -1237,7 +1237,7 @@ async def asyncio_all(
         modified_before (Union[Unset, datetime.datetime]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
-        o (Union[Unset, list[ProviderOfferingDetailsOEnum]]):
+        o (Union[Unset, list[PublicOfferingDetailsOEnum]]):
         offering_group_uuid (Union[Unset, UUID]):
         open_for_proposals (Union[Unset, bool]):
         organization_group_uuid (Union[Unset, UUID]):

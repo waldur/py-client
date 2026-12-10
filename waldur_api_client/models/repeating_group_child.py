@@ -9,6 +9,7 @@ from ..models.question_type_enum import QuestionTypeEnum
 from ..models.rich_text_toolbar_level_enum import RichTextToolbarLevelEnum
 
 if TYPE_CHECKING:
+    from ..models.question_dependency_info import QuestionDependencyInfo
     from ..models.question_options import QuestionOptions
 
 
@@ -31,6 +32,7 @@ class RepeatingGroupChild:
         rich_text_char_limit (Union[None, int]): Maximum number of characters allowed in RICH_TEXT type answers. If not
             set, no limit is enforced.
         rich_text_toolbar_level (RichTextToolbarLevelEnum):
+        dependencies_info (Union['QuestionDependencyInfo', None]):
     """
 
     uuid: UUID
@@ -44,9 +46,12 @@ class RepeatingGroupChild:
     max_value: Union[None, str]
     rich_text_char_limit: Union[None, int]
     rich_text_toolbar_level: RichTextToolbarLevelEnum
+    dependencies_info: Union["QuestionDependencyInfo", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.question_dependency_info import QuestionDependencyInfo
+
         uuid = str(self.uuid)
 
         description = self.description
@@ -75,6 +80,12 @@ class RepeatingGroupChild:
 
         rich_text_toolbar_level = self.rich_text_toolbar_level.value
 
+        dependencies_info: Union[None, dict[str, Any]]
+        if isinstance(self.dependencies_info, QuestionDependencyInfo):
+            dependencies_info = self.dependencies_info.to_dict()
+        else:
+            dependencies_info = self.dependencies_info
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -90,6 +101,7 @@ class RepeatingGroupChild:
                 "max_value": max_value,
                 "rich_text_char_limit": rich_text_char_limit,
                 "rich_text_toolbar_level": rich_text_toolbar_level,
+                "dependencies_info": dependencies_info,
             }
         )
 
@@ -97,6 +109,7 @@ class RepeatingGroupChild:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.question_dependency_info import QuestionDependencyInfo
         from ..models.question_options import QuestionOptions
 
         d = dict(src_dict)
@@ -142,6 +155,21 @@ class RepeatingGroupChild:
 
         rich_text_toolbar_level = RichTextToolbarLevelEnum(d.pop("rich_text_toolbar_level"))
 
+        def _parse_dependencies_info(data: object) -> Union["QuestionDependencyInfo", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                dependencies_info_type_1 = QuestionDependencyInfo.from_dict(data)
+
+                return dependencies_info_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["QuestionDependencyInfo", None], data)
+
+        dependencies_info = _parse_dependencies_info(d.pop("dependencies_info"))
+
         repeating_group_child = cls(
             uuid=uuid,
             description=description,
@@ -154,6 +182,7 @@ class RepeatingGroupChild:
             max_value=max_value,
             rich_text_char_limit=rich_text_char_limit,
             rich_text_toolbar_level=rich_text_toolbar_level,
+            dependencies_info=dependencies_info,
         )
 
         repeating_group_child.additional_properties = d

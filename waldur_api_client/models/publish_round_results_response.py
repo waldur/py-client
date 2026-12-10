@@ -40,6 +40,10 @@ class PublishRoundResultsResponse:
         adopted_at (Union[None, datetime.date]): When the round's results were adopted.
         url (str):
         proposals (list['ProtectedProposalList']):
+        panel_chair_uuid (Union[None, UUID]):
+        panel_chair_name (Union[None, str]):
+        panel_vice_chair_uuid (Union[None, UUID]):
+        panel_vice_chair_name (Union[None, str]):
         results_published_by_name (Union[None, str]):
         held_decisions_count (Union[None, int]): Proposals of the round whose decision is recorded but not yet
             published. After publication, decisions that could not be carried out; publishing the results again retries
@@ -77,6 +81,10 @@ class PublishRoundResultsResponse:
     adopted_at: Union[None, datetime.date]
     url: str
     proposals: list["ProtectedProposalList"]
+    panel_chair_uuid: Union[None, UUID]
+    panel_chair_name: Union[None, str]
+    panel_vice_chair_uuid: Union[None, UUID]
+    panel_vice_chair_name: Union[None, str]
     results_published_by_name: Union[None, str]
     held_decisions_count: Union[None, int]
     has_proposals: bool
@@ -144,6 +152,24 @@ class PublishRoundResultsResponse:
         for proposals_item_data in self.proposals:
             proposals_item = proposals_item_data.to_dict()
             proposals.append(proposals_item)
+
+        panel_chair_uuid: Union[None, str]
+        if isinstance(self.panel_chair_uuid, UUID):
+            panel_chair_uuid = str(self.panel_chair_uuid)
+        else:
+            panel_chair_uuid = self.panel_chair_uuid
+
+        panel_chair_name: Union[None, str]
+        panel_chair_name = self.panel_chair_name
+
+        panel_vice_chair_uuid: Union[None, str]
+        if isinstance(self.panel_vice_chair_uuid, UUID):
+            panel_vice_chair_uuid = str(self.panel_vice_chair_uuid)
+        else:
+            panel_vice_chair_uuid = self.panel_vice_chair_uuid
+
+        panel_vice_chair_name: Union[None, str]
+        panel_vice_chair_name = self.panel_vice_chair_name
 
         results_published_by_name: Union[None, str]
         results_published_by_name = self.results_published_by_name
@@ -221,6 +247,10 @@ class PublishRoundResultsResponse:
                 "adopted_at": adopted_at,
                 "url": url,
                 "proposals": proposals,
+                "panel_chair_uuid": panel_chair_uuid,
+                "panel_chair_name": panel_chair_name,
+                "panel_vice_chair_uuid": panel_vice_chair_uuid,
+                "panel_vice_chair_name": panel_vice_chair_name,
                 "results_published_by_name": results_published_by_name,
                 "held_decisions_count": held_decisions_count,
                 "has_proposals": has_proposals,
@@ -357,6 +387,50 @@ class PublishRoundResultsResponse:
             proposals_item = ProtectedProposalList.from_dict(proposals_item_data)
 
             proposals.append(proposals_item)
+
+        def _parse_panel_chair_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                panel_chair_uuid_type_0 = UUID(data)
+
+                return panel_chair_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        panel_chair_uuid = _parse_panel_chair_uuid(d.pop("panel_chair_uuid"))
+
+        def _parse_panel_chair_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        panel_chair_name = _parse_panel_chair_name(d.pop("panel_chair_name"))
+
+        def _parse_panel_vice_chair_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                panel_vice_chair_uuid_type_0 = UUID(data)
+
+                return panel_vice_chair_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        panel_vice_chair_uuid = _parse_panel_vice_chair_uuid(d.pop("panel_vice_chair_uuid"))
+
+        def _parse_panel_vice_chair_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        panel_vice_chair_name = _parse_panel_vice_chair_name(d.pop("panel_vice_chair_name"))
 
         def _parse_results_published_by_name(data: object) -> Union[None, str]:
             if data is None:
@@ -495,6 +569,10 @@ class PublishRoundResultsResponse:
             adopted_at=adopted_at,
             url=url,
             proposals=proposals,
+            panel_chair_uuid=panel_chair_uuid,
+            panel_chair_name=panel_chair_name,
+            panel_vice_chair_uuid=panel_vice_chair_uuid,
+            panel_vice_chair_name=panel_vice_chair_name,
             results_published_by_name=results_published_by_name,
             held_decisions_count=held_decisions_count,
             has_proposals=has_proposals,

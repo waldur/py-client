@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,11 +15,14 @@ class ReviewerInvitationRequest:
     """
     Attributes:
         reviewer_uuids (list[UUID]): List of reviewer profile UUIDs to invite
+        round_ (Union[None, UUID, Unset]): The round the reviewers are invited for, on a call whose team is per round.
+            Left out on a call whose team is the same for every round.
         max_assignments (Union[Unset, int]):  Default: 5.
         invitation_message (Union[Unset, str]): Custom message to include in invitation email
     """
 
     reviewer_uuids: list[UUID]
+    round_: Union[None, UUID, Unset] = UNSET
     max_assignments: Union[Unset, int] = 5
     invitation_message: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -29,6 +32,14 @@ class ReviewerInvitationRequest:
         for reviewer_uuids_item_data in self.reviewer_uuids:
             reviewer_uuids_item = str(reviewer_uuids_item_data)
             reviewer_uuids.append(reviewer_uuids_item)
+
+        round_: Union[None, Unset, str]
+        if isinstance(self.round_, Unset):
+            round_ = UNSET
+        elif isinstance(self.round_, UUID):
+            round_ = str(self.round_)
+        else:
+            round_ = self.round_
 
         max_assignments = self.max_assignments
 
@@ -41,6 +52,8 @@ class ReviewerInvitationRequest:
                 "reviewer_uuids": reviewer_uuids,
             }
         )
+        if round_ is not UNSET:
+            field_dict["round"] = round_
         if max_assignments is not UNSET:
             field_dict["max_assignments"] = max_assignments
         if invitation_message is not UNSET:
@@ -58,12 +71,30 @@ class ReviewerInvitationRequest:
 
             reviewer_uuids.append(reviewer_uuids_item)
 
+        def _parse_round_(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                round_type_0 = UUID(data)
+
+                return round_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        round_ = _parse_round_(d.pop("round", UNSET))
+
         max_assignments = d.pop("max_assignments", UNSET)
 
         invitation_message = d.pop("invitation_message", UNSET)
 
         reviewer_invitation_request = cls(
             reviewer_uuids=reviewer_uuids,
+            round_=round_,
             max_assignments=max_assignments,
             invitation_message=invitation_message,
         )

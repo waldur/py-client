@@ -1855,6 +1855,9 @@ from .offering_integration_update_request import OfferingIntegrationUpdateReques
 from .offering_integration_update_request_service_attributes import OfferingIntegrationUpdateRequestServiceAttributes
 from .offering_level_warning import OfferingLevelWarning
 from .offering_level_warning_code_enum import OfferingLevelWarningCodeEnum
+from .offering_lint import OfferingLint
+from .offering_lint_counts import OfferingLintCounts
+from .offering_lint_finding import OfferingLintFinding
 from .offering_location_update_request import OfferingLocationUpdateRequest
 from .offering_mapping import OfferingMapping
 from .offering_mapping_map import OfferingMappingMap
@@ -2693,6 +2696,7 @@ from .policy_gate_enum import PolicyGateEnum
 from .policy_period_enum import PolicyPeriodEnum
 from .policy_trigger_status import PolicyTriggerStatus
 from .policy_type_enum import PolicyTypeEnum
+from .pool_round_request import PoolRoundRequest
 from .pool_status_enum import PoolStatusEnum
 from .portfolio_report import PortfolioReport
 from .portfolio_report_block import PortfolioReportBlock
@@ -2975,6 +2979,7 @@ from .public_offering_details_backend_metadata import PublicOfferingDetailsBacke
 from .public_offering_details_billing_mode_components import PublicOfferingDetailsBillingModeComponents
 from .public_offering_details_billing_period_applies import PublicOfferingDetailsBillingPeriodApplies
 from .public_offering_details_field_enum import PublicOfferingDetailsFieldEnum
+from .public_offering_details_o_enum import PublicOfferingDetailsOEnum
 from .publish_results_enum import PublishResultsEnum
 from .publish_round_results_failure import PublishRoundResultsFailure
 from .publish_round_results_refusal import PublishRoundResultsRefusal
@@ -3476,6 +3481,7 @@ from .round_adoption_request import RoundAdoptionRequest
 from .round_meeting_note import RoundMeetingNote
 from .round_meeting_note_document import RoundMeetingNoteDocument
 from .round_meeting_note_request import RoundMeetingNoteRequest
+from .round_panel_chairs_request import RoundPanelChairsRequest
 from .round_report import RoundReport
 from .round_report_proposal import RoundReportProposal
 from .round_report_row import RoundReportRow
@@ -3487,6 +3493,9 @@ from .round_status_enum import RoundStatusEnum
 from .round_step import RoundStep
 from .round_step_discussion import RoundStepDiscussion
 from .round_step_proposal_result import RoundStepProposalResult
+from .round_team_copy_request import RoundTeamCopyRequest
+from .round_team_copy_result import RoundTeamCopyResult
+from .round_team_copy_skipped import RoundTeamCopySkipped
 from .round_workflow_step_due_date_request import RoundWorkflowStepDueDateRequest
 from .route_to_provider_request import RouteToProviderRequest
 from .rule import Rule
@@ -3850,6 +3859,7 @@ from .tags_request import TagsRequest
 from .target_enum import TargetEnum
 from .target_user import TargetUser
 from .team_part_enum import TeamPartEnum
+from .team_scope_enum import TeamScopeEnum
 from .team_workload import TeamWorkload
 from .technical_assessment_answer import TechnicalAssessmentAnswer
 from .technical_assessment_answer_answer_data import TechnicalAssessmentAnswerAnswerData
@@ -5960,6 +5970,9 @@ __all__ = (
     "OfferingIntegrationUpdateRequestServiceAttributes",
     "OfferingLevelWarning",
     "OfferingLevelWarningCodeEnum",
+    "OfferingLint",
+    "OfferingLintCounts",
+    "OfferingLintFinding",
     "OfferingLocationUpdateRequest",
     "OfferingMapping",
     "OfferingMappingMap",
@@ -6724,6 +6737,7 @@ __all__ = (
     "PolicyPeriodEnum",
     "PolicyTriggerStatus",
     "PolicyTypeEnum",
+    "PoolRoundRequest",
     "PoolStatusEnum",
     "PortfolioReport",
     "PortfolioReportBlock",
@@ -6996,6 +7010,7 @@ __all__ = (
     "PublicOfferingDetailsBillingModeComponents",
     "PublicOfferingDetailsBillingPeriodApplies",
     "PublicOfferingDetailsFieldEnum",
+    "PublicOfferingDetailsOEnum",
     "PublishingMetrics",
     "PublishResultsEnum",
     "PublishRoundResultsFailure",
@@ -7473,6 +7488,7 @@ __all__ = (
     "RoundMeetingNote",
     "RoundMeetingNoteDocument",
     "RoundMeetingNoteRequest",
+    "RoundPanelChairsRequest",
     "RoundReport",
     "RoundReportProposal",
     "RoundReportRow",
@@ -7484,6 +7500,9 @@ __all__ = (
     "RoundStep",
     "RoundStepDiscussion",
     "RoundStepProposalResult",
+    "RoundTeamCopyRequest",
+    "RoundTeamCopyResult",
+    "RoundTeamCopySkipped",
     "RoundWorkflowStepDueDateRequest",
     "RouteToProviderRequest",
     "Rule",
@@ -7841,6 +7860,7 @@ __all__ = (
     "TargetEnum",
     "TargetUser",
     "TeamPartEnum",
+    "TeamScopeEnum",
     "TeamWorkload",
     "TechnicalAssessmentAnswer",
     "TechnicalAssessmentAnswerAnswerData",

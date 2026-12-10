@@ -19,6 +19,8 @@ class PermissionMetadataResponseRolesAdditionalProperty(str, Enum):
     PROPOSAL_ADMIN = "PROPOSAL.ADMIN"
     PROPOSAL_MANAGER = "PROPOSAL.MANAGER"
     PROPOSAL_MEMBER = "PROPOSAL.MEMBER"
+    ROUND_PANEL_MEMBER = "ROUND.PANEL_MEMBER"
+    ROUND_REVIEWER = "ROUND.REVIEWER"
 
     def __str__(self) -> str:
         return str(self.value)

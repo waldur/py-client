@@ -11,6 +11,7 @@ class RoleType(str, Enum):
     PROPOSAL = "proposal"
     RESOURCE = "resource"
     RESOURCE_PROJECT = "resource_project"
+    ROUND = "round"
     SERVICE_PROVIDER = "service_provider"
 
     def __str__(self) -> str:

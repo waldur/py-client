@@ -27,6 +27,9 @@ class CallReviewerPool:
         call (str):
         call_uuid (UUID):
         call_name (str):
+        round_uuid (Union[None, UUID]): The round the reviewer is invited for, on a call whose team is per round; null
+            for every round.
+        round_name (Union[None, str]):
         reviewer (Union[None, str]):
         reviewer_uuid (Union[None, str]): Get reviewer profile UUID if available.
         reviewer_user_uuid (Union[None, UUID]): The reviewer's user: the profile's, else the invited user's. Reviews
@@ -36,7 +39,7 @@ class CallReviewerPool:
         has_profile (bool): Check if reviewer has a profile.
         reviewer_standing (Union[None, ReviewerStandingEnum]): The reviewer's standing with the platform operator; only
             an active reviewer takes on new review work. Empty without a profile.
-        invited_email (str): Email address for direct invitations Default: ''.
+        invited_email (str): Email address for direct invitations
         invited_user (Union[None, str]): Waldur user if email matches existing account
         invited_user_name (str):
         invited_at (datetime.datetime):
@@ -72,6 +75,8 @@ class CallReviewerPool:
     call: str
     call_uuid: UUID
     call_name: str
+    round_uuid: Union[None, UUID]
+    round_name: Union[None, str]
     reviewer: Union[None, str]
     reviewer_uuid: Union[None, str]
     reviewer_user_uuid: Union[None, UUID]
@@ -79,6 +84,7 @@ class CallReviewerPool:
     reviewer_email: Union[None, str]
     has_profile: bool
     reviewer_standing: Union[None, ReviewerStandingEnum]
+    invited_email: str
     invited_user: Union[None, str]
     invited_user_name: str
     invited_at: datetime.datetime
@@ -99,7 +105,6 @@ class CallReviewerPool:
     reviews_completed: int
     override_reason: str
     overridden_at: Union[None, datetime.datetime]
-    invited_email: str = ""
     overridden_by_name: str = ""
     max_assignments: Union[Unset, int] = UNSET
     expertise_match_score: Union[None, Unset, float] = UNSET
@@ -115,6 +120,15 @@ class CallReviewerPool:
         call_uuid = str(self.call_uuid)
 
         call_name = self.call_name
+
+        round_uuid: Union[None, str]
+        if isinstance(self.round_uuid, UUID):
+            round_uuid = str(self.round_uuid)
+        else:
+            round_uuid = self.round_uuid
+
+        round_name: Union[None, str]
+        round_name = self.round_name
 
         reviewer: Union[None, str]
         reviewer = self.reviewer
@@ -217,6 +231,8 @@ class CallReviewerPool:
                 "call": call,
                 "call_uuid": call_uuid,
                 "call_name": call_name,
+                "round_uuid": round_uuid,
+                "round_name": round_name,
                 "reviewer": reviewer,
                 "reviewer_uuid": reviewer_uuid,
                 "reviewer_user_uuid": reviewer_user_uuid,
@@ -269,6 +285,28 @@ class CallReviewerPool:
         call_uuid = UUID(d.pop("call_uuid"))
 
         call_name = d.pop("call_name")
+
+        def _parse_round_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                round_uuid_type_0 = UUID(data)
+
+                return round_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        round_uuid = _parse_round_uuid(d.pop("round_uuid"))
+
+        def _parse_round_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        round_name = _parse_round_name(d.pop("round_name"))
 
         def _parse_reviewer(data: object) -> Union[None, str]:
             if data is None:
@@ -440,6 +478,8 @@ class CallReviewerPool:
             call=call,
             call_uuid=call_uuid,
             call_name=call_name,
+            round_uuid=round_uuid,
+            round_name=round_name,
             reviewer=reviewer,
             reviewer_uuid=reviewer_uuid,
             reviewer_user_uuid=reviewer_user_uuid,

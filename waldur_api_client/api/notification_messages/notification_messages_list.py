@@ -15,8 +15,6 @@ def _get_kwargs(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
@@ -28,10 +26,6 @@ def _get_kwargs(
     params["is_overridden"] = is_overridden
 
     params["key"] = key
-
-    params["name"] = name
-
-    params["name_exact"] = name_exact
 
     params["page"] = page
 
@@ -82,8 +76,6 @@ def sync_detailed(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
@@ -93,8 +85,6 @@ def sync_detailed(
         description (Union[Unset, str]):
         is_overridden (Union[Unset, bool]):
         key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
@@ -111,8 +101,6 @@ def sync_detailed(
         description=description,
         is_overridden=is_overridden,
         key=key,
-        name=name,
-        name_exact=name_exact,
         page=page,
         page_size=page_size,
         query=query,
@@ -131,8 +119,6 @@ def sync(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
@@ -142,8 +128,6 @@ def sync(
         description (Union[Unset, str]):
         is_overridden (Union[Unset, bool]):
         key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
@@ -161,8 +145,6 @@ def sync(
         description=description,
         is_overridden=is_overridden,
         key=key,
-        name=name,
-        name_exact=name_exact,
         page=page,
         page_size=page_size,
         query=query,
@@ -175,8 +157,6 @@ async def asyncio_detailed(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
@@ -186,8 +166,6 @@ async def asyncio_detailed(
         description (Union[Unset, str]):
         is_overridden (Union[Unset, bool]):
         key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
@@ -204,8 +182,6 @@ async def asyncio_detailed(
         description=description,
         is_overridden=is_overridden,
         key=key,
-        name=name,
-        name_exact=name_exact,
         page=page,
         page_size=page_size,
         query=query,
@@ -222,8 +198,6 @@ async def asyncio(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
@@ -233,8 +207,6 @@ async def asyncio(
         description (Union[Unset, str]):
         is_overridden (Union[Unset, bool]):
         key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
@@ -253,8 +225,6 @@ async def asyncio(
             description=description,
             is_overridden=is_overridden,
             key=key,
-            name=name,
-            name_exact=name_exact,
             page=page,
             page_size=page_size,
             query=query,
@@ -268,8 +238,6 @@ def sync_all(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     query: Union[Unset, str] = UNSET,
 ) -> list["Notification"]:
     """Get All Pages
@@ -283,8 +251,6 @@ def sync_all(
         description (Union[Unset, str]):
         is_overridden (Union[Unset, bool]):
         key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        name_exact (Union[Unset, str]):
         query (Union[Unset, str]):
 
     Raises:
@@ -303,8 +269,6 @@ def sync_all(
         description=description,
         is_overridden=is_overridden,
         key=key,
-        name=name,
-        name_exact=name_exact,
         query=query,
     )
 
@@ -356,8 +320,6 @@ async def asyncio_all(
     description: Union[Unset, str] = UNSET,
     is_overridden: Union[Unset, bool] = UNSET,
     key: Union[Unset, str] = UNSET,
-    name: Union[Unset, str] = UNSET,
-    name_exact: Union[Unset, str] = UNSET,
     query: Union[Unset, str] = UNSET,
 ) -> list["Notification"]:
     """Get All Pages (Async)
@@ -371,8 +333,6 @@ async def asyncio_all(
         description (Union[Unset, str]):
         is_overridden (Union[Unset, bool]):
         key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        name_exact (Union[Unset, str]):
         query (Union[Unset, str]):
 
     Raises:
@@ -391,8 +351,6 @@ async def asyncio_all(
         description=description,
         is_overridden=is_overridden,
         key=key,
-        name=name,
-        name_exact=name_exact,
         query=query,
     )
 

@@ -13,6 +13,7 @@ from ..models.evaluation_start_enum import EvaluationStartEnum
 from ..models.order_author_enum import OrderAuthorEnum
 from ..models.publish_results_enum import PublishResultsEnum
 from ..models.resource_template_selection_mode_enum import ResourceTemplateSelectionModeEnum
+from ..models.team_scope_enum import TeamScopeEnum
 from ..models.undecided_at_round_completion_enum import UndecidedAtRoundCompletionEnum
 from ..types import UNSET, Unset
 
@@ -88,6 +89,7 @@ class ProtectedCall:
         panel_vice_chair (Union[None, UUID, Unset]):
         panel_vice_chair_uuid (Union[Unset, UUID]):
         panel_vice_chair_name (Union[Unset, str]):
+        team_scope (Union[Unset, TeamScopeEnum]):
         proposal_slug_template (Union[None, Unset, str]): Template for proposal slugs. Supports: {call_slug},
             {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}
         project_description_template (Union[None, Unset, str]): Description given to the project an accepted proposal
@@ -188,6 +190,7 @@ class ProtectedCall:
     panel_vice_chair: Union[None, UUID, Unset] = UNSET
     panel_vice_chair_uuid: Union[Unset, UUID] = UNSET
     panel_vice_chair_name: Union[Unset, str] = UNSET
+    team_scope: Union[Unset, TeamScopeEnum] = UNSET
     proposal_slug_template: Union[None, Unset, str] = UNSET
     project_description_template: Union[None, Unset, str] = UNSET
     user_email_patterns: Union[Unset, list[str]] = UNSET
@@ -407,6 +410,10 @@ class ProtectedCall:
             panel_vice_chair_uuid = str(self.panel_vice_chair_uuid)
 
         panel_vice_chair_name = self.panel_vice_chair_name
+
+        team_scope: Union[Unset, str] = UNSET
+        if not isinstance(self.team_scope, Unset):
+            team_scope = self.team_scope.value
 
         proposal_slug_template: Union[None, Unset, str]
         if isinstance(self.proposal_slug_template, Unset):
@@ -640,6 +647,8 @@ class ProtectedCall:
             field_dict["panel_vice_chair_uuid"] = panel_vice_chair_uuid
         if panel_vice_chair_name is not UNSET:
             field_dict["panel_vice_chair_name"] = panel_vice_chair_name
+        if team_scope is not UNSET:
+            field_dict["team_scope"] = team_scope
         if proposal_slug_template is not UNSET:
             field_dict["proposal_slug_template"] = proposal_slug_template
         if project_description_template is not UNSET:
@@ -989,6 +998,13 @@ class ProtectedCall:
 
         panel_vice_chair_name = d.pop("panel_vice_chair_name", UNSET)
 
+        _team_scope = d.pop("team_scope", UNSET)
+        team_scope: Union[Unset, TeamScopeEnum]
+        if isinstance(_team_scope, Unset):
+            team_scope = UNSET
+        else:
+            team_scope = TeamScopeEnum(_team_scope)
+
         def _parse_proposal_slug_template(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1238,6 +1254,7 @@ class ProtectedCall:
             panel_vice_chair=panel_vice_chair,
             panel_vice_chair_uuid=panel_vice_chair_uuid,
             panel_vice_chair_name=panel_vice_chair_name,
+            team_scope=team_scope,
             proposal_slug_template=proposal_slug_template,
             project_description_template=project_description_template,
             user_email_patterns=user_email_patterns,

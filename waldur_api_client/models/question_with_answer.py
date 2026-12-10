@@ -37,6 +37,7 @@ class QuestionWithAnswer:
         max_items (Union[None, int]): Most rows a REPEATING_GROUP answer may have.
         children (list['RepeatingGroupChild']): The questions of a repeating group, one column each. Empty for any other
             question.
+        section (Union[None, UUID]): SECTION type question the question is shown under.
         min_value (Union[None, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
         allowed_file_types (QuestionWithAnswerAllowedFileTypes): List of allowed file extensions (e.g., ['.pdf', '.doc',
@@ -69,6 +70,7 @@ class QuestionWithAnswer:
     min_items: Union[None, int]
     max_items: Union[None, int]
     children: list["RepeatingGroupChild"]
+    section: Union[None, UUID]
     min_value: Union[None, str]
     max_value: Union[None, str]
     allowed_file_types: "QuestionWithAnswerAllowedFileTypes"
@@ -125,6 +127,12 @@ class QuestionWithAnswer:
             children_item = children_item_data.to_dict()
             children.append(children_item)
 
+        section: Union[None, str]
+        if isinstance(self.section, UUID):
+            section = str(self.section)
+        else:
+            section = self.section
+
         min_value: Union[None, str]
         min_value = self.min_value
 
@@ -179,6 +187,7 @@ class QuestionWithAnswer:
                 "min_items": min_items,
                 "max_items": max_items,
                 "children": children,
+                "section": section,
                 "min_value": min_value,
                 "max_value": max_value,
                 "allowed_file_types": allowed_file_types,
@@ -274,6 +283,21 @@ class QuestionWithAnswer:
 
             children.append(children_item)
 
+        def _parse_section(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                section_type_0 = UUID(data)
+
+                return section_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        section = _parse_section(d.pop("section"))
+
         def _parse_min_value(data: object) -> Union[None, str]:
             if data is None:
                 return data
@@ -363,6 +387,7 @@ class QuestionWithAnswer:
             min_items=min_items,
             max_items=max_items,
             children=children,
+            section=section,
             min_value=min_value,
             max_value=max_value,
             allowed_file_types=allowed_file_types,

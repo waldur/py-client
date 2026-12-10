@@ -18,12 +18,16 @@ class ReauthenticationChallenge:
         code (str): Always reauthentication_required.
         action (ReauthenticationActionEnum):
         methods (list[ReauthenticationMethodEnum]): The methods this user can obtain a grant with.
+        reuse_seconds (int): How long, in seconds from its first use, a grant for this action keeps working for further
+            requests of the same action. 0 means the grant is used up by its first use. A client may keep a reusable grant
+            for that long and send it again instead of asking the user to confirm once more.
     """
 
     detail: str
     code: str
     action: ReauthenticationActionEnum
     methods: list[ReauthenticationMethodEnum]
+    reuse_seconds: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,6 +42,8 @@ class ReauthenticationChallenge:
             methods_item = methods_item_data.value
             methods.append(methods_item)
 
+        reuse_seconds = self.reuse_seconds
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -46,6 +52,7 @@ class ReauthenticationChallenge:
                 "code": code,
                 "action": action,
                 "methods": methods,
+                "reuse_seconds": reuse_seconds,
             }
         )
 
@@ -67,11 +74,14 @@ class ReauthenticationChallenge:
 
             methods.append(methods_item)
 
+        reuse_seconds = d.pop("reuse_seconds")
+
         reauthentication_challenge = cls(
             detail=detail,
             code=code,
             action=action,
             methods=methods,
+            reuse_seconds=reuse_seconds,
         )
 
         reauthentication_challenge.additional_properties = d

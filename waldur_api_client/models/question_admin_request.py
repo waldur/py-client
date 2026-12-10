@@ -34,6 +34,8 @@ class QuestionAdminRequest:
         order (Union[Unset, int]):
         parent (Union[None, UUID, Unset]): Repeating group the question belongs to; its answers are kept per row in the
             group's answer.
+        section (Union[None, UUID, Unset]): SECTION type question the question is shown under. Hiding the section hides
+            it.
         min_items (Union[None, Unset, int]): Fewest rows a REPEATING_GROUP answer may have. A required group needs at
             least one row either way.
         max_items (Union[None, Unset, int]): Most rows a REPEATING_GROUP answer may have.
@@ -75,6 +77,7 @@ class QuestionAdminRequest:
     question_type: Union[Unset, QuestionTypeEnum] = UNSET
     order: Union[Unset, int] = UNSET
     parent: Union[None, UUID, Unset] = UNSET
+    section: Union[None, UUID, Unset] = UNSET
     min_items: Union[None, Unset, int] = UNSET
     max_items: Union[None, Unset, int] = UNSET
     min_value: Union[None, Unset, str] = UNSET
@@ -124,6 +127,14 @@ class QuestionAdminRequest:
             parent = str(self.parent)
         else:
             parent = self.parent
+
+        section: Union[None, Unset, str]
+        if isinstance(self.section, Unset):
+            section = UNSET
+        elif isinstance(self.section, UUID):
+            section = str(self.section)
+        else:
+            section = self.section
 
         min_items: Union[None, Unset, int]
         if isinstance(self.min_items, Unset):
@@ -250,6 +261,8 @@ class QuestionAdminRequest:
             field_dict["order"] = order
         if parent is not UNSET:
             field_dict["parent"] = parent
+        if section is not UNSET:
+            field_dict["section"] = section
         if min_items is not UNSET:
             field_dict["min_items"] = min_items
         if max_items is not UNSET:
@@ -335,6 +348,23 @@ class QuestionAdminRequest:
             return cast(Union[None, UUID, Unset], data)
 
         parent = _parse_parent(d.pop("parent", UNSET))
+
+        def _parse_section(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                section_type_0 = UUID(data)
+
+                return section_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        section = _parse_section(d.pop("section", UNSET))
 
         def _parse_min_items(data: object) -> Union[None, Unset, int]:
             if data is None:
@@ -523,6 +553,7 @@ class QuestionAdminRequest:
             question_type=question_type,
             order=order,
             parent=parent,
+            section=section,
             min_items=min_items,
             max_items=max_items,
             min_value=min_value,

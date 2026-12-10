@@ -393,8 +393,8 @@ Module: `waldur_api_client.api.call_proposal_project_role_mappings`
 ## call-reviewer-pools
 Module: `waldur_api_client.api.call_reviewer_pools`
 
-- `call_reviewer_pools_list` GET `/api/call-reviewer-pools/` (5 query params)
-- `call_reviewer_pools_count` HEAD `/api/call-reviewer-pools/` — Get number of items in the collection matching the request parameters (5 query params)
+- `call_reviewer_pools_list` GET `/api/call-reviewer-pools/` (6 query params)
+- `call_reviewer_pools_count` HEAD `/api/call-reviewer-pools/` — Get number of items in the collection matching the request parameters (6 query params)
 - `call_reviewer_pools_retrieve` GET `/api/call-reviewer-pools/{uuid}/` (path: uuid)
 - `call_reviewer_pools_partial_update` PATCH `/api/call-reviewer-pools/{uuid}/` (path: uuid | request body)
 - `call_reviewer_pools_accept` POST `/api/call-reviewer-pools/{uuid}/accept/` — Accept a pool invitation (authenticated users only) (path: uuid | request body)
@@ -410,7 +410,14 @@ Module: `waldur_api_client.api.call_rounds`
 - `call_rounds_dashboard_deadlines_list` GET `/api/call-rounds/dashboard-deadlines/` — Get upcoming round deadlines for the call manager dashboard (no params)
 - `call_rounds_dashboard_deadlines_count` HEAD `/api/call-rounds/dashboard-deadlines/` — Get upcoming round deadlines for the call manager dashboard (no params)
 - `call_rounds_retrieve` GET `/api/call-rounds/{uuid}/` (path: uuid)
+- `call_rounds_add_user` POST `/api/call-rounds/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
+- `call_rounds_copy_team` POST `/api/call-rounds/{uuid}/copy_team/` — Copy another round's team to the round (path: uuid | request body)
+- `call_rounds_delete_user` POST `/api/call-rounds/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
+- `call_rounds_list_users_list` GET `/api/call-rounds/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
+- `call_rounds_list_users_count` HEAD `/api/call-rounds/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `call_rounds_reviewers_list` GET `/api/call-rounds/{uuid}/reviewers/` — Return list of reviewers for round (path: uuid)
+- `call_rounds_set_panel_chairs` POST `/api/call-rounds/{uuid}/set_panel_chairs/` — Set the round's panel chair and vice-chair (path: uuid | request body)
+- `call_rounds_update_user` POST `/api/call-rounds/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
 
 ## call-templates
 Module: `waldur_api_client.api.call_templates`
@@ -1660,7 +1667,7 @@ Module: `waldur_api_client.api.marketplace_offering_users`
 - `marketplace_offering_users_posix_allocations_list` GET `/api/marketplace-offering-users/{uuid}/posix_allocations/` — List POSIX UID/GID allocations of an offering user (path: uuid | 24 query params)
 - `marketplace_offering_users_posix_groups_list` GET `/api/marketplace-offering-users/{uuid}/posix_groups/` — List project group GIDs an offering user belongs to (path: uuid | 24 query params)
 - `marketplace_offering_users_request_deletion` POST `/api/marketplace-offering-users/{uuid}/request_deletion/` — Request deletion of an offering user (path: uuid)
-- `marketplace_offering_users_reveal_initial_password_retrieve` GET `/api/marketplace-offering-users/{uuid}/reveal_initial_password/` — Reveal the user's initial password (path: uuid)
+- `marketplace_offering_users_reveal_initial_password` POST `/api/marketplace-offering-users/{uuid}/reveal_initial_password/` — Reveal the user's initial password (path: uuid)
 - `marketplace_offering_users_set_deleted` POST `/api/marketplace-offering-users/{uuid}/set_deleted/` — Set state to Deleted (path: uuid)
 - `marketplace_offering_users_set_deleting` POST `/api/marketplace-offering-users/{uuid}/set_deleting/` — Begin deletion process (path: uuid)
 - `marketplace_offering_users_set_error_creating` POST `/api/marketplace-offering-users/{uuid}/set_error_creating/` — Set state to Error Creating (path: uuid)
@@ -1886,6 +1893,7 @@ Module: `waldur_api_client.api.marketplace_provider_offerings`
 - `marketplace_provider_offerings_import_maintenance_reservations` POST `/api/marketplace-provider-offerings/{uuid}/import_maintenance_reservations/` — Import the cluster's maintenance reservations as drafts (path: uuid | request body)
 - `marketplace_provider_offerings_import_resource` POST `/api/marketplace-provider-offerings/{uuid}/import_resource/` — Import a resource (path: uuid | request body)
 - `marketplace_provider_offerings_importable_resources_list` GET `/api/marketplace-provider-offerings/{uuid}/importable_resources/` — List importable resources (path: uuid)
+- `marketplace_provider_offerings_lint_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/lint/` — Check the offering's data for what breaks cost estimates (path: uuid)
 - `marketplace_provider_offerings_list_course_accounts_list` GET `/api/marketplace-provider-offerings/{uuid}/list_course_accounts/` — List course accounts for an offering (path: uuid | 45 query params)
 - `marketplace_provider_offerings_list_customer_projects_list` GET `/api/marketplace-provider-offerings/{uuid}/list_customer_projects/` — List customer projects for an offering (path: uuid | 1 query param)
 - `marketplace_provider_offerings_list_customer_service_accounts_list` GET `/api/marketplace-provider-offerings/{uuid}/list_customer_service_accounts/` — List customer service accounts for an offering (path: uuid | 45 query params)
@@ -2663,8 +2671,8 @@ Module: `waldur_api_client.api.my_assignment_batches`
 ## notification-messages
 Module: `waldur_api_client.api.notification_messages`
 
-- `notification_messages_list` GET `/api/notification-messages/` (6 query params)
-- `notification_messages_count` HEAD `/api/notification-messages/` — Get number of items in the collection matching the request parameters (6 query params)
+- `notification_messages_list` GET `/api/notification-messages/` (4 query params)
+- `notification_messages_count` HEAD `/api/notification-messages/` — Get number of items in the collection matching the request parameters (4 query params)
 - `notification_messages_create` POST `/api/notification-messages/` (request body)
 - `notification_messages_retrieve` GET `/api/notification-messages/{uuid}/` (path: uuid)
 - `notification_messages_update` PUT `/api/notification-messages/{uuid}/` (path: uuid | request body)
@@ -3767,7 +3775,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_run_workflow_scenarios` POST `/api/proposal-protected-calls/{uuid}/run-workflow-scenarios/` — Run the call's saved scenarios (path: uuid)
 - `proposal_protected_calls_save_as_template` POST `/api/proposal-protected-calls/{uuid}/save_as_template/` — Save call configuration as a template (path: uuid | request body)
 - `proposal_protected_calls_send_all_assignments` POST `/api/proposal-protected-calls/{uuid}/send-all-assignments/` — Send all draft assignment batches for this call (path: uuid | request body)
-- `proposal_protected_calls_send_invitations` POST `/api/proposal-protected-calls/{uuid}/send-invitations/` — Send invitations to all confirmed suggestions (path: uuid)
+- `proposal_protected_calls_send_invitations` POST `/api/proposal-protected-calls/{uuid}/send-invitations/` — Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round (path: uuid | request body)
 - `proposal_protected_calls_stats_retrieve` GET `/api/proposal-protected-calls/{uuid}/stats/` — Proposal, review and workflow step counts per call and round (path: uuid)
 - `proposal_protected_calls_suggestions_list` GET `/api/proposal-protected-calls/{uuid}/suggestions/` — List all reviewer suggestions for this call with affinity scores (path: uuid | 11 query params)
 - `proposal_protected_calls_update_user` POST `/api/proposal-protected-calls/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
