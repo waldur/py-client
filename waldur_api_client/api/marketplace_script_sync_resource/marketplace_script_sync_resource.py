@@ -35,6 +35,8 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
     if response.status_code == 404:
         return None
+    if response.status_code == 429:
+        return None
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 

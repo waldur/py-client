@@ -51,6 +51,13 @@ class PatchedQuestionAdminRequest:
             enforced.
         max_files_count (Union[None, Unset, int]): Maximum number of files allowed for MULTIPLE_FILES type questions. If
             not set, no count limit is enforced.
+        max_pdf_pages (Union[None, Unset, int]): Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may
+            have. Only for questions that accept PDF files alone.
+        min_files_count (Union[None, Unset, int]): Fewest files a required MULTIPLE_FILES question needs to count as
+            answered. Fewer may be saved while the form is a draft.
+        min_selections (Union[None, Unset, int]): Fewest options a required MULTI_SELECT question needs to count as
+            answered. Fewer may be saved while the form is a draft.
+        max_selections (Union[None, Unset, int]): Most options a MULTI_SELECT answer may choose.
         likert_scale_length (Union[LikertScaleLengthEnum, None, Unset]): Number of points on the Likert scale (3, 5, or
             7). Required for LIKERT type questions.
         likert_low_label (Union[Unset, str]): Label for the lowest point on the Likert scale (e.g. 'Strongly disagree').
@@ -92,6 +99,10 @@ class PatchedQuestionAdminRequest:
     allowed_mime_types: Union[Unset, list[str]] = UNSET
     max_file_size_mb: Union[None, Unset, int] = UNSET
     max_files_count: Union[None, Unset, int] = UNSET
+    max_pdf_pages: Union[None, Unset, int] = UNSET
+    min_files_count: Union[None, Unset, int] = UNSET
+    min_selections: Union[None, Unset, int] = UNSET
+    max_selections: Union[None, Unset, int] = UNSET
     likert_scale_length: Union[LikertScaleLengthEnum, None, Unset] = UNSET
     likert_low_label: Union[Unset, str] = UNSET
     likert_high_label: Union[Unset, str] = UNSET
@@ -196,6 +207,30 @@ class PatchedQuestionAdminRequest:
         else:
             max_files_count = self.max_files_count
 
+        max_pdf_pages: Union[None, Unset, int]
+        if isinstance(self.max_pdf_pages, Unset):
+            max_pdf_pages = UNSET
+        else:
+            max_pdf_pages = self.max_pdf_pages
+
+        min_files_count: Union[None, Unset, int]
+        if isinstance(self.min_files_count, Unset):
+            min_files_count = UNSET
+        else:
+            min_files_count = self.min_files_count
+
+        min_selections: Union[None, Unset, int]
+        if isinstance(self.min_selections, Unset):
+            min_selections = UNSET
+        else:
+            min_selections = self.min_selections
+
+        max_selections: Union[None, Unset, int]
+        if isinstance(self.max_selections, Unset):
+            max_selections = UNSET
+        else:
+            max_selections = self.max_selections
+
         likert_scale_length: Union[None, Unset, int]
         if isinstance(self.likert_scale_length, Unset):
             likert_scale_length = UNSET
@@ -297,6 +332,14 @@ class PatchedQuestionAdminRequest:
             field_dict["max_file_size_mb"] = max_file_size_mb
         if max_files_count is not UNSET:
             field_dict["max_files_count"] = max_files_count
+        if max_pdf_pages is not UNSET:
+            field_dict["max_pdf_pages"] = max_pdf_pages
+        if min_files_count is not UNSET:
+            field_dict["min_files_count"] = min_files_count
+        if min_selections is not UNSET:
+            field_dict["min_selections"] = min_selections
+        if max_selections is not UNSET:
+            field_dict["max_selections"] = max_selections
         if likert_scale_length is not UNSET:
             field_dict["likert_scale_length"] = likert_scale_length
         if likert_low_label is not UNSET:
@@ -452,6 +495,42 @@ class PatchedQuestionAdminRequest:
 
         max_files_count = _parse_max_files_count(d.pop("max_files_count", UNSET))
 
+        def _parse_max_pdf_pages(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        max_pdf_pages = _parse_max_pdf_pages(d.pop("max_pdf_pages", UNSET))
+
+        def _parse_min_files_count(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        min_files_count = _parse_min_files_count(d.pop("min_files_count", UNSET))
+
+        def _parse_min_selections(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        min_selections = _parse_min_selections(d.pop("min_selections", UNSET))
+
+        def _parse_max_selections(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        max_selections = _parse_max_selections(d.pop("max_selections", UNSET))
+
         def _parse_likert_scale_length(data: object) -> Union[LikertScaleLengthEnum, None, Unset]:
             if data is None:
                 return data
@@ -593,6 +672,10 @@ class PatchedQuestionAdminRequest:
             allowed_mime_types=allowed_mime_types,
             max_file_size_mb=max_file_size_mb,
             max_files_count=max_files_count,
+            max_pdf_pages=max_pdf_pages,
+            min_files_count=min_files_count,
+            min_selections=min_selections,
+            max_selections=max_selections,
             likert_scale_length=likert_scale_length,
             likert_low_label=likert_low_label,
             likert_high_label=likert_high_label,

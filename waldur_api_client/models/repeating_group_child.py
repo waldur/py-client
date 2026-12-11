@@ -29,6 +29,9 @@ class RepeatingGroupChild:
         question_options (list['QuestionOptions']):
         min_value (Union[None, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
+        min_selections (Union[None, int]): Fewest options a required MULTI_SELECT question needs to count as answered.
+            Fewer may be saved while the form is a draft.
+        max_selections (Union[None, int]): Most options a MULTI_SELECT answer may choose.
         rich_text_char_limit (Union[None, int]): Maximum number of characters allowed in RICH_TEXT type answers. If not
             set, no limit is enforced.
         rich_text_toolbar_level (RichTextToolbarLevelEnum):
@@ -44,6 +47,8 @@ class RepeatingGroupChild:
     question_options: list["QuestionOptions"]
     min_value: Union[None, str]
     max_value: Union[None, str]
+    min_selections: Union[None, int]
+    max_selections: Union[None, int]
     rich_text_char_limit: Union[None, int]
     rich_text_toolbar_level: RichTextToolbarLevelEnum
     dependencies_info: Union["QuestionDependencyInfo", None]
@@ -75,6 +80,12 @@ class RepeatingGroupChild:
         max_value: Union[None, str]
         max_value = self.max_value
 
+        min_selections: Union[None, int]
+        min_selections = self.min_selections
+
+        max_selections: Union[None, int]
+        max_selections = self.max_selections
+
         rich_text_char_limit: Union[None, int]
         rich_text_char_limit = self.rich_text_char_limit
 
@@ -99,6 +110,8 @@ class RepeatingGroupChild:
                 "question_options": question_options,
                 "min_value": min_value,
                 "max_value": max_value,
+                "min_selections": min_selections,
+                "max_selections": max_selections,
                 "rich_text_char_limit": rich_text_char_limit,
                 "rich_text_toolbar_level": rich_text_toolbar_level,
                 "dependencies_info": dependencies_info,
@@ -146,6 +159,20 @@ class RepeatingGroupChild:
 
         max_value = _parse_max_value(d.pop("max_value"))
 
+        def _parse_min_selections(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        min_selections = _parse_min_selections(d.pop("min_selections"))
+
+        def _parse_max_selections(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        max_selections = _parse_max_selections(d.pop("max_selections"))
+
         def _parse_rich_text_char_limit(data: object) -> Union[None, int]:
             if data is None:
                 return data
@@ -180,6 +207,8 @@ class RepeatingGroupChild:
             question_options=question_options,
             min_value=min_value,
             max_value=max_value,
+            min_selections=min_selections,
+            max_selections=max_selections,
             rich_text_char_limit=rich_text_char_limit,
             rich_text_toolbar_level=rich_text_toolbar_level,
             dependencies_info=dependencies_info,

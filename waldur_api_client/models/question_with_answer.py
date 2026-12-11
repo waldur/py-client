@@ -51,6 +51,13 @@ class QuestionWithAnswer:
         max_file_size_mb (Union[None, int]): Maximum file size in megabytes. If not set, no size limit is enforced.
         max_files_count (Union[None, int]): Maximum number of files allowed for MULTIPLE_FILES type questions. If not
             set, no count limit is enforced.
+        max_pdf_pages (Union[None, int]): Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only
+            for questions that accept PDF files alone.
+        min_files_count (Union[None, int]): Fewest files a required MULTIPLE_FILES question needs to count as answered.
+            Fewer may be saved while the form is a draft.
+        min_selections (Union[None, int]): Fewest options a required MULTI_SELECT question needs to count as answered.
+            Fewer may be saved while the form is a draft.
+        max_selections (Union[None, int]): Most options a MULTI_SELECT answer may choose.
         likert_scale_length (Union[LikertScaleLengthEnum, None]): Number of points on the Likert scale (3, 5, or 7).
             Required for LIKERT type questions.
         likert_low_label (str): Label for the lowest point on the Likert scale (e.g. 'Strongly disagree'). Optional.
@@ -82,6 +89,10 @@ class QuestionWithAnswer:
     allowed_mime_types: "QuestionWithAnswerAllowedMimeTypes"
     max_file_size_mb: Union[None, int]
     max_files_count: Union[None, int]
+    max_pdf_pages: Union[None, int]
+    min_files_count: Union[None, int]
+    min_selections: Union[None, int]
+    max_selections: Union[None, int]
     likert_scale_length: Union[LikertScaleLengthEnum, None]
     likert_low_label: str
     likert_high_label: str
@@ -161,6 +172,18 @@ class QuestionWithAnswer:
         max_files_count: Union[None, int]
         max_files_count = self.max_files_count
 
+        max_pdf_pages: Union[None, int]
+        max_pdf_pages = self.max_pdf_pages
+
+        min_files_count: Union[None, int]
+        min_files_count = self.min_files_count
+
+        min_selections: Union[None, int]
+        min_selections = self.min_selections
+
+        max_selections: Union[None, int]
+        max_selections = self.max_selections
+
         likert_scale_length: Union[None, int]
         if isinstance(self.likert_scale_length, LikertScaleLengthEnum):
             likert_scale_length = self.likert_scale_length.value
@@ -208,6 +231,10 @@ class QuestionWithAnswer:
                 "allowed_mime_types": allowed_mime_types,
                 "max_file_size_mb": max_file_size_mb,
                 "max_files_count": max_files_count,
+                "max_pdf_pages": max_pdf_pages,
+                "min_files_count": min_files_count,
+                "min_selections": min_selections,
+                "max_selections": max_selections,
                 "likert_scale_length": likert_scale_length,
                 "likert_low_label": likert_low_label,
                 "likert_high_label": likert_high_label,
@@ -354,6 +381,34 @@ class QuestionWithAnswer:
 
         max_files_count = _parse_max_files_count(d.pop("max_files_count"))
 
+        def _parse_max_pdf_pages(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        max_pdf_pages = _parse_max_pdf_pages(d.pop("max_pdf_pages"))
+
+        def _parse_min_files_count(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        min_files_count = _parse_min_files_count(d.pop("min_files_count"))
+
+        def _parse_min_selections(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        min_selections = _parse_min_selections(d.pop("min_selections"))
+
+        def _parse_max_selections(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        max_selections = _parse_max_selections(d.pop("max_selections"))
+
         def _parse_likert_scale_length(data: object) -> Union[LikertScaleLengthEnum, None]:
             if data is None:
                 return data
@@ -420,6 +475,10 @@ class QuestionWithAnswer:
             allowed_mime_types=allowed_mime_types,
             max_file_size_mb=max_file_size_mb,
             max_files_count=max_files_count,
+            max_pdf_pages=max_pdf_pages,
+            min_files_count=min_files_count,
+            min_selections=min_selections,
+            max_selections=max_selections,
             likert_scale_length=likert_scale_length,
             likert_low_label=likert_low_label,
             likert_high_label=likert_high_label,

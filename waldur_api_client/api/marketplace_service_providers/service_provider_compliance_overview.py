@@ -13,10 +13,13 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     service_provider_uuid: UUID,
     *,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
+
+    params["name"] = name
 
     params["page"] = page
 
@@ -65,6 +68,7 @@ def sync_detailed(
     service_provider_uuid: UUID,
     *,
     client: AuthenticatedClient,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> Response[list["ServiceProviderComplianceOverview"]]:
@@ -74,6 +78,7 @@ def sync_detailed(
 
     Args:
         service_provider_uuid (UUID):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -87,6 +92,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         service_provider_uuid=service_provider_uuid,
+        name=name,
         page=page,
         page_size=page_size,
     )
@@ -102,6 +108,7 @@ def sync(
     service_provider_uuid: UUID,
     *,
     client: AuthenticatedClient,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> list["ServiceProviderComplianceOverview"]:
@@ -111,6 +118,7 @@ def sync(
 
     Args:
         service_provider_uuid (UUID):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -125,6 +133,7 @@ def sync(
     return sync_detailed(
         service_provider_uuid=service_provider_uuid,
         client=client,
+        name=name,
         page=page,
         page_size=page_size,
     ).parsed
@@ -134,6 +143,7 @@ async def asyncio_detailed(
     service_provider_uuid: UUID,
     *,
     client: AuthenticatedClient,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> Response[list["ServiceProviderComplianceOverview"]]:
@@ -143,6 +153,7 @@ async def asyncio_detailed(
 
     Args:
         service_provider_uuid (UUID):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -156,6 +167,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         service_provider_uuid=service_provider_uuid,
+        name=name,
         page=page,
         page_size=page_size,
     )
@@ -169,6 +181,7 @@ async def asyncio(
     service_provider_uuid: UUID,
     *,
     client: AuthenticatedClient,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> list["ServiceProviderComplianceOverview"]:
@@ -178,6 +191,7 @@ async def asyncio(
 
     Args:
         service_provider_uuid (UUID):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -193,6 +207,7 @@ async def asyncio(
         await asyncio_detailed(
             service_provider_uuid=service_provider_uuid,
             client=client,
+            name=name,
             page=page,
             page_size=page_size,
         )

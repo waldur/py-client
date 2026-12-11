@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.11.dev.20261211073301
+# Version: 8.1.5-rc.11.dev.20261211082516
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -14405,6 +14405,8 @@ Summary: Get compliance overview for a service provider
 Description: Returns compliance overview statistics for all offerings managed by this service provider.
 Path parameters:
   - service_provider_uuid
+Query parameters (1):
+  - name — Filter by offering name or compliance checklist name (case-insensitive substring).
 
 ### marketplace_service_providers_compliance_compliance_overview_count
 HEAD /api/marketplace-service-providers/{service_provider_uuid}/compliance/compliance_overview/

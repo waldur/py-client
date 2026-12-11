@@ -94,6 +94,7 @@ class ConstanceSettingsRequestMultipart:
         k8s_config_path (Union[Unset, str]):
         k8s_job_timeout (Union[Unset, int]):
         k8s_job_ephemeral_storage_limit (Union[Unset, str]):
+        script_pull_min_interval (Union[Unset, int]):
         enable_strict_check_accepting_invitation (Union[Unset, bool]):
         invitation_disable_multiple_roles (Union[Unset, bool]):
         invitation_reminder_hours_before_expiration (Union[Unset, int]):
@@ -482,6 +483,7 @@ class ConstanceSettingsRequestMultipart:
     k8s_config_path: Union[Unset, str] = UNSET
     k8s_job_timeout: Union[Unset, int] = UNSET
     k8s_job_ephemeral_storage_limit: Union[Unset, str] = UNSET
+    script_pull_min_interval: Union[Unset, int] = UNSET
     enable_strict_check_accepting_invitation: Union[Unset, bool] = UNSET
     invitation_disable_multiple_roles: Union[Unset, bool] = UNSET
     invitation_reminder_hours_before_expiration: Union[Unset, int] = UNSET
@@ -931,6 +933,8 @@ class ConstanceSettingsRequestMultipart:
         k8s_job_timeout = self.k8s_job_timeout
 
         k8s_job_ephemeral_storage_limit = self.k8s_job_ephemeral_storage_limit
+
+        script_pull_min_interval = self.script_pull_min_interval
 
         enable_strict_check_accepting_invitation = self.enable_strict_check_accepting_invitation
 
@@ -1998,6 +2002,8 @@ class ConstanceSettingsRequestMultipart:
             field_dict["K8S_JOB_TIMEOUT"] = k8s_job_timeout
         if k8s_job_ephemeral_storage_limit is not UNSET:
             field_dict["K8S_JOB_EPHEMERAL_STORAGE_LIMIT"] = k8s_job_ephemeral_storage_limit
+        if script_pull_min_interval is not UNSET:
+            field_dict["SCRIPT_PULL_MIN_INTERVAL"] = script_pull_min_interval
         if enable_strict_check_accepting_invitation is not UNSET:
             field_dict["ENABLE_STRICT_CHECK_ACCEPTING_INVITATION"] = enable_strict_check_accepting_invitation
         if invitation_disable_multiple_roles is not UNSET:
@@ -2910,6 +2916,11 @@ class ConstanceSettingsRequestMultipart:
                     "K8S_JOB_EPHEMERAL_STORAGE_LIMIT",
                     (None, str(self.k8s_job_ephemeral_storage_limit).encode(), "text/plain"),
                 )
+            )
+
+        if not isinstance(self.script_pull_min_interval, Unset):
+            files.append(
+                ("SCRIPT_PULL_MIN_INTERVAL", (None, str(self.script_pull_min_interval).encode(), "text/plain"))
             )
 
         if not isinstance(self.enable_strict_check_accepting_invitation, Unset):
@@ -5171,6 +5182,8 @@ class ConstanceSettingsRequestMultipart:
 
         k8s_job_ephemeral_storage_limit = d.pop("K8S_JOB_EPHEMERAL_STORAGE_LIMIT", UNSET)
 
+        script_pull_min_interval = d.pop("SCRIPT_PULL_MIN_INTERVAL", UNSET)
+
         enable_strict_check_accepting_invitation = d.pop("ENABLE_STRICT_CHECK_ACCEPTING_INVITATION", UNSET)
 
         invitation_disable_multiple_roles = d.pop("INVITATION_DISABLE_MULTIPLE_ROLES", UNSET)
@@ -6517,6 +6530,7 @@ class ConstanceSettingsRequestMultipart:
             k8s_config_path=k8s_config_path,
             k8s_job_timeout=k8s_job_timeout,
             k8s_job_ephemeral_storage_limit=k8s_job_ephemeral_storage_limit,
+            script_pull_min_interval=script_pull_min_interval,
             enable_strict_check_accepting_invitation=enable_strict_check_accepting_invitation,
             invitation_disable_multiple_roles=invitation_disable_multiple_roles,
             invitation_reminder_hours_before_expiration=invitation_reminder_hours_before_expiration,
