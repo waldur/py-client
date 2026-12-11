@@ -14,6 +14,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.answer import Answer
+    from ..models.column_total import ColumnTotal
     from ..models.question_dependency_info import QuestionDependencyInfo
     from ..models.question_with_answer_reviewer_allowed_file_types import QuestionWithAnswerReviewerAllowedFileTypes
     from ..models.question_with_answer_reviewer_allowed_mime_types import QuestionWithAnswerReviewerAllowedMimeTypes
@@ -38,6 +39,8 @@ class QuestionWithAnswerReviewer:
         min_items (Union[None, int]): Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one
             row either way.
         max_items (Union[None, int]): Most rows a REPEATING_GROUP answer may have.
+        column_totals (list['ColumnTotal']): Limits on the sum of a number column of a REPEATING_GROUP.
+        unique_columns (list[str]): UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
         children (list['RepeatingGroupChild']): The questions of a repeating group, one column each. Empty for any other
             question.
         section (Union[None, UUID]): SECTION type question the question is shown under.
@@ -75,6 +78,8 @@ class QuestionWithAnswerReviewer:
     question_options: Union[None, list[Any]]
     min_items: Union[None, int]
     max_items: Union[None, int]
+    column_totals: list["ColumnTotal"]
+    unique_columns: list[str]
     children: list["RepeatingGroupChild"]
     section: Union[None, UUID]
     min_value: Union[None, str]
@@ -130,6 +135,13 @@ class QuestionWithAnswerReviewer:
 
         max_items: Union[None, int]
         max_items = self.max_items
+
+        column_totals = []
+        for column_totals_item_data in self.column_totals:
+            column_totals_item = column_totals_item_data.to_dict()
+            column_totals.append(column_totals_item)
+
+        unique_columns = self.unique_columns
 
         children = []
         for children_item_data in self.children:
@@ -207,6 +219,8 @@ class QuestionWithAnswerReviewer:
                 "question_options": question_options,
                 "min_items": min_items,
                 "max_items": max_items,
+                "column_totals": column_totals,
+                "unique_columns": unique_columns,
                 "children": children,
                 "section": section,
                 "min_value": min_value,
@@ -236,6 +250,7 @@ class QuestionWithAnswerReviewer:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.answer import Answer
+        from ..models.column_total import ColumnTotal
         from ..models.question_dependency_info import QuestionDependencyInfo
         from ..models.question_with_answer_reviewer_allowed_file_types import QuestionWithAnswerReviewerAllowedFileTypes
         from ..models.question_with_answer_reviewer_allowed_mime_types import QuestionWithAnswerReviewerAllowedMimeTypes
@@ -302,6 +317,15 @@ class QuestionWithAnswerReviewer:
             return cast(Union[None, int], data)
 
         max_items = _parse_max_items(d.pop("max_items"))
+
+        column_totals = []
+        _column_totals = d.pop("column_totals")
+        for column_totals_item_data in _column_totals:
+            column_totals_item = ColumnTotal.from_dict(column_totals_item_data)
+
+            column_totals.append(column_totals_item)
+
+        unique_columns = cast(list[str], d.pop("unique_columns"))
 
         children = []
         _children = d.pop("children")
@@ -436,6 +460,8 @@ class QuestionWithAnswerReviewer:
             question_options=question_options,
             min_items=min_items,
             max_items=max_items,
+            column_totals=column_totals,
+            unique_columns=unique_columns,
             children=children,
             section=section,
             min_value=min_value,

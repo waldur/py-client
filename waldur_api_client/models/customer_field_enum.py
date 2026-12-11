@@ -53,6 +53,7 @@ class CustomerFieldEnum(str, Enum):
     PHONE_NUMBER = "phone_number"
     POSTAL = "postal"
     PROJECTS_COUNT = "projects_count"
+    PROJECT_BILLING_VISIBILITY = "project_billing_visibility"
     PROJECT_METADATA_CHECKLIST = "project_metadata_checklist"
     PROJECT_SLUG_TEMPLATE = "project_slug_template"
     REGISTRATION_CODE = "registration_code"

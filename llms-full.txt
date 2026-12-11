@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.11.dev.20261210233716
+# Version: 8.1.5-rc.11.dev.20261211073301
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2913,21 +2913,23 @@ Request body: yes
 
 ### checklists_admin_list
 GET /api/checklists-admin/
-Query parameters (4):
+Query parameters (5):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
   - is_shared — Checklists the whole portal shares (no organization)
+  - name
 
 ### checklists_admin_count
 HEAD /api/checklists-admin/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (4):
+Query parameters (5):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
   - is_shared — Checklists the whole portal shares (no organization)
+  - name
 
 ### checklists_admin_create
 POST /api/checklists-admin/
@@ -2961,11 +2963,12 @@ Summary: Return checklist questions
 Description: Return checklist questions.
 Path parameters:
   - uuid
-Query parameters (4):
+Query parameters (5):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
   - is_shared — Checklists the whole portal shares (no organization)
+  - name
 
 ============================================================
 ## checklists-admin-question-dependencies  (module: waldur_api_client.api.checklists_admin_question_dependencies)

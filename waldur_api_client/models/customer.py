@@ -9,6 +9,7 @@ from dateutil.parser import isoparse
 
 from ..models.blank_enum import BlankEnum
 from ..models.country_enum import CountryEnum
+from ..models.project_billing_visibility_enum import ProjectBillingVisibilityEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -34,7 +35,10 @@ class Customer:
         image (Union[None, Unset, str]):
         blocked (Union[Unset, bool]):
         archived (Union[Unset, bool]):
-        display_billing_info_in_projects (Union[Unset, bool]):
+        display_billing_info_in_projects (Union[Unset, bool]): Deprecated: use project_billing_visibility. True when
+            some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true
+            shows them to everyone unless they are already shown to managers.
+        project_billing_visibility (Union[Unset, ProjectBillingVisibilityEnum]):
         default_tax_percent (Union[Unset, str]):
         is_private_person (Union[Unset, bool]): Organization represents a private person rather than a legal entity.
             Used for EU VAT calculation.
@@ -122,6 +126,7 @@ class Customer:
     blocked: Union[Unset, bool] = UNSET
     archived: Union[Unset, bool] = UNSET
     display_billing_info_in_projects: Union[Unset, bool] = UNSET
+    project_billing_visibility: Union[Unset, ProjectBillingVisibilityEnum] = UNSET
     default_tax_percent: Union[Unset, str] = UNSET
     is_private_person: Union[Unset, bool] = UNSET
     vat_code_verified: Union[Unset, bool] = UNSET
@@ -220,6 +225,10 @@ class Customer:
         archived = self.archived
 
         display_billing_info_in_projects = self.display_billing_info_in_projects
+
+        project_billing_visibility: Union[Unset, str] = UNSET
+        if not isinstance(self.project_billing_visibility, Unset):
+            project_billing_visibility = self.project_billing_visibility.value
 
         default_tax_percent = self.default_tax_percent
 
@@ -462,6 +471,8 @@ class Customer:
             field_dict["archived"] = archived
         if display_billing_info_in_projects is not UNSET:
             field_dict["display_billing_info_in_projects"] = display_billing_info_in_projects
+        if project_billing_visibility is not UNSET:
+            field_dict["project_billing_visibility"] = project_billing_visibility
         if default_tax_percent is not UNSET:
             field_dict["default_tax_percent"] = default_tax_percent
         if is_private_person is not UNSET:
@@ -640,6 +651,13 @@ class Customer:
         archived = d.pop("archived", UNSET)
 
         display_billing_info_in_projects = d.pop("display_billing_info_in_projects", UNSET)
+
+        _project_billing_visibility = d.pop("project_billing_visibility", UNSET)
+        project_billing_visibility: Union[Unset, ProjectBillingVisibilityEnum]
+        if isinstance(_project_billing_visibility, Unset):
+            project_billing_visibility = UNSET
+        else:
+            project_billing_visibility = ProjectBillingVisibilityEnum(_project_billing_visibility)
 
         default_tax_percent = d.pop("default_tax_percent", UNSET)
 
@@ -931,6 +949,7 @@ class Customer:
             blocked=blocked,
             archived=archived,
             display_billing_info_in_projects=display_billing_info_in_projects,
+            project_billing_visibility=project_billing_visibility,
             default_tax_percent=default_tax_percent,
             is_private_person=is_private_person,
             vat_code_verified=vat_code_verified,

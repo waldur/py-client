@@ -626,6 +626,8 @@ from .coi_severity_level import COISeverityLevel
 from .coi_status_update_request import COIStatusUpdateRequest
 from .coi_status_update_status_enum import COIStatusUpdateStatusEnum
 from .coi_type_enum import CoiTypeEnum
+from .column_total import ColumnTotal
+from .column_total_request import ColumnTotalRequest
 from .comment import Comment
 from .comment_o_enum import CommentOEnum
 from .comment_request import CommentRequest
@@ -2741,6 +2743,7 @@ from .project_answer import ProjectAnswer
 from .project_answer_detail import ProjectAnswerDetail
 from .project_answer_detail_answer_data_type_0 import ProjectAnswerDetailAnswerDataType0
 from .project_attach_request import ProjectAttachRequest
+from .project_billing_visibility_enum import ProjectBillingVisibilityEnum
 from .project_classification_summary import ProjectClassificationSummary
 from .project_creation_trend import ProjectCreationTrend
 from .project_credit import ProjectCredit
@@ -4788,6 +4791,8 @@ __all__ = (
     "COIStatusUpdateRequest",
     "COIStatusUpdateStatusEnum",
     "CoiTypeEnum",
+    "ColumnTotal",
+    "ColumnTotalRequest",
     "Comment",
     "CommentOEnum",
     "CommentRequest",
@@ -6787,6 +6792,7 @@ __all__ = (
     "ProjectAnswerDetail",
     "ProjectAnswerDetailAnswerDataType0",
     "ProjectAttachRequest",
+    "ProjectBillingVisibilityEnum",
     "ProjectClassificationSummary",
     "ProjectCreationTrend",
     "ProjectCredit",

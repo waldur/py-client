@@ -14,6 +14,7 @@ from ..models.rich_text_toolbar_level_enum import RichTextToolbarLevelEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.column_total_request import ColumnTotalRequest
     from ..models.patched_question_admin_request_guidance_answer_value_type_0 import (
         PatchedQuestionAdminRequestGuidanceAnswerValueType0,
     )
@@ -38,6 +39,10 @@ class PatchedQuestionAdminRequest:
         min_items (Union[None, Unset, int]): Fewest rows a REPEATING_GROUP answer may have. A required group needs at
             least one row either way.
         max_items (Union[None, Unset, int]): Most rows a REPEATING_GROUP answer may have.
+        column_totals (Union[Unset, list['ColumnTotalRequest']]): Limits on the sum of a number column of a
+            REPEATING_GROUP.
+        unique_columns (Union[Unset, list[str]]): UUIDs of questions of a REPEATING_GROUP whose answers must differ from
+            row to row.
         min_value (Union[None, Unset, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, Unset, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
         allowed_file_types (Union[Unset, list[str]]):
@@ -79,6 +84,8 @@ class PatchedQuestionAdminRequest:
     section: Union[None, UUID, Unset] = UNSET
     min_items: Union[None, Unset, int] = UNSET
     max_items: Union[None, Unset, int] = UNSET
+    column_totals: Union[Unset, list["ColumnTotalRequest"]] = UNSET
+    unique_columns: Union[Unset, list[str]] = UNSET
     min_value: Union[None, Unset, str] = UNSET
     max_value: Union[None, Unset, str] = UNSET
     allowed_file_types: Union[Unset, list[str]] = UNSET
@@ -145,6 +152,17 @@ class PatchedQuestionAdminRequest:
             max_items = UNSET
         else:
             max_items = self.max_items
+
+        column_totals: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.column_totals, Unset):
+            column_totals = []
+            for column_totals_item_data in self.column_totals:
+                column_totals_item = column_totals_item_data.to_dict()
+                column_totals.append(column_totals_item)
+
+        unique_columns: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.unique_columns, Unset):
+            unique_columns = self.unique_columns
 
         min_value: Union[None, Unset, str]
         if isinstance(self.min_value, Unset):
@@ -263,6 +281,10 @@ class PatchedQuestionAdminRequest:
             field_dict["min_items"] = min_items
         if max_items is not UNSET:
             field_dict["max_items"] = max_items
+        if column_totals is not UNSET:
+            field_dict["column_totals"] = column_totals
+        if unique_columns is not UNSET:
+            field_dict["unique_columns"] = unique_columns
         if min_value is not UNSET:
             field_dict["min_value"] = min_value
         if max_value is not UNSET:
@@ -308,6 +330,7 @@ class PatchedQuestionAdminRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.column_total_request import ColumnTotalRequest
         from ..models.patched_question_admin_request_guidance_answer_value_type_0 import (
             PatchedQuestionAdminRequestGuidanceAnswerValueType0,
         )
@@ -379,6 +402,15 @@ class PatchedQuestionAdminRequest:
             return cast(Union[None, Unset, int], data)
 
         max_items = _parse_max_items(d.pop("max_items", UNSET))
+
+        column_totals = []
+        _column_totals = d.pop("column_totals", UNSET)
+        for column_totals_item_data in _column_totals or []:
+            column_totals_item = ColumnTotalRequest.from_dict(column_totals_item_data)
+
+            column_totals.append(column_totals_item)
+
+        unique_columns = cast(list[str], d.pop("unique_columns", UNSET))
 
         def _parse_min_value(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -553,6 +585,8 @@ class PatchedQuestionAdminRequest:
             section=section,
             min_items=min_items,
             max_items=max_items,
+            column_totals=column_totals,
+            unique_columns=unique_columns,
             min_value=min_value,
             max_value=max_value,
             allowed_file_types=allowed_file_types,

@@ -147,6 +147,8 @@ class ProtectedCall:
             review of the call is scored.
         has_scored_reviews (Union[Unset, bool]): Whether a review of the call is scored: the review scale can no longer
             be changed.
+        team_scope_locked (Union[Unset, bool]): Whether a round of the call has begun evaluation: past its cut-off, or
+            with a proposal whose workflow has started. team_scope can no longer be changed.
         template_uuid (Union[None, UUID, Unset]):
         template_name (Union[None, Unset, str]):
         template_version (Union[None, Unset, int]): Version of the template the call was created from.
@@ -225,6 +227,7 @@ class ProtectedCall:
     review_score_max: Union[Unset, float] = UNSET
     review_score_step: Union[Unset, float] = UNSET
     has_scored_reviews: Union[Unset, bool] = UNSET
+    team_scope_locked: Union[Unset, bool] = UNSET
     template_uuid: Union[None, UUID, Unset] = UNSET
     template_name: Union[None, Unset, str] = UNSET
     template_version: Union[None, Unset, int] = UNSET
@@ -547,6 +550,8 @@ class ProtectedCall:
 
         has_scored_reviews = self.has_scored_reviews
 
+        team_scope_locked = self.team_scope_locked
+
         template_uuid: Union[None, Unset, str]
         if isinstance(self.template_uuid, Unset):
             template_uuid = UNSET
@@ -720,6 +725,8 @@ class ProtectedCall:
             field_dict["review_score_step"] = review_score_step
         if has_scored_reviews is not UNSET:
             field_dict["has_scored_reviews"] = has_scored_reviews
+        if team_scope_locked is not UNSET:
+            field_dict["team_scope_locked"] = team_scope_locked
         if template_uuid is not UNSET:
             field_dict["template_uuid"] = template_uuid
         if template_name is not UNSET:
@@ -1193,6 +1200,8 @@ class ProtectedCall:
 
         has_scored_reviews = d.pop("has_scored_reviews", UNSET)
 
+        team_scope_locked = d.pop("team_scope_locked", UNSET)
+
         def _parse_template_uuid(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -1310,6 +1319,7 @@ class ProtectedCall:
             review_score_max=review_score_max,
             review_score_step=review_score_step,
             has_scored_reviews=has_scored_reviews,
+            team_scope_locked=team_scope_locked,
             template_uuid=template_uuid,
             template_name=template_name,
             template_version=template_version,

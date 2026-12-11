@@ -18,6 +18,7 @@ def _get_kwargs(
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> dict[str, Any]:
@@ -44,6 +45,8 @@ def _get_kwargs(
     params["customer_uuid"] = json_customer_uuid
 
     params["is_shared"] = is_shared
+
+    params["name"] = name
 
     params["page"] = page
 
@@ -94,6 +97,7 @@ def sync_detailed(
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> Response[list["QuestionAdmin"]]:
@@ -105,6 +109,7 @@ def sync_detailed(
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
         is_shared (Union[Unset, bool]):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -122,6 +127,7 @@ def sync_detailed(
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
         is_shared=is_shared,
+        name=name,
         page=page,
         page_size=page_size,
     )
@@ -141,6 +147,7 @@ def sync(
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> list["QuestionAdmin"]:
@@ -152,6 +159,7 @@ def sync(
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
         is_shared (Union[Unset, bool]):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -170,6 +178,7 @@ def sync(
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
         is_shared=is_shared,
+        name=name,
         page=page,
         page_size=page_size,
     ).parsed
@@ -183,6 +192,7 @@ async def asyncio_detailed(
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> Response[list["QuestionAdmin"]]:
@@ -194,6 +204,7 @@ async def asyncio_detailed(
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
         is_shared (Union[Unset, bool]):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -211,6 +222,7 @@ async def asyncio_detailed(
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
         is_shared=is_shared,
+        name=name,
         page=page,
         page_size=page_size,
     )
@@ -228,6 +240,7 @@ async def asyncio(
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
+    name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
 ) -> list["QuestionAdmin"]:
@@ -239,6 +252,7 @@ async def asyncio(
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
         is_shared (Union[Unset, bool]):
+        name (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
 
@@ -258,6 +272,7 @@ async def asyncio(
             checklist_type_in=checklist_type_in,
             customer_uuid=customer_uuid,
             is_shared=is_shared,
+            name=name,
             page=page,
             page_size=page_size,
         )

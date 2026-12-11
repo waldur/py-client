@@ -16,6 +16,7 @@ class ProjectFieldEnum(str, Enum):
     CUSTOMER_GRACE_PERIOD_DAYS = "customer_grace_period_days"
     CUSTOMER_NAME = "customer_name"
     CUSTOMER_NATIVE_NAME = "customer_native_name"
+    CUSTOMER_PROJECT_BILLING_VISIBILITY = "customer_project_billing_visibility"
     CUSTOMER_SLUG = "customer_slug"
     CUSTOMER_UUID = "customer_uuid"
     DESCRIPTION = "description"

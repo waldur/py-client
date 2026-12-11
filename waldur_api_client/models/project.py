@@ -9,6 +9,7 @@ from dateutil.parser import isoparse
 
 from ..models.blank_enum import BlankEnum
 from ..models.oecd_fos_2007_code_enum import OecdFos2007CodeEnum
+from ..models.project_billing_visibility_enum import ProjectBillingVisibilityEnum
 from ..models.project_kind_enum import ProjectKindEnum
 from ..types import UNSET, Unset
 
@@ -40,7 +41,9 @@ class Project:
         customer_native_name (Union[Unset, str]):
         customer_abbreviation (Union[Unset, str]):
         description (Union[Unset, str]): Project description (HTML content will be sanitized)
-        customer_display_billing_info_in_projects (Union[Unset, bool]):
+        customer_display_billing_info_in_projects (Union[Unset, bool]): Deprecated: use
+            customer_project_billing_visibility. True when some of the project's own users see its costs.
+        customer_project_billing_visibility (Union[Unset, ProjectBillingVisibilityEnum]):
         created (Union[Unset, datetime.datetime]):
         type_ (Union[None, Unset, str]):
         type_name (Union[None, Unset, str]):
@@ -111,6 +114,7 @@ class Project:
     customer_abbreviation: Union[Unset, str] = UNSET
     description: Union[Unset, str] = UNSET
     customer_display_billing_info_in_projects: Union[Unset, bool] = UNSET
+    customer_project_billing_visibility: Union[Unset, ProjectBillingVisibilityEnum] = UNSET
     created: Union[Unset, datetime.datetime] = UNSET
     type_: Union[None, Unset, str] = UNSET
     type_name: Union[None, Unset, str] = UNSET
@@ -190,6 +194,10 @@ class Project:
         description = self.description
 
         customer_display_billing_info_in_projects = self.customer_display_billing_info_in_projects
+
+        customer_project_billing_visibility: Union[Unset, str] = UNSET
+        if not isinstance(self.customer_project_billing_visibility, Unset):
+            customer_project_billing_visibility = self.customer_project_billing_visibility.value
 
         created: Union[Unset, str] = UNSET
         if not isinstance(self.created, Unset):
@@ -435,6 +443,8 @@ class Project:
             field_dict["description"] = description
         if customer_display_billing_info_in_projects is not UNSET:
             field_dict["customer_display_billing_info_in_projects"] = customer_display_billing_info_in_projects
+        if customer_project_billing_visibility is not UNSET:
+            field_dict["customer_project_billing_visibility"] = customer_project_billing_visibility
         if created is not UNSET:
             field_dict["created"] = created
         if type_ is not UNSET:
@@ -571,6 +581,13 @@ class Project:
         description = d.pop("description", UNSET)
 
         customer_display_billing_info_in_projects = d.pop("customer_display_billing_info_in_projects", UNSET)
+
+        _customer_project_billing_visibility = d.pop("customer_project_billing_visibility", UNSET)
+        customer_project_billing_visibility: Union[Unset, ProjectBillingVisibilityEnum]
+        if isinstance(_customer_project_billing_visibility, Unset):
+            customer_project_billing_visibility = UNSET
+        else:
+            customer_project_billing_visibility = ProjectBillingVisibilityEnum(_customer_project_billing_visibility)
 
         _created = d.pop("created", UNSET)
         created: Union[Unset, datetime.datetime]
@@ -934,6 +951,7 @@ class Project:
             customer_abbreviation=customer_abbreviation,
             description=description,
             customer_display_billing_info_in_projects=customer_display_billing_info_in_projects,
+            customer_project_billing_visibility=customer_project_billing_visibility,
             created=created,
             type_=type_,
             type_name=type_name,

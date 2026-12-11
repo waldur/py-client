@@ -529,14 +529,14 @@ Module: `waldur_api_client.api.chat_tools`
 ## checklists-admin
 Module: `waldur_api_client.api.checklists_admin`
 
-- `checklists_admin_list` GET `/api/checklists-admin/` (4 query params)
-- `checklists_admin_count` HEAD `/api/checklists-admin/` — Get number of items in the collection matching the request parameters (4 query params)
+- `checklists_admin_list` GET `/api/checklists-admin/` (5 query params)
+- `checklists_admin_count` HEAD `/api/checklists-admin/` — Get number of items in the collection matching the request parameters (5 query params)
 - `checklists_admin_create` POST `/api/checklists-admin/` (request body)
 - `checklists_admin_retrieve` GET `/api/checklists-admin/{uuid}/` (path: uuid)
 - `checklists_admin_update` PUT `/api/checklists-admin/{uuid}/` (path: uuid | request body)
 - `checklists_admin_partial_update` PATCH `/api/checklists-admin/{uuid}/` (path: uuid | request body)
 - `checklists_admin_destroy` DELETE `/api/checklists-admin/{uuid}/` (path: uuid)
-- `checklists_admin_checklist_questions` GET `/api/checklists-admin/{uuid}/questions/` — Return checklist questions (path: uuid | 4 query params)
+- `checklists_admin_checklist_questions` GET `/api/checklists-admin/{uuid}/questions/` — Return checklist questions (path: uuid | 5 query params)
 
 ## checklists-admin-question-dependencies
 Module: `waldur_api_client.api.checklists_admin_question_dependencies`
