@@ -23,6 +23,7 @@ def _get_kwargs(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -64,6 +65,8 @@ def _get_kwargs(
     if not isinstance(proposal_uuid, Unset):
         json_proposal_uuid = str(proposal_uuid)
     params["proposal_uuid"] = json_proposal_uuid
+
+    params["query"] = query
 
     json_reviewer_uuid: Union[Unset, str] = UNSET
     if not isinstance(reviewer_uuid, Unset):
@@ -134,6 +137,7 @@ def sync_detailed(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -151,6 +155,7 @@ def sync_detailed(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -174,6 +179,7 @@ def sync_detailed(
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -199,6 +205,7 @@ def sync(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -216,6 +223,7 @@ def sync(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -240,6 +248,7 @@ def sync(
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -259,6 +268,7 @@ async def asyncio_detailed(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -276,6 +286,7 @@ async def asyncio_detailed(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -299,6 +310,7 @@ async def asyncio_detailed(
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -322,6 +334,7 @@ async def asyncio(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -339,6 +352,7 @@ async def asyncio(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -364,6 +378,7 @@ async def asyncio(
             proposal=proposal,
             proposal_name=proposal_name,
             proposal_uuid=proposal_uuid,
+            query=query,
             reviewer_uuid=reviewer_uuid,
             round_uuid=round_uuid,
             state=state,

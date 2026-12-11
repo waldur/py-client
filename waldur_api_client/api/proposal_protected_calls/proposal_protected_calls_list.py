@@ -28,6 +28,7 @@ def _get_kwargs(
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> dict[str, Any]:
@@ -82,6 +83,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["page_size"] = page_size
+
+    params["query"] = query
 
     params["slug"] = slug
 
@@ -146,6 +149,7 @@ def sync_detailed(
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> Response[list["ProtectedCall"]]:
@@ -163,6 +167,7 @@ def sync_detailed(
         open_for_offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[CallStates]]):
 
@@ -187,6 +192,7 @@ def sync_detailed(
         open_for_offering_uuid=open_for_offering_uuid,
         page=page,
         page_size=page_size,
+        query=query,
         slug=slug,
         state=state,
     )
@@ -213,6 +219,7 @@ def sync(
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> list["ProtectedCall"]:
@@ -230,6 +237,7 @@ def sync(
         open_for_offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[CallStates]]):
 
@@ -255,6 +263,7 @@ def sync(
         open_for_offering_uuid=open_for_offering_uuid,
         page=page,
         page_size=page_size,
+        query=query,
         slug=slug,
         state=state,
     ).parsed
@@ -275,6 +284,7 @@ async def asyncio_detailed(
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> Response[list["ProtectedCall"]]:
@@ -292,6 +302,7 @@ async def asyncio_detailed(
         open_for_offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[CallStates]]):
 
@@ -316,6 +327,7 @@ async def asyncio_detailed(
         open_for_offering_uuid=open_for_offering_uuid,
         page=page,
         page_size=page_size,
+        query=query,
         slug=slug,
         state=state,
     )
@@ -340,6 +352,7 @@ async def asyncio(
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> list["ProtectedCall"]:
@@ -357,6 +370,7 @@ async def asyncio(
         open_for_offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[CallStates]]):
 
@@ -383,6 +397,7 @@ async def asyncio(
             open_for_offering_uuid=open_for_offering_uuid,
             page=page,
             page_size=page_size,
+            query=query,
             slug=slug,
             state=state,
         )
@@ -402,6 +417,7 @@ def sync_all(
     offering_uuid: Union[Unset, UUID] = UNSET,
     offerings_provider_uuid: Union[Unset, UUID] = UNSET,
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> list["ProtectedCall"]:
@@ -423,6 +439,7 @@ def sync_all(
         offering_uuid (Union[Unset, UUID]):
         offerings_provider_uuid (Union[Unset, UUID]):
         open_for_offering_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[CallStates]]):
 
@@ -449,6 +466,7 @@ def sync_all(
         offering_uuid=offering_uuid,
         offerings_provider_uuid=offerings_provider_uuid,
         open_for_offering_uuid=open_for_offering_uuid,
+        query=query,
         slug=slug,
         state=state,
     )
@@ -508,6 +526,7 @@ async def asyncio_all(
     offering_uuid: Union[Unset, UUID] = UNSET,
     offerings_provider_uuid: Union[Unset, UUID] = UNSET,
     open_for_offering_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> list["ProtectedCall"]:
@@ -529,6 +548,7 @@ async def asyncio_all(
         offering_uuid (Union[Unset, UUID]):
         offerings_provider_uuid (Union[Unset, UUID]):
         open_for_offering_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         slug (Union[Unset, str]):
         state (Union[Unset, list[CallStates]]):
 
@@ -555,6 +575,7 @@ async def asyncio_all(
         offering_uuid=offering_uuid,
         offerings_provider_uuid=offerings_provider_uuid,
         open_for_offering_uuid=open_for_offering_uuid,
+        query=query,
         slug=slug,
         state=state,
     )

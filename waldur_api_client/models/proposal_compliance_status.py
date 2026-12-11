@@ -15,29 +15,31 @@ T = TypeVar("T", bound="ProposalComplianceStatus")
 class ProposalComplianceStatus:
     """
     Attributes:
-        has_checklist (bool):
-        is_completed (bool):
-        requires_review (bool):
-        completion_percentage (int):
-        reviewed_by (Union[None, str]):
-        reviewed_at (Union[None, datetime.datetime]):
         error (Union[Unset, str]):
+        has_checklist (Union[Unset, bool]):
+        is_completed (Union[Unset, bool]):
+        requires_review (Union[Unset, bool]):
+        completion_percentage (Union[Unset, int]):
+        reviewed_by (Union[None, Unset, str]):
+        reviewed_at (Union[None, Unset, datetime.datetime]):
         checklist_name (Union[Unset, str]):
         unanswered_required_count (Union[Unset, int]):
     """
 
-    has_checklist: bool
-    is_completed: bool
-    requires_review: bool
-    completion_percentage: int
-    reviewed_by: Union[None, str]
-    reviewed_at: Union[None, datetime.datetime]
     error: Union[Unset, str] = UNSET
+    has_checklist: Union[Unset, bool] = UNSET
+    is_completed: Union[Unset, bool] = UNSET
+    requires_review: Union[Unset, bool] = UNSET
+    completion_percentage: Union[Unset, int] = UNSET
+    reviewed_by: Union[None, Unset, str] = UNSET
+    reviewed_at: Union[None, Unset, datetime.datetime] = UNSET
     checklist_name: Union[Unset, str] = UNSET
     unanswered_required_count: Union[Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        error = self.error
+
         has_checklist = self.has_checklist
 
         is_completed = self.is_completed
@@ -46,16 +48,19 @@ class ProposalComplianceStatus:
 
         completion_percentage = self.completion_percentage
 
-        reviewed_by: Union[None, str]
-        reviewed_by = self.reviewed_by
+        reviewed_by: Union[None, Unset, str]
+        if isinstance(self.reviewed_by, Unset):
+            reviewed_by = UNSET
+        else:
+            reviewed_by = self.reviewed_by
 
-        reviewed_at: Union[None, str]
-        if isinstance(self.reviewed_at, datetime.datetime):
+        reviewed_at: Union[None, Unset, str]
+        if isinstance(self.reviewed_at, Unset):
+            reviewed_at = UNSET
+        elif isinstance(self.reviewed_at, datetime.datetime):
             reviewed_at = self.reviewed_at.isoformat()
         else:
             reviewed_at = self.reviewed_at
-
-        error = self.error
 
         checklist_name = self.checklist_name
 
@@ -63,18 +68,21 @@ class ProposalComplianceStatus:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "has_checklist": has_checklist,
-                "is_completed": is_completed,
-                "requires_review": requires_review,
-                "completion_percentage": completion_percentage,
-                "reviewed_by": reviewed_by,
-                "reviewed_at": reviewed_at,
-            }
-        )
+        field_dict.update({})
         if error is not UNSET:
             field_dict["error"] = error
+        if has_checklist is not UNSET:
+            field_dict["has_checklist"] = has_checklist
+        if is_completed is not UNSET:
+            field_dict["is_completed"] = is_completed
+        if requires_review is not UNSET:
+            field_dict["requires_review"] = requires_review
+        if completion_percentage is not UNSET:
+            field_dict["completion_percentage"] = completion_percentage
+        if reviewed_by is not UNSET:
+            field_dict["reviewed_by"] = reviewed_by
+        if reviewed_at is not UNSET:
+            field_dict["reviewed_at"] = reviewed_at
         if checklist_name is not UNSET:
             field_dict["checklist_name"] = checklist_name
         if unanswered_required_count is not UNSET:
@@ -85,23 +93,29 @@ class ProposalComplianceStatus:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        has_checklist = d.pop("has_checklist")
+        error = d.pop("error", UNSET)
 
-        is_completed = d.pop("is_completed")
+        has_checklist = d.pop("has_checklist", UNSET)
 
-        requires_review = d.pop("requires_review")
+        is_completed = d.pop("is_completed", UNSET)
 
-        completion_percentage = d.pop("completion_percentage")
+        requires_review = d.pop("requires_review", UNSET)
 
-        def _parse_reviewed_by(data: object) -> Union[None, str]:
+        completion_percentage = d.pop("completion_percentage", UNSET)
+
+        def _parse_reviewed_by(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        reviewed_by = _parse_reviewed_by(d.pop("reviewed_by"))
+        reviewed_by = _parse_reviewed_by(d.pop("reviewed_by", UNSET))
 
-        def _parse_reviewed_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_reviewed_at(data: object) -> Union[None, Unset, datetime.datetime]:
             if data is None:
+                return data
+            if isinstance(data, Unset):
                 return data
             try:
                 if not isinstance(data, str):
@@ -111,24 +125,22 @@ class ProposalComplianceStatus:
                 return reviewed_at_type_0
             except:  # noqa: E722
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(Union[None, Unset, datetime.datetime], data)
 
-        reviewed_at = _parse_reviewed_at(d.pop("reviewed_at"))
-
-        error = d.pop("error", UNSET)
+        reviewed_at = _parse_reviewed_at(d.pop("reviewed_at", UNSET))
 
         checklist_name = d.pop("checklist_name", UNSET)
 
         unanswered_required_count = d.pop("unanswered_required_count", UNSET)
 
         proposal_compliance_status = cls(
+            error=error,
             has_checklist=has_checklist,
             is_completed=is_completed,
             requires_review=requires_review,
             completion_percentage=completion_percentage,
             reviewed_by=reviewed_by,
             reviewed_at=reviewed_at,
-            error=error,
             checklist_name=checklist_name,
             unanswered_required_count=unanswered_required_count,
         )

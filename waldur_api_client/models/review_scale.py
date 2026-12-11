@@ -1,8 +1,10 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ReviewScale")
 
@@ -11,14 +13,14 @@ T = TypeVar("T", bound="ReviewScale")
 class ReviewScale:
     """
     Attributes:
-        min_ (float): The lowest score.
-        max_ (float): The highest score.
-        step (float): The step between two scores: 1 for whole points, 0.5 for half points.
+        min_ (Union[Unset, float]): The lowest score.
+        max_ (Union[Unset, float]): The highest score.
+        step (Union[Unset, float]): The step between two scores: 1 for whole points, 0.5 for half points.
     """
 
-    min_: float
-    max_: float
-    step: float
+    min_: Union[Unset, float] = UNSET
+    max_: Union[Unset, float] = UNSET
+    step: Union[Unset, float] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,24 +32,24 @@ class ReviewScale:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "min": min_,
-                "max": max_,
-                "step": step,
-            }
-        )
+        field_dict.update({})
+        if min_ is not UNSET:
+            field_dict["min"] = min_
+        if max_ is not UNSET:
+            field_dict["max"] = max_
+        if step is not UNSET:
+            field_dict["step"] = step
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        min_ = d.pop("min")
+        min_ = d.pop("min", UNSET)
 
-        max_ = d.pop("max")
+        max_ = d.pop("max", UNSET)
 
-        step = d.pop("step")
+        step = d.pop("step", UNSET)
 
         review_scale = cls(
             min_=min_,

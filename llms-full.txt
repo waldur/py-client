@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.11.dev.20261211082516
+# Version: 8.1.5-rc.12.dev.20261211153940
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -3739,6 +3739,8 @@ Summary: Get detailed project metadata compliance
 Description: Provides detailed compliance status for all projects within a customer, including individual answers and completion status.
 Path parameters:
   - customer_uuid — UUID of the customer
+Query parameters (1):
+  - query — Filter projects by name (case-insensitive substring).
 
 ### customers_project_metadata_compliance_details_count
 HEAD /api/customers/{customer_uuid}/project-metadata-compliance-details/
@@ -3746,6 +3748,8 @@ Summary: Get detailed project metadata compliance
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - customer_uuid — UUID of the customer
+Query parameters (1):
+  - query — Filter projects by name (case-insensitive substring).
 
 ### customers_project_metadata_compliance_overview_list
 GET /api/customers/{customer_uuid}/project-metadata-compliance-overview/
@@ -23099,11 +23103,12 @@ Query parameters (5):
 
 ### proposal_proposals_list
 GET /api/proposal-proposals/
-Query parameters (21):
+Query parameters (23):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
   - created_by_uuid
+  - field
   - final_report_overdue — Only proposals whose final report is past its due date
   - involved — Only proposals the current user takes part in, leaving out those read only through staff or support access
   - my_proposals
@@ -23112,6 +23117,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23126,7 +23132,7 @@ Query parameters (21):
 HEAD /api/proposal-proposals/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23139,6 +23145,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23162,7 +23169,7 @@ Description: Returns counts of the current user's own proposals grouped by state
 GET /api/proposal-proposals/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (24):
+Query parameters (25):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23178,6 +23185,7 @@ Query parameters (24):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23192,6 +23200,8 @@ Query parameters (24):
 GET /api/proposal-proposals/{uuid}/
 Path parameters:
   - uuid
+Query parameters (1):
+  - field
 
 ### proposal_proposals_destroy
 DELETE /api/proposal-proposals/{uuid}/
@@ -23299,7 +23309,7 @@ Summary: The requests for changes made on the proposal, open and closed, oldest 
 Description: The requests for changes made on the proposal, open and closed, oldest first: the rounds of changes asked of its applicant, and the contributions reopened. Each as far as the caller reads it: the applicant team the requests made to it, the step's actors and the call's managers those, and a reopen...
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23312,6 +23322,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23366,7 +23377,7 @@ Summary: List the contributions to the proposal's workflow steps the caller may 
 Description: List the contributions to the proposal's workflow steps the caller may read: one per person or per requested offering, with status, outcome and conditions.
 Path parameters:
   - uuid
-Query parameters (22):
+Query parameters (23):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23379,6 +23390,7 @@ Query parameters (22):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23428,7 +23440,7 @@ Summary: Set suggested reviewers aside, unless already invited
 Description: Set suggested reviewers aside, unless already invited.
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23441,6 +23453,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23519,7 +23532,7 @@ Summary: What the proposal's per-offering assessments concluded about each reque
 Description: What the proposal's per-offering assessments concluded about each requested offering -- accepted, conditionally accepted with its conditions, or rejected -- for the allocation decision.
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23532,6 +23545,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23601,7 +23615,7 @@ Summary: The reports of the proposal's steps released to the applicant, such as 
 Description: The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23614,6 +23628,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23812,7 +23827,7 @@ Summary: List the contributions to a workflow step with their checklist answers,
 Description: List the contributions to a workflow step with their checklist answers, for the threaded view of the step: one entry per contribution (per person or per requested offering) the caller may read.
 Path parameters:
   - uuid
-Query parameters (23):
+Query parameters (24):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23825,6 +23840,7 @@ Query parameters (23):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23855,7 +23871,7 @@ Summary: What the input steps of one of the proposal's workflow steps produced: 
 Description: What the input steps of one of the proposal's workflow steps produced: their contributions with answers, reviews and outcome. For whoever holds the step's work once it has started -- its contributors and completer, or the applicant team on an applicant step, who read the public parts only -- and ...
 Path parameters:
   - uuid
-Query parameters (22):
+Query parameters (23):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23868,6 +23884,7 @@ Query parameters (22):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -23912,7 +23929,7 @@ Summary: Submit the changes requested of the applicant, every open request at on
 Description: Submit the changes requested of the applicant, every open request at once: several steps of a stage may each have asked. The parts unlocked are locked again, and each asking step goes back to its actor with its full duration. The proposal keeps its submission time. Returns the requests closed. Fo...
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -23925,6 +23942,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -24021,7 +24039,7 @@ Summary: List all workflow step instances for this proposal
 Description: List all workflow step instances for this proposal.
 Path parameters:
   - uuid
-Query parameters (21):
+Query parameters (22):
   - as_role — Only proposals the current user holds this role on
   - call_uuid
   - changes_requested — Only proposals waiting on changes asked of their applicant
@@ -24034,6 +24052,7 @@ Query parameters (21):
   - organization_uuid
   - panel_uuid — Panel UUID
   - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
   - round
   - round_uuid
   - run_phase — Only proposals with a run of this phase
@@ -24050,7 +24069,7 @@ Query parameters (21):
 
 ### proposal_protected_calls_list
 GET /api/proposal-protected-calls/
-Query parameters (12):
+Query parameters (13):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24061,6 +24080,7 @@ Query parameters (12):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24068,7 +24088,7 @@ Query parameters (12):
 HEAD /api/proposal-protected-calls/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24078,6 +24098,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24089,7 +24110,7 @@ Request body: yes
 GET /api/proposal-protected-calls/available_compliance_checklists/
 Summary: Get available compliance checklists for call creation/editing
 Description: Get available compliance checklists for call creation/editing.
-Query parameters (12):
+Query parameters (13):
   - checklist_type — Filter by checklist type (default: proposal_compliance)
   - customer
   - customer_keyword
@@ -24100,6 +24121,7 @@ Query parameters (12):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24107,7 +24129,7 @@ Query parameters (12):
 HEAD /api/proposal-protected-calls/available_compliance_checklists/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (12):
+Query parameters (13):
   - checklist_type — Filter by checklist type (default: proposal_compliance)
   - customer
   - customer_keyword
@@ -24118,6 +24140,7 @@ Query parameters (12):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24136,7 +24159,7 @@ Request body: yes
 GET /api/proposal-protected-calls/step_checklists/
 Summary: List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed)
 Description: List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call managers so the workflow config UI can populate its checklist picker without staff-only access to the checklist admin API. Lists the forms the whole portal shares and those of the organizations whose ...
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid — Only the forms a call of this organization can use: the shared ones and the organization's own.
@@ -24146,6 +24169,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24153,7 +24177,7 @@ Query parameters (11):
 HEAD /api/proposal-protected-calls/step_checklists/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid — Only the forms a call of this organization can use: the shared ones and the organization's own.
@@ -24163,6 +24187,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24170,7 +24195,7 @@ Query parameters (11):
 GET /api/proposal-protected-calls/workflow_step_kinds/
 Summary: List the kinds a call's workflow steps are made of: their outcome sets, default completer and the step fields that apply to them
 Description: List the kinds a call's workflow steps are made of: their outcome sets, default completer and the step fields that apply to them. For the workflow configuration UI.
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24180,6 +24205,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24187,7 +24213,7 @@ Query parameters (11):
 HEAD /api/proposal-protected-calls/workflow_step_kinds/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24197,6 +24223,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24321,7 +24348,7 @@ Summary: List all conflicts of interest detected for this call
 Description: List all conflicts of interest detected for this call.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24331,6 +24358,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24348,7 +24376,7 @@ Summary: The decision steps the selected proposals of the call stand on that dec
 Description: The decision steps the selected proposals of the call stand on that decide_workflow_steps takes, each with its outcomes and the proposals standing on it that the caller may act on, the largest group first. A proposal running steps side by side may stand in two groups.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24358,6 +24386,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 Request body: yes
@@ -24811,7 +24840,7 @@ Description: Get detailed compliance answers for a specific proposal (call manag
 Path parameters:
   - proposal_uuid — UUID of the proposal
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24821,6 +24850,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -24830,7 +24860,7 @@ Summary: Get proposed reviewer-proposal assignments
 Description: Get proposed reviewer-proposal assignments.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -24840,6 +24870,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -25008,7 +25039,7 @@ Summary: Invite reviewers to join the call's reviewer pool
 Description: Invite reviewers to join the call's reviewer pool.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25018,6 +25049,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 Request body: yes
@@ -25028,7 +25060,7 @@ Summary: Create multiple rounds on a call at a fixed cadence
 Description: Create multiple rounds on a call at a fixed cadence. Spacing is controlled by ``cadence`` (monthly/quarterly/biannual/yearly/custom). Each round's ``cutoff_time`` is derived as ``start_time + submission_window_days``. Fixed-date allocation is not supported in bulk mode.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25038,6 +25070,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 Request body: yes
@@ -25159,7 +25192,7 @@ Description: Set when a step of the call is due in this round, for every proposa
 Path parameters:
   - obj_uuid
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25169,6 +25202,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 Request body: yes
@@ -25225,7 +25259,7 @@ Summary: List all reviewer suggestions for this call with affinity scores
 Description: List all reviewer suggestions for this call with affinity scores.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25235,6 +25269,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -25316,7 +25351,7 @@ Summary: List the call's workflow versions
 Description: Every recorded version of the call's settings and workflow, oldest first, with who made it and how many changes it holds. For those who configure the call, staff and support.
 Path parameters:
   - uuid
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25326,6 +25361,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -25383,7 +25419,7 @@ Path parameters:
 
 ### proposal_public_calls_list
 GET /api/proposal-public-calls/
-Query parameters (12):
+Query parameters (13):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25394,6 +25430,7 @@ Query parameters (12):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -25401,7 +25438,7 @@ Query parameters (12):
 HEAD /api/proposal-public-calls/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (11):
+Query parameters (12):
   - customer
   - customer_keyword
   - customer_uuid
@@ -25411,6 +25448,7 @@ Query parameters (11):
   - offering_uuid
   - offerings_provider_uuid
   - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
   - slug — Slug
   - state
 
@@ -25676,15 +25714,17 @@ Path parameters:
 
 ### proposal_reviews_list
 GET /api/proposal-reviews/
-Query parameters (11):
+Query parameters (13):
   - call_uuid
   - due_within_days — Only reviews in progress whose deadline is at most this many days away, including ones already past it. Implies state=in_review.
+  - field
   - managed_calls_only — Only reviews on calls where the current user is call manager, the same scope as the call manager dashboard.
   - o — Ordering
   - organization_uuid
   - proposal
   - proposal_name
   - proposal_uuid
+  - query — Part of the proposal's name or ID, or, from three characters, of the reviewer's name where the user may know who wrote the review
   - reviewer_uuid
   - round_uuid
   - state
@@ -25693,7 +25733,7 @@ Query parameters (11):
 HEAD /api/proposal-reviews/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (11):
+Query parameters (12):
   - call_uuid
   - due_within_days — Only reviews in progress whose deadline is at most this many days away, including ones already past it. Implies state=in_review.
   - managed_calls_only — Only reviews on calls where the current user is call manager, the same scope as the call manager dashboard.
@@ -25702,6 +25742,7 @@ Query parameters (11):
   - proposal
   - proposal_name
   - proposal_uuid
+  - query — Part of the proposal's name or ID, or, from three characters, of the reviewer's name where the user may know who wrote the review
   - reviewer_uuid
   - round_uuid
   - state
@@ -25719,7 +25760,7 @@ Description: Returns counts (assigned, pending, completed) for every review assi
 GET /api/proposal-reviews/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (14):
+Query parameters (15):
   - call_uuid
   - due_within_days — Only reviews in progress whose deadline is at most this many days away, including ones already past it. Implies state=in_review.
   - facet — Comma-separated facet names to compute; all by default.
@@ -25731,6 +25772,7 @@ Query parameters (14):
   - proposal
   - proposal_name
   - proposal_uuid
+  - query — Part of the proposal's name or ID, or, from three characters, of the reviewer's name where the user may know who wrote the review
   - reviewer_uuid
   - round_uuid
   - state
@@ -25739,6 +25781,8 @@ Query parameters (14):
 GET /api/proposal-reviews/{uuid}/
 Path parameters:
   - uuid
+Query parameters (1):
+  - field
 
 ### proposal_reviews_update
 PUT /api/proposal-reviews/{uuid}/

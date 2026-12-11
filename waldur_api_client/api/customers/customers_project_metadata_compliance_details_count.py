@@ -14,12 +14,15 @@ def _get_kwargs(
     *,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
     params["page"] = page
 
     params["page_size"] = page_size
+
+    params["query"] = query
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -64,6 +67,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
 ) -> Response[int]:
     """Get detailed project metadata compliance
 
@@ -73,6 +77,7 @@ def sync_detailed(
         customer_uuid (UUID):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -86,6 +91,7 @@ def sync_detailed(
         customer_uuid=customer_uuid,
         page=page,
         page_size=page_size,
+        query=query,
     )
 
     response = client.get_httpx_client().request(
@@ -101,6 +107,7 @@ def sync(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
 ) -> int:
     """Get detailed project metadata compliance
 
@@ -110,6 +117,7 @@ def sync(
         customer_uuid (UUID):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -124,6 +132,7 @@ def sync(
         client=client,
         page=page,
         page_size=page_size,
+        query=query,
     ).parsed
 
 
@@ -133,6 +142,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
 ) -> Response[int]:
     """Get detailed project metadata compliance
 
@@ -142,6 +152,7 @@ async def asyncio_detailed(
         customer_uuid (UUID):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -155,6 +166,7 @@ async def asyncio_detailed(
         customer_uuid=customer_uuid,
         page=page,
         page_size=page_size,
+        query=query,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -168,6 +180,7 @@ async def asyncio(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    query: Union[Unset, str] = UNSET,
 ) -> int:
     """Get detailed project metadata compliance
 
@@ -177,6 +190,7 @@ async def asyncio(
         customer_uuid (UUID):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        query (Union[Unset, str]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -192,5 +206,6 @@ async def asyncio(
             client=client,
             page=page,
             page_size=page_size,
+            query=query,
         )
     ).parsed

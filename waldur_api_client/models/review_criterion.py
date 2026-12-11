@@ -1,8 +1,10 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ReviewCriterion")
 
@@ -11,16 +13,16 @@ T = TypeVar("T", bound="ReviewCriterion")
 class ReviewCriterion:
     """
     Attributes:
-        uuid (str): Key of the criterion in criteria_scores.
-        name (str):
-        order (int):
-        weight (int): Weight in the overall score, relative to the step's other criteria.
+        uuid (Union[Unset, str]): Key of the criterion in criteria_scores.
+        name (Union[Unset, str]):
+        order (Union[Unset, int]):
+        weight (Union[Unset, int]): Weight in the overall score, relative to the step's other criteria.
     """
 
-    uuid: str
-    name: str
-    order: int
-    weight: int
+    uuid: Union[Unset, str] = UNSET
+    name: Union[Unset, str] = UNSET
+    order: Union[Unset, int] = UNSET
+    weight: Union[Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,27 +36,28 @@ class ReviewCriterion:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "uuid": uuid,
-                "name": name,
-                "order": order,
-                "weight": weight,
-            }
-        )
+        field_dict.update({})
+        if uuid is not UNSET:
+            field_dict["uuid"] = uuid
+        if name is not UNSET:
+            field_dict["name"] = name
+        if order is not UNSET:
+            field_dict["order"] = order
+        if weight is not UNSET:
+            field_dict["weight"] = weight
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        uuid = d.pop("uuid")
+        uuid = d.pop("uuid", UNSET)
 
-        name = d.pop("name")
+        name = d.pop("name", UNSET)
 
-        order = d.pop("order")
+        order = d.pop("order", UNSET)
 
-        weight = d.pop("weight")
+        weight = d.pop("weight", UNSET)
 
         review_criterion = cls(
             uuid=uuid,

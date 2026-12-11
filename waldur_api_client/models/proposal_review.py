@@ -26,20 +26,27 @@ T = TypeVar("T", bound="ProposalReview")
 class ProposalReview:
     """
     Attributes:
-        url (str):
-        uuid (UUID):
-        proposal (str):
-        proposal_name (str):
-        proposal_uuid (UUID):
-        proposal_slug (str):
-        reviewer_email (str):
-        reviewer_organization (str):
-        reviewer_image (str):
-        state (ProposalReviewStateEnum):
-        rejection_cause (Union[BlankEnum, RejectionCauseEnum]): Why a rejected review was closed: declined by the
+        url (Union[Unset, str]):
+        uuid (Union[Unset, UUID]):
+        proposal (Union[Unset, str]):
+        proposal_name (Union[Unset, str]):
+        proposal_uuid (Union[Unset, UUID]):
+        proposal_slug (Union[Unset, str]):
+        reviewer (Union[Unset, str]):
+        reviewer_full_name (Union[Unset, str]):
+        reviewer_email (Union[Unset, str]):
+        reviewer_organization (Union[Unset, str]):
+        reviewer_uuid (Union[Unset, UUID]):
+        reviewer_image (Union[Unset, str]):
+        anonymous_reviewer_name (Union[None, Unset, str]): Generate an anonymous reviewer identifier like 'Reviewer 1',
+            'Reviewer 2'.
+            Returns None if the review is not associated with a proposal.
+        state (Union[Unset, ProposalReviewStateEnum]):
+        rejection_cause (Union[BlankEnum, RejectionCauseEnum, Unset]): Why a rejected review was closed: declined by the
             reviewer, expired at its deadline, withdrawn when the reviewer joined the proposal team, or closed when the
             proposal was decided. Empty on reviews not rejected, and on those rejected before this was recorded.
-        review_end_date (Union[None, datetime.datetime]): When the review is due, or None when nothing sets a deadline.
+        review_end_date (Union[None, Unset, datetime.datetime]): When the review is due, or None when nothing sets a
+            deadline.
 
             The deadline of the step the review contributes to. A review whose
             step has none -- not started yet, or with no duration -- falls back
@@ -47,38 +54,12 @@ class ProposalReview:
             deadlines. A review created by accepting an assignment is also due no
             earlier than its assignment batch's deadline, so extending the batch
             deadline moves the deadline of the reviews accepted from it.
-        score_scale (ReviewScale):
-        criteria (list['ReviewCriterion']): The criteria of the step the review is given in, each rated on score_scale
-            in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated
-            by its summary_score alone.
-        round_uuid (UUID):
-        round_name (str):
-        round_slug (str):
-        round_cutoff_time (Union[None, datetime.datetime]): When submission closes. Empty: the round stays open until a
-            call manager closes it.
-        round_start_time (datetime.datetime):
-        call_name (str):
-        call_state (CallStates):
-        call_uuid (UUID):
-        call_slug (str):
-        call_managing_organisation_uuid (UUID):
-        coi_confirmed (bool): Reviewer confirmed absence of conflict of interest with this proposal.
-        coi_confirmed_at (Union[None, datetime.datetime]):
-        coi_confirmation_required (bool):
-        coi_declaration_text (str): The conflict-of-interest declaration the reviewer confirms: as confirmed once they
-            did, else as worded now. Empty for the platform's standard declaration.
-        submitted_at (Union[None, datetime.datetime]): When the reviewer submitted the review. Empty while it is not
-            submitted, and for reviews submitted before this was recorded.
-        created (datetime.datetime):
-        modified (datetime.datetime):
-        reviewer (Union[Unset, str]):
-        reviewer_full_name (Union[Unset, str]):
-        reviewer_uuid (Union[Unset, UUID]):
-        anonymous_reviewer_name (Union[None, Unset, str]): Generate an anonymous reviewer identifier like 'Reviewer 1',
-            'Reviewer 2'.
-            Returns None if the review is not associated with a proposal.
         summary_score (Union[None, Unset, float]): The review's overall score, on score_scale; null until rated. When
             the step has criteria, it is their weighted average.
+        score_scale (Union[Unset, ReviewScale]):
+        criteria (Union[Unset, list['ReviewCriterion']]): The criteria of the step the review is given in, each rated on
+            score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review
+            is then rated by its summary_score alone.
         criteria_scores (Union[Unset, ProposalReviewCriteriaScores]): Score per criterion, on score_scale, keyed by
             criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half
             up to the nearest score of the scale.
@@ -86,155 +67,112 @@ class ProposalReview:
         summary_private_comment (Union[Unset, str]):
         decline_reason (Union[Unset, str]): Why the reviewer sent the review back, as they gave it. For the call team
             only; empty when no reason was given, and on reviews that expired or were withdrawn.
+        round_uuid (Union[Unset, UUID]):
+        round_name (Union[Unset, str]):
+        round_slug (Union[Unset, str]):
+        round_cutoff_time (Union[None, Unset, datetime.datetime]): When submission closes. Empty: the round stays open
+            until a call manager closes it.
+        round_start_time (Union[Unset, datetime.datetime]):
+        call_name (Union[Unset, str]):
+        call_state (Union[Unset, CallStates]):
+        call_uuid (Union[Unset, UUID]):
+        call_slug (Union[Unset, str]):
+        call_managing_organisation_uuid (Union[Unset, UUID]):
         comment_project_title (Union[None, Unset, str]):
         comment_project_summary (Union[None, Unset, str]):
         comment_project_description (Union[None, Unset, str]):
         comment_project_supporting_documentation (Union[None, Unset, str]):
         comment_resource_requests (Union[None, Unset, str]):
         comment_team (Union[None, Unset, str]):
+        coi_confirmed (Union[Unset, bool]): Reviewer confirmed absence of conflict of interest with this proposal.
+        coi_confirmed_at (Union[None, Unset, datetime.datetime]):
+        coi_confirmation_required (Union[Unset, bool]):
+        coi_declaration_text (Union[Unset, str]): The conflict-of-interest declaration the reviewer confirms: as
+            confirmed once they did, else as worded now. Empty for the platform's standard declaration.
+        submitted_at (Union[None, Unset, datetime.datetime]): When the reviewer submitted the review. Empty while it is
+            not submitted, and for reviews submitted before this was recorded.
+        created (Union[Unset, datetime.datetime]):
+        modified (Union[Unset, datetime.datetime]):
     """
 
-    url: str
-    uuid: UUID
-    proposal: str
-    proposal_name: str
-    proposal_uuid: UUID
-    proposal_slug: str
-    reviewer_email: str
-    reviewer_organization: str
-    reviewer_image: str
-    state: ProposalReviewStateEnum
-    rejection_cause: Union[BlankEnum, RejectionCauseEnum]
-    review_end_date: Union[None, datetime.datetime]
-    score_scale: "ReviewScale"
-    criteria: list["ReviewCriterion"]
-    round_uuid: UUID
-    round_name: str
-    round_slug: str
-    round_cutoff_time: Union[None, datetime.datetime]
-    round_start_time: datetime.datetime
-    call_name: str
-    call_state: CallStates
-    call_uuid: UUID
-    call_slug: str
-    call_managing_organisation_uuid: UUID
-    coi_confirmed: bool
-    coi_confirmed_at: Union[None, datetime.datetime]
-    coi_confirmation_required: bool
-    coi_declaration_text: str
-    submitted_at: Union[None, datetime.datetime]
-    created: datetime.datetime
-    modified: datetime.datetime
+    url: Union[Unset, str] = UNSET
+    uuid: Union[Unset, UUID] = UNSET
+    proposal: Union[Unset, str] = UNSET
+    proposal_name: Union[Unset, str] = UNSET
+    proposal_uuid: Union[Unset, UUID] = UNSET
+    proposal_slug: Union[Unset, str] = UNSET
     reviewer: Union[Unset, str] = UNSET
     reviewer_full_name: Union[Unset, str] = UNSET
+    reviewer_email: Union[Unset, str] = UNSET
+    reviewer_organization: Union[Unset, str] = UNSET
     reviewer_uuid: Union[Unset, UUID] = UNSET
+    reviewer_image: Union[Unset, str] = UNSET
     anonymous_reviewer_name: Union[None, Unset, str] = UNSET
+    state: Union[Unset, ProposalReviewStateEnum] = UNSET
+    rejection_cause: Union[BlankEnum, RejectionCauseEnum, Unset] = UNSET
+    review_end_date: Union[None, Unset, datetime.datetime] = UNSET
     summary_score: Union[None, Unset, float] = UNSET
+    score_scale: Union[Unset, "ReviewScale"] = UNSET
+    criteria: Union[Unset, list["ReviewCriterion"]] = UNSET
     criteria_scores: Union[Unset, "ProposalReviewCriteriaScores"] = UNSET
     summary_public_comment: Union[Unset, str] = UNSET
     summary_private_comment: Union[Unset, str] = UNSET
     decline_reason: Union[Unset, str] = UNSET
+    round_uuid: Union[Unset, UUID] = UNSET
+    round_name: Union[Unset, str] = UNSET
+    round_slug: Union[Unset, str] = UNSET
+    round_cutoff_time: Union[None, Unset, datetime.datetime] = UNSET
+    round_start_time: Union[Unset, datetime.datetime] = UNSET
+    call_name: Union[Unset, str] = UNSET
+    call_state: Union[Unset, CallStates] = UNSET
+    call_uuid: Union[Unset, UUID] = UNSET
+    call_slug: Union[Unset, str] = UNSET
+    call_managing_organisation_uuid: Union[Unset, UUID] = UNSET
     comment_project_title: Union[None, Unset, str] = UNSET
     comment_project_summary: Union[None, Unset, str] = UNSET
     comment_project_description: Union[None, Unset, str] = UNSET
     comment_project_supporting_documentation: Union[None, Unset, str] = UNSET
     comment_resource_requests: Union[None, Unset, str] = UNSET
     comment_team: Union[None, Unset, str] = UNSET
+    coi_confirmed: Union[Unset, bool] = UNSET
+    coi_confirmed_at: Union[None, Unset, datetime.datetime] = UNSET
+    coi_confirmation_required: Union[Unset, bool] = UNSET
+    coi_declaration_text: Union[Unset, str] = UNSET
+    submitted_at: Union[None, Unset, datetime.datetime] = UNSET
+    created: Union[Unset, datetime.datetime] = UNSET
+    modified: Union[Unset, datetime.datetime] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         url = self.url
 
-        uuid = str(self.uuid)
+        uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.uuid, Unset):
+            uuid = str(self.uuid)
 
         proposal = self.proposal
 
         proposal_name = self.proposal_name
 
-        proposal_uuid = str(self.proposal_uuid)
+        proposal_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.proposal_uuid, Unset):
+            proposal_uuid = str(self.proposal_uuid)
 
         proposal_slug = self.proposal_slug
-
-        reviewer_email = self.reviewer_email
-
-        reviewer_organization = self.reviewer_organization
-
-        reviewer_image = self.reviewer_image
-
-        state = self.state.value
-
-        rejection_cause: str
-        if isinstance(self.rejection_cause, RejectionCauseEnum):
-            rejection_cause = self.rejection_cause.value
-        else:
-            rejection_cause = self.rejection_cause.value
-
-        review_end_date: Union[None, str]
-        if isinstance(self.review_end_date, datetime.datetime):
-            review_end_date = self.review_end_date.isoformat()
-        else:
-            review_end_date = self.review_end_date
-
-        score_scale = self.score_scale.to_dict()
-
-        criteria = []
-        for criteria_item_data in self.criteria:
-            criteria_item = criteria_item_data.to_dict()
-            criteria.append(criteria_item)
-
-        round_uuid = str(self.round_uuid)
-
-        round_name = self.round_name
-
-        round_slug = self.round_slug
-
-        round_cutoff_time: Union[None, str]
-        if isinstance(self.round_cutoff_time, datetime.datetime):
-            round_cutoff_time = self.round_cutoff_time.isoformat()
-        else:
-            round_cutoff_time = self.round_cutoff_time
-
-        round_start_time = self.round_start_time.isoformat()
-
-        call_name = self.call_name
-
-        call_state = self.call_state.value
-
-        call_uuid = str(self.call_uuid)
-
-        call_slug = self.call_slug
-
-        call_managing_organisation_uuid = str(self.call_managing_organisation_uuid)
-
-        coi_confirmed = self.coi_confirmed
-
-        coi_confirmed_at: Union[None, str]
-        if isinstance(self.coi_confirmed_at, datetime.datetime):
-            coi_confirmed_at = self.coi_confirmed_at.isoformat()
-        else:
-            coi_confirmed_at = self.coi_confirmed_at
-
-        coi_confirmation_required = self.coi_confirmation_required
-
-        coi_declaration_text = self.coi_declaration_text
-
-        submitted_at: Union[None, str]
-        if isinstance(self.submitted_at, datetime.datetime):
-            submitted_at = self.submitted_at.isoformat()
-        else:
-            submitted_at = self.submitted_at
-
-        created = self.created.isoformat()
-
-        modified = self.modified.isoformat()
 
         reviewer = self.reviewer
 
         reviewer_full_name = self.reviewer_full_name
 
+        reviewer_email = self.reviewer_email
+
+        reviewer_organization = self.reviewer_organization
+
         reviewer_uuid: Union[Unset, str] = UNSET
         if not isinstance(self.reviewer_uuid, Unset):
             reviewer_uuid = str(self.reviewer_uuid)
+
+        reviewer_image = self.reviewer_image
 
         anonymous_reviewer_name: Union[None, Unset, str]
         if isinstance(self.anonymous_reviewer_name, Unset):
@@ -242,11 +180,42 @@ class ProposalReview:
         else:
             anonymous_reviewer_name = self.anonymous_reviewer_name
 
+        state: Union[Unset, str] = UNSET
+        if not isinstance(self.state, Unset):
+            state = self.state.value
+
+        rejection_cause: Union[Unset, str]
+        if isinstance(self.rejection_cause, Unset):
+            rejection_cause = UNSET
+        elif isinstance(self.rejection_cause, RejectionCauseEnum):
+            rejection_cause = self.rejection_cause.value
+        else:
+            rejection_cause = self.rejection_cause.value
+
+        review_end_date: Union[None, Unset, str]
+        if isinstance(self.review_end_date, Unset):
+            review_end_date = UNSET
+        elif isinstance(self.review_end_date, datetime.datetime):
+            review_end_date = self.review_end_date.isoformat()
+        else:
+            review_end_date = self.review_end_date
+
         summary_score: Union[None, Unset, float]
         if isinstance(self.summary_score, Unset):
             summary_score = UNSET
         else:
             summary_score = self.summary_score
+
+        score_scale: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.score_scale, Unset):
+            score_scale = self.score_scale.to_dict()
+
+        criteria: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.criteria, Unset):
+            criteria = []
+            for criteria_item_data in self.criteria:
+                criteria_item = criteria_item_data.to_dict()
+                criteria.append(criteria_item)
 
         criteria_scores: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.criteria_scores, Unset):
@@ -257,6 +226,42 @@ class ProposalReview:
         summary_private_comment = self.summary_private_comment
 
         decline_reason = self.decline_reason
+
+        round_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.round_uuid, Unset):
+            round_uuid = str(self.round_uuid)
+
+        round_name = self.round_name
+
+        round_slug = self.round_slug
+
+        round_cutoff_time: Union[None, Unset, str]
+        if isinstance(self.round_cutoff_time, Unset):
+            round_cutoff_time = UNSET
+        elif isinstance(self.round_cutoff_time, datetime.datetime):
+            round_cutoff_time = self.round_cutoff_time.isoformat()
+        else:
+            round_cutoff_time = self.round_cutoff_time
+
+        round_start_time: Union[Unset, str] = UNSET
+        if not isinstance(self.round_start_time, Unset):
+            round_start_time = self.round_start_time.isoformat()
+
+        call_name = self.call_name
+
+        call_state: Union[Unset, str] = UNSET
+        if not isinstance(self.call_state, Unset):
+            call_state = self.call_state.value
+
+        call_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.call_uuid, Unset):
+            call_uuid = str(self.call_uuid)
+
+        call_slug = self.call_slug
+
+        call_managing_organisation_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.call_managing_organisation_uuid, Unset):
+            call_managing_organisation_uuid = str(self.call_managing_organisation_uuid)
 
         comment_project_title: Union[None, Unset, str]
         if isinstance(self.comment_project_title, Unset):
@@ -294,53 +299,77 @@ class ProposalReview:
         else:
             comment_team = self.comment_team
 
+        coi_confirmed = self.coi_confirmed
+
+        coi_confirmed_at: Union[None, Unset, str]
+        if isinstance(self.coi_confirmed_at, Unset):
+            coi_confirmed_at = UNSET
+        elif isinstance(self.coi_confirmed_at, datetime.datetime):
+            coi_confirmed_at = self.coi_confirmed_at.isoformat()
+        else:
+            coi_confirmed_at = self.coi_confirmed_at
+
+        coi_confirmation_required = self.coi_confirmation_required
+
+        coi_declaration_text = self.coi_declaration_text
+
+        submitted_at: Union[None, Unset, str]
+        if isinstance(self.submitted_at, Unset):
+            submitted_at = UNSET
+        elif isinstance(self.submitted_at, datetime.datetime):
+            submitted_at = self.submitted_at.isoformat()
+        else:
+            submitted_at = self.submitted_at
+
+        created: Union[Unset, str] = UNSET
+        if not isinstance(self.created, Unset):
+            created = self.created.isoformat()
+
+        modified: Union[Unset, str] = UNSET
+        if not isinstance(self.modified, Unset):
+            modified = self.modified.isoformat()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "url": url,
-                "uuid": uuid,
-                "proposal": proposal,
-                "proposal_name": proposal_name,
-                "proposal_uuid": proposal_uuid,
-                "proposal_slug": proposal_slug,
-                "reviewer_email": reviewer_email,
-                "reviewer_organization": reviewer_organization,
-                "reviewer_image": reviewer_image,
-                "state": state,
-                "rejection_cause": rejection_cause,
-                "review_end_date": review_end_date,
-                "score_scale": score_scale,
-                "criteria": criteria,
-                "round_uuid": round_uuid,
-                "round_name": round_name,
-                "round_slug": round_slug,
-                "round_cutoff_time": round_cutoff_time,
-                "round_start_time": round_start_time,
-                "call_name": call_name,
-                "call_state": call_state,
-                "call_uuid": call_uuid,
-                "call_slug": call_slug,
-                "call_managing_organisation_uuid": call_managing_organisation_uuid,
-                "coi_confirmed": coi_confirmed,
-                "coi_confirmed_at": coi_confirmed_at,
-                "coi_confirmation_required": coi_confirmation_required,
-                "coi_declaration_text": coi_declaration_text,
-                "submitted_at": submitted_at,
-                "created": created,
-                "modified": modified,
-            }
-        )
+        field_dict.update({})
+        if url is not UNSET:
+            field_dict["url"] = url
+        if uuid is not UNSET:
+            field_dict["uuid"] = uuid
+        if proposal is not UNSET:
+            field_dict["proposal"] = proposal
+        if proposal_name is not UNSET:
+            field_dict["proposal_name"] = proposal_name
+        if proposal_uuid is not UNSET:
+            field_dict["proposal_uuid"] = proposal_uuid
+        if proposal_slug is not UNSET:
+            field_dict["proposal_slug"] = proposal_slug
         if reviewer is not UNSET:
             field_dict["reviewer"] = reviewer
         if reviewer_full_name is not UNSET:
             field_dict["reviewer_full_name"] = reviewer_full_name
+        if reviewer_email is not UNSET:
+            field_dict["reviewer_email"] = reviewer_email
+        if reviewer_organization is not UNSET:
+            field_dict["reviewer_organization"] = reviewer_organization
         if reviewer_uuid is not UNSET:
             field_dict["reviewer_uuid"] = reviewer_uuid
+        if reviewer_image is not UNSET:
+            field_dict["reviewer_image"] = reviewer_image
         if anonymous_reviewer_name is not UNSET:
             field_dict["anonymous_reviewer_name"] = anonymous_reviewer_name
+        if state is not UNSET:
+            field_dict["state"] = state
+        if rejection_cause is not UNSET:
+            field_dict["rejection_cause"] = rejection_cause
+        if review_end_date is not UNSET:
+            field_dict["review_end_date"] = review_end_date
         if summary_score is not UNSET:
             field_dict["summary_score"] = summary_score
+        if score_scale is not UNSET:
+            field_dict["score_scale"] = score_scale
+        if criteria is not UNSET:
+            field_dict["criteria"] = criteria
         if criteria_scores is not UNSET:
             field_dict["criteria_scores"] = criteria_scores
         if summary_public_comment is not UNSET:
@@ -349,6 +378,26 @@ class ProposalReview:
             field_dict["summary_private_comment"] = summary_private_comment
         if decline_reason is not UNSET:
             field_dict["decline_reason"] = decline_reason
+        if round_uuid is not UNSET:
+            field_dict["round_uuid"] = round_uuid
+        if round_name is not UNSET:
+            field_dict["round_name"] = round_name
+        if round_slug is not UNSET:
+            field_dict["round_slug"] = round_slug
+        if round_cutoff_time is not UNSET:
+            field_dict["round_cutoff_time"] = round_cutoff_time
+        if round_start_time is not UNSET:
+            field_dict["round_start_time"] = round_start_time
+        if call_name is not UNSET:
+            field_dict["call_name"] = call_name
+        if call_state is not UNSET:
+            field_dict["call_state"] = call_state
+        if call_uuid is not UNSET:
+            field_dict["call_uuid"] = call_uuid
+        if call_slug is not UNSET:
+            field_dict["call_slug"] = call_slug
+        if call_managing_organisation_uuid is not UNSET:
+            field_dict["call_managing_organisation_uuid"] = call_managing_organisation_uuid
         if comment_project_title is not UNSET:
             field_dict["comment_project_title"] = comment_project_title
         if comment_project_summary is not UNSET:
@@ -361,6 +410,20 @@ class ProposalReview:
             field_dict["comment_resource_requests"] = comment_resource_requests
         if comment_team is not UNSET:
             field_dict["comment_team"] = comment_team
+        if coi_confirmed is not UNSET:
+            field_dict["coi_confirmed"] = coi_confirmed
+        if coi_confirmed_at is not UNSET:
+            field_dict["coi_confirmed_at"] = coi_confirmed_at
+        if coi_confirmation_required is not UNSET:
+            field_dict["coi_confirmation_required"] = coi_confirmation_required
+        if coi_declaration_text is not UNSET:
+            field_dict["coi_declaration_text"] = coi_declaration_text
+        if submitted_at is not UNSET:
+            field_dict["submitted_at"] = submitted_at
+        if created is not UNSET:
+            field_dict["created"] = created
+        if modified is not UNSET:
+            field_dict["modified"] = modified
 
         return field_dict
 
@@ -371,27 +434,64 @@ class ProposalReview:
         from ..models.review_scale import ReviewScale
 
         d = dict(src_dict)
-        url = d.pop("url")
+        url = d.pop("url", UNSET)
 
-        uuid = UUID(d.pop("uuid"))
+        _uuid = d.pop("uuid", UNSET)
+        uuid: Union[Unset, UUID]
+        if isinstance(_uuid, Unset):
+            uuid = UNSET
+        else:
+            uuid = UUID(_uuid)
 
-        proposal = d.pop("proposal")
+        proposal = d.pop("proposal", UNSET)
 
-        proposal_name = d.pop("proposal_name")
+        proposal_name = d.pop("proposal_name", UNSET)
 
-        proposal_uuid = UUID(d.pop("proposal_uuid"))
+        _proposal_uuid = d.pop("proposal_uuid", UNSET)
+        proposal_uuid: Union[Unset, UUID]
+        if isinstance(_proposal_uuid, Unset):
+            proposal_uuid = UNSET
+        else:
+            proposal_uuid = UUID(_proposal_uuid)
 
-        proposal_slug = d.pop("proposal_slug")
+        proposal_slug = d.pop("proposal_slug", UNSET)
 
-        reviewer_email = d.pop("reviewer_email")
+        reviewer = d.pop("reviewer", UNSET)
 
-        reviewer_organization = d.pop("reviewer_organization")
+        reviewer_full_name = d.pop("reviewer_full_name", UNSET)
 
-        reviewer_image = d.pop("reviewer_image")
+        reviewer_email = d.pop("reviewer_email", UNSET)
 
-        state = ProposalReviewStateEnum(d.pop("state"))
+        reviewer_organization = d.pop("reviewer_organization", UNSET)
 
-        def _parse_rejection_cause(data: object) -> Union[BlankEnum, RejectionCauseEnum]:
+        _reviewer_uuid = d.pop("reviewer_uuid", UNSET)
+        reviewer_uuid: Union[Unset, UUID]
+        if isinstance(_reviewer_uuid, Unset):
+            reviewer_uuid = UNSET
+        else:
+            reviewer_uuid = UUID(_reviewer_uuid)
+
+        reviewer_image = d.pop("reviewer_image", UNSET)
+
+        def _parse_anonymous_reviewer_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        anonymous_reviewer_name = _parse_anonymous_reviewer_name(d.pop("anonymous_reviewer_name", UNSET))
+
+        _state = d.pop("state", UNSET)
+        state: Union[Unset, ProposalReviewStateEnum]
+        if isinstance(_state, Unset):
+            state = UNSET
+        else:
+            state = ProposalReviewStateEnum(_state)
+
+        def _parse_rejection_cause(data: object) -> Union[BlankEnum, RejectionCauseEnum, Unset]:
+            if isinstance(data, Unset):
+                return data
             try:
                 if not isinstance(data, str):
                     raise TypeError()
@@ -406,10 +506,12 @@ class ProposalReview:
 
             return rejection_cause_type_1
 
-        rejection_cause = _parse_rejection_cause(d.pop("rejection_cause"))
+        rejection_cause = _parse_rejection_cause(d.pop("rejection_cause", UNSET))
 
-        def _parse_review_end_date(data: object) -> Union[None, datetime.datetime]:
+        def _parse_review_end_date(data: object) -> Union[None, Unset, datetime.datetime]:
             if data is None:
+                return data
+            if isinstance(data, Unset):
                 return data
             try:
                 if not isinstance(data, str):
@@ -419,111 +521,9 @@ class ProposalReview:
                 return review_end_date_type_0
             except:  # noqa: E722
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(Union[None, Unset, datetime.datetime], data)
 
-        review_end_date = _parse_review_end_date(d.pop("review_end_date"))
-
-        score_scale = ReviewScale.from_dict(d.pop("score_scale"))
-
-        criteria = []
-        _criteria = d.pop("criteria")
-        for criteria_item_data in _criteria:
-            criteria_item = ReviewCriterion.from_dict(criteria_item_data)
-
-            criteria.append(criteria_item)
-
-        round_uuid = UUID(d.pop("round_uuid"))
-
-        round_name = d.pop("round_name")
-
-        round_slug = d.pop("round_slug")
-
-        def _parse_round_cutoff_time(data: object) -> Union[None, datetime.datetime]:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                round_cutoff_time_type_0 = isoparse(data)
-
-                return round_cutoff_time_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, datetime.datetime], data)
-
-        round_cutoff_time = _parse_round_cutoff_time(d.pop("round_cutoff_time"))
-
-        round_start_time = isoparse(d.pop("round_start_time"))
-
-        call_name = d.pop("call_name")
-
-        call_state = CallStates(d.pop("call_state"))
-
-        call_uuid = UUID(d.pop("call_uuid"))
-
-        call_slug = d.pop("call_slug")
-
-        call_managing_organisation_uuid = UUID(d.pop("call_managing_organisation_uuid"))
-
-        coi_confirmed = d.pop("coi_confirmed")
-
-        def _parse_coi_confirmed_at(data: object) -> Union[None, datetime.datetime]:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                coi_confirmed_at_type_0 = isoparse(data)
-
-                return coi_confirmed_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, datetime.datetime], data)
-
-        coi_confirmed_at = _parse_coi_confirmed_at(d.pop("coi_confirmed_at"))
-
-        coi_confirmation_required = d.pop("coi_confirmation_required")
-
-        coi_declaration_text = d.pop("coi_declaration_text")
-
-        def _parse_submitted_at(data: object) -> Union[None, datetime.datetime]:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                submitted_at_type_0 = isoparse(data)
-
-                return submitted_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, datetime.datetime], data)
-
-        submitted_at = _parse_submitted_at(d.pop("submitted_at"))
-
-        created = isoparse(d.pop("created"))
-
-        modified = isoparse(d.pop("modified"))
-
-        reviewer = d.pop("reviewer", UNSET)
-
-        reviewer_full_name = d.pop("reviewer_full_name", UNSET)
-
-        _reviewer_uuid = d.pop("reviewer_uuid", UNSET)
-        reviewer_uuid: Union[Unset, UUID]
-        if isinstance(_reviewer_uuid, Unset):
-            reviewer_uuid = UNSET
-        else:
-            reviewer_uuid = UUID(_reviewer_uuid)
-
-        def _parse_anonymous_reviewer_name(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        anonymous_reviewer_name = _parse_anonymous_reviewer_name(d.pop("anonymous_reviewer_name", UNSET))
+        review_end_date = _parse_review_end_date(d.pop("review_end_date", UNSET))
 
         def _parse_summary_score(data: object) -> Union[None, Unset, float]:
             if data is None:
@@ -533,6 +533,20 @@ class ProposalReview:
             return cast(Union[None, Unset, float], data)
 
         summary_score = _parse_summary_score(d.pop("summary_score", UNSET))
+
+        _score_scale = d.pop("score_scale", UNSET)
+        score_scale: Union[Unset, ReviewScale]
+        if isinstance(_score_scale, Unset):
+            score_scale = UNSET
+        else:
+            score_scale = ReviewScale.from_dict(_score_scale)
+
+        criteria = []
+        _criteria = d.pop("criteria", UNSET)
+        for criteria_item_data in _criteria or []:
+            criteria_item = ReviewCriterion.from_dict(criteria_item_data)
+
+            criteria.append(criteria_item)
 
         _criteria_scores = d.pop("criteria_scores", UNSET)
         criteria_scores: Union[Unset, ProposalReviewCriteriaScores]
@@ -546,6 +560,66 @@ class ProposalReview:
         summary_private_comment = d.pop("summary_private_comment", UNSET)
 
         decline_reason = d.pop("decline_reason", UNSET)
+
+        _round_uuid = d.pop("round_uuid", UNSET)
+        round_uuid: Union[Unset, UUID]
+        if isinstance(_round_uuid, Unset):
+            round_uuid = UNSET
+        else:
+            round_uuid = UUID(_round_uuid)
+
+        round_name = d.pop("round_name", UNSET)
+
+        round_slug = d.pop("round_slug", UNSET)
+
+        def _parse_round_cutoff_time(data: object) -> Union[None, Unset, datetime.datetime]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                round_cutoff_time_type_0 = isoparse(data)
+
+                return round_cutoff_time_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.datetime], data)
+
+        round_cutoff_time = _parse_round_cutoff_time(d.pop("round_cutoff_time", UNSET))
+
+        _round_start_time = d.pop("round_start_time", UNSET)
+        round_start_time: Union[Unset, datetime.datetime]
+        if isinstance(_round_start_time, Unset):
+            round_start_time = UNSET
+        else:
+            round_start_time = isoparse(_round_start_time)
+
+        call_name = d.pop("call_name", UNSET)
+
+        _call_state = d.pop("call_state", UNSET)
+        call_state: Union[Unset, CallStates]
+        if isinstance(_call_state, Unset):
+            call_state = UNSET
+        else:
+            call_state = CallStates(_call_state)
+
+        _call_uuid = d.pop("call_uuid", UNSET)
+        call_uuid: Union[Unset, UUID]
+        if isinstance(_call_uuid, Unset):
+            call_uuid = UNSET
+        else:
+            call_uuid = UUID(_call_uuid)
+
+        call_slug = d.pop("call_slug", UNSET)
+
+        _call_managing_organisation_uuid = d.pop("call_managing_organisation_uuid", UNSET)
+        call_managing_organisation_uuid: Union[Unset, UUID]
+        if isinstance(_call_managing_organisation_uuid, Unset):
+            call_managing_organisation_uuid = UNSET
+        else:
+            call_managing_organisation_uuid = UUID(_call_managing_organisation_uuid)
 
         def _parse_comment_project_title(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -603,6 +677,60 @@ class ProposalReview:
 
         comment_team = _parse_comment_team(d.pop("comment_team", UNSET))
 
+        coi_confirmed = d.pop("coi_confirmed", UNSET)
+
+        def _parse_coi_confirmed_at(data: object) -> Union[None, Unset, datetime.datetime]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                coi_confirmed_at_type_0 = isoparse(data)
+
+                return coi_confirmed_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.datetime], data)
+
+        coi_confirmed_at = _parse_coi_confirmed_at(d.pop("coi_confirmed_at", UNSET))
+
+        coi_confirmation_required = d.pop("coi_confirmation_required", UNSET)
+
+        coi_declaration_text = d.pop("coi_declaration_text", UNSET)
+
+        def _parse_submitted_at(data: object) -> Union[None, Unset, datetime.datetime]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                submitted_at_type_0 = isoparse(data)
+
+                return submitted_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.datetime], data)
+
+        submitted_at = _parse_submitted_at(d.pop("submitted_at", UNSET))
+
+        _created = d.pop("created", UNSET)
+        created: Union[Unset, datetime.datetime]
+        if isinstance(_created, Unset):
+            created = UNSET
+        else:
+            created = isoparse(_created)
+
+        _modified = d.pop("modified", UNSET)
+        modified: Union[Unset, datetime.datetime]
+        if isinstance(_modified, Unset):
+            modified = UNSET
+        else:
+            modified = isoparse(_modified)
+
         proposal_review = cls(
             url=url,
             uuid=uuid,
@@ -610,14 +738,23 @@ class ProposalReview:
             proposal_name=proposal_name,
             proposal_uuid=proposal_uuid,
             proposal_slug=proposal_slug,
+            reviewer=reviewer,
+            reviewer_full_name=reviewer_full_name,
             reviewer_email=reviewer_email,
             reviewer_organization=reviewer_organization,
+            reviewer_uuid=reviewer_uuid,
             reviewer_image=reviewer_image,
+            anonymous_reviewer_name=anonymous_reviewer_name,
             state=state,
             rejection_cause=rejection_cause,
             review_end_date=review_end_date,
+            summary_score=summary_score,
             score_scale=score_scale,
             criteria=criteria,
+            criteria_scores=criteria_scores,
+            summary_public_comment=summary_public_comment,
+            summary_private_comment=summary_private_comment,
+            decline_reason=decline_reason,
             round_uuid=round_uuid,
             round_name=round_name,
             round_slug=round_slug,
@@ -628,6 +765,12 @@ class ProposalReview:
             call_uuid=call_uuid,
             call_slug=call_slug,
             call_managing_organisation_uuid=call_managing_organisation_uuid,
+            comment_project_title=comment_project_title,
+            comment_project_summary=comment_project_summary,
+            comment_project_description=comment_project_description,
+            comment_project_supporting_documentation=comment_project_supporting_documentation,
+            comment_resource_requests=comment_resource_requests,
+            comment_team=comment_team,
             coi_confirmed=coi_confirmed,
             coi_confirmed_at=coi_confirmed_at,
             coi_confirmation_required=coi_confirmation_required,
@@ -635,21 +778,6 @@ class ProposalReview:
             submitted_at=submitted_at,
             created=created,
             modified=modified,
-            reviewer=reviewer,
-            reviewer_full_name=reviewer_full_name,
-            reviewer_uuid=reviewer_uuid,
-            anonymous_reviewer_name=anonymous_reviewer_name,
-            summary_score=summary_score,
-            criteria_scores=criteria_scores,
-            summary_public_comment=summary_public_comment,
-            summary_private_comment=summary_private_comment,
-            decline_reason=decline_reason,
-            comment_project_title=comment_project_title,
-            comment_project_summary=comment_project_summary,
-            comment_project_description=comment_project_description,
-            comment_project_supporting_documentation=comment_project_supporting_documentation,
-            comment_resource_requests=comment_resource_requests,
-            comment_team=comment_team,
         )
 
         proposal_review.additional_properties = d

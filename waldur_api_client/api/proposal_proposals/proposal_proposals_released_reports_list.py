@@ -34,6 +34,7 @@ def _get_kwargs(
     page_size: Union[Unset, int] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -103,6 +104,8 @@ def _get_kwargs(
             json_post_award_status.append(post_award_status_item)
 
     params["post_award_status"] = json_post_award_status
+
+    params["query"] = query
 
     json_round_: Union[Unset, str] = UNSET
     if not isinstance(round_, Unset):
@@ -208,6 +211,7 @@ def sync_detailed(
     page_size: Union[Unset, int] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -238,6 +242,7 @@ def sync_detailed(
         page_size (Union[Unset, int]):
         panel_uuid (Union[Unset, UUID]):
         post_award_status (Union[Unset, list[PostAwardStatusEnum]]):
+        query (Union[Unset, str]):
         round_ (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
@@ -272,6 +277,7 @@ def sync_detailed(
         page_size=page_size,
         panel_uuid=panel_uuid,
         post_award_status=post_award_status,
+        query=query,
         round_=round_,
         round_uuid=round_uuid,
         run_phase=run_phase,
@@ -308,6 +314,7 @@ def sync(
     page_size: Union[Unset, int] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -338,6 +345,7 @@ def sync(
         page_size (Union[Unset, int]):
         panel_uuid (Union[Unset, UUID]):
         post_award_status (Union[Unset, list[PostAwardStatusEnum]]):
+        query (Union[Unset, str]):
         round_ (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
@@ -373,6 +381,7 @@ def sync(
         page_size=page_size,
         panel_uuid=panel_uuid,
         post_award_status=post_award_status,
+        query=query,
         round_=round_,
         round_uuid=round_uuid,
         run_phase=run_phase,
@@ -403,6 +412,7 @@ async def asyncio_detailed(
     page_size: Union[Unset, int] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -433,6 +443,7 @@ async def asyncio_detailed(
         page_size (Union[Unset, int]):
         panel_uuid (Union[Unset, UUID]):
         post_award_status (Union[Unset, list[PostAwardStatusEnum]]):
+        query (Union[Unset, str]):
         round_ (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
@@ -467,6 +478,7 @@ async def asyncio_detailed(
         page_size=page_size,
         panel_uuid=panel_uuid,
         post_award_status=post_award_status,
+        query=query,
         round_=round_,
         round_uuid=round_uuid,
         run_phase=run_phase,
@@ -501,6 +513,7 @@ async def asyncio(
     page_size: Union[Unset, int] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -531,6 +544,7 @@ async def asyncio(
         page_size (Union[Unset, int]):
         panel_uuid (Union[Unset, UUID]):
         post_award_status (Union[Unset, list[PostAwardStatusEnum]]):
+        query (Union[Unset, str]):
         round_ (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
@@ -567,6 +581,7 @@ async def asyncio(
             page_size=page_size,
             panel_uuid=panel_uuid,
             post_award_status=post_award_status,
+            query=query,
             round_=round_,
             round_uuid=round_uuid,
             run_phase=run_phase,
@@ -596,6 +611,7 @@ def sync_all(
     organization_uuid: Union[Unset, UUID] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -627,6 +643,7 @@ def sync_all(
         organization_uuid (Union[Unset, UUID]):
         panel_uuid (Union[Unset, UUID]):
         post_award_status (Union[Unset, list[PostAwardStatusEnum]]):
+        query (Union[Unset, str]):
         round_ (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
@@ -663,6 +680,7 @@ def sync_all(
         organization_uuid=organization_uuid,
         panel_uuid=panel_uuid,
         post_award_status=post_award_status,
+        query=query,
         round_=round_,
         round_uuid=round_uuid,
         run_phase=run_phase,
@@ -732,6 +750,7 @@ async def asyncio_all(
     organization_uuid: Union[Unset, UUID] = UNSET,
     panel_uuid: Union[Unset, UUID] = UNSET,
     post_award_status: Union[Unset, list[PostAwardStatusEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     run_phase: Union[Unset, ProposalRunPhaseEnum] = UNSET,
@@ -763,6 +782,7 @@ async def asyncio_all(
         organization_uuid (Union[Unset, UUID]):
         panel_uuid (Union[Unset, UUID]):
         post_award_status (Union[Unset, list[PostAwardStatusEnum]]):
+        query (Union[Unset, str]):
         round_ (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         run_phase (Union[Unset, ProposalRunPhaseEnum]):
@@ -799,6 +819,7 @@ async def asyncio_all(
         organization_uuid=organization_uuid,
         panel_uuid=panel_uuid,
         post_award_status=post_award_status,
+        query=query,
         round_=round_,
         round_uuid=round_uuid,
         run_phase=run_phase,

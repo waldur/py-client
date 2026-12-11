@@ -1,8 +1,10 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProposalStatusLabel")
 
@@ -11,12 +13,12 @@ T = TypeVar("T", bound="ProposalStatusLabel")
 class ProposalStatusLabel:
     """
     Attributes:
-        step (str): Key of the step the label is for.
-        label (str):
+        step (Union[Unset, str]): Key of the step the label is for.
+        label (Union[Unset, str]):
     """
 
-    step: str
-    label: str
+    step: Union[Unset, str] = UNSET
+    label: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -26,21 +28,20 @@ class ProposalStatusLabel:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "step": step,
-                "label": label,
-            }
-        )
+        field_dict.update({})
+        if step is not UNSET:
+            field_dict["step"] = step
+        if label is not UNSET:
+            field_dict["label"] = label
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        step = d.pop("step")
+        step = d.pop("step", UNSET)
 
-        label = d.pop("label")
+        label = d.pop("label", UNSET)
 
         proposal_status_label = cls(
             step=step,

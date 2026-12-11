@@ -8,6 +8,7 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
 from ...models.proposal_review import ProposalReview
+from ...models.proposal_review_field_enum import ProposalReviewFieldEnum
 from ...models.proposal_review_state_enum import ProposalReviewStateEnum
 from ...types import UNSET, Response, Unset
 from ...utils import parse_link_header
@@ -17,6 +18,7 @@ def _get_kwargs(
     *,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
@@ -25,6 +27,7 @@ def _get_kwargs(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -37,6 +40,15 @@ def _get_kwargs(
     params["call_uuid"] = json_call_uuid
 
     params["due_within_days"] = due_within_days
+
+    json_field: Union[Unset, list[str]] = UNSET
+    if not isinstance(field, Unset):
+        json_field = []
+        for field_item_data in field:
+            field_item = field_item_data.value
+            json_field.append(field_item)
+
+    params["field"] = json_field
 
     params["managed_calls_only"] = managed_calls_only
 
@@ -66,6 +78,8 @@ def _get_kwargs(
     if not isinstance(proposal_uuid, Unset):
         json_proposal_uuid = str(proposal_uuid)
     params["proposal_uuid"] = json_proposal_uuid
+
+    params["query"] = query
 
     json_reviewer_uuid: Union[Unset, str] = UNSET
     if not isinstance(reviewer_uuid, Unset):
@@ -128,6 +142,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
@@ -136,6 +151,7 @@ def sync_detailed(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -144,6 +160,7 @@ def sync_detailed(
     Args:
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
+        field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
@@ -152,6 +169,7 @@ def sync_detailed(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -167,6 +185,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         call_uuid=call_uuid,
         due_within_days=due_within_days,
+        field=field,
         managed_calls_only=managed_calls_only,
         o=o,
         organization_uuid=organization_uuid,
@@ -175,6 +194,7 @@ def sync_detailed(
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -192,6 +212,7 @@ def sync(
     client: AuthenticatedClient,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
@@ -200,6 +221,7 @@ def sync(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -208,6 +230,7 @@ def sync(
     Args:
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
+        field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
@@ -216,6 +239,7 @@ def sync(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -232,6 +256,7 @@ def sync(
         client=client,
         call_uuid=call_uuid,
         due_within_days=due_within_days,
+        field=field,
         managed_calls_only=managed_calls_only,
         o=o,
         organization_uuid=organization_uuid,
@@ -240,6 +265,7 @@ def sync(
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -251,6 +277,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
@@ -259,6 +286,7 @@ async def asyncio_detailed(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -267,6 +295,7 @@ async def asyncio_detailed(
     Args:
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
+        field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
@@ -275,6 +304,7 @@ async def asyncio_detailed(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -290,6 +320,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         call_uuid=call_uuid,
         due_within_days=due_within_days,
+        field=field,
         managed_calls_only=managed_calls_only,
         o=o,
         organization_uuid=organization_uuid,
@@ -298,6 +329,7 @@ async def asyncio_detailed(
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -313,6 +345,7 @@ async def asyncio(
     client: AuthenticatedClient,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
@@ -321,6 +354,7 @@ async def asyncio(
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -329,6 +363,7 @@ async def asyncio(
     Args:
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
+        field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
@@ -337,6 +372,7 @@ async def asyncio(
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -354,6 +390,7 @@ async def asyncio(
             client=client,
             call_uuid=call_uuid,
             due_within_days=due_within_days,
+            field=field,
             managed_calls_only=managed_calls_only,
             o=o,
             organization_uuid=organization_uuid,
@@ -362,6 +399,7 @@ async def asyncio(
             proposal=proposal,
             proposal_name=proposal_name,
             proposal_uuid=proposal_uuid,
+            query=query,
             reviewer_uuid=reviewer_uuid,
             round_uuid=round_uuid,
             state=state,
@@ -374,12 +412,14 @@ def sync_all(
     client: AuthenticatedClient,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -394,12 +434,14 @@ def sync_all(
     Args:
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
+        field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -419,12 +461,14 @@ def sync_all(
     kwargs = _get_kwargs(
         call_uuid=call_uuid,
         due_within_days=due_within_days,
+        field=field,
         managed_calls_only=managed_calls_only,
         o=o,
         organization_uuid=organization_uuid,
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,
@@ -477,12 +521,14 @@ async def asyncio_all(
     client: AuthenticatedClient,
     call_uuid: Union[Unset, UUID] = UNSET,
     due_within_days: Union[Unset, float] = UNSET,
+    field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    query: Union[Unset, str] = UNSET,
     reviewer_uuid: Union[Unset, UUID] = UNSET,
     round_uuid: Union[Unset, UUID] = UNSET,
     state: Union[Unset, list[ProposalReviewStateEnum]] = UNSET,
@@ -497,12 +543,14 @@ async def asyncio_all(
     Args:
         call_uuid (Union[Unset, UUID]):
         due_within_days (Union[Unset, float]):
+        field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
         proposal_uuid (Union[Unset, UUID]):
+        query (Union[Unset, str]):
         reviewer_uuid (Union[Unset, UUID]):
         round_uuid (Union[Unset, UUID]):
         state (Union[Unset, list[ProposalReviewStateEnum]]):
@@ -522,12 +570,14 @@ async def asyncio_all(
     kwargs = _get_kwargs(
         call_uuid=call_uuid,
         due_within_days=due_within_days,
+        field=field,
         managed_calls_only=managed_calls_only,
         o=o,
         organization_uuid=organization_uuid,
         proposal=proposal,
         proposal_name=proposal_name,
         proposal_uuid=proposal_uuid,
+        query=query,
         reviewer_uuid=reviewer_uuid,
         round_uuid=round_uuid,
         state=state,

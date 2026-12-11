@@ -2854,6 +2854,7 @@ from .proposal_documentation_request import ProposalDocumentationRequest
 from .proposal_documentation_request_form import ProposalDocumentationRequestForm
 from .proposal_documentation_request_multipart import ProposalDocumentationRequestMultipart
 from .proposal_feedback_request import ProposalFeedbackRequest
+from .proposal_field_enum import ProposalFieldEnum
 from .proposal_field_metadata import ProposalFieldMetadata
 from .proposal_field_state_enum import ProposalFieldStateEnum
 from .proposal_o_enum import ProposalOEnum
@@ -2872,6 +2873,7 @@ from .proposal_ranking_request_recommended_resources import ProposalRankingReque
 from .proposal_request import ProposalRequest
 from .proposal_review import ProposalReview
 from .proposal_review_criteria_scores import ProposalReviewCriteriaScores
+from .proposal_review_field_enum import ProposalReviewFieldEnum
 from .proposal_review_request import ProposalReviewRequest
 from .proposal_review_request_criteria_scores import ProposalReviewRequestCriteriaScores
 from .proposal_review_state_enum import ProposalReviewStateEnum
@@ -6895,6 +6897,7 @@ __all__ = (
     "ProposalDocumentationRequestForm",
     "ProposalDocumentationRequestMultipart",
     "ProposalFeedbackRequest",
+    "ProposalFieldEnum",
     "ProposalFieldMetadata",
     "ProposalFieldStateEnum",
     "ProposalOEnum",
@@ -6915,6 +6918,7 @@ __all__ = (
     "ProposalReviewerSuggestionCreateRequest",
     "ProposalReviewerSuggestionStatus",
     "ProposalReviewerSuggestionWithdrawRequest",
+    "ProposalReviewFieldEnum",
     "ProposalReviewRequest",
     "ProposalReviewRequestCriteriaScores",
     "ProposalReviewStateEnum",
