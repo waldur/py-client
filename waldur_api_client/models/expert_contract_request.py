@@ -1,0 +1,150 @@
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar, Union, cast
+from uuid import UUID
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+from dateutil.parser import isoparse
+
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="ExpertContractRequest")
+
+
+@_attrs_define
+class ExpertContractRequest:
+    """
+    Attributes:
+        call (UUID):
+        user (UUID):
+        round_ (Union[None, UUID, Unset]): The round it covers; null for every round of the call.
+        signed_on (Union[None, Unset, datetime.date]): When the contract was fully signed; empty while it is not.
+        reference (Union[Unset, str]):
+        notes (Union[Unset, str]):
+    """
+
+    call: UUID
+    user: UUID
+    round_: Union[None, UUID, Unset] = UNSET
+    signed_on: Union[None, Unset, datetime.date] = UNSET
+    reference: Union[Unset, str] = UNSET
+    notes: Union[Unset, str] = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        call = str(self.call)
+
+        user = str(self.user)
+
+        round_: Union[None, Unset, str]
+        if isinstance(self.round_, Unset):
+            round_ = UNSET
+        elif isinstance(self.round_, UUID):
+            round_ = str(self.round_)
+        else:
+            round_ = self.round_
+
+        signed_on: Union[None, Unset, str]
+        if isinstance(self.signed_on, Unset):
+            signed_on = UNSET
+        elif isinstance(self.signed_on, datetime.date):
+            signed_on = self.signed_on.isoformat()
+        else:
+            signed_on = self.signed_on
+
+        reference = self.reference
+
+        notes = self.notes
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "call": call,
+                "user": user,
+            }
+        )
+        if round_ is not UNSET:
+            field_dict["round"] = round_
+        if signed_on is not UNSET:
+            field_dict["signed_on"] = signed_on
+        if reference is not UNSET:
+            field_dict["reference"] = reference
+        if notes is not UNSET:
+            field_dict["notes"] = notes
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        call = UUID(d.pop("call"))
+
+        user = UUID(d.pop("user"))
+
+        def _parse_round_(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                round_type_0 = UUID(data)
+
+                return round_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        round_ = _parse_round_(d.pop("round", UNSET))
+
+        def _parse_signed_on(data: object) -> Union[None, Unset, datetime.date]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                signed_on_type_0 = isoparse(data).date()
+
+                return signed_on_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.date], data)
+
+        signed_on = _parse_signed_on(d.pop("signed_on", UNSET))
+
+        reference = d.pop("reference", UNSET)
+
+        notes = d.pop("notes", UNSET)
+
+        expert_contract_request = cls(
+            call=call,
+            user=user,
+            round_=round_,
+            signed_on=signed_on,
+            reference=reference,
+            notes=notes,
+        )
+
+        expert_contract_request.additional_properties = d
+        return expert_contract_request
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

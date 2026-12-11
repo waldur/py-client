@@ -3536,6 +3536,19 @@ Module: `waldur_api_client.api.proposal_bulk_step_decisions`
 - `proposal_bulk_step_decisions_count` HEAD `/api/proposal-bulk-step-decisions/` — Get number of items in the collection matching the request parameters (5 query params)
 - `proposal_bulk_step_decisions_retrieve` GET `/api/proposal-bulk-step-decisions/{uuid}/` (path: uuid)
 
+## proposal-expert-contracts
+Module: `waldur_api_client.api.proposal_expert_contracts`
+
+- `proposal_expert_contracts_list` GET `/api/proposal-expert-contracts/` (7 query params)
+- `proposal_expert_contracts_count` HEAD `/api/proposal-expert-contracts/` — Get number of items in the collection matching the request parameters (7 query params)
+- `proposal_expert_contracts_create` POST `/api/proposal-expert-contracts/` (request body)
+- `proposal_expert_contracts_uncontracted_list` GET `/api/proposal-expert-contracts/uncontracted/` — Roles held without a signed expert contract (7 query params)
+- `proposal_expert_contracts_uncontracted_count` HEAD `/api/proposal-expert-contracts/uncontracted/` — Roles held without a signed expert contract (7 query params)
+- `proposal_expert_contracts_retrieve` GET `/api/proposal-expert-contracts/{uuid}/` (path: uuid)
+- `proposal_expert_contracts_update` PUT `/api/proposal-expert-contracts/{uuid}/` (path: uuid | request body)
+- `proposal_expert_contracts_partial_update` PATCH `/api/proposal-expert-contracts/{uuid}/` (path: uuid | request body)
+- `proposal_expert_contracts_destroy` DELETE `/api/proposal-expert-contracts/{uuid}/` (path: uuid)
+
 ## proposal-my-requested-resources
 Module: `waldur_api_client.api.proposal_my_requested_resources`
 

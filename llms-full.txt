@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.11.dev.20261210195959
+# Version: 8.1.5-rc.11.dev.20261210233716
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -22906,6 +22906,86 @@ Query parameters (5):
 
 ### proposal_bulk_step_decisions_retrieve
 GET /api/proposal-bulk-step-decisions/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## proposal-expert-contracts  (module: waldur_api_client.api.proposal_expert_contracts)
+============================================================
+
+### proposal_expert_contracts_list
+GET /api/proposal-expert-contracts/
+Query parameters (7):
+  - call_uuid
+  - for_whole_call
+  - has_access
+  - is_signed
+  - query
+  - round_uuid
+  - user_uuid
+
+### proposal_expert_contracts_count
+HEAD /api/proposal-expert-contracts/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (7):
+  - call_uuid
+  - for_whole_call
+  - has_access
+  - is_signed
+  - query
+  - round_uuid
+  - user_uuid
+
+### proposal_expert_contracts_create
+POST /api/proposal-expert-contracts/
+Request body: yes
+
+### proposal_expert_contracts_uncontracted_list
+GET /api/proposal-expert-contracts/uncontracted/
+Summary: Roles held without a signed expert contract
+Description: The panel members' and reviewers' roles of a call -- or of one of its rounds -- whose holder has no signed contract covering where they hold it: granted before the call required contracts, or whose contract was unsigned or removed since.
+Query parameters (7):
+  - call_uuid (required)
+  - for_whole_call
+  - has_access
+  - is_signed
+  - query
+  - round_uuid
+  - user_uuid
+
+### proposal_expert_contracts_uncontracted_count
+HEAD /api/proposal-expert-contracts/uncontracted/
+Summary: Roles held without a signed expert contract
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (7):
+  - call_uuid (required)
+  - for_whole_call
+  - has_access
+  - is_signed
+  - query
+  - round_uuid
+  - user_uuid
+
+### proposal_expert_contracts_retrieve
+GET /api/proposal-expert-contracts/{uuid}/
+Path parameters:
+  - uuid
+
+### proposal_expert_contracts_update
+PUT /api/proposal-expert-contracts/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_expert_contracts_partial_update
+PATCH /api/proposal-expert-contracts/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_expert_contracts_destroy
+DELETE /api/proposal-expert-contracts/{uuid}/
 Path parameters:
   - uuid
 

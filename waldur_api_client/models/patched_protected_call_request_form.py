@@ -10,6 +10,7 @@ from .. import types
 from ..models.budget_enforcement_enum import BudgetEnforcementEnum
 from ..models.evaluation_start_enum import EvaluationStartEnum
 from ..models.order_author_enum import OrderAuthorEnum
+from ..models.panel_reads_enum import PanelReadsEnum
 from ..models.publish_results_enum import PublishResultsEnum
 from ..models.resource_template_selection_mode_enum import ResourceTemplateSelectionModeEnum
 from ..models.team_scope_enum import TeamScopeEnum
@@ -62,6 +63,10 @@ class PatchedProtectedCallRequestForm:
         team_rounds (Union[Unset, list[UUID]]): With team_scope changed to per round: the UUIDs of the call's rounds
             that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with
             no team.
+        requires_expert_contract (Union[Unset, bool]): A panel member or reviewer role, or an evaluator role on a
+            proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded
+            as signed.
+        panel_reads (Union[Unset, PanelReadsEnum]):
         proposal_slug_template (Union[None, Unset, str]): Template for proposal slugs. Supports: {call_slug},
             {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}
         project_description_template (Union[None, Unset, str]): Description given to the project an accepted proposal
@@ -130,6 +135,8 @@ class PatchedProtectedCallRequestForm:
     panel_vice_chair: Union[None, UUID, Unset] = UNSET
     team_scope: Union[Unset, TeamScopeEnum] = UNSET
     team_rounds: Union[Unset, list[UUID]] = UNSET
+    requires_expert_contract: Union[Unset, bool] = UNSET
+    panel_reads: Union[Unset, PanelReadsEnum] = UNSET
     proposal_slug_template: Union[None, Unset, str] = UNSET
     project_description_template: Union[None, Unset, str] = UNSET
     user_email_patterns: Union[Unset, list[str]] = UNSET
@@ -259,6 +266,12 @@ class PatchedProtectedCallRequestForm:
             for team_rounds_item_data in self.team_rounds:
                 team_rounds_item = str(team_rounds_item_data)
                 team_rounds.append(team_rounds_item)
+
+        requires_expert_contract = self.requires_expert_contract
+
+        panel_reads: Union[Unset, str] = UNSET
+        if not isinstance(self.panel_reads, Unset):
+            panel_reads = self.panel_reads.value
 
         proposal_slug_template: Union[None, Unset, str]
         if isinstance(self.proposal_slug_template, Unset):
@@ -401,6 +414,10 @@ class PatchedProtectedCallRequestForm:
             field_dict["team_scope"] = team_scope
         if team_rounds is not UNSET:
             field_dict["team_rounds"] = team_rounds
+        if requires_expert_contract is not UNSET:
+            field_dict["requires_expert_contract"] = requires_expert_contract
+        if panel_reads is not UNSET:
+            field_dict["panel_reads"] = panel_reads
         if proposal_slug_template is not UNSET:
             field_dict["proposal_slug_template"] = proposal_slug_template
         if project_description_template is not UNSET:
@@ -617,6 +634,15 @@ class PatchedProtectedCallRequestForm:
 
             team_rounds.append(team_rounds_item)
 
+        requires_expert_contract = d.pop("requires_expert_contract", UNSET)
+
+        _panel_reads = d.pop("panel_reads", UNSET)
+        panel_reads: Union[Unset, PanelReadsEnum]
+        if isinstance(_panel_reads, Unset):
+            panel_reads = UNSET
+        else:
+            panel_reads = PanelReadsEnum(_panel_reads)
+
         def _parse_proposal_slug_template(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -767,6 +793,8 @@ class PatchedProtectedCallRequestForm:
             panel_vice_chair=panel_vice_chair,
             team_scope=team_scope,
             team_rounds=team_rounds,
+            requires_expert_contract=requires_expert_contract,
+            panel_reads=panel_reads,
             proposal_slug_template=proposal_slug_template,
             project_description_template=project_description_template,
             user_email_patterns=user_email_patterns,

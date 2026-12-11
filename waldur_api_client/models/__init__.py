@@ -1041,6 +1041,8 @@ from .execute_action_response import ExecuteActionResponse
 from .execute_action_response_metadata import ExecuteActionResponseMetadata
 from .execution_mode_enum import ExecutionModeEnum
 from .execution_state_enum import ExecutionStateEnum
+from .expert_contract import ExpertContract
+from .expert_contract_request import ExpertContractRequest
 from .expertise_category import ExpertiseCategory
 from .expertise_category_o_enum import ExpertiseCategoryOEnum
 from .export_component_data import ExportComponentData
@@ -2352,6 +2354,7 @@ from .outcome_set_enum import OutcomeSetEnum
 from .paid_request import PaidRequest
 from .paid_request_form import PaidRequestForm
 from .paid_request_multipart import PaidRequestMultipart
+from .panel_reads_enum import PanelReadsEnum
 from .partition_qo_s_item_request import PartitionQoSItemRequest
 from .partition_summary import PartitionSummary
 from .partition_summary_request import PartitionSummaryRequest
@@ -2438,6 +2441,7 @@ from .patched_customer_request_multipart import PatchedCustomerRequestMultipart
 from .patched_customer_service_account_request import PatchedCustomerServiceAccountRequest
 from .patched_digital_ocean_droplet_request import PatchedDigitalOceanDropletRequest
 from .patched_email_hook_request import PatchedEmailHookRequest
+from .patched_expert_contract_request import PatchedExpertContractRequest
 from .patched_external_link_request import PatchedExternalLinkRequest
 from .patched_external_link_request_form import PatchedExternalLinkRequestForm
 from .patched_external_link_request_multipart import PatchedExternalLinkRequestMultipart
@@ -3907,6 +3911,7 @@ from .trigger_consumption_sync_request_request import TriggerConsumptionSyncRequ
 from .trigger_enum import TriggerEnum
 from .trigger_sync_request_request import TriggerSyncRequestRequest
 from .unanswered_compliance_question import UnansweredComplianceQuestion
+from .uncontracted_grant import UncontractedGrant
 from .undecided_at_round_completion_enum import UndecidedAtRoundCompletionEnum
 from .unlockable_parts import UnlockableParts
 from .unresolved_setting import UnresolvedSetting
@@ -5188,6 +5193,8 @@ __all__ = (
     "ExecuteActionResponseMetadata",
     "ExecutionModeEnum",
     "ExecutionStateEnum",
+    "ExpertContract",
+    "ExpertContractRequest",
     "ExpertiseCategory",
     "ExpertiseCategoryOEnum",
     "ExportComponentData",
@@ -6415,6 +6422,7 @@ __all__ = (
     "PaidRequest",
     "PaidRequestForm",
     "PaidRequestMultipart",
+    "PanelReadsEnum",
     "PartitionQoSItemRequest",
     "PartitionSummary",
     "PartitionSummaryRequest",
@@ -6497,6 +6505,7 @@ __all__ = (
     "PatchedCustomerServiceAccountRequest",
     "PatchedDigitalOceanDropletRequest",
     "PatchedEmailHookRequest",
+    "PatchedExpertContractRequest",
     "PatchedExternalLinkRequest",
     "PatchedExternalLinkRequestForm",
     "PatchedExternalLinkRequestMultipart",
@@ -7908,6 +7917,7 @@ __all__ = (
     "TriggerEnum",
     "TriggerSyncRequestRequest",
     "UnansweredComplianceQuestion",
+    "UncontractedGrant",
     "UndecidedAtRoundCompletionEnum",
     "UnlockableParts",
     "UnresolvedSetting",
