@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261212135657
+# Version: 8.1.5-rc.12.dev.20261212141637
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2968,6 +2968,13 @@ DELETE /api/checklists-admin/{uuid}/
 Path parameters:
   - uuid
 
+### checklists_admin_duplicate
+POST /api/checklists-admin/{uuid}/duplicate/
+Summary: Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'
+Description: Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+Path parameters:
+  - uuid
+
 ### checklists_admin_checklist_questions
 GET /api/checklists-admin/{uuid}/questions/
 Summary: Return checklist questions
@@ -3110,6 +3117,13 @@ Request body: yes
 
 ### checklists_admin_questions_destroy
 DELETE /api/checklists-admin-questions/{uuid}/
+Path parameters:
+  - uuid
+
+### checklists_admin_questions_duplicate
+POST /api/checklists-admin-questions/{uuid}/duplicate/
+Summary: Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions
+Description: Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions. Conditions of other questions on it are not copied.
 Path parameters:
   - uuid
 

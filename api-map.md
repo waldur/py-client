@@ -537,6 +537,7 @@ Module: `waldur_api_client.api.checklists_admin`
 - `checklists_admin_update` PUT `/api/checklists-admin/{uuid}/` (path: uuid | request body)
 - `checklists_admin_partial_update` PATCH `/api/checklists-admin/{uuid}/` (path: uuid | request body)
 - `checklists_admin_destroy` DELETE `/api/checklists-admin/{uuid}/` (path: uuid)
+- `checklists_admin_duplicate` POST `/api/checklists-admin/{uuid}/duplicate/` — Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' (path: uuid)
 - `checklists_admin_checklist_questions` GET `/api/checklists-admin/{uuid}/questions/` — Return checklist questions (path: uuid | 5 query params)
 
 ## checklists-admin-question-dependencies
@@ -571,6 +572,7 @@ Module: `waldur_api_client.api.checklists_admin_questions`
 - `checklists_admin_questions_update` PUT `/api/checklists-admin-questions/{uuid}/` (path: uuid | request body)
 - `checklists_admin_questions_partial_update` PATCH `/api/checklists-admin-questions/{uuid}/` (path: uuid | request body)
 - `checklists_admin_questions_destroy` DELETE `/api/checklists-admin-questions/{uuid}/` (path: uuid)
+- `checklists_admin_questions_duplicate` POST `/api/checklists-admin-questions/{uuid}/duplicate/` — Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions (path: uuid)
 
 ## coi-detection-jobs
 Module: `waldur_api_client.api.coi_detection_jobs`

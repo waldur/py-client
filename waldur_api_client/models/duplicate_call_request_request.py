@@ -27,6 +27,9 @@ class DuplicateCallRequestRequest:
         copy_coi_configuration (Union[Unset, bool]):  Default: True.
         copy_matching_configuration (Union[Unset, bool]):  Default: True.
         copy_assignment_configuration (Union[Unset, bool]):  Default: True.
+        copy_forms (Union[Unset, bool]): Give the new call its own copies of its forms instead of sharing the source
+            call's: the application form, and the workflow step forms when copy_workflow_steps is set. A form used by
+            several steps is copied once. Answers are not copied. Default: False.
     """
 
     name: str
@@ -42,6 +45,7 @@ class DuplicateCallRequestRequest:
     copy_coi_configuration: Union[Unset, bool] = True
     copy_matching_configuration: Union[Unset, bool] = True
     copy_assignment_configuration: Union[Unset, bool] = True
+    copy_forms: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,6 +74,8 @@ class DuplicateCallRequestRequest:
         copy_matching_configuration = self.copy_matching_configuration
 
         copy_assignment_configuration = self.copy_assignment_configuration
+
+        copy_forms = self.copy_forms
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -102,6 +108,8 @@ class DuplicateCallRequestRequest:
             field_dict["copy_matching_configuration"] = copy_matching_configuration
         if copy_assignment_configuration is not UNSET:
             field_dict["copy_assignment_configuration"] = copy_assignment_configuration
+        if copy_forms is not UNSET:
+            field_dict["copy_forms"] = copy_forms
 
         return field_dict
 
@@ -134,6 +142,8 @@ class DuplicateCallRequestRequest:
 
         copy_assignment_configuration = d.pop("copy_assignment_configuration", UNSET)
 
+        copy_forms = d.pop("copy_forms", UNSET)
+
         duplicate_call_request_request = cls(
             name=name,
             copy_documents=copy_documents,
@@ -148,6 +158,7 @@ class DuplicateCallRequestRequest:
             copy_coi_configuration=copy_coi_configuration,
             copy_matching_configuration=copy_matching_configuration,
             copy_assignment_configuration=copy_assignment_configuration,
+            copy_forms=copy_forms,
         )
 
         duplicate_call_request_request.additional_properties = d

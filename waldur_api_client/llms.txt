@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.12.dev.20261212135657).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.12.dev.20261212141637).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -78,10 +78,10 @@ waldur_api_client/
 - **chat-system-prompts** (9 endpoints)
 - **chat-threads** (6 endpoints)
 - **chat-tools** (1 endpoint)
-- **checklists-admin** (8 endpoints)
+- **checklists-admin** (9 endpoints)
 - **checklists-admin-question-dependencies** (7 endpoints)
 - **checklists-admin-question-options** (7 endpoints)
-- **checklists-admin-questions** (7 endpoints)
+- **checklists-admin-questions** (8 endpoints)
 - **coi-detection-jobs** (3 endpoints)
 - **coi-disclosures** (4 endpoints)
 - **component-user-usage-limits** (7 endpoints)

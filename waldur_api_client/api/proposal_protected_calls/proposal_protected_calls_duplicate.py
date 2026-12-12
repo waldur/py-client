@@ -59,7 +59,8 @@ def sync_detailed(
     """Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow
     steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-
     visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-
-    pool memberships are not copied.
+    pool memberships are not copied. The new call uses the source call's forms, or its own copies of
+    them with copy_forms.
 
     Args:
         uuid (UUID):
@@ -94,7 +95,8 @@ def sync(
     """Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow
     steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-
     visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-
-    pool memberships are not copied.
+    pool memberships are not copied. The new call uses the source call's forms, or its own copies of
+    them with copy_forms.
 
     Args:
         uuid (UUID):
@@ -124,7 +126,8 @@ async def asyncio_detailed(
     """Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow
     steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-
     visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-
-    pool memberships are not copied.
+    pool memberships are not copied. The new call uses the source call's forms, or its own copies of
+    them with copy_forms.
 
     Args:
         uuid (UUID):
@@ -157,7 +160,8 @@ async def asyncio(
     """Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow
     steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-
     visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-
-    pool memberships are not copied.
+    pool memberships are not copied. The new call uses the source call's forms, or its own copies of
+    them with copy_forms.
 
     Args:
         uuid (UUID):
