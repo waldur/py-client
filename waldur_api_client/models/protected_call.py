@@ -85,6 +85,8 @@ class ProtectedCall:
         compliance_checklist (Union[None, UUID, Unset]): Compliance checklist that proposals must complete before
             submission
         compliance_checklist_name (Union[Unset, str]):
+        compliance_checklist_shared (Union[None, Unset, bool]): Whether the application form is shared: not the call's
+            own, or used by another call too. Only staff edit a shared form. Null without a form.
         panel_chair (Union[None, UUID, Unset]):
         panel_chair_uuid (Union[Unset, UUID]):
         panel_chair_name (Union[Unset, str]):
@@ -194,6 +196,7 @@ class ProtectedCall:
     reference_code: Union[Unset, str] = UNSET
     compliance_checklist: Union[None, UUID, Unset] = UNSET
     compliance_checklist_name: Union[Unset, str] = UNSET
+    compliance_checklist_shared: Union[None, Unset, bool] = UNSET
     panel_chair: Union[None, UUID, Unset] = UNSET
     panel_chair_uuid: Union[Unset, UUID] = UNSET
     panel_chair_name: Union[Unset, str] = UNSET
@@ -396,6 +399,12 @@ class ProtectedCall:
             compliance_checklist = self.compliance_checklist
 
         compliance_checklist_name = self.compliance_checklist_name
+
+        compliance_checklist_shared: Union[None, Unset, bool]
+        if isinstance(self.compliance_checklist_shared, Unset):
+            compliance_checklist_shared = UNSET
+        else:
+            compliance_checklist_shared = self.compliance_checklist_shared
 
         panel_chair: Union[None, Unset, str]
         if isinstance(self.panel_chair, Unset):
@@ -664,6 +673,8 @@ class ProtectedCall:
             field_dict["compliance_checklist"] = compliance_checklist
         if compliance_checklist_name is not UNSET:
             field_dict["compliance_checklist_name"] = compliance_checklist_name
+        if compliance_checklist_shared is not UNSET:
+            field_dict["compliance_checklist_shared"] = compliance_checklist_shared
         if panel_chair is not UNSET:
             field_dict["panel_chair"] = panel_chair
         if panel_chair_uuid is not UNSET:
@@ -983,6 +994,15 @@ class ProtectedCall:
         compliance_checklist = _parse_compliance_checklist(d.pop("compliance_checklist", UNSET))
 
         compliance_checklist_name = d.pop("compliance_checklist_name", UNSET)
+
+        def _parse_compliance_checklist_shared(data: object) -> Union[None, Unset, bool]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, bool], data)
+
+        compliance_checklist_shared = _parse_compliance_checklist_shared(d.pop("compliance_checklist_shared", UNSET))
 
         def _parse_panel_chair(data: object) -> Union[None, UUID, Unset]:
             if data is None:
@@ -1304,6 +1324,7 @@ class ProtectedCall:
             reference_code=reference_code,
             compliance_checklist=compliance_checklist,
             compliance_checklist_name=compliance_checklist_name,
+            compliance_checklist_shared=compliance_checklist_shared,
             panel_chair=panel_chair,
             panel_chair_uuid=panel_chair_uuid,
             panel_chair_name=panel_chair_name,

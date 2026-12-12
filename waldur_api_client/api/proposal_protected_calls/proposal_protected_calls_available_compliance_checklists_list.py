@@ -15,6 +15,7 @@ from ...utils import parse_link_header
 
 def _get_kwargs(
     *,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -32,6 +33,11 @@ def _get_kwargs(
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
+
+    json_call_uuid: Union[Unset, str] = UNSET
+    if not isinstance(call_uuid, Unset):
+        json_call_uuid = str(call_uuid)
+    params["call_uuid"] = json_call_uuid
 
     params["checklist_type"] = checklist_type
 
@@ -128,6 +134,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -147,6 +154,7 @@ def sync_detailed(
     """Get available compliance checklists for call creation/editing.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         checklist_type (Union[Unset, str]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
@@ -172,6 +180,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        call_uuid=call_uuid,
         checklist_type=checklist_type,
         customer=customer,
         customer_keyword=customer_keyword,
@@ -199,6 +208,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -218,6 +228,7 @@ def sync(
     """Get available compliance checklists for call creation/editing.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         checklist_type (Union[Unset, str]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
@@ -244,6 +255,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        call_uuid=call_uuid,
         checklist_type=checklist_type,
         customer=customer,
         customer_keyword=customer_keyword,
@@ -265,6 +277,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -284,6 +297,7 @@ async def asyncio_detailed(
     """Get available compliance checklists for call creation/editing.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         checklist_type (Union[Unset, str]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
@@ -309,6 +323,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        call_uuid=call_uuid,
         checklist_type=checklist_type,
         customer=customer,
         customer_keyword=customer_keyword,
@@ -334,6 +349,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -353,6 +369,7 @@ async def asyncio(
     """Get available compliance checklists for call creation/editing.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         checklist_type (Union[Unset, str]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
@@ -380,6 +397,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            call_uuid=call_uuid,
             checklist_type=checklist_type,
             customer=customer,
             customer_keyword=customer_keyword,
@@ -402,6 +420,7 @@ async def asyncio(
 def sync_all(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -424,6 +443,7 @@ def sync_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         checklist_type (Union[Unset, str]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
@@ -451,6 +471,7 @@ def sync_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        call_uuid=call_uuid,
         checklist_type=checklist_type,
         customer=customer,
         customer_keyword=customer_keyword,
@@ -511,6 +532,7 @@ def sync_all(
 async def asyncio_all(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     checklist_type: Union[Unset, str] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
@@ -533,6 +555,7 @@ async def asyncio_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         checklist_type (Union[Unset, str]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
@@ -560,6 +583,7 @@ async def asyncio_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        call_uuid=call_uuid,
         checklist_type=checklist_type,
         customer=customer,
         customer_keyword=customer_keyword,

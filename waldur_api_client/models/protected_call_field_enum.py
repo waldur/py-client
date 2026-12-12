@@ -12,6 +12,7 @@ class ProtectedCallFieldEnum(str, Enum):
     COI_DECLARATION_TEXT = "coi_declaration_text"
     COMPLIANCE_CHECKLIST = "compliance_checklist"
     COMPLIANCE_CHECKLIST_NAME = "compliance_checklist_name"
+    COMPLIANCE_CHECKLIST_SHARED = "compliance_checklist_shared"
     COMPONENT_RULES = "component_rules"
     CREATED = "created"
     CREATED_BY = "created_by"

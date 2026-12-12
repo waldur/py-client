@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261212164740
+# Version: 8.1.5-rc.12.dev.20261212195642
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24171,7 +24171,8 @@ Request body: yes
 GET /api/proposal-protected-calls/available_compliance_checklists/
 Summary: Get available compliance checklists for call creation/editing
 Description: Get available compliance checklists for call creation/editing.
-Query parameters (13):
+Query parameters (14):
+  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - checklist_type — Filter by checklist type (default: proposal_compliance)
   - customer
   - customer_keyword
@@ -24190,7 +24191,8 @@ Query parameters (13):
 HEAD /api/proposal-protected-calls/available_compliance_checklists/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (13):
+Query parameters (14):
+  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - checklist_type — Filter by checklist type (default: proposal_compliance)
   - customer
   - customer_keyword
@@ -24220,7 +24222,8 @@ Request body: yes
 GET /api/proposal-protected-calls/step_checklists/
 Summary: List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed)
 Description: List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call managers so the workflow config UI can populate its checklist picker without staff-only access to the checklist admin API. Lists the forms the whole portal shares and those of the organizations whose ...
-Query parameters (12):
+Query parameters (13):
+  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - customer
   - customer_keyword
   - customer_uuid — Only the forms a call of this organization can use: the shared ones and the organization's own.
@@ -24238,7 +24241,8 @@ Query parameters (12):
 HEAD /api/proposal-protected-calls/step_checklists/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (12):
+Query parameters (13):
+  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - customer
   - customer_keyword
   - customer_uuid — Only the forms a call of this organization can use: the shared ones and the organization's own.
@@ -25947,6 +25951,14 @@ Summary: Confirm having no conflict of interest with the proposal, as the holder
 Description: Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
 Path parameters:
   - uuid
+
+### proposal_role_assignments_report_conflict
+POST /api/proposal-role-assignments/{uuid}/report_conflict/
+Summary: Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none
+Description: Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+Path parameters:
+  - uuid
+Request body: yes
 
 ============================================================
 ## proposal-step-discussions  (module: waldur_api_client.api.proposal_step_discussions)

@@ -3678,12 +3678,12 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_list` GET `/api/proposal-protected-calls/` (13 query params)
 - `proposal_protected_calls_count` HEAD `/api/proposal-protected-calls/` — Get number of items in the collection matching the request parameters (12 query params)
 - `proposal_protected_calls_create` POST `/api/proposal-protected-calls/` (request body)
-- `proposal_protected_calls_available_compliance_checklists_list` GET `/api/proposal-protected-calls/available_compliance_checklists/` — Get available compliance checklists for call creation/editing (13 query params)
-- `proposal_protected_calls_available_compliance_checklists_count` HEAD `/api/proposal-protected-calls/available_compliance_checklists/` — Get number of items in the collection matching the request parameters (13 query params)
+- `proposal_protected_calls_available_compliance_checklists_list` GET `/api/proposal-protected-calls/available_compliance_checklists/` — Get available compliance checklists for call creation/editing (14 query params)
+- `proposal_protected_calls_available_compliance_checklists_count` HEAD `/api/proposal-protected-calls/available_compliance_checklists/` — Get number of items in the collection matching the request parameters (14 query params)
 - `proposal_protected_calls_dashboard_stats_retrieve` GET `/api/proposal-protected-calls/dashboard-stats/` — Get call manager dashboard stats (no params)
 - `proposal_protected_calls_import_call` POST `/api/proposal-protected-calls/import_call/` — Import call configuration (request body)
-- `proposal_protected_calls_step_checklists_list` GET `/api/proposal-protected-calls/step_checklists/` — List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed) (12 query params)
-- `proposal_protected_calls_step_checklists_count` HEAD `/api/proposal-protected-calls/step_checklists/` — Get number of items in the collection matching the request parameters (12 query params)
+- `proposal_protected_calls_step_checklists_list` GET `/api/proposal-protected-calls/step_checklists/` — List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed) (13 query params)
+- `proposal_protected_calls_step_checklists_count` HEAD `/api/proposal-protected-calls/step_checklists/` — Get number of items in the collection matching the request parameters (13 query params)
 - `proposal_protected_calls_workflow_step_kinds_list` GET `/api/proposal-protected-calls/workflow_step_kinds/` — List the kinds a call's workflow steps are made of: their outcome sets, default completer and the step fields that apply to them (12 query params)
 - `proposal_protected_calls_workflow_step_kinds_count` HEAD `/api/proposal-protected-calls/workflow_step_kinds/` — Get number of items in the collection matching the request parameters (12 query params)
 - `proposal_protected_calls_retrieve` GET `/api/proposal-protected-calls/{uuid}/` (path: uuid | 1 query param)
@@ -3892,6 +3892,7 @@ Module: `waldur_api_client.api.proposal_role_assignments`
 - `proposal_role_assignments_count` HEAD `/api/proposal-role-assignments/` — Get number of items in the collection matching the request parameters (4 query params)
 - `proposal_role_assignments_retrieve` GET `/api/proposal-role-assignments/{uuid}/` (path: uuid)
 - `proposal_role_assignments_confirm_no_conflict` POST `/api/proposal-role-assignments/{uuid}/confirm_no_conflict/` — Confirm having no conflict of interest with the proposal, as the holder of the role (path: uuid)
+- `proposal_role_assignments_report_conflict` POST `/api/proposal-role-assignments/{uuid}/report_conflict/` — Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none (path: uuid | request body)
 
 ## proposal-step-discussions
 Module: `waldur_api_client.api.proposal_step_discussions`

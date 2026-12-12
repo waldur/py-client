@@ -13,6 +13,7 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
+    call_uuid: Union[Unset, UUID] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
@@ -29,6 +30,11 @@ def _get_kwargs(
     state: Union[Unset, list[CallStates]] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
+
+    json_call_uuid: Union[Unset, str] = UNSET
+    if not isinstance(call_uuid, Unset):
+        json_call_uuid = str(call_uuid)
+    params["call_uuid"] = json_call_uuid
 
     params["customer"] = customer
 
@@ -124,6 +130,7 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
@@ -142,6 +149,7 @@ def sync_detailed(
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
@@ -166,6 +174,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        call_uuid=call_uuid,
         customer=customer,
         customer_keyword=customer_keyword,
         customer_uuid=customer_uuid,
@@ -192,6 +201,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
@@ -210,6 +220,7 @@ def sync(
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
@@ -235,6 +246,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        call_uuid=call_uuid,
         customer=customer,
         customer_keyword=customer_keyword,
         customer_uuid=customer_uuid,
@@ -255,6 +267,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
@@ -273,6 +286,7 @@ async def asyncio_detailed(
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
@@ -297,6 +311,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        call_uuid=call_uuid,
         customer=customer,
         customer_keyword=customer_keyword,
         customer_uuid=customer_uuid,
@@ -321,6 +336,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    call_uuid: Union[Unset, UUID] = UNSET,
     customer: Union[Unset, str] = UNSET,
     customer_keyword: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
@@ -339,6 +355,7 @@ async def asyncio(
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        call_uuid (Union[Unset, UUID]):
         customer (Union[Unset, str]):
         customer_keyword (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
@@ -365,6 +382,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            call_uuid=call_uuid,
             customer=customer,
             customer_keyword=customer_keyword,
             customer_uuid=customer_uuid,

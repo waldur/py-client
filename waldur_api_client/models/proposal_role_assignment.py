@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,6 +9,10 @@ from dateutil.parser import isoparse
 
 from ..models.call_states import CallStates
 from ..models.proposal_states import ProposalStates
+
+if TYPE_CHECKING:
+    from ..models.conflict_check import ConflictCheck
+
 
 T = TypeVar("T", bound="ProposalRoleAssignment")
 
@@ -47,6 +51,8 @@ class ProposalRoleAssignment:
         awaits_coi_confirmation (Union[None, bool]):
         has_standing_conflict (Union[None, bool]): A conflict of interest is recorded between the holder and the
             proposal and not dismissed or waived: the role gives no access meanwhile.
+        conflict_check (Union['ConflictCheck', None]): While the holder is yet to confirm having no conflict of
+            interest: what they read to decide, before the proposal opens to them. Null otherwise.
     """
 
     uuid: UUID
@@ -77,9 +83,12 @@ class ProposalRoleAssignment:
     is_active: bool
     awaits_coi_confirmation: Union[None, bool]
     has_standing_conflict: Union[None, bool]
+    conflict_check: Union["ConflictCheck", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.conflict_check import ConflictCheck
+
         uuid = str(self.uuid)
 
         created = self.created.isoformat()
@@ -153,6 +162,12 @@ class ProposalRoleAssignment:
         has_standing_conflict: Union[None, bool]
         has_standing_conflict = self.has_standing_conflict
 
+        conflict_check: Union[None, dict[str, Any]]
+        if isinstance(self.conflict_check, ConflictCheck):
+            conflict_check = self.conflict_check.to_dict()
+        else:
+            conflict_check = self.conflict_check
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -185,6 +200,7 @@ class ProposalRoleAssignment:
                 "is_active": is_active,
                 "awaits_coi_confirmation": awaits_coi_confirmation,
                 "has_standing_conflict": has_standing_conflict,
+                "conflict_check": conflict_check,
             }
         )
 
@@ -192,6 +208,8 @@ class ProposalRoleAssignment:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.conflict_check import ConflictCheck
+
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
 
@@ -320,6 +338,21 @@ class ProposalRoleAssignment:
 
         has_standing_conflict = _parse_has_standing_conflict(d.pop("has_standing_conflict"))
 
+        def _parse_conflict_check(data: object) -> Union["ConflictCheck", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                conflict_check_type_1 = ConflictCheck.from_dict(data)
+
+                return conflict_check_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["ConflictCheck", None], data)
+
+        conflict_check = _parse_conflict_check(d.pop("conflict_check"))
+
         proposal_role_assignment = cls(
             uuid=uuid,
             created=created,
@@ -349,6 +382,7 @@ class ProposalRoleAssignment:
             is_active=is_active,
             awaits_coi_confirmation=awaits_coi_confirmation,
             has_standing_conflict=has_standing_conflict,
+            conflict_check=conflict_check,
         )
 
         proposal_role_assignment.additional_properties = d

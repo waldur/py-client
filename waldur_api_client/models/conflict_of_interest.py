@@ -26,9 +26,10 @@ class ConflictOfInterest:
     Attributes:
         url (str):
         uuid (UUID):
-        reviewer (str):
-        reviewer_uuid (UUID):
+        reviewer (Union[None, str]):
+        reviewer_uuid (Union[None, UUID]):
         reviewer_name (str):
+        user_uuid (UUID):
         proposal (Union[None, str]):
         proposal_uuid (UUID):
         proposal_name (str):
@@ -63,9 +64,10 @@ class ConflictOfInterest:
 
     url: str
     uuid: UUID
-    reviewer: str
-    reviewer_uuid: UUID
+    reviewer: Union[None, str]
+    reviewer_uuid: Union[None, UUID]
     reviewer_name: str
+    user_uuid: UUID
     proposal: Union[None, str]
     proposal_uuid: UUID
     proposal_name: str
@@ -102,11 +104,18 @@ class ConflictOfInterest:
 
         uuid = str(self.uuid)
 
+        reviewer: Union[None, str]
         reviewer = self.reviewer
 
-        reviewer_uuid = str(self.reviewer_uuid)
+        reviewer_uuid: Union[None, str]
+        if isinstance(self.reviewer_uuid, UUID):
+            reviewer_uuid = str(self.reviewer_uuid)
+        else:
+            reviewer_uuid = self.reviewer_uuid
 
         reviewer_name = self.reviewer_name
+
+        user_uuid = str(self.user_uuid)
 
         proposal: Union[None, str]
         proposal = self.proposal
@@ -183,6 +192,7 @@ class ConflictOfInterest:
                 "reviewer": reviewer,
                 "reviewer_uuid": reviewer_uuid,
                 "reviewer_name": reviewer_name,
+                "user_uuid": user_uuid,
                 "proposal": proposal,
                 "proposal_uuid": proposal_uuid,
                 "proposal_name": proposal_name,
@@ -228,11 +238,31 @@ class ConflictOfInterest:
 
         uuid = UUID(d.pop("uuid"))
 
-        reviewer = d.pop("reviewer")
+        def _parse_reviewer(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
 
-        reviewer_uuid = UUID(d.pop("reviewer_uuid"))
+        reviewer = _parse_reviewer(d.pop("reviewer"))
+
+        def _parse_reviewer_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reviewer_uuid_type_0 = UUID(data)
+
+                return reviewer_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        reviewer_uuid = _parse_reviewer_uuid(d.pop("reviewer_uuid"))
 
         reviewer_name = d.pop("reviewer_name")
+
+        user_uuid = UUID(d.pop("user_uuid"))
 
         def _parse_proposal(data: object) -> Union[None, str]:
             if data is None:
@@ -331,6 +361,7 @@ class ConflictOfInterest:
             reviewer=reviewer,
             reviewer_uuid=reviewer_uuid,
             reviewer_name=reviewer_name,
+            user_uuid=user_uuid,
             proposal=proposal,
             proposal_uuid=proposal_uuid,
             proposal_name=proposal_name,

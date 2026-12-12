@@ -684,6 +684,9 @@ from .compute_affinities_response import ComputeAffinitiesResponse
 from .configuration_retrieve_response_200 import ConfigurationRetrieveResponse200
 from .configuration_source_enum import ConfigurationSourceEnum
 from .confirm_email_request_request import ConfirmEmailRequestRequest
+from .conflict_check import ConflictCheck
+from .conflict_check_applicant import ConflictCheckApplicant
+from .conflict_check_applicant_affiliations_type_0 import ConflictCheckApplicantAffiliationsType0
 from .conflict_of_interest import ConflictOfInterest
 from .conflict_of_interest_evidence_data import ConflictOfInterestEvidenceData
 from .conflict_of_interest_o_enum import ConflictOfInterestOEnum
@@ -3220,6 +3223,7 @@ from .reopen_contribution_request import ReopenContributionRequest
 from .reopen_decision_request import ReopenDecisionRequest
 from .repeating_group_child import RepeatingGroupChild
 from .replication_stats import ReplicationStats
+from .report_conflict_request import ReportConflictRequest
 from .report_section import ReportSection
 from .report_section_request import ReportSectionRequest
 from .request_changes_request import RequestChangesRequest
@@ -4874,6 +4878,9 @@ __all__ = (
     "ConfigurationRetrieveResponse200",
     "ConfigurationSourceEnum",
     "ConfirmEmailRequestRequest",
+    "ConflictCheck",
+    "ConflictCheckApplicant",
+    "ConflictCheckApplicantAffiliationsType0",
     "ConflictOfInterest",
     "ConflictOfInterestEvidenceData",
     "ConflictOfInterestOEnum",
@@ -7272,6 +7279,7 @@ __all__ = (
     "ReopenDecisionRequest",
     "RepeatingGroupChild",
     "ReplicationStats",
+    "ReportConflictRequest",
     "ReportSection",
     "ReportSectionRequest",
     "RequestableComponent",
