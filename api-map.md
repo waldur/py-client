@@ -3537,6 +3537,14 @@ Module: `waldur_api_client.api.proposal_bulk_step_decisions`
 - `proposal_bulk_step_decisions_count` HEAD `/api/proposal-bulk-step-decisions/` — Get number of items in the collection matching the request parameters (5 query params)
 - `proposal_bulk_step_decisions_retrieve` GET `/api/proposal-bulk-step-decisions/{uuid}/` (path: uuid)
 
+## proposal-calendar-feed
+Module: `waldur_api_client.api.proposal_calendar_feed`
+
+- `proposal_calendar_feed_retrieve` GET `/api/proposal-calendar-feed/` — Whether the caller has a calendar feed (no params)
+- `proposal_calendar_feed_create` POST `/api/proposal-calendar-feed/` — Make the caller's calendar feed (no params)
+- `proposal_calendar_feed_revoke` POST `/api/proposal-calendar-feed/revoke/` — Revoke the caller's calendar feed (no params)
+- `proposal_calendar_feed_ics_retrieve` GET `/api/proposal-calendar-feed/{token}.ics` — A calendar feed as iCalendar (path: token)
+
 ## proposal-expert-contracts
 Module: `waldur_api_client.api.proposal_expert_contracts`
 
@@ -3685,6 +3693,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_assignment_configuration_retrieve` GET `/api/proposal-protected-calls/{uuid}/assignment-configuration/` — Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment (path: uuid)
 - `proposal_protected_calls_assignment_configuration_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/assignment-configuration/` — Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment (path: uuid | request body)
 - `proposal_protected_calls_attach_documents` POST `/api/proposal-protected-calls/{uuid}/attach_documents/` — Attach documents to call (path: uuid | request body)
+- `proposal_protected_calls_calendar_retrieve` GET `/api/proposal-protected-calls/{uuid}/calendar/` — The call's calendar (path: uuid | 3 query params)
 - `proposal_protected_calls_coi_configuration_retrieve` GET `/api/proposal-protected-calls/{uuid}/coi-configuration/` — Get COI configuration for this call (path: uuid)
 - `proposal_protected_calls_coi_configuration_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/coi-configuration/` — Get COI configuration for this call (path: uuid | request body)
 - `proposal_protected_calls_compliance_overview_retrieve` GET `/api/proposal-protected-calls/{uuid}/compliance_overview/` — Get compliance overview for call manager showing all proposals and their compliance status (path: uuid)

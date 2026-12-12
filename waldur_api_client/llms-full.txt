@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261212081137
+# Version: 8.1.5-rc.12.dev.20261212083913
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -22930,6 +22930,30 @@ Path parameters:
   - uuid
 
 ============================================================
+## proposal-calendar-feed  (module: waldur_api_client.api.proposal_calendar_feed)
+============================================================
+
+### proposal_calendar_feed_retrieve
+GET /api/proposal-calendar-feed/
+Summary: Whether the caller has a calendar feed
+
+### proposal_calendar_feed_create
+POST /api/proposal-calendar-feed/
+Summary: Make the caller's calendar feed
+Description: Make the caller's iCal feed and return its address, this once: only a hash of its token is kept. An earlier feed's address stops working. The feed lists the deadlines and meetings of the calls the caller manages or takes part in, as panel member, reviewer, panel chair or holder of a proposal role...
+
+### proposal_calendar_feed_revoke
+POST /api/proposal-calendar-feed/revoke/
+Summary: Revoke the caller's calendar feed
+Description: Its address answers 404 from now on.
+
+### proposal_calendar_feed_ics_retrieve
+GET /api/proposal-calendar-feed/{token}.ics
+Summary: A calendar feed as iCalendar
+Path parameters:
+  - token
+
+============================================================
 ## proposal-expert-contracts  (module: waldur_api_client.api.proposal_expert_contracts)
 ============================================================
 
@@ -24316,6 +24340,17 @@ Description: Attach documents to call.
 Path parameters:
   - uuid
 Request body: yes
+
+### proposal_protected_calls_calendar_retrieve
+GET /api/proposal-protected-calls/{uuid}/calendar/
+Summary: The call's calendar
+Description: The call's dates in a range of days, of all its rounds or one: each round's opening, cut-off and decision date, and each evaluation step's planned window up to its due date, read off the rounds' schedules; plus the non-working days of the call's calendar in the range. A month by default; at most ...
+Path parameters:
+  - uuid
+Query parameters (3):
+  - end — Last day; the end of the start's month by default.
+  - round_uuid — Only this round of the call.
+  - start — First day; the first of this month by default.
 
 ### proposal_protected_calls_coi_configuration_retrieve
 GET /api/proposal-protected-calls/{uuid}/coi-configuration/

@@ -386,6 +386,8 @@ from .cache_performance import CachePerformance
 from .cached_project_storage_report import CachedProjectStorageReport
 from .cached_project_usage_report import CachedProjectUsageReport
 from .cadence_enum import CadenceEnum
+from .calendar_feed import CalendarFeed
+from .calendar_feed_created import CalendarFeedCreated
 from .call_activation_refused import CallActivationRefused
 from .call_applicant_visibility_config import CallApplicantVisibilityConfig
 from .call_applicant_visibility_config_request import CallApplicantVisibilityConfigRequest
@@ -394,6 +396,9 @@ from .call_assignment_configuration_request import CallAssignmentConfigurationRe
 from .call_attach_documents_request import CallAttachDocumentsRequest
 from .call_attach_documents_request_form import CallAttachDocumentsRequestForm
 from .call_attach_documents_request_multipart import CallAttachDocumentsRequestMultipart
+from .call_calendar import CallCalendar
+from .call_calendar_event import CallCalendarEvent
+from .call_calendar_event_kind_enum import CallCalendarEventKindEnum
 from .call_coi_configuration import CallCOIConfiguration
 from .call_compliance_checklist_info import CallComplianceChecklistInfo
 from .call_compliance_overview import CallComplianceOverview
@@ -4571,6 +4576,8 @@ __all__ = (
     "CachedProjectUsageReport",
     "CachePerformance",
     "CadenceEnum",
+    "CalendarFeed",
+    "CalendarFeedCreated",
     "CallActivationRefused",
     "CallApplicantVisibilityConfig",
     "CallApplicantVisibilityConfigRequest",
@@ -4579,6 +4586,9 @@ __all__ = (
     "CallAttachDocumentsRequest",
     "CallAttachDocumentsRequestForm",
     "CallAttachDocumentsRequestMultipart",
+    "CallCalendar",
+    "CallCalendarEvent",
+    "CallCalendarEventKindEnum",
     "CallCOIConfiguration",
     "CallComplianceChecklistInfo",
     "CallComplianceOverview",
