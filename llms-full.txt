@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261212083913
+# Version: 8.1.5-rc.12.dev.20261212135657
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -17032,27 +17032,39 @@ POST /api/matrix/rooms/
 Summary: Create a Matrix room for a project
 Request body: yes
 
+### matrix_rooms_eligible_customers_list
+GET /api/matrix/rooms/eligible_customers/
+Summary: List organizations with projects the caller can create a Matrix room for
+Description: Returns organizations with at least one project listed by eligible_projects.
+Query parameters (2):
+  - name — Name
+  - name_exact — Name (exact)
+
+### matrix_rooms_eligible_customers_count
+HEAD /api/matrix/rooms/eligible_customers/
+Summary: List organizations with projects the caller can create a Matrix room for
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - name — Name
+  - name_exact — Name (exact)
+
 ### matrix_rooms_eligible_projects_list
 GET /api/matrix/rooms/eligible_projects/
 Summary: List projects the caller can create a Matrix room for
 Description: Returns projects where the caller holds MATRIX_ROOM.CREATE on the project or its organization (staff and support see all) and no MatrixRoom row exists yet. Existing archived rooms still block creation, so projects with any room are excluded.
-Query parameters (5):
-  - customer_uuid — Limit results to projects under this customer.
-  - member — Only rooms the current user is a member of
-  - project_uuid — Project UUID
-  - scope_type — Kind of room, such as project or step_discussion
-  - state
+Query parameters (3):
+  - customer_uuid — Customer UUID
+  - name — Name
+  - name_exact — Name (exact)
 
 ### matrix_rooms_eligible_projects_count
 HEAD /api/matrix/rooms/eligible_projects/
 Summary: List projects the caller can create a Matrix room for
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (5):
-  - customer_uuid — Limit results to projects under this customer.
-  - member — Only rooms the current user is a member of
-  - project_uuid — Project UUID
-  - scope_type — Kind of room, such as project or step_discussion
-  - state
+Query parameters (3):
+  - customer_uuid — Customer UUID
+  - name — Name
+  - name_exact — Name (exact)
 
 ### matrix_rooms_retrieve
 GET /api/matrix/rooms/{uuid}/

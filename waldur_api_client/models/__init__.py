@@ -992,6 +992,7 @@ from .elevated_access_enum import ElevatedAccessEnum
 from .eligibility_check import EligibilityCheck
 from .eligibility_reason import EligibilityReason
 from .eligibility_reason_code_enum import EligibilityReasonCodeEnum
+from .eligible_customer import EligibleCustomer
 from .eligible_from_enum import EligibleFromEnum
 from .eligible_project import EligibleProject
 from .email_config import EmailConfig
@@ -5172,6 +5173,7 @@ __all__ = (
     "EligibilityCheck",
     "EligibilityReason",
     "EligibilityReasonCodeEnum",
+    "EligibleCustomer",
     "EligibleFromEnum",
     "EligibleProject",
     "EmailConfig",

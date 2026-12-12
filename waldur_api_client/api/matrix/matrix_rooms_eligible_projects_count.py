@@ -6,42 +6,31 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.matrix_room_state_enum import MatrixRoomStateEnum
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    customer_uuid: Union[Unset, str] = UNSET,
-    member: Union[Unset, bool] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    name: Union[Unset, str] = UNSET,
+    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    project_uuid: Union[Unset, UUID] = UNSET,
-    scope_type: Union[Unset, str] = UNSET,
-    state: Union[Unset, MatrixRoomStateEnum] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    params["customer_uuid"] = customer_uuid
+    json_customer_uuid: Union[Unset, str] = UNSET
+    if not isinstance(customer_uuid, Unset):
+        json_customer_uuid = str(customer_uuid)
+    params["customer_uuid"] = json_customer_uuid
 
-    params["member"] = member
+    params["name"] = name
+
+    params["name_exact"] = name_exact
 
     params["page"] = page
 
     params["page_size"] = page_size
-
-    json_project_uuid: Union[Unset, str] = UNSET
-    if not isinstance(project_uuid, Unset):
-        json_project_uuid = str(project_uuid)
-    params["project_uuid"] = json_project_uuid
-
-    params["scope_type"] = scope_type
-
-    json_state: Union[Unset, str] = UNSET
-    if not isinstance(state, Unset):
-        json_state = state.value
-
-    params["state"] = json_state
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -83,26 +72,22 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    customer_uuid: Union[Unset, str] = UNSET,
-    member: Union[Unset, bool] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    name: Union[Unset, str] = UNSET,
+    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    project_uuid: Union[Unset, UUID] = UNSET,
-    scope_type: Union[Unset, str] = UNSET,
-    state: Union[Unset, MatrixRoomStateEnum] = UNSET,
 ) -> Response[int]:
     """List projects the caller can create a Matrix room for
 
      Get number of items in the collection matching the request parameters.
 
     Args:
-        customer_uuid (Union[Unset, str]):
-        member (Union[Unset, bool]):
+        customer_uuid (Union[Unset, UUID]):
+        name (Union[Unset, str]):
+        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        project_uuid (Union[Unset, UUID]):
-        scope_type (Union[Unset, str]):
-        state (Union[Unset, MatrixRoomStateEnum]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -114,12 +99,10 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         customer_uuid=customer_uuid,
-        member=member,
+        name=name,
+        name_exact=name_exact,
         page=page,
         page_size=page_size,
-        project_uuid=project_uuid,
-        scope_type=scope_type,
-        state=state,
     )
 
     response = client.get_httpx_client().request(
@@ -132,26 +115,22 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    customer_uuid: Union[Unset, str] = UNSET,
-    member: Union[Unset, bool] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    name: Union[Unset, str] = UNSET,
+    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    project_uuid: Union[Unset, UUID] = UNSET,
-    scope_type: Union[Unset, str] = UNSET,
-    state: Union[Unset, MatrixRoomStateEnum] = UNSET,
 ) -> int:
     """List projects the caller can create a Matrix room for
 
      Get number of items in the collection matching the request parameters.
 
     Args:
-        customer_uuid (Union[Unset, str]):
-        member (Union[Unset, bool]):
+        customer_uuid (Union[Unset, UUID]):
+        name (Union[Unset, str]):
+        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        project_uuid (Union[Unset, UUID]):
-        scope_type (Union[Unset, str]):
-        state (Union[Unset, MatrixRoomStateEnum]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -164,38 +143,32 @@ def sync(
     return sync_detailed(
         client=client,
         customer_uuid=customer_uuid,
-        member=member,
+        name=name,
+        name_exact=name_exact,
         page=page,
         page_size=page_size,
-        project_uuid=project_uuid,
-        scope_type=scope_type,
-        state=state,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    customer_uuid: Union[Unset, str] = UNSET,
-    member: Union[Unset, bool] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    name: Union[Unset, str] = UNSET,
+    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    project_uuid: Union[Unset, UUID] = UNSET,
-    scope_type: Union[Unset, str] = UNSET,
-    state: Union[Unset, MatrixRoomStateEnum] = UNSET,
 ) -> Response[int]:
     """List projects the caller can create a Matrix room for
 
      Get number of items in the collection matching the request parameters.
 
     Args:
-        customer_uuid (Union[Unset, str]):
-        member (Union[Unset, bool]):
+        customer_uuid (Union[Unset, UUID]):
+        name (Union[Unset, str]):
+        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        project_uuid (Union[Unset, UUID]):
-        scope_type (Union[Unset, str]):
-        state (Union[Unset, MatrixRoomStateEnum]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -207,12 +180,10 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         customer_uuid=customer_uuid,
-        member=member,
+        name=name,
+        name_exact=name_exact,
         page=page,
         page_size=page_size,
-        project_uuid=project_uuid,
-        scope_type=scope_type,
-        state=state,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -223,26 +194,22 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    customer_uuid: Union[Unset, str] = UNSET,
-    member: Union[Unset, bool] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    name: Union[Unset, str] = UNSET,
+    name_exact: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    project_uuid: Union[Unset, UUID] = UNSET,
-    scope_type: Union[Unset, str] = UNSET,
-    state: Union[Unset, MatrixRoomStateEnum] = UNSET,
 ) -> int:
     """List projects the caller can create a Matrix room for
 
      Get number of items in the collection matching the request parameters.
 
     Args:
-        customer_uuid (Union[Unset, str]):
-        member (Union[Unset, bool]):
+        customer_uuid (Union[Unset, UUID]):
+        name (Union[Unset, str]):
+        name_exact (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        project_uuid (Union[Unset, UUID]):
-        scope_type (Union[Unset, str]):
-        state (Union[Unset, MatrixRoomStateEnum]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -256,11 +223,9 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             customer_uuid=customer_uuid,
-            member=member,
+            name=name,
+            name_exact=name_exact,
             page=page,
             page_size=page_size,
-            project_uuid=project_uuid,
-            scope_type=scope_type,
-            state=state,
         )
     ).parsed
