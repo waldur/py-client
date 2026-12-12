@@ -436,6 +436,7 @@ from .call_panel_domain import CallPanelDomain
 from .call_panel_person import CallPanelPerson
 from .call_panel_request import CallPanelRequest
 from .call_pool_summary import CallPoolSummary
+from .call_positions_enum import CallPositionsEnum
 from .call_proposal_field_config import CallProposalFieldConfig
 from .call_proposal_field_config_request import CallProposalFieldConfigRequest
 from .call_proposal_role import CallProposalRole
@@ -4626,6 +4627,7 @@ __all__ = (
     "CallPanelPerson",
     "CallPanelRequest",
     "CallPoolSummary",
+    "CallPositionsEnum",
     "CallProposalFieldConfig",
     "CallProposalFieldConfigRequest",
     "CallProposalRole",

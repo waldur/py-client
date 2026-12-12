@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
 from ..models.blank_enum import BlankEnum
+from ..models.call_positions_enum import CallPositionsEnum
 from ..models.gender_enum import GenderEnum
 from ..types import UNSET, Unset
 
@@ -112,6 +113,10 @@ class UserMe:
         micro_app_config (Union[Unset, UserMeMicroAppConfig]): The operator's values for the settings of each micro-app
             this user may open, by app; a setting left out takes the app's default.
         micro_app_feedback (Union[Unset, list[str]]): The micro-apps this user may open that collect feedback.
+        call_positions (Union[Unset, list[CallPositionsEnum]]): The kinds of expert position the user holds on a call
+            that is not archived: evaluator_role (an evaluator role on a proposal), panel_chair (a call's or round's chair
+            or vice-chair, or a panel's chair), expert_contract (an expert contract, signed or not) and reviewer_pool (an
+            accepted place in a reviewer pool).
     """
 
     url: Union[Unset, str] = UNSET
@@ -184,6 +189,7 @@ class UserMe:
     micro_apps: Union[Unset, "UserMeMicroApps"] = UNSET
     micro_app_config: Union[Unset, "UserMeMicroAppConfig"] = UNSET
     micro_app_feedback: Union[Unset, list[str]] = UNSET
+    call_positions: Union[Unset, list[CallPositionsEnum]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -412,6 +418,13 @@ class UserMe:
         if not isinstance(self.micro_app_feedback, Unset):
             micro_app_feedback = self.micro_app_feedback
 
+        call_positions: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.call_positions, Unset):
+            call_positions = []
+            for call_positions_item_data in self.call_positions:
+                call_positions_item = call_positions_item_data.value
+                call_positions.append(call_positions_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -555,6 +568,8 @@ class UserMe:
             field_dict["micro_app_config"] = micro_app_config
         if micro_app_feedback is not UNSET:
             field_dict["micro_app_feedback"] = micro_app_feedback
+        if call_positions is not UNSET:
+            field_dict["call_positions"] = call_positions
 
         return field_dict
 
@@ -864,6 +879,13 @@ class UserMe:
 
         micro_app_feedback = cast(list[str], d.pop("micro_app_feedback", UNSET))
 
+        call_positions = []
+        _call_positions = d.pop("call_positions", UNSET)
+        for call_positions_item_data in _call_positions or []:
+            call_positions_item = CallPositionsEnum(call_positions_item_data)
+
+            call_positions.append(call_positions_item)
+
         user_me = cls(
             url=url,
             uuid=uuid,
@@ -935,6 +957,7 @@ class UserMe:
             micro_apps=micro_apps,
             micro_app_config=micro_app_config,
             micro_app_feedback=micro_app_feedback,
+            call_positions=call_positions,
         )
 
         user_me.additional_properties = d
