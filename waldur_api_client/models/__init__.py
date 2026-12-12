@@ -145,6 +145,7 @@ from .allowed_address_pair_entry_request import AllowedAddressPairEntryRequest
 from .allowed_scope_input_request import AllowedScopeInputRequest
 from .allowed_scope_output import AllowedScopeOutput
 from .amount_range_enum import AmountRangeEnum
+from .anchor_source_enum import AnchorSourceEnum
 from .announcement_type_enum import AnnouncementTypeEnum
 from .anonymous_chat_budget_snapshot import AnonymousChatBudgetSnapshot
 from .anonymous_chat_click_request_request import AnonymousChatClickRequestRequest
@@ -168,6 +169,7 @@ from .answer_submit_request import AnswerSubmitRequest
 from .answer_submit_response import AnswerSubmitResponse
 from .api_auth_token_exchange_response_400 import ApiAuthTokenExchangeResponse400
 from .apply_component_request import ApplyComponentRequest
+from .apply_round_schedule_response import ApplyRoundScheduleResponse
 from .archive_call_request import ArchiveCallRequest
 from .arrow_billing_line import ArrowBillingLine
 from .arrow_billing_sync import ArrowBillingSync
@@ -850,10 +852,12 @@ from .data_volume import DataVolume
 from .data_volume_request import DataVolumeRequest
 from .database_size_stats import DatabaseSizeStats
 from .database_stats_response import DatabaseStatsResponse
+from .day_off import DayOff
 from .dead_letter_queue import DeadLetterQueue
 from .decidable_workflow_step import DecidableWorkflowStep
 from .decidable_workflow_steps_request_request import DecidableWorkflowStepsRequestRequest
 from .decide_workflow_steps_request import DecideWorkflowStepsRequest
+from .decision_date_source_enum import DecisionDateSourceEnum
 from .decline_step_contribution_request import DeclineStepContributionRequest
 from .dedicated_user_target_request import DedicatedUserTargetRequest
 from .dedicated_user_token_create_request import DedicatedUserTokenCreateRequest
@@ -1748,6 +1752,9 @@ from .network_rbac_policy_direction_enum import NetworkRBACPolicyDirectionEnum
 from .network_rbac_policy_request import NetworkRBACPolicyRequest
 from .node_configuration_mode_enum import NodeConfigurationModeEnum
 from .node_disk_driver_enum import NodeDiskDriverEnum
+from .non_working_day_kind_enum import NonWorkingDayKindEnum
+from .non_working_period import NonWorkingPeriod
+from .non_working_period_request import NonWorkingPeriodRequest
 from .note import Note
 from .notification import Notification
 from .notification_context_schema import NotificationContextSchema
@@ -2343,6 +2350,7 @@ from .order_update_request import OrderUpdateRequest
 from .order_update_request_attributes import OrderUpdateRequestAttributes
 from .order_update_request_limits import OrderUpdateRequestLimits
 from .order_uuid import OrderUUID
+from .organisation_days_off import OrganisationDaysOff
 from .organization_access_subnet_row import OrganizationAccessSubnetRow
 from .organization_group import OrganizationGroup
 from .organization_group_request import OrganizationGroupRequest
@@ -2610,6 +2618,7 @@ from .patched_reviewer_publication_request_external_ids import PatchedReviewerPu
 from .patched_robot_account_request import PatchedRobotAccountRequest
 from .patched_role_details_request import PatchedRoleDetailsRequest
 from .patched_round_meeting_note_request import PatchedRoundMeetingNoteRequest
+from .patched_round_step_schedule_update_request import PatchedRoundStepScheduleUpdateRequest
 from .patched_rule_request import PatchedRuleRequest
 from .patched_rule_request_plan_attributes import PatchedRuleRequestPlanAttributes
 from .patched_rule_request_plan_limits import PatchedRuleRequestPlanLimits
@@ -2663,6 +2672,7 @@ from .payment_request_multipart import PaymentRequestMultipart
 from .payment_type_enum import PaymentTypeEnum
 from .payment_url_request import PaymentURLRequest
 from .pending_record import PendingRecord
+from .pending_schedule_change import PendingScheduleChange
 from .period_breakdown import PeriodBreakdown
 from .permission import Permission
 from .permission_description import PermissionDescription
@@ -3497,6 +3507,11 @@ from .round_report_row import RoundReportRow
 from .round_report_row_status_enum import RoundReportRowStatusEnum
 from .round_report_totals import RoundReportTotals
 from .round_reviewer import RoundReviewer
+from .round_schedule import RoundSchedule
+from .round_schedule_source_enum import RoundScheduleSourceEnum
+from .round_schedule_stage import RoundScheduleStage
+from .round_schedule_step import RoundScheduleStep
+from .round_schedule_warning_enum import RoundScheduleWarningEnum
 from .round_status import RoundStatus
 from .round_status_enum import RoundStatusEnum
 from .round_step import RoundStep
@@ -4173,6 +4188,7 @@ from .workflow_version_detail import WorkflowVersionDetail
 from .workflow_version_detail_document import WorkflowVersionDetailDocument
 from .workflow_version_reason import WorkflowVersionReason
 from .workflow_version_summary import WorkflowVersionSummary
+from .working_calendar import WorkingCalendar
 from .y_axis_enum import YAxisEnum
 from .zammadarticletype_enum import ZAMMADARTICLETYPEEnum
 
@@ -4316,6 +4332,7 @@ __all__ = (
     "AllowedScopeInputRequest",
     "AllowedScopeOutput",
     "AmountRangeEnum",
+    "AnchorSourceEnum",
     "AnnouncementTypeEnum",
     "AnonymousChatBudgetSnapshot",
     "AnonymousChatClickRequestRequest",
@@ -4339,6 +4356,7 @@ __all__ = (
     "AnswerSubmitResponse",
     "ApiAuthTokenExchangeResponse400",
     "ApplyComponentRequest",
+    "ApplyRoundScheduleResponse",
     "ArchiveCallRequest",
     "ArrowBillingLine",
     "ArrowBillingSync",
@@ -5011,10 +5029,12 @@ __all__ = (
     "DatabaseStatsResponse",
     "DataVolume",
     "DataVolumeRequest",
+    "DayOff",
     "DeadLetterQueue",
     "DecidableWorkflowStep",
     "DecidableWorkflowStepsRequestRequest",
     "DecideWorkflowStepsRequest",
+    "DecisionDateSourceEnum",
     "DeclineStepContributionRequest",
     "DedicatedUserTargetRequest",
     "DedicatedUserTokenCreated",
@@ -5873,6 +5893,9 @@ __all__ = (
     "NetworkRBACPolicyRequest",
     "NodeConfigurationModeEnum",
     "NodeDiskDriverEnum",
+    "NonWorkingDayKindEnum",
+    "NonWorkingPeriod",
+    "NonWorkingPeriodRequest",
     "Note",
     "Notification",
     "NotificationContextSchema",
@@ -6416,6 +6439,7 @@ __all__ = (
     "OrderUpdateRequestAttributes",
     "OrderUpdateRequestLimits",
     "OrderUUID",
+    "OrganisationDaysOff",
     "OrganizationAccessSubnetRow",
     "OrganizationalAccess",
     "OrganizationalUser",
@@ -6665,6 +6689,7 @@ __all__ = (
     "PatchedRobotAccountRequest",
     "PatchedRoleDetailsRequest",
     "PatchedRoundMeetingNoteRequest",
+    "PatchedRoundStepScheduleUpdateRequest",
     "PatchedRuleRequest",
     "PatchedRuleRequestPlanAttributes",
     "PatchedRuleRequestPlanLimits",
@@ -6720,6 +6745,7 @@ __all__ = (
     "PaymentTypeEnum",
     "PaymentURLRequest",
     "PendingRecord",
+    "PendingScheduleChange",
     "PeriodBreakdown",
     "Permission",
     "PermissionDescription",
@@ -7514,6 +7540,11 @@ __all__ = (
     "RoundReportRowStatusEnum",
     "RoundReportTotals",
     "RoundReviewer",
+    "RoundSchedule",
+    "RoundScheduleSourceEnum",
+    "RoundScheduleStage",
+    "RoundScheduleStep",
+    "RoundScheduleWarningEnum",
     "RoundStatus",
     "RoundStatusEnum",
     "RoundStep",
@@ -8176,6 +8207,7 @@ __all__ = (
     "WorkflowVersionDetailDocument",
     "WorkflowVersionReason",
     "WorkflowVersionSummary",
+    "WorkingCalendar",
     "YAxisEnum",
     "ZAMMADARTICLETYPEEnum",
 )

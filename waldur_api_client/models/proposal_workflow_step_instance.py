@@ -82,7 +82,8 @@ class ProposalWorkflowStepInstance:
         started_at (Union[None, datetime.datetime]): When this step became active.
         completed_at (Union[None, datetime.datetime]):
         completed_by (Union[None, UUID]):
-        deadline (Union[None, datetime.datetime]): Computed from started_at + step duration_in_days.
+        deadline (Union[None, datetime.datetime]): When the step is due: its round's due date for it, or its duration
+            counted on the call's working calendar.
         applicant_visible (bool):
         duration_in_days (Union[None, int]):
         is_required (bool):

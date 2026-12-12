@@ -22,6 +22,7 @@ class ProtectedCallFieldEnum(str, Enum):
     END_DATE = "end_date"
     EVALUATION_START = "evaluation_start"
     EXTERNAL_URL = "external_url"
+    EXTRA_NON_WORKING_DAYS = "extra_non_working_days"
     FIXED_DURATION_IN_DAYS = "fixed_duration_in_days"
     HAS_ELIGIBILITY_RESTRICTIONS = "has_eligibility_restrictions"
     HAS_PROPOSALS = "has_proposals"

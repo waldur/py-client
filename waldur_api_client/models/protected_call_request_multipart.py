@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from ..models.call_applicant_visibility_config_request import CallApplicantVisibilityConfigRequest
     from ..models.call_proposal_field_config_request import CallProposalFieldConfigRequest
     from ..models.call_reviewer_eligibility_request import CallReviewerEligibilityRequest
+    from ..models.non_working_period_request import NonWorkingPeriodRequest
 
 
 T = TypeVar("T", bound="ProtectedCallRequestMultipart")
@@ -106,6 +107,8 @@ class ProtectedCallRequestMultipart:
             proposal administrators. Only the proposal's current team is copied. Empty copies nobody.
         target_decision_days (Union[None, Unset, int]): Days from a round's cut-off to its decision the workflow is
             planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
+        extra_non_working_days (Union[Unset, list['NonWorkingPeriodRequest']]): Days not worked in this call besides its
+            managing organization's. Counted when the organization counts working days.
         review_score_min (Union[Unset, float]): The lowest score of the call's review scale. Cannot be changed once a
             review of the call is scored.
         review_score_max (Union[Unset, float]): The highest score of the call's review scale. Cannot be changed once a
@@ -159,6 +162,7 @@ class ProtectedCallRequestMultipart:
     budget_enforcement: Union[Unset, BudgetEnforcementEnum] = UNSET
     applicant_cc_roles: Union[Unset, list[str]] = UNSET
     target_decision_days: Union[None, Unset, int] = UNSET
+    extra_non_working_days: Union[Unset, list["NonWorkingPeriodRequest"]] = UNSET
     review_score_min: Union[Unset, float] = UNSET
     review_score_max: Union[Unset, float] = UNSET
     review_score_step: Union[Unset, float] = UNSET
@@ -366,6 +370,13 @@ class ProtectedCallRequestMultipart:
         else:
             target_decision_days = self.target_decision_days
 
+        extra_non_working_days: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.extra_non_working_days, Unset):
+            extra_non_working_days = []
+            for extra_non_working_days_item_data in self.extra_non_working_days:
+                extra_non_working_days_item = extra_non_working_days_item_data.to_dict()
+                extra_non_working_days.append(extra_non_working_days_item)
+
         review_score_min = self.review_score_min
 
         review_score_max = self.review_score_max
@@ -464,6 +475,8 @@ class ProtectedCallRequestMultipart:
             field_dict["applicant_cc_roles"] = applicant_cc_roles
         if target_decision_days is not UNSET:
             field_dict["target_decision_days"] = target_decision_days
+        if extra_non_working_days is not UNSET:
+            field_dict["extra_non_working_days"] = extra_non_working_days
         if review_score_min is not UNSET:
             field_dict["review_score_min"] = review_score_min
         if review_score_max is not UNSET:
@@ -737,6 +750,15 @@ class ProtectedCallRequestMultipart:
             else:
                 files.append(("target_decision_days", (None, str(self.target_decision_days).encode(), "text/plain")))
 
+        if not isinstance(self.extra_non_working_days, Unset):
+            for extra_non_working_days_item_element in self.extra_non_working_days:
+                files.append(
+                    (
+                        "extra_non_working_days",
+                        (None, json.dumps(extra_non_working_days_item_element.to_dict()).encode(), "application/json"),
+                    )
+                )
+
         if not isinstance(self.review_score_min, Unset):
             files.append(("review_score_min", (None, str(self.review_score_min).encode(), "text/plain")))
 
@@ -756,6 +778,7 @@ class ProtectedCallRequestMultipart:
         from ..models.call_applicant_visibility_config_request import CallApplicantVisibilityConfigRequest
         from ..models.call_proposal_field_config_request import CallProposalFieldConfigRequest
         from ..models.call_reviewer_eligibility_request import CallReviewerEligibilityRequest
+        from ..models.non_working_period_request import NonWorkingPeriodRequest
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -1052,6 +1075,13 @@ class ProtectedCallRequestMultipart:
 
         target_decision_days = _parse_target_decision_days(d.pop("target_decision_days", UNSET))
 
+        extra_non_working_days = []
+        _extra_non_working_days = d.pop("extra_non_working_days", UNSET)
+        for extra_non_working_days_item_data in _extra_non_working_days or []:
+            extra_non_working_days_item = NonWorkingPeriodRequest.from_dict(extra_non_working_days_item_data)
+
+            extra_non_working_days.append(extra_non_working_days_item)
+
         review_score_min = d.pop("review_score_min", UNSET)
 
         review_score_max = d.pop("review_score_max", UNSET)
@@ -1103,6 +1133,7 @@ class ProtectedCallRequestMultipart:
             budget_enforcement=budget_enforcement,
             applicant_cc_roles=applicant_cc_roles,
             target_decision_days=target_decision_days,
+            extra_non_working_days=extra_non_working_days,
             review_score_min=review_score_min,
             review_score_max=review_score_max,
             review_score_step=review_score_step,

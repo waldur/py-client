@@ -1,12 +1,16 @@
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.round_schedule import RoundSchedule
+
 
 T = TypeVar("T", bound="WorkflowDescriptionRound")
 
@@ -24,6 +28,8 @@ class WorkflowDescriptionRound:
         time_to_decision_source (Union[None, str]):
         uuid (Union[None, Unset, str]): The call's round; calls only.
         name (Union[None, Unset, str]):
+        schedule (Union['RoundSchedule', None, Unset]): The round's step schedule (calls only), as the round's schedule
+            endpoint gives it.
     """
 
     start_time: Union[None, datetime.datetime]
@@ -35,9 +41,12 @@ class WorkflowDescriptionRound:
     time_to_decision_source: Union[None, str]
     uuid: Union[None, Unset, str] = UNSET
     name: Union[None, Unset, str] = UNSET
+    schedule: Union["RoundSchedule", None, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.round_schedule import RoundSchedule
+
         start_time: Union[None, str]
         if isinstance(self.start_time, datetime.datetime):
             start_time = self.start_time.isoformat()
@@ -79,6 +88,14 @@ class WorkflowDescriptionRound:
         else:
             name = self.name
 
+        schedule: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.schedule, Unset):
+            schedule = UNSET
+        elif isinstance(self.schedule, RoundSchedule):
+            schedule = self.schedule.to_dict()
+        else:
+            schedule = self.schedule
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -96,11 +113,15 @@ class WorkflowDescriptionRound:
             field_dict["uuid"] = uuid
         if name is not UNSET:
             field_dict["name"] = name
+        if schedule is not UNSET:
+            field_dict["schedule"] = schedule
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.round_schedule import RoundSchedule
+
         d = dict(src_dict)
 
         def _parse_start_time(data: object) -> Union[None, datetime.datetime]:
@@ -189,6 +210,23 @@ class WorkflowDescriptionRound:
 
         name = _parse_name(d.pop("name", UNSET))
 
+        def _parse_schedule(data: object) -> Union["RoundSchedule", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                schedule_type_1 = RoundSchedule.from_dict(data)
+
+                return schedule_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["RoundSchedule", None, Unset], data)
+
+        schedule = _parse_schedule(d.pop("schedule", UNSET))
+
         workflow_description_round = cls(
             start_time=start_time,
             cutoff_time=cutoff_time,
@@ -199,6 +237,7 @@ class WorkflowDescriptionRound:
             time_to_decision_source=time_to_decision_source,
             uuid=uuid,
             name=name,
+            schedule=schedule,
         )
 
         workflow_description_round.additional_properties = d
