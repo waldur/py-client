@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.12.dev.20261212195642).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.12.dev.20261212201034).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
