@@ -3813,6 +3813,8 @@ from .sshkeyallowedtypes_enum import SSHKEYALLOWEDTYPESEnum
 from .stage_enum import StageEnum
 from .start_application_form_request import StartApplicationFormRequest
 from .start_application_form_source_enum import StartApplicationFormSourceEnum
+from .start_step_form_request import StartStepFormRequest
+from .start_step_form_source_enum import StartStepFormSourceEnum
 from .startable_step_discussion import StartableStepDiscussion
 from .state_group_enum import StateGroupEnum
 from .state_transition_error import StateTransitionError
@@ -7869,6 +7871,8 @@ __all__ = (
     "StartableStepDiscussion",
     "StartApplicationFormRequest",
     "StartApplicationFormSourceEnum",
+    "StartStepFormRequest",
+    "StartStepFormSourceEnum",
     "StateGroupEnum",
     "StateTransitionError",
     "Status",

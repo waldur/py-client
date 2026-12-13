@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261213181205
+# Version: 8.1.5-rc.13.dev.20261213201149
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -25630,6 +25630,15 @@ DELETE /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/
 Path parameters:
   - obj_uuid
   - uuid
+
+### proposal_protected_calls_workflow_steps_start_form
+POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/
+Summary: Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form
+Description: Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs r...
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
 
 ============================================================
 ## proposal-public-calls  (module: waldur_api_client.api.proposal_public_calls)

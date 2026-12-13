@@ -49,6 +49,9 @@ class CallWorkflowStep:
         call_name (str):
         is_mandatory (bool):
         checklist_name (Union[None, str]):
+        checklist_shared (Union[None, bool]): Whether the step's form is shared: not the call's own, or used by another
+            call too. Only staff change it. Null without a form.
+        checklist_locked (bool): Whether proposals have reached the step, so its form can no longer be replaced.
         contributor_proposal_role_uuid (Union[None, UUID]): The evaluator role the contributor source names, when it
             names one.
         delegable_proposal_role_uuid (Union[None, UUID]): The evaluator role delegable_to names, when it names one: its
@@ -169,6 +172,8 @@ class CallWorkflowStep:
     call_name: str
     is_mandatory: bool
     checklist_name: Union[None, str]
+    checklist_shared: Union[None, bool]
+    checklist_locked: bool
     contributor_proposal_role_uuid: Union[None, UUID]
     delegable_proposal_role_uuid: Union[None, UUID]
     completer_proposal_role_name: Union[None, str]
@@ -258,6 +263,11 @@ class CallWorkflowStep:
 
         checklist_name: Union[None, str]
         checklist_name = self.checklist_name
+
+        checklist_shared: Union[None, bool]
+        checklist_shared = self.checklist_shared
+
+        checklist_locked = self.checklist_locked
 
         contributor_proposal_role_uuid: Union[None, str]
         if isinstance(self.contributor_proposal_role_uuid, UUID):
@@ -498,6 +508,8 @@ class CallWorkflowStep:
                 "call_name": call_name,
                 "is_mandatory": is_mandatory,
                 "checklist_name": checklist_name,
+                "checklist_shared": checklist_shared,
+                "checklist_locked": checklist_locked,
                 "contributor_proposal_role_uuid": contributor_proposal_role_uuid,
                 "delegable_proposal_role_uuid": delegable_proposal_role_uuid,
                 "completer_proposal_role_name": completer_proposal_role_name,
@@ -643,6 +655,15 @@ class CallWorkflowStep:
             return cast(Union[None, str], data)
 
         checklist_name = _parse_checklist_name(d.pop("checklist_name"))
+
+        def _parse_checklist_shared(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        checklist_shared = _parse_checklist_shared(d.pop("checklist_shared"))
+
+        checklist_locked = d.pop("checklist_locked")
 
         def _parse_contributor_proposal_role_uuid(data: object) -> Union[None, UUID]:
             if data is None:
@@ -1012,6 +1033,8 @@ class CallWorkflowStep:
             call_name=call_name,
             is_mandatory=is_mandatory,
             checklist_name=checklist_name,
+            checklist_shared=checklist_shared,
+            checklist_locked=checklist_locked,
             contributor_proposal_role_uuid=contributor_proposal_role_uuid,
             delegable_proposal_role_uuid=delegable_proposal_role_uuid,
             completer_proposal_role_name=completer_proposal_role_name,

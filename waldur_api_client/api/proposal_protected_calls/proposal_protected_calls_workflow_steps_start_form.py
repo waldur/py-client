@@ -1,0 +1,202 @@
+from http import HTTPStatus
+from typing import Any, Union
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.call_workflow_step import CallWorkflowStep
+from ...models.start_step_form_request import StartStepFormRequest
+from ...types import Response
+
+
+def _get_kwargs(
+    uuid: str,
+    obj_uuid: str,
+    *,
+    body: StartStepFormRequest,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
+    _kwargs: dict[str, Any] = {
+        "method": "post",
+        "url": f"/api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/",
+    }
+
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> CallWorkflowStep:
+    if response.status_code == 404:
+        raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+    if response.status_code == 200:
+        response_200 = CallWorkflowStep.from_dict(response.json())
+
+        return response_200
+    raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+
+
+def _build_response(
+    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+) -> Response[CallWorkflowStep]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    uuid: str,
+    obj_uuid: str,
+    *,
+    client: AuthenticatedClient,
+    body: StartStepFormRequest,
+) -> Response[CallWorkflowStep]:
+    """Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of
+    this call, the step itself included, or of another call the user may update), or a blank form.
+    Questions, options, sections and conditions are copied; answers never are. A step that has a form
+    needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
+    and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
+    or when its form changed since the request was checked.
+
+    Args:
+        uuid (str):
+        obj_uuid (str):
+        body (StartStepFormRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[CallWorkflowStep]
+    """
+
+    kwargs = _get_kwargs(
+        uuid=uuid,
+        obj_uuid=obj_uuid,
+        body=body,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    uuid: str,
+    obj_uuid: str,
+    *,
+    client: AuthenticatedClient,
+    body: StartStepFormRequest,
+) -> CallWorkflowStep:
+    """Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of
+    this call, the step itself included, or of another call the user may update), or a blank form.
+    Questions, options, sections and conditions are copied; answers never are. A step that has a form
+    needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
+    and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
+    or when its form changed since the request was checked.
+
+    Args:
+        uuid (str):
+        obj_uuid (str):
+        body (StartStepFormRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        CallWorkflowStep
+    """
+
+    return sync_detailed(
+        uuid=uuid,
+        obj_uuid=obj_uuid,
+        client=client,
+        body=body,
+    ).parsed
+
+
+async def asyncio_detailed(
+    uuid: str,
+    obj_uuid: str,
+    *,
+    client: AuthenticatedClient,
+    body: StartStepFormRequest,
+) -> Response[CallWorkflowStep]:
+    """Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of
+    this call, the step itself included, or of another call the user may update), or a blank form.
+    Questions, options, sections and conditions are copied; answers never are. A step that has a form
+    needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
+    and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
+    or when its form changed since the request was checked.
+
+    Args:
+        uuid (str):
+        obj_uuid (str):
+        body (StartStepFormRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[CallWorkflowStep]
+    """
+
+    kwargs = _get_kwargs(
+        uuid=uuid,
+        obj_uuid=obj_uuid,
+        body=body,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    uuid: str,
+    obj_uuid: str,
+    *,
+    client: AuthenticatedClient,
+    body: StartStepFormRequest,
+) -> CallWorkflowStep:
+    """Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of
+    this call, the step itself included, or of another call the user may update), or a blank form.
+    Questions, options, sections and conditions are copied; answers never are. A step that has a form
+    needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
+    and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
+    or when its form changed since the request was checked.
+
+    Args:
+        uuid (str):
+        obj_uuid (str):
+        body (StartStepFormRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        CallWorkflowStep
+    """
+
+    return (
+        await asyncio_detailed(
+            uuid=uuid,
+            obj_uuid=obj_uuid,
+            client=client,
+            body=body,
+        )
+    ).parsed

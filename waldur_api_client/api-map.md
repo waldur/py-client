@@ -3846,6 +3846,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_workflow_steps_update` PUT `/api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_workflow_steps_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_workflow_steps_destroy` DELETE `/api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/` (path: obj_uuid, uuid)
+- `proposal_protected_calls_workflow_steps_start_form` POST `/api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/` — Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form (path: obj_uuid, uuid | request body)
 
 ## proposal-public-calls
 Module: `waldur_api_client.api.proposal_public_calls`
