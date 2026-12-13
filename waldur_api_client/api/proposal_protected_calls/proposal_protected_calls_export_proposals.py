@@ -117,7 +117,9 @@ def sync_detailed(
 ) -> Response[File]:
     """Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column
     per requested offering component. The column set is derived from the call, so it is the same for
-    every row and between exports of the same call.
+    every row and between exports of the same call. When the call's offerings ask questions of each
+    resource request, the Excel workbook has a second sheet, Resource requests: one row per request with
+    its proposal, offering, plan, limits and a column per question.
 
     Args:
         uuid (UUID):
@@ -172,7 +174,9 @@ def sync(
 ) -> File:
     """Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column
     per requested offering component. The column set is derived from the call, so it is the same for
-    every row and between exports of the same call.
+    every row and between exports of the same call. When the call's offerings ask questions of each
+    resource request, the Excel workbook has a second sheet, Resource requests: one row per request with
+    its proposal, offering, plan, limits and a column per question.
 
     Args:
         uuid (UUID):
@@ -222,7 +226,9 @@ async def asyncio_detailed(
 ) -> Response[File]:
     """Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column
     per requested offering component. The column set is derived from the call, so it is the same for
-    every row and between exports of the same call.
+    every row and between exports of the same call. When the call's offerings ask questions of each
+    resource request, the Excel workbook has a second sheet, Resource requests: one row per request with
+    its proposal, offering, plan, limits and a column per question.
 
     Args:
         uuid (UUID):
@@ -275,7 +281,9 @@ async def asyncio(
 ) -> File:
     """Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column
     per requested offering component. The column set is derived from the call, so it is the same for
-    every row and between exports of the same call.
+    every row and between exports of the same call. When the call's offerings ask questions of each
+    resource request, the Excel workbook has a second sheet, Resource requests: one row per request with
+    its proposal, offering, plan, limits and a column per question.
 
     Args:
         uuid (UUID):

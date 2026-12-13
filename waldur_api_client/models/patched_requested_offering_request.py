@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,11 +20,15 @@ class PatchedRequestedOfferingRequest:
     Attributes:
         attributes (Union[Unset, PatchedRequestedOfferingRequestAttributes]):
         plan (Union[None, Unset, str]):
+        request_checklist (Union[None, UUID, Unset]): The form asked on each resource request for this offering, a
+            resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the
+            offering.
         description (Union[Unset, str]):
     """
 
     attributes: Union[Unset, "PatchedRequestedOfferingRequestAttributes"] = UNSET
     plan: Union[None, Unset, str] = UNSET
+    request_checklist: Union[None, UUID, Unset] = UNSET
     description: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -38,6 +43,14 @@ class PatchedRequestedOfferingRequest:
         else:
             plan = self.plan
 
+        request_checklist: Union[None, Unset, str]
+        if isinstance(self.request_checklist, Unset):
+            request_checklist = UNSET
+        elif isinstance(self.request_checklist, UUID):
+            request_checklist = str(self.request_checklist)
+        else:
+            request_checklist = self.request_checklist
+
         description = self.description
 
         field_dict: dict[str, Any] = {}
@@ -47,6 +60,8 @@ class PatchedRequestedOfferingRequest:
             field_dict["attributes"] = attributes
         if plan is not UNSET:
             field_dict["plan"] = plan
+        if request_checklist is not UNSET:
+            field_dict["request_checklist"] = request_checklist
         if description is not UNSET:
             field_dict["description"] = description
 
@@ -73,11 +88,29 @@ class PatchedRequestedOfferingRequest:
 
         plan = _parse_plan(d.pop("plan", UNSET))
 
+        def _parse_request_checklist(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                request_checklist_type_0 = UUID(data)
+
+                return request_checklist_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        request_checklist = _parse_request_checklist(d.pop("request_checklist", UNSET))
+
         description = d.pop("description", UNSET)
 
         patched_requested_offering_request = cls(
             attributes=attributes,
             plan=plan,
+            request_checklist=request_checklist,
             description=description,
         )
 

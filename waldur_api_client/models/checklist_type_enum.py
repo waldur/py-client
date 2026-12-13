@@ -9,6 +9,7 @@ class ChecklistTypeEnum(str, Enum):
     PROJECT_COMPLIANCE = "project_compliance"
     PROJECT_METADATA = "project_metadata"
     PROPOSAL_COMPLIANCE = "proposal_compliance"
+    RESOURCE_REQUEST = "resource_request"
     WORKFLOW_STEP = "workflow_step"
 
     def __str__(self) -> str:

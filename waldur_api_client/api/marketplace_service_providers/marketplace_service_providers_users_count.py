@@ -37,6 +37,8 @@ def _get_kwargs(
     project_uuid: Union[Unset, UUID] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_method: Union[Unset, str] = UNSET,
+    role: Union[Unset, list[UUID]] = UNSET,
+    role_scope_uuid: Union[Unset, UUID] = UNSET,
     user_keyword: Union[Unset, str] = UNSET,
     username: Union[Unset, str] = UNSET,
     username_list: Union[Unset, str] = UNSET,
@@ -111,6 +113,20 @@ def _get_kwargs(
 
     params["registration_method"] = registration_method
 
+    json_role: Union[Unset, list[str]] = UNSET
+    if not isinstance(role, Unset):
+        json_role = []
+        for role_item_data in role:
+            role_item = str(role_item_data)
+            json_role.append(role_item)
+
+    params["role"] = json_role
+
+    json_role_scope_uuid: Union[Unset, str] = UNSET
+    if not isinstance(role_scope_uuid, Unset):
+        json_role_scope_uuid = str(role_scope_uuid)
+    params["role_scope_uuid"] = json_role_scope_uuid
+
     params["user_keyword"] = user_keyword
 
     params["username"] = username
@@ -181,6 +197,8 @@ def sync_detailed(
     project_uuid: Union[Unset, UUID] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_method: Union[Unset, str] = UNSET,
+    role: Union[Unset, list[UUID]] = UNSET,
+    role_scope_uuid: Union[Unset, UUID] = UNSET,
     user_keyword: Union[Unset, str] = UNSET,
     username: Union[Unset, str] = UNSET,
     username_list: Union[Unset, str] = UNSET,
@@ -214,6 +232,8 @@ def sync_detailed(
         project_uuid (Union[Unset, UUID]):
         query (Union[Unset, str]):
         registration_method (Union[Unset, str]):
+        role (Union[Unset, list[UUID]]):
+        role_scope_uuid (Union[Unset, UUID]):
         user_keyword (Union[Unset, str]):
         username (Union[Unset, str]):
         username_list (Union[Unset, str]):
@@ -251,6 +271,8 @@ def sync_detailed(
         project_uuid=project_uuid,
         query=query,
         registration_method=registration_method,
+        role=role,
+        role_scope_uuid=role_scope_uuid,
         user_keyword=user_keyword,
         username=username,
         username_list=username_list,
@@ -290,6 +312,8 @@ def sync(
     project_uuid: Union[Unset, UUID] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_method: Union[Unset, str] = UNSET,
+    role: Union[Unset, list[UUID]] = UNSET,
+    role_scope_uuid: Union[Unset, UUID] = UNSET,
     user_keyword: Union[Unset, str] = UNSET,
     username: Union[Unset, str] = UNSET,
     username_list: Union[Unset, str] = UNSET,
@@ -323,6 +347,8 @@ def sync(
         project_uuid (Union[Unset, UUID]):
         query (Union[Unset, str]):
         registration_method (Union[Unset, str]):
+        role (Union[Unset, list[UUID]]):
+        role_scope_uuid (Union[Unset, UUID]):
         user_keyword (Union[Unset, str]):
         username (Union[Unset, str]):
         username_list (Union[Unset, str]):
@@ -361,6 +387,8 @@ def sync(
         project_uuid=project_uuid,
         query=query,
         registration_method=registration_method,
+        role=role,
+        role_scope_uuid=role_scope_uuid,
         user_keyword=user_keyword,
         username=username,
         username_list=username_list,
@@ -394,6 +422,8 @@ async def asyncio_detailed(
     project_uuid: Union[Unset, UUID] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_method: Union[Unset, str] = UNSET,
+    role: Union[Unset, list[UUID]] = UNSET,
+    role_scope_uuid: Union[Unset, UUID] = UNSET,
     user_keyword: Union[Unset, str] = UNSET,
     username: Union[Unset, str] = UNSET,
     username_list: Union[Unset, str] = UNSET,
@@ -427,6 +457,8 @@ async def asyncio_detailed(
         project_uuid (Union[Unset, UUID]):
         query (Union[Unset, str]):
         registration_method (Union[Unset, str]):
+        role (Union[Unset, list[UUID]]):
+        role_scope_uuid (Union[Unset, UUID]):
         user_keyword (Union[Unset, str]):
         username (Union[Unset, str]):
         username_list (Union[Unset, str]):
@@ -464,6 +496,8 @@ async def asyncio_detailed(
         project_uuid=project_uuid,
         query=query,
         registration_method=registration_method,
+        role=role,
+        role_scope_uuid=role_scope_uuid,
         user_keyword=user_keyword,
         username=username,
         username_list=username_list,
@@ -501,6 +535,8 @@ async def asyncio(
     project_uuid: Union[Unset, UUID] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_method: Union[Unset, str] = UNSET,
+    role: Union[Unset, list[UUID]] = UNSET,
+    role_scope_uuid: Union[Unset, UUID] = UNSET,
     user_keyword: Union[Unset, str] = UNSET,
     username: Union[Unset, str] = UNSET,
     username_list: Union[Unset, str] = UNSET,
@@ -534,6 +570,8 @@ async def asyncio(
         project_uuid (Union[Unset, UUID]):
         query (Union[Unset, str]):
         registration_method (Union[Unset, str]):
+        role (Union[Unset, list[UUID]]):
+        role_scope_uuid (Union[Unset, UUID]):
         user_keyword (Union[Unset, str]):
         username (Union[Unset, str]):
         username_list (Union[Unset, str]):
@@ -573,6 +611,8 @@ async def asyncio(
             project_uuid=project_uuid,
             query=query,
             registration_method=registration_method,
+            role=role,
+            role_scope_uuid=role_scope_uuid,
             user_keyword=user_keyword,
             username=username,
             username_list=username_list,

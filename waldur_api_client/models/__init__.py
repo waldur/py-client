@@ -3240,6 +3240,8 @@ from .report_conflict_request import ReportConflictRequest
 from .report_section import ReportSection
 from .report_section_request import ReportSectionRequest
 from .request_changes_request import RequestChangesRequest
+from .request_checklist_form import RequestChecklistForm
+from .request_checklist_request import RequestChecklistRequest
 from .request_extension_request import RequestExtensionRequest
 from .request_extension_request_requested_limits import RequestExtensionRequestRequestedLimits
 from .request_type import RequestType
@@ -7316,6 +7318,8 @@ __all__ = (
     "ReportSectionRequest",
     "RequestableComponent",
     "RequestChangesRequest",
+    "RequestChecklistForm",
+    "RequestChecklistRequest",
     "RequestedOffering",
     "RequestedOfferingAttributes",
     "RequestedOfferingRequest",

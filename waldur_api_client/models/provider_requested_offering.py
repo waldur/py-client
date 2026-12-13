@@ -42,6 +42,9 @@ class ProviderRequestedOffering:
         plan_details (BasePublicPlan):
         options (OfferingOptions):
         components (list['OfferingComponent']):
+        request_checklist (Union[None, UUID]): The form asked on each resource request for this offering; null when the
+            offering asks no questions of a request.
+        request_checklist_name (Union[None, str]):
         created (datetime.datetime):
         url (str):
         call_name (str):
@@ -83,6 +86,8 @@ class ProviderRequestedOffering:
     plan_details: "BasePublicPlan"
     options: "OfferingOptions"
     components: list["OfferingComponent"]
+    request_checklist: Union[None, UUID]
+    request_checklist_name: Union[None, str]
     created: datetime.datetime
     url: str
     call_name: str
@@ -139,6 +144,15 @@ class ProviderRequestedOffering:
         for components_item_data in self.components:
             components_item = components_item_data.to_dict()
             components.append(components_item)
+
+        request_checklist: Union[None, str]
+        if isinstance(self.request_checklist, UUID):
+            request_checklist = str(self.request_checklist)
+        else:
+            request_checklist = self.request_checklist
+
+        request_checklist_name: Union[None, str]
+        request_checklist_name = self.request_checklist_name
 
         created = self.created.isoformat()
 
@@ -215,6 +229,8 @@ class ProviderRequestedOffering:
                 "plan_details": plan_details,
                 "options": options,
                 "components": components,
+                "request_checklist": request_checklist,
+                "request_checklist_name": request_checklist_name,
                 "created": created,
                 "url": url,
                 "call_name": call_name,
@@ -291,6 +307,28 @@ class ProviderRequestedOffering:
             components_item = OfferingComponent.from_dict(components_item_data)
 
             components.append(components_item)
+
+        def _parse_request_checklist(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                request_checklist_type_0 = UUID(data)
+
+                return request_checklist_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        request_checklist = _parse_request_checklist(d.pop("request_checklist"))
+
+        def _parse_request_checklist_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        request_checklist_name = _parse_request_checklist_name(d.pop("request_checklist_name"))
 
         created = isoparse(d.pop("created"))
 
@@ -393,6 +431,8 @@ class ProviderRequestedOffering:
             plan_details=plan_details,
             options=options,
             components=components,
+            request_checklist=request_checklist,
+            request_checklist_name=request_checklist_name,
             created=created,
             url=url,
             call_name=call_name,

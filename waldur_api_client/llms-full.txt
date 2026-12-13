@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261213201149
+# Version: 8.1.5-rc.13.dev.20261213203104
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -15175,7 +15175,7 @@ Summary: List users of a service provider
 Description: Returns a paginated list of all users who have consumed resources from the specified service provider.
 Path parameters:
   - service_provider_uuid
-Query parameters (25):
+Query parameters (27):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -15198,6 +15198,8 @@ Query parameters (25):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -15208,7 +15210,7 @@ Summary: List users of a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -15230,6 +15232,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -23881,6 +23885,24 @@ Path parameters:
   - obj_uuid
   - uuid
 
+### proposal_proposals_resource_checklist_retrieve
+GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/checklist/
+Summary: The questions the call offering asks of this resource request, with the request's answers
+Description: The questions the call offering asks of this resource request, with the request's answers. The answers are created on first read for a request made before the offering had a form. 400 when the offering asks no questions.
+Path parameters:
+  - obj_uuid
+  - uuid
+Query parameters (1):
+  - include_all — If true, returns all questions including hidden ones (for dynamic form visibility). Default: false.
+
+### proposal_proposals_resource_completion_status_retrieve
+GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/completion_status/
+Summary: How far this resource request's answers to its call offering's questions are: completed, percentage, unanswered required questions
+Description: How far this resource request's answers to its call offering's questions are: completed, percentage, unanswered required questions. 400 when the offering asks no questions.
+Path parameters:
+  - obj_uuid
+  - uuid
+
 ### proposal_proposals_resource_purchase_order_set
 POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/
 Summary: Upload or replace the purchase order of a requested resource
@@ -23897,6 +23919,15 @@ Description: Remove the purchase order of a requested resource.
 Path parameters:
   - obj_uuid
   - uuid
+
+### proposal_proposals_resource_submit_answers
+POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/
+Summary: Answer the questions the call offering asks of this resource request
+Description: Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
 
 ### proposal_proposals_reviewer_suggestion_candidates_list
 GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/
@@ -24643,7 +24674,7 @@ Query parameters (3):
 ### proposal_protected_calls_export_proposals
 GET /api/proposal-protected-calls/{uuid}/export-proposals/
 Summary: Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component
-Description: Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call.
+Description: Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call. When the call's offerings ask questions of each reso...
 Path parameters:
   - uuid
 Query parameters (8):
@@ -24935,6 +24966,15 @@ DELETE /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/
 Path parameters:
   - obj_uuid
   - uuid
+
+### proposal_protected_calls_offering_request_checklist
+POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/
+Summary: Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing
+Description: Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
 
 ### proposal_protected_calls_panels_list
 GET /api/proposal-protected-calls/{uuid}/panels/
@@ -25692,6 +25732,16 @@ Summary: Check if the current user is eligible to submit proposals to this call
 Description: Check if the current user is eligible to submit proposals to this call.
 Path parameters:
   - uuid
+
+### proposal_public_calls_offering_request_checklist_retrieve
+GET /api/proposal-public-calls/{uuid}/offerings/{obj_uuid}/request_checklist/
+Summary: The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers
+Description: The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers. Open to whoever sees the call. 400 when the offering asks no questions; 404 for an offering that is not...
+Path parameters:
+  - obj_uuid
+  - uuid
+Query parameters (1):
+  - include_all — If true, returns all questions including those hidden until another is answered (for dynamic form visibility). Default: false, the questions shown before any answer.
 
 ============================================================
 ## proposal-rankings  (module: waldur_api_client.api.proposal_rankings)
@@ -30274,7 +30324,7 @@ Request body: yes
 
 ### users_list
 GET /api/users/
-Query parameters (25):
+Query parameters (27):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30297,6 +30347,8 @@ Query parameters (25):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30305,7 +30357,7 @@ Query parameters (25):
 HEAD /api/users/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30327,6 +30379,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30350,7 +30404,7 @@ Description: Returns counts shown on the general dashboard for the current user:
 GET /api/users/dashboard-pending-actions/
 Summary: Get pending dashboard actions feed
 Description: Returns a typed feed of actions the current user should take, aggregating pending orders, failed resources, overdue invoices, missing Terms of Service consents, and incomplete profile state. Where USER_ACTIONS_ENABLED is set, the persistent UserAction queue is folded in as well; those items carry...
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30372,6 +30426,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30407,7 +30463,7 @@ Description: Staff-only action to queue SCIM synchronization for all users.
 GET /api/users/user_active_status_count/
 Summary: Get user counts by active status
 Description: Returns aggregated counts of users by active/inactive status. Staff or support only.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30429,6 +30485,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30437,7 +30495,7 @@ Query parameters (24):
 HEAD /api/users/user_active_status_count/
 Summary: Get user counts by active status
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30459,6 +30517,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30467,7 +30527,7 @@ Query parameters (24):
 GET /api/users/user_language_count/
 Summary: Get user counts by preferred language
 Description: Returns aggregated counts of users by preferred language. Staff or support only.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30489,6 +30549,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30497,7 +30559,7 @@ Query parameters (24):
 HEAD /api/users/user_language_count/
 Summary: Get user counts by preferred language
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30519,6 +30581,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30527,7 +30591,7 @@ Query parameters (24):
 GET /api/users/user_registration_trend/
 Summary: Get user registration trends by month
 Description: Returns user registration counts aggregated by month. Staff or support only.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30549,6 +30613,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30557,7 +30623,7 @@ Query parameters (24):
 HEAD /api/users/user_registration_trend/
 Summary: Get user registration trends by month
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (24):
+Query parameters (26):
   - agreement_date — Agreement date after
   - civil_number
   - customer_uuid — Customer UUID
@@ -30579,6 +30645,8 @@ Query parameters (24):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames
@@ -30643,7 +30711,7 @@ Summary: Get user data access history
 Description: Shows historical log of who has accessed the user's profile data. Regular users see anonymized accessor categories. Staff/support see full details including accessor identity, IP, and context.
 Path parameters:
   - uuid
-Query parameters (27):
+Query parameters (29):
   - accessor_type — Filter by accessor type (staff, support, organization_member, self)
   - agreement_date — Agreement date after
   - civil_number
@@ -30667,6 +30735,8 @@ Query parameters (27):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - start_date — Filter logs from this date (inclusive)
   - user_keyword — User keyword
   - username — Username (exact)
@@ -30685,7 +30755,7 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (26):
+Query parameters (28):
   - agreement_date — Agreement date after
   - civil_number
   - created_after — Filter versions created after this timestamp (ISO 8601)
@@ -30709,6 +30779,8 @@ Query parameters (26):
   - project_uuid — Project UUID
   - query — Filter by first name, last name, civil number, username or email
   - registration_method
+  - role — Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+  - role_scope_uuid — Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
   - user_keyword — User keyword
   - username — Username (exact)
   - username_list — Comma-separated usernames

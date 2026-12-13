@@ -42,6 +42,9 @@ class NestedRequestedOffering:
         require_purchase_order (Union[Unset, bool]): Whether a purchase order must accompany a resource request for this
             offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and
             stays under the call manager's control afterwards.
+        request_checklist (Union[None, UUID, Unset]): The form asked on each resource request for this offering; null
+            when the offering asks no questions of a request.
+        request_checklist_name (Union[None, Unset, str]):
         created (Union[Unset, datetime.datetime]):
     """
 
@@ -61,6 +64,8 @@ class NestedRequestedOffering:
     options: Union[Unset, "OfferingOptions"] = UNSET
     components: Union[Unset, list["OfferingComponent"]] = UNSET
     require_purchase_order: Union[Unset, bool] = UNSET
+    request_checklist: Union[None, UUID, Unset] = UNSET
+    request_checklist_name: Union[None, Unset, str] = UNSET
     created: Union[Unset, datetime.datetime] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -120,6 +125,20 @@ class NestedRequestedOffering:
 
         require_purchase_order = self.require_purchase_order
 
+        request_checklist: Union[None, Unset, str]
+        if isinstance(self.request_checklist, Unset):
+            request_checklist = UNSET
+        elif isinstance(self.request_checklist, UUID):
+            request_checklist = str(self.request_checklist)
+        else:
+            request_checklist = self.request_checklist
+
+        request_checklist_name: Union[None, Unset, str]
+        if isinstance(self.request_checklist_name, Unset):
+            request_checklist_name = UNSET
+        else:
+            request_checklist_name = self.request_checklist_name
+
         created: Union[Unset, str] = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
@@ -159,6 +178,10 @@ class NestedRequestedOffering:
             field_dict["components"] = components
         if require_purchase_order is not UNSET:
             field_dict["require_purchase_order"] = require_purchase_order
+        if request_checklist is not UNSET:
+            field_dict["request_checklist"] = request_checklist
+        if request_checklist_name is not UNSET:
+            field_dict["request_checklist_name"] = request_checklist_name
         if created is not UNSET:
             field_dict["created"] = created
 
@@ -251,6 +274,32 @@ class NestedRequestedOffering:
 
         require_purchase_order = d.pop("require_purchase_order", UNSET)
 
+        def _parse_request_checklist(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                request_checklist_type_0 = UUID(data)
+
+                return request_checklist_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        request_checklist = _parse_request_checklist(d.pop("request_checklist", UNSET))
+
+        def _parse_request_checklist_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        request_checklist_name = _parse_request_checklist_name(d.pop("request_checklist_name", UNSET))
+
         _created = d.pop("created", UNSET)
         created: Union[Unset, datetime.datetime]
         if isinstance(_created, Unset):
@@ -275,6 +324,8 @@ class NestedRequestedOffering:
             options=options,
             components=components,
             require_purchase_order=require_purchase_order,
+            request_checklist=request_checklist,
+            request_checklist_name=request_checklist_name,
             created=created,
         )
 
