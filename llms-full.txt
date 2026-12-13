@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261213093557
+# Version: 8.1.5-rc.12.dev.20261213120705
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -17319,10 +17319,11 @@ Path parameters:
 
 ### my_notifications_list
 GET /api/my-notifications/
-Query parameters (5):
+Query parameters (6):
   - created_from
   - created_to
   - notification_key — Notification key, as app.event_type.
+  - section — Notification section, the part of the key before the dot. Several values match any of them.
   - status
   - unseen — Only notifications not yet opened (true), or only opened ones (false).
 
@@ -17330,10 +17331,11 @@ Query parameters (5):
 HEAD /api/my-notifications/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (5):
+Query parameters (6):
   - created_from
   - created_to
   - notification_key — Notification key, as app.event_type.
+  - section — Notification section, the part of the key before the dot. Several values match any of them.
   - status
   - unseen — Only notifications not yet opened (true), or only opened ones (false).
 
@@ -17375,11 +17377,12 @@ Path parameters:
 
 ### notification_deliveries_list
 GET /api/notification-deliveries/
-Query parameters (7):
+Query parameters (8):
   - created_from
   - created_to
   - email
   - notification_key — Notification key, as app.event_type.
+  - section — Notification section, the part of the key before the dot. Several values match any of them.
   - status
   - unseen — Only notifications not yet opened (true), or only opened ones (false).
   - user_uuid
@@ -17388,11 +17391,12 @@ Query parameters (7):
 HEAD /api/notification-deliveries/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (7):
+Query parameters (8):
   - created_from
   - created_to
   - email
   - notification_key — Notification key, as app.event_type.
+  - section — Notification section, the part of the key before the dot. Several values match any of them.
   - status
   - unseen — Only notifications not yet opened (true), or only opened ones (false).
   - user_uuid

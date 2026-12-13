@@ -30,6 +30,8 @@ class NotificationDelivery:
             ``app_label.model``; null unless the caller may see the object.
         scope_uuid (UUID): The uuid of the object the notification is about; null unless the
             caller may see the object.
+        redacted (bool): Whether a secret the notification carried (a password, a token, a link with one) was removed
+            from the subject or a body stored here: the mail itself has it.
         user_uuid (Union[None, UUID]):
         user_username (Union[None, str]):
         email_log_uuid (Union[None, UUID]):
@@ -48,6 +50,7 @@ class NotificationDelivery:
     seen_at: Union[None, datetime.datetime]
     scope_type: Union[None, str]
     scope_uuid: UUID
+    redacted: bool
     user_uuid: Union[None, UUID]
     user_username: Union[None, str]
     email_log_uuid: Union[None, UUID]
@@ -84,6 +87,8 @@ class NotificationDelivery:
 
         scope_uuid = str(self.scope_uuid)
 
+        redacted = self.redacted
+
         user_uuid: Union[None, str]
         if isinstance(self.user_uuid, UUID):
             user_uuid = str(self.user_uuid)
@@ -117,6 +122,7 @@ class NotificationDelivery:
                 "seen_at": seen_at,
                 "scope_type": scope_type,
                 "scope_uuid": scope_uuid,
+                "redacted": redacted,
                 "user_uuid": user_uuid,
                 "user_username": user_username,
                 "email_log_uuid": email_log_uuid,
@@ -171,6 +177,8 @@ class NotificationDelivery:
 
         scope_uuid = UUID(d.pop("scope_uuid"))
 
+        redacted = d.pop("redacted")
+
         def _parse_user_uuid(data: object) -> Union[None, UUID]:
             if data is None:
                 return data
@@ -223,6 +231,7 @@ class NotificationDelivery:
             seen_at=seen_at,
             scope_type=scope_type,
             scope_uuid=scope_uuid,
+            redacted=redacted,
             user_uuid=user_uuid,
             user_username=user_username,
             email_log_uuid=email_log_uuid,

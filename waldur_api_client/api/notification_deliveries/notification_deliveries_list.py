@@ -6,6 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.my_notification_section_enum import MyNotificationSectionEnum
 from ...models.notification_delivery import NotificationDelivery
 from ...models.notification_delivery_status_enum import NotificationDeliveryStatusEnum
 from ...types import UNSET, Response, Unset
@@ -20,6 +21,7 @@ def _get_kwargs(
     notification_key: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -37,6 +39,15 @@ def _get_kwargs(
     params["page"] = page
 
     params["page_size"] = page_size
+
+    json_section: Union[Unset, list[str]] = UNSET
+    if not isinstance(section, Unset):
+        json_section = []
+        for section_item_data in section:
+            section_item = section_item_data.value
+            json_section.append(section_item)
+
+    params["section"] = json_section
 
     json_status: Union[Unset, list[str]] = UNSET
     if not isinstance(status, Unset):
@@ -102,6 +113,7 @@ def sync_detailed(
     notification_key: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -114,6 +126,7 @@ def sync_detailed(
         notification_key (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        section (Union[Unset, list[MyNotificationSectionEnum]]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         unseen (Union[Unset, bool]):
         user_uuid (Union[Unset, UUID]):
@@ -133,6 +146,7 @@ def sync_detailed(
         notification_key=notification_key,
         page=page,
         page_size=page_size,
+        section=section,
         status=status,
         unseen=unseen,
         user_uuid=user_uuid,
@@ -154,6 +168,7 @@ def sync(
     notification_key: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -166,6 +181,7 @@ def sync(
         notification_key (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        section (Union[Unset, list[MyNotificationSectionEnum]]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         unseen (Union[Unset, bool]):
         user_uuid (Union[Unset, UUID]):
@@ -186,6 +202,7 @@ def sync(
         notification_key=notification_key,
         page=page,
         page_size=page_size,
+        section=section,
         status=status,
         unseen=unseen,
         user_uuid=user_uuid,
@@ -201,6 +218,7 @@ async def asyncio_detailed(
     notification_key: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -213,6 +231,7 @@ async def asyncio_detailed(
         notification_key (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        section (Union[Unset, list[MyNotificationSectionEnum]]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         unseen (Union[Unset, bool]):
         user_uuid (Union[Unset, UUID]):
@@ -232,6 +251,7 @@ async def asyncio_detailed(
         notification_key=notification_key,
         page=page,
         page_size=page_size,
+        section=section,
         status=status,
         unseen=unseen,
         user_uuid=user_uuid,
@@ -251,6 +271,7 @@ async def asyncio(
     notification_key: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -263,6 +284,7 @@ async def asyncio(
         notification_key (Union[Unset, str]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        section (Union[Unset, list[MyNotificationSectionEnum]]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         unseen (Union[Unset, bool]):
         user_uuid (Union[Unset, UUID]):
@@ -284,6 +306,7 @@ async def asyncio(
             notification_key=notification_key,
             page=page,
             page_size=page_size,
+            section=section,
             status=status,
             unseen=unseen,
             user_uuid=user_uuid,
@@ -298,6 +321,7 @@ def sync_all(
     created_to: Union[Unset, float] = UNSET,
     email: Union[Unset, str] = UNSET,
     notification_key: Union[Unset, str] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -314,6 +338,7 @@ def sync_all(
         created_to (Union[Unset, float]):
         email (Union[Unset, str]):
         notification_key (Union[Unset, str]):
+        section (Union[Unset, list[MyNotificationSectionEnum]]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         unseen (Union[Unset, bool]):
         user_uuid (Union[Unset, UUID]):
@@ -335,6 +360,7 @@ def sync_all(
         created_to=created_to,
         email=email,
         notification_key=notification_key,
+        section=section,
         status=status,
         unseen=unseen,
         user_uuid=user_uuid,
@@ -389,6 +415,7 @@ async def asyncio_all(
     created_to: Union[Unset, float] = UNSET,
     email: Union[Unset, str] = UNSET,
     notification_key: Union[Unset, str] = UNSET,
+    section: Union[Unset, list[MyNotificationSectionEnum]] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     unseen: Union[Unset, bool] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
@@ -405,6 +432,7 @@ async def asyncio_all(
         created_to (Union[Unset, float]):
         email (Union[Unset, str]):
         notification_key (Union[Unset, str]):
+        section (Union[Unset, list[MyNotificationSectionEnum]]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         unseen (Union[Unset, bool]):
         user_uuid (Union[Unset, UUID]):
@@ -426,6 +454,7 @@ async def asyncio_all(
         created_to=created_to,
         email=email,
         notification_key=notification_key,
+        section=section,
         status=status,
         unseen=unseen,
         user_uuid=user_uuid,

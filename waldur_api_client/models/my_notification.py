@@ -31,6 +31,8 @@ class MyNotification:
             ``app_label.model``; null unless the caller may see the object.
         scope_uuid (UUID): The uuid of the object the notification is about; null unless the
             caller may see the object.
+        redacted (bool): Whether a secret the notification carried (a password, a token, a link with one) was removed
+            from the subject or a body stored here: the mail itself has it.
         source (NotificationSourceEnum):
         matched_by_address (bool): Shown because it was sent to the user's address, not recorded for the user: read-
             only, and its email is the user's own address, whoever else received it.
@@ -48,6 +50,7 @@ class MyNotification:
     seen_at: Union[None, datetime.datetime]
     scope_type: Union[None, str]
     scope_uuid: UUID
+    redacted: bool
     source: NotificationSourceEnum
     matched_by_address: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -82,6 +85,8 @@ class MyNotification:
 
         scope_uuid = str(self.scope_uuid)
 
+        redacted = self.redacted
+
         source = self.source.value
 
         matched_by_address = self.matched_by_address
@@ -102,6 +107,7 @@ class MyNotification:
                 "seen_at": seen_at,
                 "scope_type": scope_type,
                 "scope_uuid": scope_uuid,
+                "redacted": redacted,
                 "source": source,
                 "matched_by_address": matched_by_address,
             }
@@ -154,6 +160,8 @@ class MyNotification:
 
         scope_uuid = UUID(d.pop("scope_uuid"))
 
+        redacted = d.pop("redacted")
+
         source = NotificationSourceEnum(d.pop("source"))
 
         matched_by_address = d.pop("matched_by_address")
@@ -171,6 +179,7 @@ class MyNotification:
             seen_at=seen_at,
             scope_type=scope_type,
             scope_uuid=scope_uuid,
+            redacted=redacted,
             source=source,
             matched_by_address=matched_by_address,
         )

@@ -1685,6 +1685,7 @@ from .my_assignment_batch_detail import MyAssignmentBatchDetail
 from .my_assignment_batch_status_enum import MyAssignmentBatchStatusEnum
 from .my_assignment_item import MyAssignmentItem
 from .my_notification import MyNotification
+from .my_notification_section_enum import MyNotificationSectionEnum
 from .my_task import MyTask
 from .my_task_due_enum import MyTaskDueEnum
 from .my_task_summary import MyTaskSummary
@@ -5849,6 +5850,7 @@ __all__ = (
     "MyAssignmentBatchStatusEnum",
     "MyAssignmentItem",
     "MyNotification",
+    "MyNotificationSectionEnum",
     "MyTask",
     "MyTaskDueEnum",
     "MyTaskSummary",

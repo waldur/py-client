@@ -2678,8 +2678,8 @@ Module: `waldur_api_client.api.my_assignment_batches`
 ## my-notifications
 Module: `waldur_api_client.api.my_notifications`
 
-- `my_notifications_list` GET `/api/my-notifications/` (5 query params)
-- `my_notifications_count` HEAD `/api/my-notifications/` — Get number of items in the collection matching the request parameters (5 query params)
+- `my_notifications_list` GET `/api/my-notifications/` (6 query params)
+- `my_notifications_count` HEAD `/api/my-notifications/` — Get number of items in the collection matching the request parameters (6 query params)
 - `my_notifications_mark_all_seen` POST `/api/my-notifications/mark_all_seen/` — Mark every notification as seen (no params)
 - `my_notifications_summary_retrieve` GET `/api/my-notifications/summary/` — Count unseen and new notifications (no params)
 - `my_notifications_visit` POST `/api/my-notifications/visit/` — Record a visit to the notification list (no params)
@@ -2689,8 +2689,8 @@ Module: `waldur_api_client.api.my_notifications`
 ## notification-deliveries
 Module: `waldur_api_client.api.notification_deliveries`
 
-- `notification_deliveries_list` GET `/api/notification-deliveries/` (7 query params)
-- `notification_deliveries_count` HEAD `/api/notification-deliveries/` — Get number of items in the collection matching the request parameters (7 query params)
+- `notification_deliveries_list` GET `/api/notification-deliveries/` (8 query params)
+- `notification_deliveries_count` HEAD `/api/notification-deliveries/` — Get number of items in the collection matching the request parameters (8 query params)
 - `notification_deliveries_retrieve` GET `/api/notification-deliveries/{uuid}/` (path: uuid)
 
 ## notification-messages
