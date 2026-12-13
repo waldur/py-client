@@ -1,8 +1,10 @@
+import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -12,6 +14,7 @@ if TYPE_CHECKING:
     from ..models.dry_run_message import DryRunMessage
     from ..models.dry_run_next import DryRunNext
     from ..models.dry_run_requested_offering import DryRunRequestedOffering
+    from ..models.dry_run_round import DryRunRound
     from ..models.dry_run_step_state import DryRunStepState
     from ..models.dry_run_view_as_result import DryRunViewAsResult
     from ..models.workflow_dry_run_scenario_draft import WorkflowDryRunScenarioDraft
@@ -27,6 +30,10 @@ class WorkflowDryRun:
         proposal_state (str):
         decision_held (bool):
         day (int):
+        started_at (datetime.datetime): Day 0 of the run: the round's cut-off, when evaluation starts.
+        working_days (bool): Whether deadlines count working days on the call's calendar.
+        timezone (str): The time zone the calendar reads days in.
+        round_ (Union['DryRunRound', None]): The round whose step schedule the run follows.
         requested_offerings (list['DryRunRequestedOffering']):
         steps (list['DryRunStepState']):
         next_ (DryRunNext):
@@ -41,6 +48,10 @@ class WorkflowDryRun:
     proposal_state: str
     decision_held: bool
     day: int
+    started_at: datetime.datetime
+    working_days: bool
+    timezone: str
+    round_: Union["DryRunRound", None]
     requested_offerings: list["DryRunRequestedOffering"]
     steps: list["DryRunStepState"]
     next_: "DryRunNext"
@@ -52,6 +63,7 @@ class WorkflowDryRun:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.dry_run_round import DryRunRound
         from ..models.dry_run_view_as_result import DryRunViewAsResult
 
         proposal_state = self.proposal_state
@@ -59,6 +71,18 @@ class WorkflowDryRun:
         decision_held = self.decision_held
 
         day = self.day
+
+        started_at = self.started_at.isoformat()
+
+        working_days = self.working_days
+
+        timezone = self.timezone
+
+        round_: Union[None, dict[str, Any]]
+        if isinstance(self.round_, DryRunRound):
+            round_ = self.round_.to_dict()
+        else:
+            round_ = self.round_
 
         requested_offerings = []
         for requested_offerings_item_data in self.requested_offerings:
@@ -101,6 +125,10 @@ class WorkflowDryRun:
                 "proposal_state": proposal_state,
                 "decision_held": decision_held,
                 "day": day,
+                "started_at": started_at,
+                "working_days": working_days,
+                "timezone": timezone,
+                "round": round_,
                 "requested_offerings": requested_offerings,
                 "steps": steps,
                 "next": next_,
@@ -122,6 +150,7 @@ class WorkflowDryRun:
         from ..models.dry_run_message import DryRunMessage
         from ..models.dry_run_next import DryRunNext
         from ..models.dry_run_requested_offering import DryRunRequestedOffering
+        from ..models.dry_run_round import DryRunRound
         from ..models.dry_run_step_state import DryRunStepState
         from ..models.dry_run_view_as_result import DryRunViewAsResult
         from ..models.workflow_dry_run_scenario_draft import WorkflowDryRunScenarioDraft
@@ -132,6 +161,27 @@ class WorkflowDryRun:
         decision_held = d.pop("decision_held")
 
         day = d.pop("day")
+
+        started_at = isoparse(d.pop("started_at"))
+
+        working_days = d.pop("working_days")
+
+        timezone = d.pop("timezone")
+
+        def _parse_round_(data: object) -> Union["DryRunRound", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                round_type_1 = DryRunRound.from_dict(data)
+
+                return round_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["DryRunRound", None], data)
+
+        round_ = _parse_round_(d.pop("round"))
 
         requested_offerings = []
         _requested_offerings = d.pop("requested_offerings")
@@ -191,6 +241,10 @@ class WorkflowDryRun:
             proposal_state=proposal_state,
             decision_held=decision_held,
             day=day,
+            started_at=started_at,
+            working_days=working_days,
+            timezone=timezone,
+            round_=round_,
             requested_offerings=requested_offerings,
             steps=steps,
             next_=next_,

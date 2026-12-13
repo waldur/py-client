@@ -978,6 +978,7 @@ from .dry_run_read_data_type_0 import DryRunReadDataType0
 from .dry_run_request import DryRunRequest
 from .dry_run_request_attributes import DryRunRequestAttributes
 from .dry_run_requested_offering import DryRunRequestedOffering
+from .dry_run_round import DryRunRound
 from .dry_run_slot_request import DryRunSlotRequest
 from .dry_run_state_enum import DryRunStateEnum
 from .dry_run_step_state import DryRunStepState
@@ -1778,6 +1779,7 @@ from .notification_context_schema import NotificationContextSchema
 from .notification_delivery import NotificationDelivery
 from .notification_delivery_status_enum import NotificationDeliveryStatusEnum
 from .notification_preview import NotificationPreview
+from .notification_preview_deadline_source_enum import NotificationPreviewDeadlineSourceEnum
 from .notification_preview_draft_request import NotificationPreviewDraftRequest
 from .notification_preview_send_request import NotificationPreviewSendRequest
 from .notification_preview_send_result import NotificationPreviewSendResult
@@ -3809,6 +3811,8 @@ from .ssh_key_o_enum import SshKeyOEnum
 from .ssh_key_request import SshKeyRequest
 from .sshkeyallowedtypes_enum import SSHKEYALLOWEDTYPESEnum
 from .stage_enum import StageEnum
+from .start_application_form_request import StartApplicationFormRequest
+from .start_application_form_source_enum import StartApplicationFormSourceEnum
 from .startable_step_discussion import StartableStepDiscussion
 from .state_group_enum import StateGroupEnum
 from .state_transition_error import StateTransitionError
@@ -5177,6 +5181,7 @@ __all__ = (
     "DryRunRequest",
     "DryRunRequestAttributes",
     "DryRunRequestedOffering",
+    "DryRunRound",
     "DryRunSlotRequest",
     "DryRunStateEnum",
     "DryRunStepState",
@@ -5943,6 +5948,7 @@ __all__ = (
     "NotificationDelivery",
     "NotificationDeliveryStatusEnum",
     "NotificationPreview",
+    "NotificationPreviewDeadlineSourceEnum",
     "NotificationPreviewDraftRequest",
     "NotificationPreviewSendRequest",
     "NotificationPreviewSendResult",
@@ -7861,6 +7867,8 @@ __all__ = (
     "SshKeyRequest",
     "StageEnum",
     "StartableStepDiscussion",
+    "StartApplicationFormRequest",
+    "StartApplicationFormSourceEnum",
     "StateGroupEnum",
     "StateTransitionError",
     "Status",

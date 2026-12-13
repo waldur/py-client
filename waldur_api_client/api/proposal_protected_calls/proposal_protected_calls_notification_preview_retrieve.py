@@ -18,6 +18,7 @@ def _get_kwargs(
     days_before: Union[Unset, int] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
+    round_: Union[Unset, UUID] = UNSET,
     step: Union[Unset, str] = UNSET,
     trigger: Union[Unset, TriggerEnum] = UNSET,
     variant: Union[Unset, str] = UNSET,
@@ -33,6 +34,11 @@ def _get_kwargs(
         json_recipient = recipient.value
 
     params["recipient"] = json_recipient
+
+    json_round_: Union[Unset, str] = UNSET
+    if not isinstance(round_, Unset):
+        json_round_ = str(round_)
+    params["round"] = json_round_
 
     params["step"] = step
 
@@ -83,6 +89,7 @@ def sync_detailed(
     days_before: Union[Unset, int] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
+    round_: Union[Unset, UUID] = UNSET,
     step: Union[Unset, str] = UNSET,
     trigger: Union[Unset, TriggerEnum] = UNSET,
     variant: Union[Unset, str] = UNSET,
@@ -99,6 +106,7 @@ def sync_detailed(
         days_before (Union[Unset, int]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
+        round_ (Union[Unset, UUID]):
         step (Union[Unset, str]):
         trigger (Union[Unset, TriggerEnum]):
         variant (Union[Unset, str]):
@@ -116,6 +124,7 @@ def sync_detailed(
         days_before=days_before,
         mail_type=mail_type,
         recipient=recipient,
+        round_=round_,
         step=step,
         trigger=trigger,
         variant=variant,
@@ -135,6 +144,7 @@ def sync(
     days_before: Union[Unset, int] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
+    round_: Union[Unset, UUID] = UNSET,
     step: Union[Unset, str] = UNSET,
     trigger: Union[Unset, TriggerEnum] = UNSET,
     variant: Union[Unset, str] = UNSET,
@@ -151,6 +161,7 @@ def sync(
         days_before (Union[Unset, int]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
+        round_ (Union[Unset, UUID]):
         step (Union[Unset, str]):
         trigger (Union[Unset, TriggerEnum]):
         variant (Union[Unset, str]):
@@ -169,6 +180,7 @@ def sync(
         days_before=days_before,
         mail_type=mail_type,
         recipient=recipient,
+        round_=round_,
         step=step,
         trigger=trigger,
         variant=variant,
@@ -182,6 +194,7 @@ async def asyncio_detailed(
     days_before: Union[Unset, int] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
+    round_: Union[Unset, UUID] = UNSET,
     step: Union[Unset, str] = UNSET,
     trigger: Union[Unset, TriggerEnum] = UNSET,
     variant: Union[Unset, str] = UNSET,
@@ -198,6 +211,7 @@ async def asyncio_detailed(
         days_before (Union[Unset, int]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
+        round_ (Union[Unset, UUID]):
         step (Union[Unset, str]):
         trigger (Union[Unset, TriggerEnum]):
         variant (Union[Unset, str]):
@@ -215,6 +229,7 @@ async def asyncio_detailed(
         days_before=days_before,
         mail_type=mail_type,
         recipient=recipient,
+        round_=round_,
         step=step,
         trigger=trigger,
         variant=variant,
@@ -232,6 +247,7 @@ async def asyncio(
     days_before: Union[Unset, int] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
+    round_: Union[Unset, UUID] = UNSET,
     step: Union[Unset, str] = UNSET,
     trigger: Union[Unset, TriggerEnum] = UNSET,
     variant: Union[Unset, str] = UNSET,
@@ -248,6 +264,7 @@ async def asyncio(
         days_before (Union[Unset, int]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
+        round_ (Union[Unset, UUID]):
         step (Union[Unset, str]):
         trigger (Union[Unset, TriggerEnum]):
         variant (Union[Unset, str]):
@@ -267,6 +284,7 @@ async def asyncio(
             days_before=days_before,
             mail_type=mail_type,
             recipient=recipient,
+            round_=round_,
             step=step,
             trigger=trigger,
             variant=variant,

@@ -1,9 +1,12 @@
+import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
+from ..models.round_schedule_source_enum import RoundScheduleSourceEnum
 from ..models.workflow_phase_enum import WorkflowPhaseEnum
 
 if TYPE_CHECKING:
@@ -32,6 +35,11 @@ class DryRunStepState:
         condition (Union['DryRunStepStateConditionType0', None]):
         started_day (Union[None, int]):
         deadline_day (Union[None, int]):
+        deadline (Union[None, datetime.datetime]): The step's deadline in the run, as the call would set it on the day
+            the step starts: on its working calendar, from the round's fixed date or duration, else the call's.
+        deadline_source (Union[None, RoundScheduleSourceEnum]):
+        duration_in_days (Union[None, int]): The duration counted to the deadline: working days when the call's
+            organization counts them.
         ended_day (Union[None, int]):
         is_allocation_decision (bool):
         decides_automatically (bool):
@@ -57,6 +65,9 @@ class DryRunStepState:
     condition: Union["DryRunStepStateConditionType0", None]
     started_day: Union[None, int]
     deadline_day: Union[None, int]
+    deadline: Union[None, datetime.datetime]
+    deadline_source: Union[None, RoundScheduleSourceEnum]
+    duration_in_days: Union[None, int]
     ended_day: Union[None, int]
     is_allocation_decision: bool
     decides_automatically: bool
@@ -107,6 +118,21 @@ class DryRunStepState:
         deadline_day: Union[None, int]
         deadline_day = self.deadline_day
 
+        deadline: Union[None, str]
+        if isinstance(self.deadline, datetime.datetime):
+            deadline = self.deadline.isoformat()
+        else:
+            deadline = self.deadline
+
+        deadline_source: Union[None, str]
+        if isinstance(self.deadline_source, RoundScheduleSourceEnum):
+            deadline_source = self.deadline_source.value
+        else:
+            deadline_source = self.deadline_source
+
+        duration_in_days: Union[None, int]
+        duration_in_days = self.duration_in_days
+
         ended_day: Union[None, int]
         ended_day = self.ended_day
 
@@ -148,6 +174,9 @@ class DryRunStepState:
                 "condition": condition,
                 "started_day": started_day,
                 "deadline_day": deadline_day,
+                "deadline": deadline,
+                "deadline_source": deadline_source,
+                "duration_in_days": duration_in_days,
                 "ended_day": ended_day,
                 "is_allocation_decision": is_allocation_decision,
                 "decides_automatically": decides_automatically,
@@ -234,6 +263,43 @@ class DryRunStepState:
 
         deadline_day = _parse_deadline_day(d.pop("deadline_day"))
 
+        def _parse_deadline(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                deadline_type_0 = isoparse(data)
+
+                return deadline_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        deadline = _parse_deadline(d.pop("deadline"))
+
+        def _parse_deadline_source(data: object) -> Union[None, RoundScheduleSourceEnum]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                deadline_source_type_0 = RoundScheduleSourceEnum(data)
+
+                return deadline_source_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, RoundScheduleSourceEnum], data)
+
+        deadline_source = _parse_deadline_source(d.pop("deadline_source"))
+
+        def _parse_duration_in_days(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        duration_in_days = _parse_duration_in_days(d.pop("duration_in_days"))
+
         def _parse_ended_day(data: object) -> Union[None, int]:
             if data is None:
                 return data
@@ -278,6 +344,9 @@ class DryRunStepState:
             condition=condition,
             started_day=started_day,
             deadline_day=deadline_day,
+            deadline=deadline,
+            deadline_source=deadline_source,
+            duration_in_days=duration_in_days,
             ended_day=ended_day,
             is_allocation_decision=is_allocation_decision,
             decides_automatically=decides_automatically,

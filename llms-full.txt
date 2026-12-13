@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261213120705
+# Version: 8.1.5-rc.12.dev.20261213141400
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24819,10 +24819,11 @@ Summary: Preview a mail of the call
 Description: The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure ...
 Path parameters:
   - uuid
-Query parameters (6):
+Query parameters (7):
   - days_before
   - mail_type
   - recipient
+  - round — A round of the call whose schedule gives the example deadline; the latest round by default.
   - step
   - trigger
   - variant
@@ -25451,6 +25452,14 @@ Request body: yes
 POST /api/proposal-protected-calls/{uuid}/send-invitations/
 Summary: Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round
 Description: Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_protected_calls_start_application_form
+POST /api/proposal-protected-calls/{uuid}/start_application_form/
+Summary: Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form
+Description: Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was th...
 Path parameters:
   - uuid
 Request body: yes

@@ -1,9 +1,12 @@
+import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
+from ..models.notification_preview_deadline_source_enum import NotificationPreviewDeadlineSourceEnum
 from ..models.notification_preview_source_enum import NotificationPreviewSourceEnum
 
 T = TypeVar("T", bound="NotificationPreview")
@@ -24,6 +27,9 @@ class NotificationPreview:
         step (Union[None, str]):
         trigger (Union[None, str]):
         recipient (Union[None, str]):
+        deadline (Union[None, datetime.datetime]): The step's deadline the mail names: its due date in the round's
+            schedule, on the call's working calendar.
+        deadline_source (Union[None, NotificationPreviewDeadlineSourceEnum]):
         subject (str):
         text (str):
         html (str):
@@ -40,6 +46,8 @@ class NotificationPreview:
     step: Union[None, str]
     trigger: Union[None, str]
     recipient: Union[None, str]
+    deadline: Union[None, datetime.datetime]
+    deadline_source: Union[None, NotificationPreviewDeadlineSourceEnum]
     subject: str
     text: str
     html: str
@@ -71,6 +79,18 @@ class NotificationPreview:
         recipient: Union[None, str]
         recipient = self.recipient
 
+        deadline: Union[None, str]
+        if isinstance(self.deadline, datetime.datetime):
+            deadline = self.deadline.isoformat()
+        else:
+            deadline = self.deadline
+
+        deadline_source: Union[None, str]
+        if isinstance(self.deadline_source, NotificationPreviewDeadlineSourceEnum):
+            deadline_source = self.deadline_source.value
+        else:
+            deadline_source = self.deadline_source
+
         subject = self.subject
 
         text = self.text
@@ -92,6 +112,8 @@ class NotificationPreview:
                 "step": step,
                 "trigger": trigger,
                 "recipient": recipient,
+                "deadline": deadline,
+                "deadline_source": deadline_source,
                 "subject": subject,
                 "text": text,
                 "html": html,
@@ -140,6 +162,36 @@ class NotificationPreview:
 
         recipient = _parse_recipient(d.pop("recipient"))
 
+        def _parse_deadline(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                deadline_type_0 = isoparse(data)
+
+                return deadline_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        deadline = _parse_deadline(d.pop("deadline"))
+
+        def _parse_deadline_source(data: object) -> Union[None, NotificationPreviewDeadlineSourceEnum]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                deadline_source_type_0 = NotificationPreviewDeadlineSourceEnum(data)
+
+                return deadline_source_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, NotificationPreviewDeadlineSourceEnum], data)
+
+        deadline_source = _parse_deadline_source(d.pop("deadline_source"))
+
         subject = d.pop("subject")
 
         text = d.pop("text")
@@ -158,6 +210,8 @@ class NotificationPreview:
             step=step,
             trigger=trigger,
             recipient=recipient,
+            deadline=deadline,
+            deadline_source=deadline_source,
             subject=subject,
             text=text,
             html=html,

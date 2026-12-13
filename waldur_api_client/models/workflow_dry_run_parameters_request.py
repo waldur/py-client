@@ -23,11 +23,14 @@ class WorkflowDryRunParametersRequest:
             actions name them; the call's first accepted ones by default.
         actions (Union[Unset, list['DryRunActionRequest']]):
         view_as (Union['DryRunViewAsRequest', None, Unset]):
+        round_ (Union[None, UUID, Unset]): A round of the call whose settings and step schedule -- its durations and
+            fixed due dates -- the run follows; the latest round by default.
     """
 
     requested_offerings: Union[Unset, list[UUID]] = UNSET
     actions: Union[Unset, list["DryRunActionRequest"]] = UNSET
     view_as: Union["DryRunViewAsRequest", None, Unset] = UNSET
+    round_: Union[None, UUID, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,6 +58,14 @@ class WorkflowDryRunParametersRequest:
         else:
             view_as = self.view_as
 
+        round_: Union[None, Unset, str]
+        if isinstance(self.round_, Unset):
+            round_ = UNSET
+        elif isinstance(self.round_, UUID):
+            round_ = str(self.round_)
+        else:
+            round_ = self.round_
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -64,6 +75,8 @@ class WorkflowDryRunParametersRequest:
             field_dict["actions"] = actions
         if view_as is not UNSET:
             field_dict["view_as"] = view_as
+        if round_ is not UNSET:
+            field_dict["round"] = round_
 
         return field_dict
 
@@ -104,10 +117,28 @@ class WorkflowDryRunParametersRequest:
 
         view_as = _parse_view_as(d.pop("view_as", UNSET))
 
+        def _parse_round_(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                round_type_0 = UUID(data)
+
+                return round_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        round_ = _parse_round_(d.pop("round", UNSET))
+
         workflow_dry_run_parameters_request = cls(
             requested_offerings=requested_offerings,
             actions=actions,
             view_as=view_as,
+            round_=round_,
         )
 
         workflow_dry_run_parameters_request.additional_properties = d
