@@ -58,7 +58,7 @@ def sync_detailed(
     """Grant a site-wide role
 
      Staff assigns a global role to a user. The role's content type must be global. An optional
-    expiration time can be set.
+    expiration time can be set, and an optional reason, which is stored on the grant.
 
     Args:
         body (GlobalUserRoleCreateRequest):
@@ -90,7 +90,7 @@ def sync(
     """Grant a site-wide role
 
      Staff assigns a global role to a user. The role's content type must be global. An optional
-    expiration time can be set.
+    expiration time can be set, and an optional reason, which is stored on the grant.
 
     Args:
         body (GlobalUserRoleCreateRequest):
@@ -117,7 +117,7 @@ async def asyncio_detailed(
     """Grant a site-wide role
 
      Staff assigns a global role to a user. The role's content type must be global. An optional
-    expiration time can be set.
+    expiration time can be set, and an optional reason, which is stored on the grant.
 
     Args:
         body (GlobalUserRoleCreateRequest):
@@ -147,7 +147,7 @@ async def asyncio(
     """Grant a site-wide role
 
      Staff assigns a global role to a user. The role's content type must be global. An optional
-    expiration time can be set.
+    expiration time can be set, and an optional reason, which is stored on the grant.
 
     Args:
         body (GlobalUserRoleCreateRequest):

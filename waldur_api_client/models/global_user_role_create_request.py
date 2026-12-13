@@ -19,11 +19,13 @@ class GlobalUserRoleCreateRequest:
         role (str):
         user (UUID):
         expiration_time (Union[None, Unset, datetime.datetime]):
+        reason (Union[Unset, str]): Why the role is granted. Stored on the grant and recorded in the audit event.
     """
 
     role: str
     user: UUID
     expiration_time: Union[None, Unset, datetime.datetime] = UNSET
+    reason: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,8 @@ class GlobalUserRoleCreateRequest:
         else:
             expiration_time = self.expiration_time
 
+        reason = self.reason
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -49,6 +53,8 @@ class GlobalUserRoleCreateRequest:
         )
         if expiration_time is not UNSET:
             field_dict["expiration_time"] = expiration_time
+        if reason is not UNSET:
+            field_dict["reason"] = reason
 
         return field_dict
 
@@ -76,10 +82,13 @@ class GlobalUserRoleCreateRequest:
 
         expiration_time = _parse_expiration_time(d.pop("expiration_time", UNSET))
 
+        reason = d.pop("reason", UNSET)
+
         global_user_role_create_request = cls(
             role=role,
             user=user,
             expiration_time=expiration_time,
+            reason=reason,
         )
 
         global_user_role_create_request.additional_properties = d

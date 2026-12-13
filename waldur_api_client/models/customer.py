@@ -104,13 +104,13 @@ class Customer:
         household (Union[Unset, str]):
         project_slug_template (Union[None, Unset, str]): Template for project slugs. Supports: {customer_slug},
             {project_name}, {year}, {month}, {counter}, {counter_padded}. Default: slugified project name
+        is_service_provider (Union[Unset, bool]):
+        service_provider (Union[None, Unset, str]):
+        service_provider_uuid (Union[None, UUID, Unset]):
         payment_profiles (Union[Unset, list['PaymentProfile']]):
         customer_credit (Union[None, Unset, str]):
         customer_unallocated_credit (Union[None, Unset, str]):
         has_affiliate_links (Union[Unset, bool]):
-        is_service_provider (Union[Unset, bool]):
-        service_provider (Union[None, Unset, str]):
-        service_provider_uuid (Union[None, UUID, Unset]):
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
         has_active_helpdesk (Union[Unset, bool]):
         call_managing_organization_uuid (Union[None, Unset, str]):
@@ -180,13 +180,13 @@ class Customer:
     apartment_nr: Union[Unset, str] = UNSET
     household: Union[Unset, str] = UNSET
     project_slug_template: Union[None, Unset, str] = UNSET
+    is_service_provider: Union[Unset, bool] = UNSET
+    service_provider: Union[None, Unset, str] = UNSET
+    service_provider_uuid: Union[None, UUID, Unset] = UNSET
     payment_profiles: Union[Unset, list["PaymentProfile"]] = UNSET
     customer_credit: Union[None, Unset, str] = UNSET
     customer_unallocated_credit: Union[None, Unset, str] = UNSET
     has_affiliate_links: Union[Unset, bool] = UNSET
-    is_service_provider: Union[Unset, bool] = UNSET
-    service_provider: Union[None, Unset, str] = UNSET
-    service_provider_uuid: Union[None, UUID, Unset] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
     has_active_helpdesk: Union[Unset, bool] = UNSET
     call_managing_organization_uuid: Union[None, Unset, str] = UNSET
@@ -399,6 +399,22 @@ class Customer:
         else:
             project_slug_template = self.project_slug_template
 
+        is_service_provider = self.is_service_provider
+
+        service_provider: Union[None, Unset, str]
+        if isinstance(self.service_provider, Unset):
+            service_provider = UNSET
+        else:
+            service_provider = self.service_provider
+
+        service_provider_uuid: Union[None, Unset, str]
+        if isinstance(self.service_provider_uuid, Unset):
+            service_provider_uuid = UNSET
+        elif isinstance(self.service_provider_uuid, UUID):
+            service_provider_uuid = str(self.service_provider_uuid)
+        else:
+            service_provider_uuid = self.service_provider_uuid
+
         payment_profiles: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.payment_profiles, Unset):
             payment_profiles = []
@@ -419,22 +435,6 @@ class Customer:
             customer_unallocated_credit = self.customer_unallocated_credit
 
         has_affiliate_links = self.has_affiliate_links
-
-        is_service_provider = self.is_service_provider
-
-        service_provider: Union[None, Unset, str]
-        if isinstance(self.service_provider, Unset):
-            service_provider = UNSET
-        else:
-            service_provider = self.service_provider
-
-        service_provider_uuid: Union[None, Unset, str]
-        if isinstance(self.service_provider_uuid, Unset):
-            service_provider_uuid = UNSET
-        elif isinstance(self.service_provider_uuid, UUID):
-            service_provider_uuid = str(self.service_provider_uuid)
-        else:
-            service_provider_uuid = self.service_provider_uuid
 
         billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.billing_price_estimate, Unset):
@@ -579,6 +579,12 @@ class Customer:
             field_dict["household"] = household
         if project_slug_template is not UNSET:
             field_dict["project_slug_template"] = project_slug_template
+        if is_service_provider is not UNSET:
+            field_dict["is_service_provider"] = is_service_provider
+        if service_provider is not UNSET:
+            field_dict["service_provider"] = service_provider
+        if service_provider_uuid is not UNSET:
+            field_dict["service_provider_uuid"] = service_provider_uuid
         if payment_profiles is not UNSET:
             field_dict["payment_profiles"] = payment_profiles
         if customer_credit is not UNSET:
@@ -587,12 +593,6 @@ class Customer:
             field_dict["customer_unallocated_credit"] = customer_unallocated_credit
         if has_affiliate_links is not UNSET:
             field_dict["has_affiliate_links"] = has_affiliate_links
-        if is_service_provider is not UNSET:
-            field_dict["is_service_provider"] = is_service_provider
-        if service_provider is not UNSET:
-            field_dict["service_provider"] = service_provider
-        if service_provider_uuid is not UNSET:
-            field_dict["service_provider_uuid"] = service_provider_uuid
         if billing_price_estimate is not UNSET:
             field_dict["billing_price_estimate"] = billing_price_estimate
         if has_active_helpdesk is not UNSET:
@@ -863,33 +863,6 @@ class Customer:
 
         project_slug_template = _parse_project_slug_template(d.pop("project_slug_template", UNSET))
 
-        payment_profiles = []
-        _payment_profiles = d.pop("payment_profiles", UNSET)
-        for payment_profiles_item_data in _payment_profiles or []:
-            payment_profiles_item = PaymentProfile.from_dict(payment_profiles_item_data)
-
-            payment_profiles.append(payment_profiles_item)
-
-        def _parse_customer_credit(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        customer_credit = _parse_customer_credit(d.pop("customer_credit", UNSET))
-
-        def _parse_customer_unallocated_credit(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        customer_unallocated_credit = _parse_customer_unallocated_credit(d.pop("customer_unallocated_credit", UNSET))
-
-        has_affiliate_links = d.pop("has_affiliate_links", UNSET)
-
         is_service_provider = d.pop("is_service_provider", UNSET)
 
         def _parse_service_provider(data: object) -> Union[None, Unset, str]:
@@ -917,6 +890,33 @@ class Customer:
             return cast(Union[None, UUID, Unset], data)
 
         service_provider_uuid = _parse_service_provider_uuid(d.pop("service_provider_uuid", UNSET))
+
+        payment_profiles = []
+        _payment_profiles = d.pop("payment_profiles", UNSET)
+        for payment_profiles_item_data in _payment_profiles or []:
+            payment_profiles_item = PaymentProfile.from_dict(payment_profiles_item_data)
+
+            payment_profiles.append(payment_profiles_item)
+
+        def _parse_customer_credit(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        customer_credit = _parse_customer_credit(d.pop("customer_credit", UNSET))
+
+        def _parse_customer_unallocated_credit(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        customer_unallocated_credit = _parse_customer_unallocated_credit(d.pop("customer_unallocated_credit", UNSET))
+
+        has_affiliate_links = d.pop("has_affiliate_links", UNSET)
 
         _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
         billing_price_estimate: Union[Unset, NestedPriceEstimate]
@@ -1003,13 +1003,13 @@ class Customer:
             apartment_nr=apartment_nr,
             household=household,
             project_slug_template=project_slug_template,
+            is_service_provider=is_service_provider,
+            service_provider=service_provider,
+            service_provider_uuid=service_provider_uuid,
             payment_profiles=payment_profiles,
             customer_credit=customer_credit,
             customer_unallocated_credit=customer_unallocated_credit,
             has_affiliate_links=has_affiliate_links,
-            is_service_provider=is_service_provider,
-            service_provider=service_provider,
-            service_provider_uuid=service_provider_uuid,
             billing_price_estimate=billing_price_estimate,
             has_active_helpdesk=has_active_helpdesk,
             call_managing_organization_uuid=call_managing_organization_uuid,

@@ -33,6 +33,7 @@ class ProviderUserRoleDetails:
         created_by_full_name (Union[Unset, str]):
         created_by_uuid (Union[Unset, UUID]):
         source (Union[Unset, str]):
+        grant_reason (Union[Unset, str]):
         user_phone_number (Union[Unset, str]):
         user_organization (Union[Unset, str]):
         user_job_title (Union[Unset, str]):
@@ -79,6 +80,7 @@ class ProviderUserRoleDetails:
     created_by_full_name: Union[Unset, str] = UNSET
     created_by_uuid: Union[Unset, UUID] = UNSET
     source: Union[Unset, str] = UNSET
+    grant_reason: Union[Unset, str] = UNSET
     user_phone_number: Union[Unset, str] = UNSET
     user_organization: Union[Unset, str] = UNSET
     user_job_title: Union[Unset, str] = UNSET
@@ -150,6 +152,8 @@ class ProviderUserRoleDetails:
             created_by_uuid = str(self.created_by_uuid)
 
         source = self.source
+
+        grant_reason = self.grant_reason
 
         user_phone_number = self.user_phone_number
 
@@ -266,6 +270,8 @@ class ProviderUserRoleDetails:
             field_dict["created_by_uuid"] = created_by_uuid
         if source is not UNSET:
             field_dict["source"] = source
+        if grant_reason is not UNSET:
+            field_dict["grant_reason"] = grant_reason
         if user_phone_number is not UNSET:
             field_dict["user_phone_number"] = user_phone_number
         if user_organization is not UNSET:
@@ -389,6 +395,8 @@ class ProviderUserRoleDetails:
             created_by_uuid = UUID(_created_by_uuid)
 
         source = d.pop("source", UNSET)
+
+        grant_reason = d.pop("grant_reason", UNSET)
 
         user_phone_number = d.pop("user_phone_number", UNSET)
 
@@ -514,6 +522,7 @@ class ProviderUserRoleDetails:
             created_by_full_name=created_by_full_name,
             created_by_uuid=created_by_uuid,
             source=source,
+            grant_reason=grant_reason,
             user_phone_number=user_phone_number,
             user_organization=user_organization,
             user_job_title=user_job_title,

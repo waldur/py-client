@@ -61,10 +61,11 @@ def sync_detailed(
     """Save the offering as an offering template
 
      Save the offering's setup -- options, plugin options, agent configuration, components, plans,
-    endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization
-    groups, screenshots and files are left out. The values that tie the offering to its site (its
-    backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the
-    agent configuration) are removed and declared as required parameters. Staff only.
+    endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished
+    offering template. Secrets, organization groups, screenshots, files and the policy's action options
+    are left out. The values that tie the offering to its site (its backend ID, access and endpoint
+    URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed
+    and declared as required parameters. Staff only.
 
     Args:
         uuid (UUID):
@@ -99,10 +100,11 @@ def sync(
     """Save the offering as an offering template
 
      Save the offering's setup -- options, plugin options, agent configuration, components, plans,
-    endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization
-    groups, screenshots and files are left out. The values that tie the offering to its site (its
-    backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the
-    agent configuration) are removed and declared as required parameters. Staff only.
+    endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished
+    offering template. Secrets, organization groups, screenshots, files and the policy's action options
+    are left out. The values that tie the offering to its site (its backend ID, access and endpoint
+    URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed
+    and declared as required parameters. Staff only.
 
     Args:
         uuid (UUID):
@@ -132,10 +134,11 @@ async def asyncio_detailed(
     """Save the offering as an offering template
 
      Save the offering's setup -- options, plugin options, agent configuration, components, plans,
-    endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization
-    groups, screenshots and files are left out. The values that tie the offering to its site (its
-    backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the
-    agent configuration) are removed and declared as required parameters. Staff only.
+    endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished
+    offering template. Secrets, organization groups, screenshots, files and the policy's action options
+    are left out. The values that tie the offering to its site (its backend ID, access and endpoint
+    URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed
+    and declared as required parameters. Staff only.
 
     Args:
         uuid (UUID):
@@ -168,10 +171,11 @@ async def asyncio(
     """Save the offering as an offering template
 
      Save the offering's setup -- options, plugin options, agent configuration, components, plans,
-    endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization
-    groups, screenshots and files are left out. The values that tie the offering to its site (its
-    backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the
-    agent configuration) are removed and declared as required parameters. Staff only.
+    endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished
+    offering template. Secrets, organization groups, screenshots, files and the policy's action options
+    are left out. The values that tie the offering to its site (its backend ID, access and endpoint
+    URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed
+    and declared as required parameters. Staff only.
 
     Args:
         uuid (UUID):

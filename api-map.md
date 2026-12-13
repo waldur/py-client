@@ -2362,9 +2362,11 @@ Module: `waldur_api_client.api.marketplace_site_agent_identities`
 - `marketplace_site_agent_identities_retrieve` GET `/api/marketplace-site-agent-identities/{uuid}/` (path: uuid)
 - `marketplace_site_agent_identities_update` PUT `/api/marketplace-site-agent-identities/{uuid}/` (path: uuid | request body)
 - `marketplace_site_agent_identities_destroy` DELETE `/api/marketplace-site-agent-identities/{uuid}/` (path: uuid)
+- `marketplace_site_agent_identities_configuration_status_list` GET `/api/marketplace-site-agent-identities/{uuid}/configuration_status/` — Configuration versions the agent's processes run (path: uuid)
 - `marketplace_site_agent_identities_register_event_subscription` POST `/api/marketplace-site-agent-identities/{uuid}/register_event_subscription/` — DEPRECATED: use register_queue instead, which creates a single unified consumer queue (path: uuid | request body)
 - `marketplace_site_agent_identities_register_queue` POST `/api/marketplace-site-agent-identities/{uuid}/register_queue/` — Register a unified event-consumer queue for this agent identity (path: uuid | request body)
 - `marketplace_site_agent_identities_register_service` POST `/api/marketplace-site-agent-identities/{uuid}/register_service/` — Register a new processor or get the existing one for the agent service (path: uuid | request body)
+- `marketplace_site_agent_identities_report_configuration` POST `/api/marketplace-site-agent-identities/{uuid}/report_configuration/` — Report the configuration version an agent process loaded (path: uuid | request body)
 
 ## marketplace-site-agent-logs
 Module: `waldur_api_client.api.marketplace_site_agent_logs`
@@ -2672,6 +2674,24 @@ Module: `waldur_api_client.api.my_assignment_batches`
 - `my_assignment_batches_list` GET `/api/my-assignment-batches/` — List the authenticated reviewer's assignment batches (1 query param)
 - `my_assignment_batches_count` HEAD `/api/my-assignment-batches/` — Get number of items in the collection matching the request parameters (1 query param)
 - `my_assignment_batches_retrieve` GET `/api/my-assignment-batches/{uuid}/` — Get details of a specific assignment batch with items (path: uuid)
+
+## my-notifications
+Module: `waldur_api_client.api.my_notifications`
+
+- `my_notifications_list` GET `/api/my-notifications/` (5 query params)
+- `my_notifications_count` HEAD `/api/my-notifications/` — Get number of items in the collection matching the request parameters (5 query params)
+- `my_notifications_mark_all_seen` POST `/api/my-notifications/mark_all_seen/` — Mark every notification as seen (no params)
+- `my_notifications_summary_retrieve` GET `/api/my-notifications/summary/` — Count unseen and new notifications (no params)
+- `my_notifications_visit` POST `/api/my-notifications/visit/` — Record a visit to the notification list (no params)
+- `my_notifications_retrieve` GET `/api/my-notifications/{uuid}/` (path: uuid)
+- `my_notifications_mark_seen` POST `/api/my-notifications/{uuid}/mark_seen/` — Mark a notification as seen (path: uuid)
+
+## notification-deliveries
+Module: `waldur_api_client.api.notification_deliveries`
+
+- `notification_deliveries_list` GET `/api/notification-deliveries/` (7 query params)
+- `notification_deliveries_count` HEAD `/api/notification-deliveries/` — Get number of items in the collection matching the request parameters (7 query params)
+- `notification_deliveries_retrieve` GET `/api/notification-deliveries/{uuid}/` (path: uuid)
 
 ## notification-messages
 Module: `waldur_api_client.api.notification_messages`

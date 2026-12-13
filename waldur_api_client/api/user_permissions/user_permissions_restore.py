@@ -6,14 +6,14 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.user_role_permission_action_request import UserRolePermissionActionRequest
+from ...models.user_role_restore_request import UserRoleRestoreRequest
 from ...types import Response
 
 
 def _get_kwargs(
     uuid: UUID,
     *,
-    body: UserRolePermissionActionRequest,
+    body: UserRoleRestoreRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -51,16 +51,18 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: UserRolePermissionActionRequest,
+    body: UserRoleRestoreRequest,
 ) -> Response[Any]:
     """Restore a revoked user role
 
      Restores a previously revoked user role grant, reinstating the associated permissions immediately.
-    Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+    Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why
+    it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the
+    grant, which otherwise keeps the one it was first made for.
 
     Args:
         uuid (UUID):
-        body (UserRolePermissionActionRequest):
+        body (UserRoleRestoreRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -86,16 +88,18 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: UserRolePermissionActionRequest,
+    body: UserRoleRestoreRequest,
 ) -> Response[Any]:
     """Restore a revoked user role
 
      Restores a previously revoked user role grant, reinstating the associated permissions immediately.
-    Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+    Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why
+    it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the
+    grant, which otherwise keeps the one it was first made for.
 
     Args:
         uuid (UUID):
-        body (UserRolePermissionActionRequest):
+        body (UserRoleRestoreRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.

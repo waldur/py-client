@@ -66,7 +66,8 @@ def sync_detailed(
     """Grant a role to a user
 
      Assigns a specific role to a user within the current scope. An optional expiration time for the role
-    can be set.
+    can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests
+    on), which is kept on the grant and in the audit event.
 
     Args:
         uuid (UUID):
@@ -101,7 +102,8 @@ def sync(
     """Grant a role to a user
 
      Assigns a specific role to a user within the current scope. An optional expiration time for the role
-    can be set.
+    can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests
+    on), which is kept on the grant and in the audit event.
 
     Args:
         uuid (UUID):
@@ -131,7 +133,8 @@ async def asyncio_detailed(
     """Grant a role to a user
 
      Assigns a specific role to a user within the current scope. An optional expiration time for the role
-    can be set.
+    can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests
+    on), which is kept on the grant and in the audit event.
 
     Args:
         uuid (UUID):
@@ -164,7 +167,8 @@ async def asyncio(
     """Grant a role to a user
 
      Assigns a specific role to a user within the current scope. An optional expiration time for the role
-    can be set.
+    can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests
+    on), which is kept on the grant and in the audit event.
 
     Args:
         uuid (UUID):

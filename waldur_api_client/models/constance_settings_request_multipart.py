@@ -282,6 +282,7 @@ class ConstanceSettingsRequestMultipart:
         maintenance_announcement_notify_before_minutes (Union[Unset, int]):
         maintenance_announcement_trailing_buffer_minutes (Union[Unset, int]):
         maintenance_announcement_notify_system (Union[Unset, list[Union[BlankEnum, NotifySystemEnum]]]):
+        notifications_match_by_address (Union[Unset, bool]):
         enforce_user_consent_for_offerings (Union[Unset, bool]):
         enforce_offering_user_profile_completeness (Union[Unset, bool]):
         offering_user_stuck_after_hours (Union[Unset, int]):
@@ -671,6 +672,7 @@ class ConstanceSettingsRequestMultipart:
     maintenance_announcement_notify_before_minutes: Union[Unset, int] = UNSET
     maintenance_announcement_trailing_buffer_minutes: Union[Unset, int] = UNSET
     maintenance_announcement_notify_system: Union[Unset, list[Union[BlankEnum, NotifySystemEnum]]] = UNSET
+    notifications_match_by_address: Union[Unset, bool] = UNSET
     enforce_user_consent_for_offerings: Union[Unset, bool] = UNSET
     enforce_offering_user_profile_completeness: Union[Unset, bool] = UNSET
     offering_user_stuck_after_hours: Union[Unset, int] = UNSET
@@ -1524,6 +1526,8 @@ class ConstanceSettingsRequestMultipart:
                     maintenance_announcement_notify_system_item = maintenance_announcement_notify_system_item_data.value
 
                 maintenance_announcement_notify_system.append(maintenance_announcement_notify_system_item)
+
+        notifications_match_by_address = self.notifications_match_by_address
 
         enforce_user_consent_for_offerings = self.enforce_user_consent_for_offerings
 
@@ -2386,6 +2390,8 @@ class ConstanceSettingsRequestMultipart:
             )
         if maintenance_announcement_notify_system is not UNSET:
             field_dict["MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM"] = maintenance_announcement_notify_system
+        if notifications_match_by_address is not UNSET:
+            field_dict["NOTIFICATIONS_MATCH_BY_ADDRESS"] = notifications_match_by_address
         if enforce_user_consent_for_offerings is not UNSET:
             field_dict["ENFORCE_USER_CONSENT_FOR_OFFERINGS"] = enforce_user_consent_for_offerings
         if enforce_offering_user_profile_completeness is not UNSET:
@@ -3983,6 +3989,14 @@ class ConstanceSettingsRequestMultipart:
                             ),
                         )
                     )
+
+        if not isinstance(self.notifications_match_by_address, Unset):
+            files.append(
+                (
+                    "NOTIFICATIONS_MATCH_BY_ADDRESS",
+                    (None, str(self.notifications_match_by_address).encode(), "text/plain"),
+                )
+            )
 
         if not isinstance(self.enforce_user_consent_for_offerings, Unset):
             files.append(
@@ -6020,6 +6034,8 @@ class ConstanceSettingsRequestMultipart:
 
             maintenance_announcement_notify_system.append(maintenance_announcement_notify_system_item)
 
+        notifications_match_by_address = d.pop("NOTIFICATIONS_MATCH_BY_ADDRESS", UNSET)
+
         enforce_user_consent_for_offerings = d.pop("ENFORCE_USER_CONSENT_FOR_OFFERINGS", UNSET)
 
         enforce_offering_user_profile_completeness = d.pop("ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS", UNSET)
@@ -6718,6 +6734,7 @@ class ConstanceSettingsRequestMultipart:
             maintenance_announcement_notify_before_minutes=maintenance_announcement_notify_before_minutes,
             maintenance_announcement_trailing_buffer_minutes=maintenance_announcement_trailing_buffer_minutes,
             maintenance_announcement_notify_system=maintenance_announcement_notify_system,
+            notifications_match_by_address=notifications_match_by_address,
             enforce_user_consent_for_offerings=enforce_user_consent_for_offerings,
             enforce_offering_user_profile_completeness=enforce_offering_user_profile_completeness,
             offering_user_stuck_after_hours=offering_user_stuck_after_hours,

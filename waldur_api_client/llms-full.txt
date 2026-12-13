@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.12.dev.20261212201034
+# Version: 8.1.5-rc.12.dev.20261213084737
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2098,7 +2098,7 @@ Path parameters:
 ### call_managing_organisations_add_user
 POST /api/call-managing-organisations/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -2230,7 +2230,7 @@ Path parameters:
 ### call_managing_organisations_update_user
 POST /api/call-managing-organisations/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -2375,7 +2375,7 @@ Path parameters:
 ### call_rounds_add_user
 POST /api/call-rounds/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -2452,7 +2452,7 @@ Request body: yes
 ### call_rounds_update_user
 POST /api/call-rounds/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -3906,7 +3906,7 @@ Path parameters:
 ### customers_add_user
 POST /api/customers/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -4106,7 +4106,7 @@ Request body: yes
 ### customers_update_user
 POST /api/customers/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -5406,7 +5406,7 @@ Description: Get number of items in the collection matching the request paramete
 ### global_user_roles_create
 POST /api/global-user-roles/
 Summary: Grant a site-wide role
-Description: Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+Description: Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 Request body: yes
 
 ### global_user_roles_retrieve
@@ -10661,7 +10661,7 @@ Request body: yes
 ### marketplace_provider_offerings_add_user
 POST /api/marketplace-provider-offerings/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -11403,7 +11403,7 @@ Request body: yes
 ### marketplace_provider_offerings_save_as_template
 POST /api/marketplace-provider-offerings/{uuid}/save_as_template/
 Summary: Save the offering as an offering template
-Description: Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, ...
+Description: Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left o...
 Path parameters:
   - uuid
 Request body: yes
@@ -11683,7 +11683,7 @@ Request body: yes
 ### marketplace_provider_offerings_update_user
 POST /api/marketplace-provider-offerings/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -11761,7 +11761,7 @@ Request body: yes
 ### marketplace_provider_resource_projects_add_user
 POST /api/marketplace-provider-resource-projects/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -11832,7 +11832,7 @@ Path parameters:
 ### marketplace_provider_resource_projects_update_user
 POST /api/marketplace-provider-resource-projects/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -12032,7 +12032,7 @@ Request body: yes
 ### marketplace_provider_resources_add_user
 POST /api/marketplace-provider-resources/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -12446,7 +12446,7 @@ Request body: yes
 ### marketplace_provider_resources_update_user
 POST /api/marketplace-provider-resources/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -13232,7 +13232,7 @@ Query parameters (1):
 ### marketplace_resource_projects_add_user
 POST /api/marketplace-resource-projects/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -13294,7 +13294,7 @@ Request body: yes
 ### marketplace_resource_projects_update_user
 POST /api/marketplace-resource-projects/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -13500,7 +13500,7 @@ Request body: yes
 ### marketplace_resources_add_user
 POST /api/marketplace-resources/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -13907,7 +13907,7 @@ Request body: yes
 ### marketplace_resources_update_user
 POST /api/marketplace-resources/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -15277,7 +15277,7 @@ Request body: yes
 ### marketplace_service_providers_add_user
 POST /api/marketplace-service-providers/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -15445,7 +15445,7 @@ Path parameters:
 ### marketplace_service_providers_update_user
 POST /api/marketplace-service-providers/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -15533,6 +15533,13 @@ DELETE /api/marketplace-site-agent-identities/{uuid}/
 Path parameters:
   - uuid
 
+### marketplace_site_agent_identities_configuration_status_list
+GET /api/marketplace-site-agent-identities/{uuid}/configuration_status/
+Summary: Configuration versions the agent's processes run
+Description: For each agent process of this identity that reported the configuration version it loaded: that version, the one Waldur serves now, whether a restart is needed, and what changed since, by key only: role backends by name, settings, component fields and the periodic usage policy without their values.
+Path parameters:
+  - uuid
+
 ### marketplace_site_agent_identities_register_event_subscription
 POST /api/marketplace-site-agent-identities/{uuid}/register_event_subscription/
 Summary: DEPRECATED: use register_queue instead, which creates a single unified consumer queue
@@ -15552,6 +15559,14 @@ Request body: yes
 ### marketplace_site_agent_identities_register_service
 POST /api/marketplace-site-agent-identities/{uuid}/register_service/
 Summary: Register a new processor or get the existing one for the agent service
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_site_agent_identities_report_configuration
+POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/
+Summary: Report the configuration version an agent process loaded
+Description: Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps...
 Path parameters:
   - uuid
 Request body: yes
@@ -17299,6 +17314,95 @@ Path parameters:
   - uuid — UUID of the assignment batch
 
 ============================================================
+## my-notifications  (module: waldur_api_client.api.my_notifications)
+============================================================
+
+### my_notifications_list
+GET /api/my-notifications/
+Query parameters (5):
+  - created_from
+  - created_to
+  - notification_key — Notification key, as app.event_type.
+  - status
+  - unseen — Only notifications not yet opened (true), or only opened ones (false).
+
+### my_notifications_count
+HEAD /api/my-notifications/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (5):
+  - created_from
+  - created_to
+  - notification_key — Notification key, as app.event_type.
+  - status
+  - unseen — Only notifications not yet opened (true), or only opened ones (false).
+
+### my_notifications_mark_all_seen
+POST /api/my-notifications/mark_all_seen/
+Summary: Mark every notification as seen
+Description: Mark every unopened notification of the user as seen, and the list
+as visited now.
+
+### my_notifications_summary_retrieve
+GET /api/my-notifications/summary/
+Summary: Count unseen and new notifications
+Description: How many notifications the user has not opened, and how many
+arrived since they last opened the list.
+
+### my_notifications_visit
+POST /api/my-notifications/visit/
+Summary: Record a visit to the notification list
+Description: Record that the user opened their notification list now: the
+notifications before it are no longer new, and stay unseen until
+opened.
+
+### my_notifications_retrieve
+GET /api/my-notifications/{uuid}/
+Path parameters:
+  - uuid
+
+### my_notifications_mark_seen
+POST /api/my-notifications/{uuid}/mark_seen/
+Summary: Mark a notification as seen
+Description: Record that the user opened the notification. The first opening
+is kept.
+Path parameters:
+  - uuid
+
+============================================================
+## notification-deliveries  (module: waldur_api_client.api.notification_deliveries)
+============================================================
+
+### notification_deliveries_list
+GET /api/notification-deliveries/
+Query parameters (7):
+  - created_from
+  - created_to
+  - email
+  - notification_key — Notification key, as app.event_type.
+  - status
+  - unseen — Only notifications not yet opened (true), or only opened ones (false).
+  - user_uuid
+
+### notification_deliveries_count
+HEAD /api/notification-deliveries/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (7):
+  - created_from
+  - created_to
+  - email
+  - notification_key — Notification key, as app.event_type.
+  - status
+  - unseen — Only notifications not yet opened (true), or only opened ones (false).
+  - user_uuid
+
+### notification_deliveries_retrieve
+GET /api/notification-deliveries/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
 ## notification-messages  (module: waldur_api_client.api.notification_messages)
 ============================================================
 
@@ -18725,7 +18829,7 @@ Path parameters:
 ### openportal_unmanaged_projects_add_user
 POST /api/openportal-unmanaged-projects/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -18900,7 +19004,7 @@ Request body: yes
 ### openportal_unmanaged_projects_update_user
 POST /api/openportal-unmanaged-projects/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -22655,7 +22759,7 @@ Path parameters:
 ### projects_add_user
 POST /api/projects/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -22837,7 +22941,7 @@ Request body: yes
 ### projects_update_user
 POST /api/projects/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -23280,7 +23384,7 @@ Request body: yes
 ### proposal_proposals_add_user
 POST /api/proposal-proposals/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -24049,7 +24153,7 @@ Request body: yes
 ### proposal_proposals_update_user
 POST /api/proposal-proposals/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -24326,7 +24430,7 @@ Path parameters:
 ### proposal_protected_calls_add_user
 POST /api/proposal-protected-calls/{uuid}/add_user/
 Summary: Grant a role to a user
-Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 Path parameters:
   - uuid
 Request body: yes
@@ -25377,7 +25481,7 @@ Query parameters (12):
 ### proposal_protected_calls_update_user
 POST /api/proposal-protected-calls/{uuid}/update_user/
 Summary: Update a user's role expiration
-Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
 Path parameters:
   - uuid
 Request body: yes
@@ -30129,7 +30233,7 @@ Path parameters:
 ### user_permissions_restore
 POST /api/user-permissions/{uuid}/restore/
 Summary: Restore a revoked user role
-Description: Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+Description: Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the g...
 Path parameters:
   - uuid
 Request body: yes

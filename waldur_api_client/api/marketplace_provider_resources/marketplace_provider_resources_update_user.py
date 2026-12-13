@@ -62,7 +62,8 @@ def sync_detailed(
 
      Updates the expiration time for a user's existing role in the current scope. This is useful for
     extending or shortening the duration of a permission. To make a role permanent, set expiration_time
-    to null.
+    to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without
+    one the grant keeps its reason.
 
     Args:
         uuid (UUID):
@@ -98,7 +99,8 @@ def sync(
 
      Updates the expiration time for a user's existing role in the current scope. This is useful for
     extending or shortening the duration of a permission. To make a role permanent, set expiration_time
-    to null.
+    to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without
+    one the grant keeps its reason.
 
     Args:
         uuid (UUID):
@@ -129,7 +131,8 @@ async def asyncio_detailed(
 
      Updates the expiration time for a user's existing role in the current scope. This is useful for
     extending or shortening the duration of a permission. To make a role permanent, set expiration_time
-    to null.
+    to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without
+    one the grant keeps its reason.
 
     Args:
         uuid (UUID):
@@ -163,7 +166,8 @@ async def asyncio(
 
      Updates the expiration time for a user's existing role in the current scope. This is useful for
     extending or shortening the duration of a permission. To make a role permanent, set expiration_time
-    to null.
+    to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without
+    one the grant keeps its reason.
 
     Args:
         uuid (UUID):

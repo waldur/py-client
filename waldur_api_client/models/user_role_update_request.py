@@ -19,11 +19,15 @@ class UserRoleUpdateRequest:
         role (str):
         user (UUID):
         expiration_time (Union[None, Unset, datetime.datetime]):
+        reason (Union[Unset, str]): New reason for the grant, e.g. the contract it now rests on. Replaces the stored
+            reason and is recorded in the audit event; left out or blank, the stored reason is kept. expiration_time is set
+            as sent, so send it along to keep it.
     """
 
     role: str
     user: UUID
     expiration_time: Union[None, Unset, datetime.datetime] = UNSET
+    reason: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +43,8 @@ class UserRoleUpdateRequest:
         else:
             expiration_time = self.expiration_time
 
+        reason = self.reason
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -49,6 +55,8 @@ class UserRoleUpdateRequest:
         )
         if expiration_time is not UNSET:
             field_dict["expiration_time"] = expiration_time
+        if reason is not UNSET:
+            field_dict["reason"] = reason
 
         return field_dict
 
@@ -76,10 +84,13 @@ class UserRoleUpdateRequest:
 
         expiration_time = _parse_expiration_time(d.pop("expiration_time", UNSET))
 
+        reason = d.pop("reason", UNSET)
+
         user_role_update_request = cls(
             role=role,
             user=user,
             expiration_time=expiration_time,
+            reason=reason,
         )
 
         user_role_update_request.additional_properties = d

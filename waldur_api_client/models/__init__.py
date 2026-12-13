@@ -72,16 +72,20 @@ from .agent_configuration_backend_components_additional_property import (
 )
 from .agent_configuration_backend_settings import AgentConfigurationBackendSettings
 from .agent_configuration_change import AgentConfigurationChange
+from .agent_configuration_drift_item import AgentConfigurationDriftItem
+from .agent_configuration_drift_item_change_enum import AgentConfigurationDriftItemChangeEnum
 from .agent_configuration_import_request import AgentConfigurationImportRequest
 from .agent_configuration_import_request_values import AgentConfigurationImportRequestValues
 from .agent_configuration_import_result import AgentConfigurationImportResult
 from .agent_configuration_import_result_errors import AgentConfigurationImportResultErrors
+from .agent_configuration_report_request_request import AgentConfigurationReportRequestRequest
 from .agent_configuration_request import AgentConfigurationRequest
 from .agent_configuration_request_backend_components import AgentConfigurationRequestBackendComponents
 from .agent_configuration_request_backend_components_additional_property import (
     AgentConfigurationRequestBackendComponentsAdditionalProperty,
 )
 from .agent_configuration_request_backend_settings import AgentConfigurationRequestBackendSettings
+from .agent_configuration_status import AgentConfigurationStatus
 from .agent_connection_info import AgentConnectionInfo
 from .agent_connection_stats_response import AgentConnectionStatsResponse
 from .agent_connection_summary import AgentConnectionSummary
@@ -94,6 +98,7 @@ from .agent_event_subscription_with_connection_observable_objects import (
 )
 from .agent_identity import AgentIdentity
 from .agent_identity_request import AgentIdentityRequest
+from .agent_mode_enum import AgentModeEnum
 from .agent_plugin import AgentPlugin
 from .agent_plugin_component_schema_type_0 import AgentPluginComponentSchemaType0
 from .agent_plugin_settings_schema_type_0 import AgentPluginSettingsSchemaType0
@@ -1679,6 +1684,7 @@ from .my_assignment_batch import MyAssignmentBatch
 from .my_assignment_batch_detail import MyAssignmentBatchDetail
 from .my_assignment_batch_status_enum import MyAssignmentBatchStatusEnum
 from .my_assignment_item import MyAssignmentItem
+from .my_notification import MyNotification
 from .my_task import MyTask
 from .my_task_due_enum import MyTaskDueEnum
 from .my_task_summary import MyTaskSummary
@@ -1768,6 +1774,8 @@ from .non_working_period_request import NonWorkingPeriodRequest
 from .note import Note
 from .notification import Notification
 from .notification_context_schema import NotificationContextSchema
+from .notification_delivery import NotificationDelivery
+from .notification_delivery_status_enum import NotificationDeliveryStatusEnum
 from .notification_preview import NotificationPreview
 from .notification_preview_draft_request import NotificationPreviewDraftRequest
 from .notification_preview_send_request import NotificationPreviewSendRequest
@@ -1777,6 +1785,8 @@ from .notification_recipient import NotificationRecipient
 from .notification_recipient_customer import NotificationRecipientCustomer
 from .notification_recipient_offering import NotificationRecipientOffering
 from .notification_request import NotificationRequest
+from .notification_source_enum import NotificationSourceEnum
+from .notification_summary import NotificationSummary
 from .notification_template_detail_serializers import NotificationTemplateDetailSerializers
 from .notification_template_detail_serializers_request import NotificationTemplateDetailSerializersRequest
 from .notification_template_update_serializers_request import NotificationTemplateUpdateSerializersRequest
@@ -3622,6 +3632,7 @@ from .secret import Secret
 from .secret_format_enum import SecretFormatEnum
 from .section import Section
 from .section_create_request import SectionCreateRequest
+from .section_enum import SectionEnum
 from .section_request import SectionRequest
 from .security_detail import SecurityDetail
 from .security_group_rule_direction_enum import SecurityGroupRuleDirectionEnum
@@ -4041,6 +4052,7 @@ from .user_role_details_field_enum import UserRoleDetailsFieldEnum
 from .user_role_details_o_enum import UserRoleDetailsOEnum
 from .user_role_expiration_time import UserRoleExpirationTime
 from .user_role_permission_action_request import UserRolePermissionActionRequest
+from .user_role_restore_request import UserRoleRestoreRequest
 from .user_role_update_request import UserRoleUpdateRequest
 from .user_summary import UserSummary
 from .username_generation_policy_enum import UsernameGenerationPolicyEnum
@@ -4274,14 +4286,18 @@ __all__ = (
     "AgentConfigurationBackendComponentsAdditionalProperty",
     "AgentConfigurationBackendSettings",
     "AgentConfigurationChange",
+    "AgentConfigurationDriftItem",
+    "AgentConfigurationDriftItemChangeEnum",
     "AgentConfigurationImportRequest",
     "AgentConfigurationImportRequestValues",
     "AgentConfigurationImportResult",
     "AgentConfigurationImportResultErrors",
+    "AgentConfigurationReportRequestRequest",
     "AgentConfigurationRequest",
     "AgentConfigurationRequestBackendComponents",
     "AgentConfigurationRequestBackendComponentsAdditionalProperty",
     "AgentConfigurationRequestBackendSettings",
+    "AgentConfigurationStatus",
     "AgentConnectionInfo",
     "AgentConnectionStatsResponse",
     "AgentConnectionSummary",
@@ -4292,6 +4308,7 @@ __all__ = (
     "AgentEventSubscriptionWithConnectionObservableObjects",
     "AgentIdentity",
     "AgentIdentityRequest",
+    "AgentModeEnum",
     "AgentPlugin",
     "AgentPluginComponentSchemaType0",
     "AgentPluginSettingsSchemaType0",
@@ -5831,6 +5848,7 @@ __all__ = (
     "MyAssignmentBatchDetail",
     "MyAssignmentBatchStatusEnum",
     "MyAssignmentItem",
+    "MyNotification",
     "MyTask",
     "MyTaskDueEnum",
     "MyTaskSummary",
@@ -5920,6 +5938,8 @@ __all__ = (
     "Note",
     "Notification",
     "NotificationContextSchema",
+    "NotificationDelivery",
+    "NotificationDeliveryStatusEnum",
     "NotificationPreview",
     "NotificationPreviewDraftRequest",
     "NotificationPreviewSendRequest",
@@ -5929,6 +5949,8 @@ __all__ = (
     "NotificationRecipientCustomer",
     "NotificationRecipientOffering",
     "NotificationRequest",
+    "NotificationSourceEnum",
+    "NotificationSummary",
     "NotificationTemplateDetailSerializers",
     "NotificationTemplateDetailSerializersRequest",
     "NotificationTemplateUpdateSerializersRequest",
@@ -7666,6 +7688,7 @@ __all__ = (
     "SecretFormatEnum",
     "Section",
     "SectionCreateRequest",
+    "SectionEnum",
     "SectionRequest",
     "SecurityDetail",
     "SecurityGroupRuleDirectionEnum",
@@ -8080,6 +8103,7 @@ __all__ = (
     "UserRoleDetailsOEnum",
     "UserRoleExpirationTime",
     "UserRolePermissionActionRequest",
+    "UserRoleRestoreRequest",
     "UserRoleUpdateRequest",
     "UsersHistoryAtRetrieveResponse400",
     "UsersHistoryAtRetrieveResponse404",

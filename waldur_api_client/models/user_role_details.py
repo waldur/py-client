@@ -31,6 +31,7 @@ class UserRoleDetails:
         created_by_full_name (Union[Unset, str]):
         created_by_uuid (Union[Unset, UUID]):
         source (Union[Unset, str]):
+        grant_reason (Union[Unset, str]):
     """
 
     uuid: Union[Unset, UUID] = UNSET
@@ -47,6 +48,7 @@ class UserRoleDetails:
     created_by_full_name: Union[Unset, str] = UNSET
     created_by_uuid: Union[Unset, UUID] = UNSET
     source: Union[Unset, str] = UNSET
+    grant_reason: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -94,6 +96,8 @@ class UserRoleDetails:
 
         source = self.source
 
+        grant_reason = self.grant_reason
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -125,6 +129,8 @@ class UserRoleDetails:
             field_dict["created_by_uuid"] = created_by_uuid
         if source is not UNSET:
             field_dict["source"] = source
+        if grant_reason is not UNSET:
+            field_dict["grant_reason"] = grant_reason
 
         return field_dict
 
@@ -199,6 +205,8 @@ class UserRoleDetails:
 
         source = d.pop("source", UNSET)
 
+        grant_reason = d.pop("grant_reason", UNSET)
+
         user_role_details = cls(
             uuid=uuid,
             created=created,
@@ -214,6 +222,7 @@ class UserRoleDetails:
             created_by_full_name=created_by_full_name,
             created_by_uuid=created_by_uuid,
             source=source,
+            grant_reason=grant_reason,
         )
 
         user_role_details.additional_properties = d

@@ -6,6 +6,7 @@ class UserRoleDetailsFieldEnum(str, Enum):
     CREATED_BY_FULL_NAME = "created_by_full_name"
     CREATED_BY_UUID = "created_by_uuid"
     EXPIRATION_TIME = "expiration_time"
+    GRANT_REASON = "grant_reason"
     ROLE_NAME = "role_name"
     ROLE_UUID = "role_uuid"
     SOURCE = "source"

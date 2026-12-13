@@ -27,7 +27,7 @@ class _OrderMessageRequired(TypedDict):
 
 
 class OrderMessage(_OrderMessageRequired, total=False):
-    """Sent on every state transition of an order.
+    """Sent on every state transition of an order, and on the creation of one placed pending-provider or executing.
 
     Attributes:
         object_type: ObservableObjectType this message is delivered for
@@ -73,7 +73,7 @@ class _PendingOrderMessageRequired(TypedDict):
 
 
 class PendingOrderMessage(_PendingOrderMessageRequired, total=False):
-    """Periodic resend of pending orders (hourly task).
+    """Periodic resend (hourly task) of pending-provider orders and of executing orders unchanged for an hour.
 
     Attributes:
         object_type: ObservableObjectType this message is delivered for
