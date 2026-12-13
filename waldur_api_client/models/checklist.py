@@ -20,6 +20,10 @@ class Checklist:
         name (str):
         questions_count (int):
         customer_name (Union[None, str]):
+        can_edit (bool): Whether the user may change the checklist here; false for one they may only read, such as a
+            form other calls use too.
+        answered_completions_count (Union[None, int]): How many completions of the checklist have answers; null when the
+            user may not edit it. Once it is above zero, only staff may change its questions freely.
         description (Union[Unset, str]):
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         customer (Union[None, UUID, Unset]): Organization the checklist belongs to; only its calls use it. Empty for a
@@ -31,6 +35,8 @@ class Checklist:
     name: str
     questions_count: int
     customer_name: Union[None, str]
+    can_edit: bool
+    answered_completions_count: Union[None, int]
     description: Union[Unset, str] = UNSET
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET
     customer: Union[None, UUID, Unset] = UNSET
@@ -47,6 +53,11 @@ class Checklist:
 
         customer_name: Union[None, str]
         customer_name = self.customer_name
+
+        can_edit = self.can_edit
+
+        answered_completions_count: Union[None, int]
+        answered_completions_count = self.answered_completions_count
 
         description = self.description
 
@@ -71,6 +82,8 @@ class Checklist:
                 "name": name,
                 "questions_count": questions_count,
                 "customer_name": customer_name,
+                "can_edit": can_edit,
+                "answered_completions_count": answered_completions_count,
             }
         )
         if description is not UNSET:
@@ -99,6 +112,15 @@ class Checklist:
             return cast(Union[None, str], data)
 
         customer_name = _parse_customer_name(d.pop("customer_name"))
+
+        can_edit = d.pop("can_edit")
+
+        def _parse_answered_completions_count(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        answered_completions_count = _parse_answered_completions_count(d.pop("answered_completions_count"))
 
         description = d.pop("description", UNSET)
 
@@ -132,6 +154,8 @@ class Checklist:
             name=name,
             questions_count=questions_count,
             customer_name=customer_name,
+            can_edit=can_edit,
+            answered_completions_count=answered_completions_count,
             description=description,
             checklist_type=checklist_type,
             customer=customer,

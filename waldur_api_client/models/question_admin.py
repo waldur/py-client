@@ -33,6 +33,8 @@ class QuestionAdmin:
         checklist_uuid (UUID):
         checklist_type (str):
         checklist (str):
+        has_answers (bool): Whether the question, or the repeating group holding it, has answers. Its answer type,
+            limits and conditions then stay as they are, unless staff change them.
         required (Union[Unset, bool]):
         description (Union[Unset, str]):
         user_guidance (Union[Unset, str]): Additional guidance text visible to users when answering and reviewing
@@ -93,6 +95,7 @@ class QuestionAdmin:
     checklist_uuid: UUID
     checklist_type: str
     checklist: str
+    has_answers: bool
     required: Union[Unset, bool] = UNSET
     description: Union[Unset, str] = UNSET
     user_guidance: Union[Unset, str] = UNSET
@@ -148,6 +151,8 @@ class QuestionAdmin:
         checklist_type = self.checklist_type
 
         checklist = self.checklist
+
+        has_answers = self.has_answers
 
         required = self.required
 
@@ -329,6 +334,7 @@ class QuestionAdmin:
                 "checklist_uuid": checklist_uuid,
                 "checklist_type": checklist_type,
                 "checklist": checklist,
+                "has_answers": has_answers,
             }
         )
         if required is not UNSET:
@@ -427,6 +433,8 @@ class QuestionAdmin:
         checklist_type = d.pop("checklist_type")
 
         checklist = d.pop("checklist")
+
+        has_answers = d.pop("has_answers")
 
         required = d.pop("required", UNSET)
 
@@ -707,6 +715,7 @@ class QuestionAdmin:
             checklist_uuid=checklist_uuid,
             checklist_type=checklist_type,
             checklist=checklist,
+            has_answers=has_answers,
             required=required,
             description=description,
             user_guidance=user_guidance,
