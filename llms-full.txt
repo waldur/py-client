@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261213203104
+# Version: 8.1.5-rc.13.dev.20261214080523
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2987,6 +2987,20 @@ Query parameters (5):
   - customer_uuid — Checklists of this organization
   - is_shared — Checklists the whole portal shares (no organization)
   - name
+
+### checklists_admin_reorder
+POST /api/checklists-admin/{uuid}/reorder/
+Summary: Put the checklist's top-level questions in the given order, each in the given section or in none
+Description: Put the checklist's top-level questions in the given order, each in the given section or in none. Lists every top-level question once; a repeating group's questions keep their place in it. Saves all of it or, if one move is refused, none.
+Path parameters:
+  - uuid
+Query parameters (5):
+  - checklist_type — Type of compliance this checklist addresses
+  - checklist_type__in — Filter by multiple checklist types
+  - customer_uuid — Checklists of this organization
+  - is_shared — Checklists the whole portal shares (no organization)
+  - name
+Request body: yes
 
 ============================================================
 ## checklists-admin-question-dependencies  (module: waldur_api_client.api.checklists_admin_question_dependencies)

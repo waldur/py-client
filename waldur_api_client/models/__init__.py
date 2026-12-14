@@ -602,6 +602,7 @@ from .checklist_completion import ChecklistCompletion
 from .checklist_completion_reviewer import ChecklistCompletionReviewer
 from .checklist_info import ChecklistInfo
 from .checklist_operators import ChecklistOperators
+from .checklist_reorder_request import ChecklistReorderRequest
 from .checklist_request import ChecklistRequest
 from .checklist_response import ChecklistResponse
 from .checklist_response_checklist_type_enum import ChecklistResponseChecklistTypeEnum
@@ -3054,6 +3055,7 @@ from .question_guidance_answer_value_type_0 import QuestionGuidanceAnswerValueTy
 from .question_options import QuestionOptions
 from .question_options_admin import QuestionOptionsAdmin
 from .question_options_admin_request import QuestionOptionsAdminRequest
+from .question_placement_request import QuestionPlacementRequest
 from .question_type_enum import QuestionTypeEnum
 from .question_with_answer import QuestionWithAnswer
 from .question_with_answer_allowed_file_types import QuestionWithAnswerAllowedFileTypes
@@ -4814,6 +4816,7 @@ __all__ = (
     "ChecklistCompletionReviewer",
     "ChecklistInfo",
     "ChecklistOperators",
+    "ChecklistReorderRequest",
     "ChecklistRequest",
     "ChecklistResponse",
     "ChecklistResponseChecklistTypeEnum",
@@ -7143,6 +7146,7 @@ __all__ = (
     "QuestionOptions",
     "QuestionOptionsAdmin",
     "QuestionOptionsAdminRequest",
+    "QuestionPlacementRequest",
     "QuestionTypeEnum",
     "QuestionWithAnswer",
     "QuestionWithAnswerAllowedFileTypes",
