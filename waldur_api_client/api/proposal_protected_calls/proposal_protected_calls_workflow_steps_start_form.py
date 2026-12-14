@@ -64,7 +64,8 @@ def sync_detailed(
     Questions, options, sections and conditions are copied; answers never are. A step that has a form
     needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
     and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
-    or when its form changed since the request was checked.
+    when its form is not the one named in replacing, or when its form changed since the request was
+    checked.
 
     Args:
         uuid (str):
@@ -104,7 +105,8 @@ def sync(
     Questions, options, sections and conditions are copied; answers never are. A step that has a form
     needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
     and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
-    or when its form changed since the request was checked.
+    when its form is not the one named in replacing, or when its form changed since the request was
+    checked.
 
     Args:
         uuid (str):
@@ -139,7 +141,8 @@ async def asyncio_detailed(
     Questions, options, sections and conditions are copied; answers never are. A step that has a form
     needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
     and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
-    or when its form changed since the request was checked.
+    when its form is not the one named in replacing, or when its form changed since the request was
+    checked.
 
     Args:
         uuid (str):
@@ -177,7 +180,8 @@ async def asyncio(
     Questions, options, sections and conditions are copied; answers never are. A step that has a form
     needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it
     and it holds no answers, and only detached otherwise. Refused once proposals have reached the step,
-    or when its form changed since the request was checked.
+    when its form is not the one named in replacing, or when its form changed since the request was
+    checked.
 
     Args:
         uuid (str):

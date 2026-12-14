@@ -60,8 +60,8 @@ def sync_detailed(
     application form, or a blank form. Questions, options, sections and conditions are copied; answers
     never are. A call that already has a form needs replace=true: the replaced form is deleted when it
     was the call's own and nothing else uses it, and only detached otherwise. A name another form the
-    call can use has already gets the call's name appended. Refused once the call has proposals, or when
-    its form changed since the request was checked.
+    call can use has already gets the call's name appended. Refused once the call has proposals, when
+    its form is not the one named in replacing, or when its form changed since the request was checked.
 
     Args:
         uuid (UUID):
@@ -97,8 +97,8 @@ def sync(
     application form, or a blank form. Questions, options, sections and conditions are copied; answers
     never are. A call that already has a form needs replace=true: the replaced form is deleted when it
     was the call's own and nothing else uses it, and only detached otherwise. A name another form the
-    call can use has already gets the call's name appended. Refused once the call has proposals, or when
-    its form changed since the request was checked.
+    call can use has already gets the call's name appended. Refused once the call has proposals, when
+    its form is not the one named in replacing, or when its form changed since the request was checked.
 
     Args:
         uuid (UUID):
@@ -129,8 +129,8 @@ async def asyncio_detailed(
     application form, or a blank form. Questions, options, sections and conditions are copied; answers
     never are. A call that already has a form needs replace=true: the replaced form is deleted when it
     was the call's own and nothing else uses it, and only detached otherwise. A name another form the
-    call can use has already gets the call's name appended. Refused once the call has proposals, or when
-    its form changed since the request was checked.
+    call can use has already gets the call's name appended. Refused once the call has proposals, when
+    its form is not the one named in replacing, or when its form changed since the request was checked.
 
     Args:
         uuid (UUID):
@@ -164,8 +164,8 @@ async def asyncio(
     application form, or a blank form. Questions, options, sections and conditions are copied; answers
     never are. A call that already has a form needs replace=true: the replaced form is deleted when it
     was the call's own and nothing else uses it, and only detached otherwise. A name another form the
-    call can use has already gets the call's name appended. Refused once the call has proposals, or when
-    its form changed since the request was checked.
+    call can use has already gets the call's name appended. Refused once the call has proposals, when
+    its form is not the one named in replacing, or when its form changed since the request was checked.
 
     Args:
         uuid (UUID):

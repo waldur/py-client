@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,6 +24,9 @@ class StartStepFormRequest:
         replace (Union[Unset, bool]): Confirms replacing the form the step uses now. The replaced form is deleted when
             it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Default:
             False.
+        replacing (Union[None, UUID, Unset]): The form the user agreed to replace: the step's form as the user saw it,
+            null for none. Refused when the step uses another form by now. Left out, the form the step uses when the request
+            arrives is replaced.
     """
 
     source: StartStepFormSourceEnum
@@ -31,6 +34,7 @@ class StartStepFormRequest:
     checklist: Union[Unset, UUID] = UNSET
     step: Union[Unset, UUID] = UNSET
     replace: Union[Unset, bool] = False
+    replacing: Union[None, UUID, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,6 +52,14 @@ class StartStepFormRequest:
 
         replace = self.replace
 
+        replacing: Union[None, Unset, str]
+        if isinstance(self.replacing, Unset):
+            replacing = UNSET
+        elif isinstance(self.replacing, UUID):
+            replacing = str(self.replacing)
+        else:
+            replacing = self.replacing
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -62,6 +74,8 @@ class StartStepFormRequest:
             field_dict["step"] = step
         if replace is not UNSET:
             field_dict["replace"] = replace
+        if replacing is not UNSET:
+            field_dict["replacing"] = replacing
 
         return field_dict
 
@@ -88,12 +102,30 @@ class StartStepFormRequest:
 
         replace = d.pop("replace", UNSET)
 
+        def _parse_replacing(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                replacing_type_0 = UUID(data)
+
+                return replacing_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        replacing = _parse_replacing(d.pop("replacing", UNSET))
+
         start_step_form_request = cls(
             source=source,
             name=name,
             checklist=checklist,
             step=step,
             replace=replace,
+            replacing=replacing,
         )
 
         start_step_form_request.additional_properties = d

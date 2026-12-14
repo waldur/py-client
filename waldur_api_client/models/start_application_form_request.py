@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -22,6 +22,9 @@ class StartApplicationFormRequest:
         call (Union[Unset, UUID]): The call whose application form is copied, with source=call: one the user may update.
         replace (Union[Unset, bool]): Confirms replacing the form the call uses now. The replaced form is deleted when
             it was the call's own and nothing else uses it, and only detached otherwise. Default: False.
+        replacing (Union[None, UUID, Unset]): The form the user agreed to replace: the call's application form as the
+            user saw it, null for none. Refused when the call uses another form by now. Left out, the form the call uses
+            when the request arrives is replaced.
     """
 
     source: StartApplicationFormSourceEnum
@@ -29,6 +32,7 @@ class StartApplicationFormRequest:
     checklist: Union[Unset, UUID] = UNSET
     call: Union[Unset, UUID] = UNSET
     replace: Union[Unset, bool] = False
+    replacing: Union[None, UUID, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,6 +50,14 @@ class StartApplicationFormRequest:
 
         replace = self.replace
 
+        replacing: Union[None, Unset, str]
+        if isinstance(self.replacing, Unset):
+            replacing = UNSET
+        elif isinstance(self.replacing, UUID):
+            replacing = str(self.replacing)
+        else:
+            replacing = self.replacing
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -60,6 +72,8 @@ class StartApplicationFormRequest:
             field_dict["call"] = call
         if replace is not UNSET:
             field_dict["replace"] = replace
+        if replacing is not UNSET:
+            field_dict["replacing"] = replacing
 
         return field_dict
 
@@ -86,12 +100,30 @@ class StartApplicationFormRequest:
 
         replace = d.pop("replace", UNSET)
 
+        def _parse_replacing(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                replacing_type_0 = UUID(data)
+
+                return replacing_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        replacing = _parse_replacing(d.pop("replacing", UNSET))
+
         start_application_form_request = cls(
             source=source,
             name=name,
             checklist=checklist,
             call=call,
             replace=replace,
+            replacing=replacing,
         )
 
         start_application_form_request.additional_properties = d
