@@ -184,6 +184,34 @@ class MergedPluginOptions:
         resource_slug_max_length (Union[None, Unset, int]): Maximum length of auto-generated resource slugs derived from
             the resource name, overriding the default of 10 characters (up to 40). Ignored when a resource slug template is
             set.
+        highlight_backend_id_display (Union[Unset, bool]): Defines if backend_id should be shown more prominently by the
+            UI Default: False.
+        backend_id_display_label (Union[Unset, str]): Label used by UI for showing value of the backend_id Default:
+            'Backend ID'.
+        require_effective_id_for_highlighted_display (Union[Unset, bool]): If set to True, highlighted backend ID
+            display is only shown when the resource has an effective_id. Default: False.
+        expose_inference_playground (Union[Unset, bool]): Show an in-browser inference playground action for resources
+            of this offering (for offerings whose resources expose an OpenAI-compatible endpoint). Default: False.
+        disabled_resource_actions (Union[Unset, list[str]]): List of disabled marketplace resource actions for this
+            offering.
+        show_ssh_key_loss_warning (Union[Unset, bool]): Show a warning about unrecoverable loss of the SSH private key
+            on the OpenStack instance order form. Default: False.
+        hide_api_keys_tab (Union[Unset, bool]): Hide the API keys tab on resources of this offering.
+        display_prepaid_limits_as_total (Union[Unset, bool]): If set to True, the UI shows each prepaid component as the
+            total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and
+            the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.
+        show_order_period_totals (Union[Unset, bool]): If set to True, the UI can show each limit-based component of a
+            resource for the whole order period: the usage summed since the resource was created against the current limit
+            times the months of the order. Ordering, billing and enforcement do not change.
+        heappe_cluster_id (Union[None, Unset, str]): HEAppE cluster id
+        heappe_local_base_path (Union[None, Unset, str]): HEAppE local base path
+        heappe_url (Union[None, Unset, str]): HEAppE url
+        heappe_username (Union[None, Unset, str]): HEAppE username
+        heappe_identifier (Union[None, Unset, str]): Identifier of the HEAppE instance this offering targets, e.g.
+            'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering
+            uses.
+        scratch_project_directory (Union[None, Unset, str]): HEAppE scratch project directory
+        project_permanent_directory (Union[None, Unset, str]): HEAppE project permanent directory
         pre_flight_check_enabled (Union[Unset, bool]): Check the tenant's quotas before an instance is ordered
         default_internal_network_mtu (Union[Unset, int]): If set, it will be used as a default MTU for the first network
             in a tenant
@@ -206,36 +234,6 @@ class MergedPluginOptions:
         bill_inactive_instances (Union[Unset, bool]): Bill the cores, RAM and other compute of instances that are not
             running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is
             billed either way.
-        heappe_cluster_id (Union[None, Unset, str]): HEAppE cluster id
-        heappe_local_base_path (Union[None, Unset, str]): HEAppE local base path
-        heappe_url (Union[None, Unset, str]): HEAppE url
-        heappe_username (Union[None, Unset, str]): HEAppE username
-        heappe_identifier (Union[None, Unset, str]): Identifier of the HEAppE instance this offering targets, e.g.
-            'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering
-            uses.
-        scratch_project_directory (Union[None, Unset, str]): HEAppE scratch project directory
-        project_permanent_directory (Union[None, Unset, str]): HEAppE project permanent directory
-        enable_posix_account (Union[Unset, bool]): Manage a POSIX/LDAP account (UID, GID, home directory, login shell
-            and GLAuth exposure) for this offering's users. Disable for offerings that only need a username. Default: True.
-        resource_role_map (Union[Unset, MergedPluginOptionsResourceRoleMap]): Mapping of Waldur role names (on Resource
-            scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI":
-            "admin", "Member": "member"}.
-        resource_project_role_map (Union[Unset, MergedPluginOptionsResourceProjectRoleMap]): Mapping of Waldur role
-            names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.
-        resource_role_group_template (Union[Unset, str]): string.Template for resource-scope role group names.
-            Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}. Default:
-            '${resource_slug}_${role_name}'.
-        resource_project_role_group_template (Union[Unset, str]): string.Template for resource-project-scope role group
-            names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope
-            templates. Default: '${resource_slug}_${rp_uuid_short}_${role_name}'.
-        uid_source (Union[Unset, PosixIdSourceEnum]):  Default: PosixIdSourceEnum.POOL.
-        gid_source (Union[Unset, PosixIdSourceEnum]):  Default: PosixIdSourceEnum.POOL.
-        emit_display_name (Union[Unset, bool]): Emit the user's full name as a GLAuth displayName custom attribute
-            (rendered to LDAP displayName). Default: False.
-        emit_waldur_username (Union[Unset, bool]): Emit the Waldur username as a GLAuth waldurUsername custom attribute,
-            alongside the generated POSIX login name. Default: False.
-        enable_issues_for_membership_changes (Union[Unset, bool]): Enable issues for membership changes
-        ticket_description_format (Union[Unset, TicketDescriptionFormatEnum]):
         deployment_mode (Union[Unset, DeploymentModeEnum]):
         flavors_regex (Union[Unset, str]): Regular expression to limit flavors list
         openstack_offering_uuid_list (Union[Unset, list[str]]): List of UUID of OpenStack offerings where tenant can be
@@ -265,6 +263,8 @@ class MergedPluginOptions:
         managed_rancher_tenant_max_cpu (Union[Unset, int]): Max number of vCPUs for tenants
         managed_rancher_tenant_max_ram (Union[Unset, int]): Max number of RAM for tenants (GB)
         managed_rancher_tenant_max_disk (Union[Unset, int]): Max size of disk space for tenants (GB)
+        auto_approve_marketplace_script (Union[Unset, bool]): If set to False, all orders require manual provider
+            approval, including for service provider owners and staff Default: True.
         account_name_generation_policy (Union[AccountNameGenerationPolicyEnum, None, Unset]): Slurm account name
             generation policy
         enable_display_of_order_actions_for_service_provider (Union[Unset, bool]): Enable display of order actions for
@@ -296,6 +296,8 @@ class MergedPluginOptions:
             resources; month, and total where the component offers it, are offered without it, as they need no usage per
             day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent
             reports per-key daily usage, or those limits are never reached.
+        enable_issues_for_membership_changes (Union[Unset, bool]): Enable issues for membership changes
+        ticket_description_format (Union[Unset, TicketDescriptionFormatEnum]):
         firecrest_api_url (Union[None, Unset, str]): FirecREST v2 API URL users of this SLURM offering work through
             (jobs, files, cluster status). Must also be listed in the FIRECREST_ALLOWED_API_URLS setting. Leave empty to run
             no jobs through Waldur; with a slurm-monitor URL the workspace is then read-only.
@@ -306,27 +308,25 @@ class MergedPluginOptions:
             their performance, job statistics and software.
         slurm_monitor_cluster_name (Union[None, Unset, str]): Name of the cluster in slurm-monitor (Sonar's cluster
             name).
-        auto_approve_marketplace_script (Union[Unset, bool]): If set to False, all orders require manual provider
-            approval, including for service provider owners and staff Default: True.
-        highlight_backend_id_display (Union[Unset, bool]): Defines if backend_id should be shown more prominently by the
-            UI Default: False.
-        backend_id_display_label (Union[Unset, str]): Label used by UI for showing value of the backend_id Default:
-            'Backend ID'.
-        require_effective_id_for_highlighted_display (Union[Unset, bool]): If set to True, highlighted backend ID
-            display is only shown when the resource has an effective_id. Default: False.
-        expose_inference_playground (Union[Unset, bool]): Show an in-browser inference playground action for resources
-            of this offering (for offerings whose resources expose an OpenAI-compatible endpoint). Default: False.
-        disabled_resource_actions (Union[Unset, list[str]]): List of disabled marketplace resource actions for this
-            offering.
-        show_ssh_key_loss_warning (Union[Unset, bool]): Show a warning about unrecoverable loss of the SSH private key
-            on the OpenStack instance order form. Default: False.
-        hide_api_keys_tab (Union[Unset, bool]): Hide the API keys tab on resources of this offering.
-        display_prepaid_limits_as_total (Union[Unset, bool]): If set to True, the UI shows each prepaid component as the
-            total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and
-            the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.
-        show_order_period_totals (Union[Unset, bool]): If set to True, the UI can show each limit-based component of a
-            resource for the whole order period: the usage summed since the resource was created against the current limit
-            times the months of the order. Ordering, billing and enforcement do not change.
+        enable_posix_account (Union[Unset, bool]): Manage a POSIX/LDAP account (UID, GID, home directory, login shell
+            and GLAuth exposure) for this offering's users. Disable for offerings that only need a username. Default: True.
+        resource_role_map (Union[Unset, MergedPluginOptionsResourceRoleMap]): Mapping of Waldur role names (on Resource
+            scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI":
+            "admin", "Member": "member"}.
+        resource_project_role_map (Union[Unset, MergedPluginOptionsResourceProjectRoleMap]): Mapping of Waldur role
+            names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.
+        resource_role_group_template (Union[Unset, str]): string.Template for resource-scope role group names.
+            Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}. Default:
+            '${resource_slug}_${role_name}'.
+        resource_project_role_group_template (Union[Unset, str]): string.Template for resource-project-scope role group
+            names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope
+            templates. Default: '${resource_slug}_${rp_uuid_short}_${role_name}'.
+        uid_source (Union[Unset, PosixIdSourceEnum]):  Default: PosixIdSourceEnum.POOL.
+        gid_source (Union[Unset, PosixIdSourceEnum]):  Default: PosixIdSourceEnum.POOL.
+        emit_display_name (Union[Unset, bool]): Emit the user's full name as a GLAuth displayName custom attribute
+            (rendered to LDAP displayName). Default: False.
+        emit_waldur_username (Union[Unset, bool]): Emit the Waldur username as a GLAuth waldurUsername custom attribute,
+            alongside the generated POSIX login name. Default: False.
     """
 
     releases_enabled: Union[Unset, bool] = UNSET
@@ -389,6 +389,22 @@ class MergedPluginOptions:
     resource_name_pattern: Union[None, Unset, str] = UNSET
     resource_slug_template: Union[None, Unset, str] = UNSET
     resource_slug_max_length: Union[None, Unset, int] = UNSET
+    highlight_backend_id_display: Union[Unset, bool] = False
+    backend_id_display_label: Union[Unset, str] = "Backend ID"
+    require_effective_id_for_highlighted_display: Union[Unset, bool] = False
+    expose_inference_playground: Union[Unset, bool] = False
+    disabled_resource_actions: Union[Unset, list[str]] = UNSET
+    show_ssh_key_loss_warning: Union[Unset, bool] = False
+    hide_api_keys_tab: Union[Unset, bool] = UNSET
+    display_prepaid_limits_as_total: Union[Unset, bool] = UNSET
+    show_order_period_totals: Union[Unset, bool] = UNSET
+    heappe_cluster_id: Union[None, Unset, str] = UNSET
+    heappe_local_base_path: Union[None, Unset, str] = UNSET
+    heappe_url: Union[None, Unset, str] = UNSET
+    heappe_username: Union[None, Unset, str] = UNSET
+    heappe_identifier: Union[None, Unset, str] = UNSET
+    scratch_project_directory: Union[None, Unset, str] = UNSET
+    project_permanent_directory: Union[None, Unset, str] = UNSET
     pre_flight_check_enabled: Union[Unset, bool] = UNSET
     default_internal_network_mtu: Union[Unset, int] = UNSET
     max_instances: Union[Unset, int] = UNSET
@@ -403,24 +419,6 @@ class MergedPluginOptions:
     instance_metrics_poll_interval_minutes: Union[Unset, int] = UNSET
     billing_source: Union[Unset, BillingSourceEnum] = UNSET
     bill_inactive_instances: Union[Unset, bool] = UNSET
-    heappe_cluster_id: Union[None, Unset, str] = UNSET
-    heappe_local_base_path: Union[None, Unset, str] = UNSET
-    heappe_url: Union[None, Unset, str] = UNSET
-    heappe_username: Union[None, Unset, str] = UNSET
-    heappe_identifier: Union[None, Unset, str] = UNSET
-    scratch_project_directory: Union[None, Unset, str] = UNSET
-    project_permanent_directory: Union[None, Unset, str] = UNSET
-    enable_posix_account: Union[Unset, bool] = True
-    resource_role_map: Union[Unset, "MergedPluginOptionsResourceRoleMap"] = UNSET
-    resource_project_role_map: Union[Unset, "MergedPluginOptionsResourceProjectRoleMap"] = UNSET
-    resource_role_group_template: Union[Unset, str] = "${resource_slug}_${role_name}"
-    resource_project_role_group_template: Union[Unset, str] = "${resource_slug}_${rp_uuid_short}_${role_name}"
-    uid_source: Union[Unset, PosixIdSourceEnum] = PosixIdSourceEnum.POOL
-    gid_source: Union[Unset, PosixIdSourceEnum] = PosixIdSourceEnum.POOL
-    emit_display_name: Union[Unset, bool] = False
-    emit_waldur_username: Union[Unset, bool] = False
-    enable_issues_for_membership_changes: Union[Unset, bool] = UNSET
-    ticket_description_format: Union[Unset, TicketDescriptionFormatEnum] = UNSET
     deployment_mode: Union[Unset, DeploymentModeEnum] = UNSET
     flavors_regex: Union[Unset, str] = UNSET
     openstack_offering_uuid_list: Union[Unset, list[str]] = UNSET
@@ -439,6 +437,7 @@ class MergedPluginOptions:
     managed_rancher_tenant_max_cpu: Union[Unset, int] = UNSET
     managed_rancher_tenant_max_ram: Union[Unset, int] = UNSET
     managed_rancher_tenant_max_disk: Union[Unset, int] = UNSET
+    auto_approve_marketplace_script: Union[Unset, bool] = True
     account_name_generation_policy: Union[AccountNameGenerationPolicyEnum, None, Unset] = UNSET
     enable_display_of_order_actions_for_service_provider: Union[Unset, bool] = True
     slurm_periodic_policy_enabled: Union[Unset, bool] = False
@@ -449,20 +448,21 @@ class MergedPluginOptions:
     enable_api_key_provisioning: Union[Unset, bool] = UNSET
     api_key_limits: Union[Unset, bool] = UNSET
     api_key_daily_usage: Union[Unset, bool] = UNSET
+    enable_issues_for_membership_changes: Union[Unset, bool] = UNSET
+    ticket_description_format: Union[Unset, TicketDescriptionFormatEnum] = UNSET
     firecrest_api_url: Union[None, Unset, str] = UNSET
     firecrest_system_name: Union[None, Unset, str] = UNSET
     slurm_monitor_api_url: Union[None, Unset, str] = UNSET
     slurm_monitor_cluster_name: Union[None, Unset, str] = UNSET
-    auto_approve_marketplace_script: Union[Unset, bool] = True
-    highlight_backend_id_display: Union[Unset, bool] = False
-    backend_id_display_label: Union[Unset, str] = "Backend ID"
-    require_effective_id_for_highlighted_display: Union[Unset, bool] = False
-    expose_inference_playground: Union[Unset, bool] = False
-    disabled_resource_actions: Union[Unset, list[str]] = UNSET
-    show_ssh_key_loss_warning: Union[Unset, bool] = False
-    hide_api_keys_tab: Union[Unset, bool] = UNSET
-    display_prepaid_limits_as_total: Union[Unset, bool] = UNSET
-    show_order_period_totals: Union[Unset, bool] = UNSET
+    enable_posix_account: Union[Unset, bool] = True
+    resource_role_map: Union[Unset, "MergedPluginOptionsResourceRoleMap"] = UNSET
+    resource_project_role_map: Union[Unset, "MergedPluginOptionsResourceProjectRoleMap"] = UNSET
+    resource_role_group_template: Union[Unset, str] = "${resource_slug}_${role_name}"
+    resource_project_role_group_template: Union[Unset, str] = "${resource_slug}_${rp_uuid_short}_${role_name}"
+    uid_source: Union[Unset, PosixIdSourceEnum] = PosixIdSourceEnum.POOL
+    gid_source: Union[Unset, PosixIdSourceEnum] = PosixIdSourceEnum.POOL
+    emit_display_name: Union[Unset, bool] = False
+    emit_waldur_username: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -662,42 +662,25 @@ class MergedPluginOptions:
         else:
             resource_slug_max_length = self.resource_slug_max_length
 
-        pre_flight_check_enabled = self.pre_flight_check_enabled
+        highlight_backend_id_display = self.highlight_backend_id_display
 
-        default_internal_network_mtu = self.default_internal_network_mtu
+        backend_id_display_label = self.backend_id_display_label
 
-        max_instances = self.max_instances
+        require_effective_id_for_highlighted_display = self.require_effective_id_for_highlighted_display
 
-        max_volumes = self.max_volumes
+        expose_inference_playground = self.expose_inference_playground
 
-        max_security_groups = self.max_security_groups
+        disabled_resource_actions: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.disabled_resource_actions, Unset):
+            disabled_resource_actions = self.disabled_resource_actions
 
-        storage_mode: Union[Unset, str] = UNSET
-        if not isinstance(self.storage_mode, Unset):
-            storage_mode = self.storage_mode.value
+        show_ssh_key_loss_warning = self.show_ssh_key_loss_warning
 
-        snapshot_size_limit_gb = self.snapshot_size_limit_gb
+        hide_api_keys_tab = self.hide_api_keys_tab
 
-        lbaas_enabled = self.lbaas_enabled
+        display_prepaid_limits_as_total = self.display_prepaid_limits_as_total
 
-        usage_poll_interval_minutes = self.usage_poll_interval_minutes
-
-        instance_metrics_enabled = self.instance_metrics_enabled
-
-        instance_metrics: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.instance_metrics, Unset):
-            instance_metrics = []
-            for instance_metrics_item_data in self.instance_metrics:
-                instance_metrics_item = instance_metrics_item_data.value
-                instance_metrics.append(instance_metrics_item)
-
-        instance_metrics_poll_interval_minutes = self.instance_metrics_poll_interval_minutes
-
-        billing_source: Union[Unset, str] = UNSET
-        if not isinstance(self.billing_source, Unset):
-            billing_source = self.billing_source.value
-
-        bill_inactive_instances = self.bill_inactive_instances
+        show_order_period_totals = self.show_order_period_totals
 
         heappe_cluster_id: Union[None, Unset, str]
         if isinstance(self.heappe_cluster_id, Unset):
@@ -741,37 +724,42 @@ class MergedPluginOptions:
         else:
             project_permanent_directory = self.project_permanent_directory
 
-        enable_posix_account = self.enable_posix_account
+        pre_flight_check_enabled = self.pre_flight_check_enabled
 
-        resource_role_map: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.resource_role_map, Unset):
-            resource_role_map = self.resource_role_map.to_dict()
+        default_internal_network_mtu = self.default_internal_network_mtu
 
-        resource_project_role_map: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.resource_project_role_map, Unset):
-            resource_project_role_map = self.resource_project_role_map.to_dict()
+        max_instances = self.max_instances
 
-        resource_role_group_template = self.resource_role_group_template
+        max_volumes = self.max_volumes
 
-        resource_project_role_group_template = self.resource_project_role_group_template
+        max_security_groups = self.max_security_groups
 
-        uid_source: Union[Unset, str] = UNSET
-        if not isinstance(self.uid_source, Unset):
-            uid_source = self.uid_source.value
+        storage_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.storage_mode, Unset):
+            storage_mode = self.storage_mode.value
 
-        gid_source: Union[Unset, str] = UNSET
-        if not isinstance(self.gid_source, Unset):
-            gid_source = self.gid_source.value
+        snapshot_size_limit_gb = self.snapshot_size_limit_gb
 
-        emit_display_name = self.emit_display_name
+        lbaas_enabled = self.lbaas_enabled
 
-        emit_waldur_username = self.emit_waldur_username
+        usage_poll_interval_minutes = self.usage_poll_interval_minutes
 
-        enable_issues_for_membership_changes = self.enable_issues_for_membership_changes
+        instance_metrics_enabled = self.instance_metrics_enabled
 
-        ticket_description_format: Union[Unset, str] = UNSET
-        if not isinstance(self.ticket_description_format, Unset):
-            ticket_description_format = self.ticket_description_format.value
+        instance_metrics: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.instance_metrics, Unset):
+            instance_metrics = []
+            for instance_metrics_item_data in self.instance_metrics:
+                instance_metrics_item = instance_metrics_item_data.value
+                instance_metrics.append(instance_metrics_item)
+
+        instance_metrics_poll_interval_minutes = self.instance_metrics_poll_interval_minutes
+
+        billing_source: Union[Unset, str] = UNSET
+        if not isinstance(self.billing_source, Unset):
+            billing_source = self.billing_source.value
+
+        bill_inactive_instances = self.bill_inactive_instances
 
         deployment_mode: Union[Unset, str] = UNSET
         if not isinstance(self.deployment_mode, Unset):
@@ -815,6 +803,8 @@ class MergedPluginOptions:
 
         managed_rancher_tenant_max_disk = self.managed_rancher_tenant_max_disk
 
+        auto_approve_marketplace_script = self.auto_approve_marketplace_script
+
         account_name_generation_policy: Union[None, Unset, str]
         if isinstance(self.account_name_generation_policy, Unset):
             account_name_generation_policy = UNSET
@@ -843,6 +833,12 @@ class MergedPluginOptions:
 
         api_key_daily_usage = self.api_key_daily_usage
 
+        enable_issues_for_membership_changes = self.enable_issues_for_membership_changes
+
+        ticket_description_format: Union[Unset, str] = UNSET
+        if not isinstance(self.ticket_description_format, Unset):
+            ticket_description_format = self.ticket_description_format.value
+
         firecrest_api_url: Union[None, Unset, str]
         if isinstance(self.firecrest_api_url, Unset):
             firecrest_api_url = UNSET
@@ -867,27 +863,31 @@ class MergedPluginOptions:
         else:
             slurm_monitor_cluster_name = self.slurm_monitor_cluster_name
 
-        auto_approve_marketplace_script = self.auto_approve_marketplace_script
+        enable_posix_account = self.enable_posix_account
 
-        highlight_backend_id_display = self.highlight_backend_id_display
+        resource_role_map: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.resource_role_map, Unset):
+            resource_role_map = self.resource_role_map.to_dict()
 
-        backend_id_display_label = self.backend_id_display_label
+        resource_project_role_map: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.resource_project_role_map, Unset):
+            resource_project_role_map = self.resource_project_role_map.to_dict()
 
-        require_effective_id_for_highlighted_display = self.require_effective_id_for_highlighted_display
+        resource_role_group_template = self.resource_role_group_template
 
-        expose_inference_playground = self.expose_inference_playground
+        resource_project_role_group_template = self.resource_project_role_group_template
 
-        disabled_resource_actions: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.disabled_resource_actions, Unset):
-            disabled_resource_actions = self.disabled_resource_actions
+        uid_source: Union[Unset, str] = UNSET
+        if not isinstance(self.uid_source, Unset):
+            uid_source = self.uid_source.value
 
-        show_ssh_key_loss_warning = self.show_ssh_key_loss_warning
+        gid_source: Union[Unset, str] = UNSET
+        if not isinstance(self.gid_source, Unset):
+            gid_source = self.gid_source.value
 
-        hide_api_keys_tab = self.hide_api_keys_tab
+        emit_display_name = self.emit_display_name
 
-        display_prepaid_limits_as_total = self.display_prepaid_limits_as_total
-
-        show_order_period_totals = self.show_order_period_totals
+        emit_waldur_username = self.emit_waldur_username
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -1012,6 +1012,38 @@ class MergedPluginOptions:
             field_dict["resource_slug_template"] = resource_slug_template
         if resource_slug_max_length is not UNSET:
             field_dict["resource_slug_max_length"] = resource_slug_max_length
+        if highlight_backend_id_display is not UNSET:
+            field_dict["highlight_backend_id_display"] = highlight_backend_id_display
+        if backend_id_display_label is not UNSET:
+            field_dict["backend_id_display_label"] = backend_id_display_label
+        if require_effective_id_for_highlighted_display is not UNSET:
+            field_dict["require_effective_id_for_highlighted_display"] = require_effective_id_for_highlighted_display
+        if expose_inference_playground is not UNSET:
+            field_dict["expose_inference_playground"] = expose_inference_playground
+        if disabled_resource_actions is not UNSET:
+            field_dict["disabled_resource_actions"] = disabled_resource_actions
+        if show_ssh_key_loss_warning is not UNSET:
+            field_dict["show_ssh_key_loss_warning"] = show_ssh_key_loss_warning
+        if hide_api_keys_tab is not UNSET:
+            field_dict["hide_api_keys_tab"] = hide_api_keys_tab
+        if display_prepaid_limits_as_total is not UNSET:
+            field_dict["display_prepaid_limits_as_total"] = display_prepaid_limits_as_total
+        if show_order_period_totals is not UNSET:
+            field_dict["show_order_period_totals"] = show_order_period_totals
+        if heappe_cluster_id is not UNSET:
+            field_dict["heappe_cluster_id"] = heappe_cluster_id
+        if heappe_local_base_path is not UNSET:
+            field_dict["heappe_local_base_path"] = heappe_local_base_path
+        if heappe_url is not UNSET:
+            field_dict["heappe_url"] = heappe_url
+        if heappe_username is not UNSET:
+            field_dict["heappe_username"] = heappe_username
+        if heappe_identifier is not UNSET:
+            field_dict["heappe_identifier"] = heappe_identifier
+        if scratch_project_directory is not UNSET:
+            field_dict["scratch_project_directory"] = scratch_project_directory
+        if project_permanent_directory is not UNSET:
+            field_dict["project_permanent_directory"] = project_permanent_directory
         if pre_flight_check_enabled is not UNSET:
             field_dict["pre_flight_check_enabled"] = pre_flight_check_enabled
         if default_internal_network_mtu is not UNSET:
@@ -1040,42 +1072,6 @@ class MergedPluginOptions:
             field_dict["billing_source"] = billing_source
         if bill_inactive_instances is not UNSET:
             field_dict["bill_inactive_instances"] = bill_inactive_instances
-        if heappe_cluster_id is not UNSET:
-            field_dict["heappe_cluster_id"] = heappe_cluster_id
-        if heappe_local_base_path is not UNSET:
-            field_dict["heappe_local_base_path"] = heappe_local_base_path
-        if heappe_url is not UNSET:
-            field_dict["heappe_url"] = heappe_url
-        if heappe_username is not UNSET:
-            field_dict["heappe_username"] = heappe_username
-        if heappe_identifier is not UNSET:
-            field_dict["heappe_identifier"] = heappe_identifier
-        if scratch_project_directory is not UNSET:
-            field_dict["scratch_project_directory"] = scratch_project_directory
-        if project_permanent_directory is not UNSET:
-            field_dict["project_permanent_directory"] = project_permanent_directory
-        if enable_posix_account is not UNSET:
-            field_dict["enable_posix_account"] = enable_posix_account
-        if resource_role_map is not UNSET:
-            field_dict["resource_role_map"] = resource_role_map
-        if resource_project_role_map is not UNSET:
-            field_dict["resource_project_role_map"] = resource_project_role_map
-        if resource_role_group_template is not UNSET:
-            field_dict["resource_role_group_template"] = resource_role_group_template
-        if resource_project_role_group_template is not UNSET:
-            field_dict["resource_project_role_group_template"] = resource_project_role_group_template
-        if uid_source is not UNSET:
-            field_dict["uid_source"] = uid_source
-        if gid_source is not UNSET:
-            field_dict["gid_source"] = gid_source
-        if emit_display_name is not UNSET:
-            field_dict["emit_display_name"] = emit_display_name
-        if emit_waldur_username is not UNSET:
-            field_dict["emit_waldur_username"] = emit_waldur_username
-        if enable_issues_for_membership_changes is not UNSET:
-            field_dict["enable_issues_for_membership_changes"] = enable_issues_for_membership_changes
-        if ticket_description_format is not UNSET:
-            field_dict["ticket_description_format"] = ticket_description_format
         if deployment_mode is not UNSET:
             field_dict["deployment_mode"] = deployment_mode
         if flavors_regex is not UNSET:
@@ -1124,6 +1120,8 @@ class MergedPluginOptions:
             field_dict["managed_rancher_tenant_max_ram"] = managed_rancher_tenant_max_ram
         if managed_rancher_tenant_max_disk is not UNSET:
             field_dict["managed_rancher_tenant_max_disk"] = managed_rancher_tenant_max_disk
+        if auto_approve_marketplace_script is not UNSET:
+            field_dict["auto_approve_marketplace_script"] = auto_approve_marketplace_script
         if account_name_generation_policy is not UNSET:
             field_dict["account_name_generation_policy"] = account_name_generation_policy
         if enable_display_of_order_actions_for_service_provider is not UNSET:
@@ -1146,6 +1144,10 @@ class MergedPluginOptions:
             field_dict["api_key_limits"] = api_key_limits
         if api_key_daily_usage is not UNSET:
             field_dict["api_key_daily_usage"] = api_key_daily_usage
+        if enable_issues_for_membership_changes is not UNSET:
+            field_dict["enable_issues_for_membership_changes"] = enable_issues_for_membership_changes
+        if ticket_description_format is not UNSET:
+            field_dict["ticket_description_format"] = ticket_description_format
         if firecrest_api_url is not UNSET:
             field_dict["firecrest_api_url"] = firecrest_api_url
         if firecrest_system_name is not UNSET:
@@ -1154,26 +1156,24 @@ class MergedPluginOptions:
             field_dict["slurm_monitor_api_url"] = slurm_monitor_api_url
         if slurm_monitor_cluster_name is not UNSET:
             field_dict["slurm_monitor_cluster_name"] = slurm_monitor_cluster_name
-        if auto_approve_marketplace_script is not UNSET:
-            field_dict["auto_approve_marketplace_script"] = auto_approve_marketplace_script
-        if highlight_backend_id_display is not UNSET:
-            field_dict["highlight_backend_id_display"] = highlight_backend_id_display
-        if backend_id_display_label is not UNSET:
-            field_dict["backend_id_display_label"] = backend_id_display_label
-        if require_effective_id_for_highlighted_display is not UNSET:
-            field_dict["require_effective_id_for_highlighted_display"] = require_effective_id_for_highlighted_display
-        if expose_inference_playground is not UNSET:
-            field_dict["expose_inference_playground"] = expose_inference_playground
-        if disabled_resource_actions is not UNSET:
-            field_dict["disabled_resource_actions"] = disabled_resource_actions
-        if show_ssh_key_loss_warning is not UNSET:
-            field_dict["show_ssh_key_loss_warning"] = show_ssh_key_loss_warning
-        if hide_api_keys_tab is not UNSET:
-            field_dict["hide_api_keys_tab"] = hide_api_keys_tab
-        if display_prepaid_limits_as_total is not UNSET:
-            field_dict["display_prepaid_limits_as_total"] = display_prepaid_limits_as_total
-        if show_order_period_totals is not UNSET:
-            field_dict["show_order_period_totals"] = show_order_period_totals
+        if enable_posix_account is not UNSET:
+            field_dict["enable_posix_account"] = enable_posix_account
+        if resource_role_map is not UNSET:
+            field_dict["resource_role_map"] = resource_role_map
+        if resource_project_role_map is not UNSET:
+            field_dict["resource_project_role_map"] = resource_project_role_map
+        if resource_role_group_template is not UNSET:
+            field_dict["resource_role_group_template"] = resource_role_group_template
+        if resource_project_role_group_template is not UNSET:
+            field_dict["resource_project_role_group_template"] = resource_project_role_group_template
+        if uid_source is not UNSET:
+            field_dict["uid_source"] = uid_source
+        if gid_source is not UNSET:
+            field_dict["gid_source"] = gid_source
+        if emit_display_name is not UNSET:
+            field_dict["emit_display_name"] = emit_display_name
+        if emit_waldur_username is not UNSET:
+            field_dict["emit_waldur_username"] = emit_waldur_username
 
         return field_dict
 
@@ -1473,48 +1473,23 @@ class MergedPluginOptions:
 
         resource_slug_max_length = _parse_resource_slug_max_length(d.pop("resource_slug_max_length", UNSET))
 
-        pre_flight_check_enabled = d.pop("pre_flight_check_enabled", UNSET)
+        highlight_backend_id_display = d.pop("highlight_backend_id_display", UNSET)
 
-        default_internal_network_mtu = d.pop("default_internal_network_mtu", UNSET)
+        backend_id_display_label = d.pop("backend_id_display_label", UNSET)
 
-        max_instances = d.pop("max_instances", UNSET)
+        require_effective_id_for_highlighted_display = d.pop("require_effective_id_for_highlighted_display", UNSET)
 
-        max_volumes = d.pop("max_volumes", UNSET)
+        expose_inference_playground = d.pop("expose_inference_playground", UNSET)
 
-        max_security_groups = d.pop("max_security_groups", UNSET)
+        disabled_resource_actions = cast(list[str], d.pop("disabled_resource_actions", UNSET))
 
-        _storage_mode = d.pop("storage_mode", UNSET)
-        storage_mode: Union[Unset, StorageModeEnum]
-        if isinstance(_storage_mode, Unset):
-            storage_mode = UNSET
-        else:
-            storage_mode = StorageModeEnum(_storage_mode)
+        show_ssh_key_loss_warning = d.pop("show_ssh_key_loss_warning", UNSET)
 
-        snapshot_size_limit_gb = d.pop("snapshot_size_limit_gb", UNSET)
+        hide_api_keys_tab = d.pop("hide_api_keys_tab", UNSET)
 
-        lbaas_enabled = d.pop("lbaas_enabled", UNSET)
+        display_prepaid_limits_as_total = d.pop("display_prepaid_limits_as_total", UNSET)
 
-        usage_poll_interval_minutes = d.pop("usage_poll_interval_minutes", UNSET)
-
-        instance_metrics_enabled = d.pop("instance_metrics_enabled", UNSET)
-
-        instance_metrics = []
-        _instance_metrics = d.pop("instance_metrics", UNSET)
-        for instance_metrics_item_data in _instance_metrics or []:
-            instance_metrics_item = InstanceMetricsEnum(instance_metrics_item_data)
-
-            instance_metrics.append(instance_metrics_item)
-
-        instance_metrics_poll_interval_minutes = d.pop("instance_metrics_poll_interval_minutes", UNSET)
-
-        _billing_source = d.pop("billing_source", UNSET)
-        billing_source: Union[Unset, BillingSourceEnum]
-        if isinstance(_billing_source, Unset):
-            billing_source = UNSET
-        else:
-            billing_source = BillingSourceEnum(_billing_source)
-
-        bill_inactive_instances = d.pop("bill_inactive_instances", UNSET)
+        show_order_period_totals = d.pop("show_order_period_totals", UNSET)
 
         def _parse_heappe_cluster_id(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -1579,52 +1554,48 @@ class MergedPluginOptions:
 
         project_permanent_directory = _parse_project_permanent_directory(d.pop("project_permanent_directory", UNSET))
 
-        enable_posix_account = d.pop("enable_posix_account", UNSET)
+        pre_flight_check_enabled = d.pop("pre_flight_check_enabled", UNSET)
 
-        _resource_role_map = d.pop("resource_role_map", UNSET)
-        resource_role_map: Union[Unset, MergedPluginOptionsResourceRoleMap]
-        if isinstance(_resource_role_map, Unset):
-            resource_role_map = UNSET
+        default_internal_network_mtu = d.pop("default_internal_network_mtu", UNSET)
+
+        max_instances = d.pop("max_instances", UNSET)
+
+        max_volumes = d.pop("max_volumes", UNSET)
+
+        max_security_groups = d.pop("max_security_groups", UNSET)
+
+        _storage_mode = d.pop("storage_mode", UNSET)
+        storage_mode: Union[Unset, StorageModeEnum]
+        if isinstance(_storage_mode, Unset):
+            storage_mode = UNSET
         else:
-            resource_role_map = MergedPluginOptionsResourceRoleMap.from_dict(_resource_role_map)
+            storage_mode = StorageModeEnum(_storage_mode)
 
-        _resource_project_role_map = d.pop("resource_project_role_map", UNSET)
-        resource_project_role_map: Union[Unset, MergedPluginOptionsResourceProjectRoleMap]
-        if isinstance(_resource_project_role_map, Unset):
-            resource_project_role_map = UNSET
+        snapshot_size_limit_gb = d.pop("snapshot_size_limit_gb", UNSET)
+
+        lbaas_enabled = d.pop("lbaas_enabled", UNSET)
+
+        usage_poll_interval_minutes = d.pop("usage_poll_interval_minutes", UNSET)
+
+        instance_metrics_enabled = d.pop("instance_metrics_enabled", UNSET)
+
+        instance_metrics = []
+        _instance_metrics = d.pop("instance_metrics", UNSET)
+        for instance_metrics_item_data in _instance_metrics or []:
+            instance_metrics_item = InstanceMetricsEnum(instance_metrics_item_data)
+
+            instance_metrics.append(instance_metrics_item)
+
+        instance_metrics_poll_interval_minutes = d.pop("instance_metrics_poll_interval_minutes", UNSET)
+
+        _billing_source = d.pop("billing_source", UNSET)
+        billing_source: Union[Unset, BillingSourceEnum]
+        if isinstance(_billing_source, Unset):
+            billing_source = UNSET
         else:
-            resource_project_role_map = MergedPluginOptionsResourceProjectRoleMap.from_dict(_resource_project_role_map)
+            billing_source = BillingSourceEnum(_billing_source)
 
-        resource_role_group_template = d.pop("resource_role_group_template", UNSET)
-
-        resource_project_role_group_template = d.pop("resource_project_role_group_template", UNSET)
-
-        _uid_source = d.pop("uid_source", UNSET)
-        uid_source: Union[Unset, PosixIdSourceEnum]
-        if isinstance(_uid_source, Unset):
-            uid_source = UNSET
-        else:
-            uid_source = PosixIdSourceEnum(_uid_source)
-
-        _gid_source = d.pop("gid_source", UNSET)
-        gid_source: Union[Unset, PosixIdSourceEnum]
-        if isinstance(_gid_source, Unset):
-            gid_source = UNSET
-        else:
-            gid_source = PosixIdSourceEnum(_gid_source)
-
-        emit_display_name = d.pop("emit_display_name", UNSET)
-
-        emit_waldur_username = d.pop("emit_waldur_username", UNSET)
-
-        enable_issues_for_membership_changes = d.pop("enable_issues_for_membership_changes", UNSET)
-
-        _ticket_description_format = d.pop("ticket_description_format", UNSET)
-        ticket_description_format: Union[Unset, TicketDescriptionFormatEnum]
-        if isinstance(_ticket_description_format, Unset):
-            ticket_description_format = UNSET
-        else:
-            ticket_description_format = TicketDescriptionFormatEnum(_ticket_description_format)
+        bill_inactive_instances = d.pop("bill_inactive_instances", UNSET)
 
         _deployment_mode = d.pop("deployment_mode", UNSET)
         deployment_mode: Union[Unset, DeploymentModeEnum]
@@ -1675,6 +1646,8 @@ class MergedPluginOptions:
 
         managed_rancher_tenant_max_disk = d.pop("managed_rancher_tenant_max_disk", UNSET)
 
+        auto_approve_marketplace_script = d.pop("auto_approve_marketplace_script", UNSET)
+
         def _parse_account_name_generation_policy(data: object) -> Union[AccountNameGenerationPolicyEnum, None, Unset]:
             if data is None:
                 return data
@@ -1719,6 +1692,15 @@ class MergedPluginOptions:
 
         api_key_daily_usage = d.pop("api_key_daily_usage", UNSET)
 
+        enable_issues_for_membership_changes = d.pop("enable_issues_for_membership_changes", UNSET)
+
+        _ticket_description_format = d.pop("ticket_description_format", UNSET)
+        ticket_description_format: Union[Unset, TicketDescriptionFormatEnum]
+        if isinstance(_ticket_description_format, Unset):
+            ticket_description_format = UNSET
+        else:
+            ticket_description_format = TicketDescriptionFormatEnum(_ticket_description_format)
+
         def _parse_firecrest_api_url(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1755,25 +1737,43 @@ class MergedPluginOptions:
 
         slurm_monitor_cluster_name = _parse_slurm_monitor_cluster_name(d.pop("slurm_monitor_cluster_name", UNSET))
 
-        auto_approve_marketplace_script = d.pop("auto_approve_marketplace_script", UNSET)
+        enable_posix_account = d.pop("enable_posix_account", UNSET)
 
-        highlight_backend_id_display = d.pop("highlight_backend_id_display", UNSET)
+        _resource_role_map = d.pop("resource_role_map", UNSET)
+        resource_role_map: Union[Unset, MergedPluginOptionsResourceRoleMap]
+        if isinstance(_resource_role_map, Unset):
+            resource_role_map = UNSET
+        else:
+            resource_role_map = MergedPluginOptionsResourceRoleMap.from_dict(_resource_role_map)
 
-        backend_id_display_label = d.pop("backend_id_display_label", UNSET)
+        _resource_project_role_map = d.pop("resource_project_role_map", UNSET)
+        resource_project_role_map: Union[Unset, MergedPluginOptionsResourceProjectRoleMap]
+        if isinstance(_resource_project_role_map, Unset):
+            resource_project_role_map = UNSET
+        else:
+            resource_project_role_map = MergedPluginOptionsResourceProjectRoleMap.from_dict(_resource_project_role_map)
 
-        require_effective_id_for_highlighted_display = d.pop("require_effective_id_for_highlighted_display", UNSET)
+        resource_role_group_template = d.pop("resource_role_group_template", UNSET)
 
-        expose_inference_playground = d.pop("expose_inference_playground", UNSET)
+        resource_project_role_group_template = d.pop("resource_project_role_group_template", UNSET)
 
-        disabled_resource_actions = cast(list[str], d.pop("disabled_resource_actions", UNSET))
+        _uid_source = d.pop("uid_source", UNSET)
+        uid_source: Union[Unset, PosixIdSourceEnum]
+        if isinstance(_uid_source, Unset):
+            uid_source = UNSET
+        else:
+            uid_source = PosixIdSourceEnum(_uid_source)
 
-        show_ssh_key_loss_warning = d.pop("show_ssh_key_loss_warning", UNSET)
+        _gid_source = d.pop("gid_source", UNSET)
+        gid_source: Union[Unset, PosixIdSourceEnum]
+        if isinstance(_gid_source, Unset):
+            gid_source = UNSET
+        else:
+            gid_source = PosixIdSourceEnum(_gid_source)
 
-        hide_api_keys_tab = d.pop("hide_api_keys_tab", UNSET)
+        emit_display_name = d.pop("emit_display_name", UNSET)
 
-        display_prepaid_limits_as_total = d.pop("display_prepaid_limits_as_total", UNSET)
-
-        show_order_period_totals = d.pop("show_order_period_totals", UNSET)
+        emit_waldur_username = d.pop("emit_waldur_username", UNSET)
 
         merged_plugin_options = cls(
             releases_enabled=releases_enabled,
@@ -1836,6 +1836,22 @@ class MergedPluginOptions:
             resource_name_pattern=resource_name_pattern,
             resource_slug_template=resource_slug_template,
             resource_slug_max_length=resource_slug_max_length,
+            highlight_backend_id_display=highlight_backend_id_display,
+            backend_id_display_label=backend_id_display_label,
+            require_effective_id_for_highlighted_display=require_effective_id_for_highlighted_display,
+            expose_inference_playground=expose_inference_playground,
+            disabled_resource_actions=disabled_resource_actions,
+            show_ssh_key_loss_warning=show_ssh_key_loss_warning,
+            hide_api_keys_tab=hide_api_keys_tab,
+            display_prepaid_limits_as_total=display_prepaid_limits_as_total,
+            show_order_period_totals=show_order_period_totals,
+            heappe_cluster_id=heappe_cluster_id,
+            heappe_local_base_path=heappe_local_base_path,
+            heappe_url=heappe_url,
+            heappe_username=heappe_username,
+            heappe_identifier=heappe_identifier,
+            scratch_project_directory=scratch_project_directory,
+            project_permanent_directory=project_permanent_directory,
             pre_flight_check_enabled=pre_flight_check_enabled,
             default_internal_network_mtu=default_internal_network_mtu,
             max_instances=max_instances,
@@ -1850,24 +1866,6 @@ class MergedPluginOptions:
             instance_metrics_poll_interval_minutes=instance_metrics_poll_interval_minutes,
             billing_source=billing_source,
             bill_inactive_instances=bill_inactive_instances,
-            heappe_cluster_id=heappe_cluster_id,
-            heappe_local_base_path=heappe_local_base_path,
-            heappe_url=heappe_url,
-            heappe_username=heappe_username,
-            heappe_identifier=heappe_identifier,
-            scratch_project_directory=scratch_project_directory,
-            project_permanent_directory=project_permanent_directory,
-            enable_posix_account=enable_posix_account,
-            resource_role_map=resource_role_map,
-            resource_project_role_map=resource_project_role_map,
-            resource_role_group_template=resource_role_group_template,
-            resource_project_role_group_template=resource_project_role_group_template,
-            uid_source=uid_source,
-            gid_source=gid_source,
-            emit_display_name=emit_display_name,
-            emit_waldur_username=emit_waldur_username,
-            enable_issues_for_membership_changes=enable_issues_for_membership_changes,
-            ticket_description_format=ticket_description_format,
             deployment_mode=deployment_mode,
             flavors_regex=flavors_regex,
             openstack_offering_uuid_list=openstack_offering_uuid_list,
@@ -1886,6 +1884,7 @@ class MergedPluginOptions:
             managed_rancher_tenant_max_cpu=managed_rancher_tenant_max_cpu,
             managed_rancher_tenant_max_ram=managed_rancher_tenant_max_ram,
             managed_rancher_tenant_max_disk=managed_rancher_tenant_max_disk,
+            auto_approve_marketplace_script=auto_approve_marketplace_script,
             account_name_generation_policy=account_name_generation_policy,
             enable_display_of_order_actions_for_service_provider=enable_display_of_order_actions_for_service_provider,
             slurm_periodic_policy_enabled=slurm_periodic_policy_enabled,
@@ -1896,20 +1895,21 @@ class MergedPluginOptions:
             enable_api_key_provisioning=enable_api_key_provisioning,
             api_key_limits=api_key_limits,
             api_key_daily_usage=api_key_daily_usage,
+            enable_issues_for_membership_changes=enable_issues_for_membership_changes,
+            ticket_description_format=ticket_description_format,
             firecrest_api_url=firecrest_api_url,
             firecrest_system_name=firecrest_system_name,
             slurm_monitor_api_url=slurm_monitor_api_url,
             slurm_monitor_cluster_name=slurm_monitor_cluster_name,
-            auto_approve_marketplace_script=auto_approve_marketplace_script,
-            highlight_backend_id_display=highlight_backend_id_display,
-            backend_id_display_label=backend_id_display_label,
-            require_effective_id_for_highlighted_display=require_effective_id_for_highlighted_display,
-            expose_inference_playground=expose_inference_playground,
-            disabled_resource_actions=disabled_resource_actions,
-            show_ssh_key_loss_warning=show_ssh_key_loss_warning,
-            hide_api_keys_tab=hide_api_keys_tab,
-            display_prepaid_limits_as_total=display_prepaid_limits_as_total,
-            show_order_period_totals=show_order_period_totals,
+            enable_posix_account=enable_posix_account,
+            resource_role_map=resource_role_map,
+            resource_project_role_map=resource_project_role_map,
+            resource_role_group_template=resource_role_group_template,
+            resource_project_role_group_template=resource_project_role_group_template,
+            uid_source=uid_source,
+            gid_source=gid_source,
+            emit_display_name=emit_display_name,
+            emit_waldur_username=emit_waldur_username,
         )
 
         merged_plugin_options.additional_properties = d

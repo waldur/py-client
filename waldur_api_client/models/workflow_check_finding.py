@@ -26,6 +26,11 @@ class WorkflowCheckFinding:
             offerings or panels.
         message (str):
         because (list['WorkflowDescriptionRef']):
+        form (Union[None, str]): Name of the form; null unless about a form.
+        form_uuid (Union[None, str]): UUID of the form; null unless about a form of a call.
+        question (Union[None, str]): Text of the question; null unless about one question.
+        question_uuid (Union[None, str]): UUID of the question; null unless about one question of a call's form. A
+            template's forms have no question UUIDs.
     """
 
     code: str
@@ -36,6 +41,10 @@ class WorkflowCheckFinding:
     field: Union[None, str]
     message: str
     because: list["WorkflowDescriptionRef"]
+    form: Union[None, str]
+    form_uuid: Union[None, str]
+    question: Union[None, str]
+    question_uuid: Union[None, str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,6 +70,18 @@ class WorkflowCheckFinding:
             because_item = because_item_data.to_dict()
             because.append(because_item)
 
+        form: Union[None, str]
+        form = self.form
+
+        form_uuid: Union[None, str]
+        form_uuid = self.form_uuid
+
+        question: Union[None, str]
+        question = self.question
+
+        question_uuid: Union[None, str]
+        question_uuid = self.question_uuid
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -73,6 +94,10 @@ class WorkflowCheckFinding:
                 "field": field,
                 "message": message,
                 "because": because,
+                "form": form,
+                "form_uuid": form_uuid,
+                "question": question,
+                "question_uuid": question_uuid,
             }
         )
 
@@ -119,6 +144,34 @@ class WorkflowCheckFinding:
 
             because.append(because_item)
 
+        def _parse_form(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        form = _parse_form(d.pop("form"))
+
+        def _parse_form_uuid(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        form_uuid = _parse_form_uuid(d.pop("form_uuid"))
+
+        def _parse_question(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        question = _parse_question(d.pop("question"))
+
+        def _parse_question_uuid(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        question_uuid = _parse_question_uuid(d.pop("question_uuid"))
+
         workflow_check_finding = cls(
             code=code,
             title=title,
@@ -128,6 +181,10 @@ class WorkflowCheckFinding:
             field=field,
             message=message,
             because=because,
+            form=form,
+            form_uuid=form_uuid,
+            question=question,
+            question_uuid=question_uuid,
         )
 
         workflow_check_finding.additional_properties = d

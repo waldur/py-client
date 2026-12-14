@@ -48,7 +48,8 @@ def sync_detailed(
     """Check the call's workflow
 
      Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop
-    the call's activation; warnings do not. For those who configure the call, staff and support.
+    the call's activation; warnings do not. The call's forms are checked when it owns them and no other
+    call uses them. For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
@@ -80,7 +81,8 @@ def sync(
     """Check the call's workflow
 
      Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop
-    the call's activation; warnings do not. For those who configure the call, staff and support.
+    the call's activation; warnings do not. The call's forms are checked when it owns them and no other
+    call uses them. For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
@@ -107,7 +109,8 @@ async def asyncio_detailed(
     """Check the call's workflow
 
      Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop
-    the call's activation; warnings do not. For those who configure the call, staff and support.
+    the call's activation; warnings do not. The call's forms are checked when it owns them and no other
+    call uses them. For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
@@ -137,7 +140,8 @@ async def asyncio(
     """Check the call's workflow
 
      Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop
-    the call's activation; warnings do not. For those who configure the call, staff and support.
+    the call's activation; warnings do not. The call's forms are checked when it owns them and no other
+    call uses them. For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):

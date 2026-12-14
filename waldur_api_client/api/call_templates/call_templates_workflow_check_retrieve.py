@@ -48,7 +48,8 @@ def sync_detailed(
     """Check the template's workflow
 
      Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the
-    rules that read the document run: a template has no rounds, offerings or people.
+    rules that read the document run: a template has no rounds, offerings or people. The step forms it
+    carries are checked; its application form, a form of the portal, is not.
 
     Args:
         uuid (UUID):
@@ -80,7 +81,8 @@ def sync(
     """Check the template's workflow
 
      Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the
-    rules that read the document run: a template has no rounds, offerings or people.
+    rules that read the document run: a template has no rounds, offerings or people. The step forms it
+    carries are checked; its application form, a form of the portal, is not.
 
     Args:
         uuid (UUID):
@@ -107,7 +109,8 @@ async def asyncio_detailed(
     """Check the template's workflow
 
      Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the
-    rules that read the document run: a template has no rounds, offerings or people.
+    rules that read the document run: a template has no rounds, offerings or people. The step forms it
+    carries are checked; its application form, a form of the portal, is not.
 
     Args:
         uuid (UUID):
@@ -137,7 +140,8 @@ async def asyncio(
     """Check the template's workflow
 
      Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the
-    rules that read the document run: a template has no rounds, offerings or people.
+    rules that read the document run: a template has no rounds, offerings or people. The step forms it
+    carries are checked; its application form, a form of the portal, is not.
 
     Args:
         uuid (UUID):
