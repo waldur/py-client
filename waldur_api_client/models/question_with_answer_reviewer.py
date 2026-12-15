@@ -75,6 +75,8 @@ class QuestionWithAnswerReviewer:
         autofill_source (AutofillSourceEnum):
         autofill_value (Union[None, str]): The requesting user's profile value the question's autofill source names, to
             suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
+        hidden_from_applicant (bool): Keep the question's answers from the applicant team, such as a confidential note
+            to the call team in an evaluation form. On a section it applies to every question in it.
         dependencies_info (Union['QuestionDependencyInfo', None]):
         operator (Union[BlankEnum, ChecklistOperators, Unset]):
         review_answer_value (Union[Unset, Any]):
@@ -114,6 +116,7 @@ class QuestionWithAnswerReviewer:
     export_alias: str
     autofill_source: AutofillSourceEnum
     autofill_value: Union[None, str]
+    hidden_from_applicant: bool
     dependencies_info: Union["QuestionDependencyInfo", None]
     operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
     review_answer_value: Union[Unset, Any] = UNSET
@@ -226,6 +229,8 @@ class QuestionWithAnswerReviewer:
         autofill_value: Union[None, str]
         autofill_value = self.autofill_value
 
+        hidden_from_applicant = self.hidden_from_applicant
+
         dependencies_info: Union[None, dict[str, Any]]
         if isinstance(self.dependencies_info, QuestionDependencyInfo):
             dependencies_info = self.dependencies_info.to_dict()
@@ -281,6 +286,7 @@ class QuestionWithAnswerReviewer:
                 "export_alias": export_alias,
                 "autofill_source": autofill_source,
                 "autofill_value": autofill_value,
+                "hidden_from_applicant": hidden_from_applicant,
                 "dependencies_info": dependencies_info,
             }
         )
@@ -496,6 +502,8 @@ class QuestionWithAnswerReviewer:
 
         autofill_value = _parse_autofill_value(d.pop("autofill_value"))
 
+        hidden_from_applicant = d.pop("hidden_from_applicant")
+
         def _parse_dependencies_info(data: object) -> Union["QuestionDependencyInfo", None]:
             if data is None:
                 return data
@@ -568,6 +576,7 @@ class QuestionWithAnswerReviewer:
             export_alias=export_alias,
             autofill_source=autofill_source,
             autofill_value=autofill_value,
+            hidden_from_applicant=hidden_from_applicant,
             dependencies_info=dependencies_info,
             operator=operator,
             review_answer_value=review_answer_value,

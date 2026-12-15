@@ -17,7 +17,7 @@ class ChecklistCompletionReviewer:
     """
     Attributes:
         uuid (UUID):
-        is_completed (bool): Whether all required questions have been answered
+        is_completed (bool):
         completion_percentage (float):
         unanswered_required_questions (list[Any]):
         checklist_name (str):

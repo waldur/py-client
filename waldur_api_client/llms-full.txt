@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261215125831
+# Version: 8.1.5-rc.13.dev.20261215190557
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -10345,7 +10345,7 @@ Query parameters (1):
 GET /api/marketplace-provider-offerings/
 Summary: List provider offerings
 Description: Returns a paginated list of offerings for the provider.
-Query parameters (46):
+Query parameters (47):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10390,14 +10390,15 @@ Query parameters (46):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_count
 HEAD /api/marketplace-provider-offerings/
 Summary: List provider offerings
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10441,7 +10442,8 @@ Query parameters (45):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_create
@@ -10470,7 +10472,7 @@ Query parameters (2):
 GET /api/marketplace-provider-offerings/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (48):
+Query parameters (49):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10517,14 +10519,15 @@ Query parameters (48):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_groups_list
 GET /api/marketplace-provider-offerings/groups/
 Summary: List offerings grouped by provider
 Description: Returns a paginated list of active, shared offerings grouped by their service provider. Only offerings the caller may see in the public offerings list are included.
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10567,14 +10570,15 @@ Query parameters (44):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_groups_count
 HEAD /api/marketplace-provider-offerings/groups/
 Summary: List offerings grouped by provider
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10617,7 +10621,8 @@ Query parameters (44):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_import_offering
@@ -10724,7 +10729,7 @@ Summary: Get statistics for offering components
 Description: Returns monthly usage statistics for the components of an offering within a specified date range. Requires SERVICE_PROVIDER.GET_STATISTICS on the offering's customer or its service provider, or ORDER.LIST on the offering, its customer, or that customer's service provider.
 Path parameters:
   - uuid
-Query parameters (47):
+Query parameters (48):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10770,7 +10775,8 @@ Query parameters (47):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_costs_list
@@ -10779,7 +10785,7 @@ Summary: Get costs for an offering
 Description: Returns monthly cost data for an offering within a specified date range.
 Path parameters:
   - uuid
-Query parameters (48):
+Query parameters (49):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - accounting_is_running
@@ -10826,7 +10832,8 @@ Query parameters (48):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_create_offering_component
@@ -10843,7 +10850,7 @@ Summary: Get customers for an offering
 Description: Returns a paginated list of customers who have resources for this offering.
 Path parameters:
   - uuid
-Query parameters (46):
+Query parameters (47):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -10888,7 +10895,8 @@ Query parameters (46):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_delete_user_attribute_config_destroy
@@ -11006,7 +11014,7 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (46):
+Query parameters (47):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -11051,7 +11059,8 @@ Query parameters (46):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_history_at_retrieve
@@ -11107,7 +11116,7 @@ Summary: List course accounts for an offering
 Description: Returns a paginated list of course accounts for projects that have resources of this offering.
 Path parameters:
   - uuid
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -11151,7 +11160,8 @@ Query parameters (45):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_list_customer_projects_list
@@ -11169,7 +11179,7 @@ Summary: List customer service accounts for an offering
 Description: Returns a paginated list of customer-level service accounts for customers who have resources of this offering.
 Path parameters:
   - uuid
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -11213,7 +11223,8 @@ Query parameters (45):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_list_customer_users_list
@@ -11231,7 +11242,7 @@ Summary: List project service accounts for an offering
 Description: Returns a paginated list of project-level service accounts for projects that have resources of this offering.
 Path parameters:
   - uuid
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -11275,7 +11286,8 @@ Query parameters (45):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_provider_offerings_list_users_list
@@ -12513,7 +12525,7 @@ Request body: yes
 GET /api/marketplace-public-offerings/
 Summary: List public offerings
 Description: Returns a paginated list of public offerings. The list is filtered to show only offerings that are active or paused and available for ordering by the current user. If anonymous access is enabled, it shows shared offerings available to unauthenticated users.
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -12557,14 +12569,15 @@ Query parameters (45):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_public_offerings_count
 HEAD /api/marketplace-public-offerings/
 Summary: List public offerings
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -12607,14 +12620,15 @@ Query parameters (44):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_public_offerings_facets_list
 GET /api/marketplace-public-offerings/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (47):
+Query parameters (48):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -12660,7 +12674,8 @@ Query parameters (47):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_public_offerings_retrieve
@@ -14714,7 +14729,7 @@ Summary: List offerings of a service provider
 Description: Returns a paginated list of all billable, shared offerings provided by the specified service provider.
 Path parameters:
   - service_provider_uuid
-Query parameters (45):
+Query parameters (46):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14758,7 +14773,8 @@ Query parameters (45):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_service_providers_offerings_count
@@ -14767,7 +14783,7 @@ Summary: List offerings of a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14810,7 +14826,8 @@ Query parameters (44):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_service_providers_offerings_facets_list
@@ -14819,7 +14836,7 @@ Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
 Path parameters:
   - service_provider_uuid
-Query parameters (47):
+Query parameters (48):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14865,7 +14882,8 @@ Query parameters (47):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_service_providers_offerings_types_list
@@ -14873,7 +14891,7 @@ GET /api/marketplace-service-providers/{service_provider_uuid}/offerings/types/
 Summary: List distinct offering types for a service provider
 Path parameters:
   - service_provider_uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14916,7 +14934,8 @@ Query parameters (44):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_service_providers_offerings_types_count
@@ -14925,7 +14944,7 @@ Summary: List distinct offering types for a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (44):
+Query parameters (45):
   - accessible — Only offerings the current user can order
   - accessible_via_calls — Deprecated: offerings accepted on an active call, regardless of whether a proposal can actually be submitted for them. Use open_for_proposals instead.
   - allowed_customer_uuid — Allowed customer UUID
@@ -14968,7 +14987,8 @@ Query parameters (44):
   - tags_and — Tag UUIDs with AND logic (comma-separated)
   - type — Offering type
   - user_has_consent — User Has Consent
-  - user_has_offering_user — User Has Offering User
+  - user_has_offering_user — User Has Offering User. Deprecated, use user_uses_offering.
+  - user_uses_offering — User uses offering
   - uuid_list — Comma-separated offering UUIDs
 
 ### marketplace_service_providers_project_permissions_list

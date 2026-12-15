@@ -74,6 +74,8 @@ class PatchedQuestionAdminRequest:
             Unique within the checklist.
         autofill_source (Union[AutofillSourceEnum, BlankEnum, Unset]): Profile field of the user filling in the form
             that is suggested as the answer while the question has none.
+        hidden_from_applicant (Union[Unset, bool]): Keep the question's answers from the applicant team, such as a
+            confidential note to the call team in an evaluation form. On a section it applies to every question in it.
         operator (Union[BlankEnum, ChecklistOperators, Unset]):
         review_answer_value (Union[Unset, Any]):
         always_requires_review (Union[Unset, bool]): This question always requires review regardless of answer
@@ -116,6 +118,7 @@ class PatchedQuestionAdminRequest:
     rich_text_toolbar_level: Union[BlankEnum, RichTextToolbarLevelEnum, Unset] = UNSET
     export_alias: Union[Unset, str] = UNSET
     autofill_source: Union[AutofillSourceEnum, BlankEnum, Unset] = UNSET
+    hidden_from_applicant: Union[Unset, bool] = UNSET
     operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
     review_answer_value: Union[Unset, Any] = UNSET
     always_requires_review: Union[Unset, bool] = UNSET
@@ -276,6 +279,8 @@ class PatchedQuestionAdminRequest:
         else:
             autofill_source = self.autofill_source.value
 
+        hidden_from_applicant = self.hidden_from_applicant
+
         operator: Union[Unset, str]
         if isinstance(self.operator, Unset):
             operator = UNSET
@@ -373,6 +378,8 @@ class PatchedQuestionAdminRequest:
             field_dict["export_alias"] = export_alias
         if autofill_source is not UNSET:
             field_dict["autofill_source"] = autofill_source
+        if hidden_from_applicant is not UNSET:
+            field_dict["hidden_from_applicant"] = hidden_from_applicant
         if operator is not UNSET:
             field_dict["operator"] = operator
         if review_answer_value is not UNSET:
@@ -624,6 +631,8 @@ class PatchedQuestionAdminRequest:
 
         autofill_source = _parse_autofill_source(d.pop("autofill_source", UNSET))
 
+        hidden_from_applicant = d.pop("hidden_from_applicant", UNSET)
+
         def _parse_operator(data: object) -> Union[BlankEnum, ChecklistOperators, Unset]:
             if isinstance(data, Unset):
                 return data
@@ -726,6 +735,7 @@ class PatchedQuestionAdminRequest:
             rich_text_toolbar_level=rich_text_toolbar_level,
             export_alias=export_alias,
             autofill_source=autofill_source,
+            hidden_from_applicant=hidden_from_applicant,
             operator=operator,
             review_answer_value=review_answer_value,
             always_requires_review=always_requires_review,

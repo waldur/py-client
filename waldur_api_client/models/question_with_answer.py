@@ -72,6 +72,8 @@ class QuestionWithAnswer:
         autofill_source (AutofillSourceEnum):
         autofill_value (Union[None, str]): The requesting user's profile value the question's autofill source names, to
             suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
+        hidden_from_applicant (bool): Keep the question's answers from the applicant team, such as a confidential note
+            to the call team in an evaluation form. On a section it applies to every question in it.
         dependencies_info (Union['QuestionDependencyInfo', None]):
     """
 
@@ -108,6 +110,7 @@ class QuestionWithAnswer:
     export_alias: str
     autofill_source: AutofillSourceEnum
     autofill_value: Union[None, str]
+    hidden_from_applicant: bool
     dependencies_info: Union["QuestionDependencyInfo", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -217,6 +220,8 @@ class QuestionWithAnswer:
         autofill_value: Union[None, str]
         autofill_value = self.autofill_value
 
+        hidden_from_applicant = self.hidden_from_applicant
+
         dependencies_info: Union[None, dict[str, Any]]
         if isinstance(self.dependencies_info, QuestionDependencyInfo):
             dependencies_info = self.dependencies_info.to_dict()
@@ -260,6 +265,7 @@ class QuestionWithAnswer:
                 "export_alias": export_alias,
                 "autofill_source": autofill_source,
                 "autofill_value": autofill_value,
+                "hidden_from_applicant": hidden_from_applicant,
                 "dependencies_info": dependencies_info,
             }
         )
@@ -469,6 +475,8 @@ class QuestionWithAnswer:
 
         autofill_value = _parse_autofill_value(d.pop("autofill_value"))
 
+        hidden_from_applicant = d.pop("hidden_from_applicant")
+
         def _parse_dependencies_info(data: object) -> Union["QuestionDependencyInfo", None]:
             if data is None:
                 return data
@@ -518,6 +526,7 @@ class QuestionWithAnswer:
             export_alias=export_alias,
             autofill_source=autofill_source,
             autofill_value=autofill_value,
+            hidden_from_applicant=hidden_from_applicant,
             dependencies_info=dependencies_info,
         )
 

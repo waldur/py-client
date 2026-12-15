@@ -65,6 +65,7 @@ def _get_kwargs(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
@@ -247,6 +248,8 @@ def _get_kwargs(
 
     params["user_has_offering_user"] = user_has_offering_user
 
+    params["user_uses_offering"] = user_uses_offering
+
     params["uuid_list"] = uuid_list
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -339,6 +342,7 @@ def sync_detailed(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> Response[list["ProviderOfferingCustomer"]]:
     """Get customers for an offering
@@ -394,6 +398,7 @@ def sync_detailed(
         type_ (Union[Unset, list[str]]):
         user_has_consent (Union[Unset, bool]):
         user_has_offering_user (Union[Unset, bool]):
+        user_uses_offering (Union[Unset, bool]):
         uuid_list (Union[Unset, str]):
 
     Raises:
@@ -453,6 +458,7 @@ def sync_detailed(
         type_=type_,
         user_has_consent=user_has_consent,
         user_has_offering_user=user_has_offering_user,
+        user_uses_offering=user_uses_offering,
         uuid_list=uuid_list,
     )
 
@@ -514,6 +520,7 @@ def sync(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> list["ProviderOfferingCustomer"]:
     """Get customers for an offering
@@ -569,6 +576,7 @@ def sync(
         type_ (Union[Unset, list[str]]):
         user_has_consent (Union[Unset, bool]):
         user_has_offering_user (Union[Unset, bool]):
+        user_uses_offering (Union[Unset, bool]):
         uuid_list (Union[Unset, str]):
 
     Raises:
@@ -629,6 +637,7 @@ def sync(
         type_=type_,
         user_has_consent=user_has_consent,
         user_has_offering_user=user_has_offering_user,
+        user_uses_offering=user_uses_offering,
         uuid_list=uuid_list,
     ).parsed
 
@@ -684,6 +693,7 @@ async def asyncio_detailed(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> Response[list["ProviderOfferingCustomer"]]:
     """Get customers for an offering
@@ -739,6 +749,7 @@ async def asyncio_detailed(
         type_ (Union[Unset, list[str]]):
         user_has_consent (Union[Unset, bool]):
         user_has_offering_user (Union[Unset, bool]):
+        user_uses_offering (Union[Unset, bool]):
         uuid_list (Union[Unset, str]):
 
     Raises:
@@ -798,6 +809,7 @@ async def asyncio_detailed(
         type_=type_,
         user_has_consent=user_has_consent,
         user_has_offering_user=user_has_offering_user,
+        user_uses_offering=user_uses_offering,
         uuid_list=uuid_list,
     )
 
@@ -857,6 +869,7 @@ async def asyncio(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> list["ProviderOfferingCustomer"]:
     """Get customers for an offering
@@ -912,6 +925,7 @@ async def asyncio(
         type_ (Union[Unset, list[str]]):
         user_has_consent (Union[Unset, bool]):
         user_has_offering_user (Union[Unset, bool]):
+        user_uses_offering (Union[Unset, bool]):
         uuid_list (Union[Unset, str]):
 
     Raises:
@@ -973,6 +987,7 @@ async def asyncio(
             type_=type_,
             user_has_consent=user_has_consent,
             user_has_offering_user=user_has_offering_user,
+            user_uses_offering=user_uses_offering,
             uuid_list=uuid_list,
         )
     ).parsed
@@ -1027,6 +1042,7 @@ def sync_all(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> list["ProviderOfferingCustomer"]:
     """Get All Pages
@@ -1083,6 +1099,7 @@ def sync_all(
         type_ (Union[Unset, list[str]]):
         user_has_consent (Union[Unset, bool]):
         user_has_offering_user (Union[Unset, bool]):
+        user_uses_offering (Union[Unset, bool]):
         uuid_list (Union[Unset, str]):
 
     Raises:
@@ -1144,6 +1161,7 @@ def sync_all(
         type_=type_,
         user_has_consent=user_has_consent,
         user_has_offering_user=user_has_offering_user,
+        user_uses_offering=user_uses_offering,
         uuid_list=uuid_list,
     )
 
@@ -1238,6 +1256,7 @@ async def asyncio_all(
     type_: Union[Unset, list[str]] = UNSET,
     user_has_consent: Union[Unset, bool] = UNSET,
     user_has_offering_user: Union[Unset, bool] = UNSET,
+    user_uses_offering: Union[Unset, bool] = UNSET,
     uuid_list: Union[Unset, str] = UNSET,
 ) -> list["ProviderOfferingCustomer"]:
     """Get All Pages (Async)
@@ -1294,6 +1313,7 @@ async def asyncio_all(
         type_ (Union[Unset, list[str]]):
         user_has_consent (Union[Unset, bool]):
         user_has_offering_user (Union[Unset, bool]):
+        user_uses_offering (Union[Unset, bool]):
         uuid_list (Union[Unset, str]):
 
     Raises:
@@ -1355,6 +1375,7 @@ async def asyncio_all(
         type_=type_,
         user_has_consent=user_has_consent,
         user_has_offering_user=user_has_offering_user,
+        user_uses_offering=user_uses_offering,
         uuid_list=uuid_list,
     )
 

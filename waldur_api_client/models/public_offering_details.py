@@ -134,7 +134,9 @@ class PublicOfferingDetails:
         offering_group_uuid (Union[None, UUID, Unset]):
         offering_group_title (Union[None, Unset, str]):
         user_has_consent (Union[Unset, bool]):
-        user_has_offering_user (Union[Unset, bool]):
+        user_has_offering_user (Union[Unset, bool]): Deprecated, use user_uses_offering.
+        user_uses_offering (Union[Unset, bool]): Whether the current user has an account of the offering, or a project
+            role on a project with a live resource of it: the offerings whose Terms of Service concern the user.
         is_accessible (Union[Unset, bool]):
         open_for_proposals (Union[Unset, bool]):
         supplier_details (Union['SupplierDetails', None, Unset]): The provider organization's contact details (name,
@@ -233,6 +235,7 @@ class PublicOfferingDetails:
     offering_group_title: Union[None, Unset, str] = UNSET
     user_has_consent: Union[Unset, bool] = UNSET
     user_has_offering_user: Union[Unset, bool] = UNSET
+    user_uses_offering: Union[Unset, bool] = UNSET
     is_accessible: Union[Unset, bool] = UNSET
     open_for_proposals: Union[Unset, bool] = UNSET
     supplier_details: Union["SupplierDetails", None, Unset] = UNSET
@@ -643,6 +646,8 @@ class PublicOfferingDetails:
 
         user_has_offering_user = self.user_has_offering_user
 
+        user_uses_offering = self.user_uses_offering
+
         is_accessible = self.is_accessible
 
         open_for_proposals = self.open_for_proposals
@@ -843,6 +848,8 @@ class PublicOfferingDetails:
             field_dict["user_has_consent"] = user_has_consent
         if user_has_offering_user is not UNSET:
             field_dict["user_has_offering_user"] = user_has_offering_user
+        if user_uses_offering is not UNSET:
+            field_dict["user_uses_offering"] = user_uses_offering
         if is_accessible is not UNSET:
             field_dict["is_accessible"] = is_accessible
         if open_for_proposals is not UNSET:
@@ -1465,6 +1472,8 @@ class PublicOfferingDetails:
 
         user_has_offering_user = d.pop("user_has_offering_user", UNSET)
 
+        user_uses_offering = d.pop("user_uses_offering", UNSET)
+
         is_accessible = d.pop("is_accessible", UNSET)
 
         open_for_proposals = d.pop("open_for_proposals", UNSET)
@@ -1590,6 +1599,7 @@ class PublicOfferingDetails:
             offering_group_title=offering_group_title,
             user_has_consent=user_has_consent,
             user_has_offering_user=user_has_offering_user,
+            user_uses_offering=user_uses_offering,
             is_accessible=is_accessible,
             open_for_proposals=open_for_proposals,
             supplier_details=supplier_details,

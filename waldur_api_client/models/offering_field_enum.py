@@ -92,6 +92,7 @@ class OfferingFieldEnum(str, Enum):
     URL = "url"
     USER_HAS_CONSENT = "user_has_consent"
     USER_HAS_OFFERING_USER = "user_has_offering_user"
+    USER_USES_OFFERING = "user_uses_offering"
     UUID = "uuid"
     VENDOR_DETAILS = "vendor_details"
 
