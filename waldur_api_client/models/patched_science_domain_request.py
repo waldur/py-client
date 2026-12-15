@@ -15,16 +15,20 @@ class PatchedScienceDomainRequest:
     Attributes:
         code (Union[Unset, str]): Domain code (e.g. '1'). Auto-derived if left blank.
         name (Union[Unset, str]):
+        description (Union[Unset, str]):
     """
 
     code: Union[Unset, str] = UNSET
     name: Union[Unset, str] = UNSET
+    description: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         code = self.code
 
         name = self.name
+
+        description = self.description
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -33,6 +37,8 @@ class PatchedScienceDomainRequest:
             field_dict["code"] = code
         if name is not UNSET:
             field_dict["name"] = name
+        if description is not UNSET:
+            field_dict["description"] = description
 
         return field_dict
 
@@ -43,9 +49,12 @@ class PatchedScienceDomainRequest:
 
         name = d.pop("name", UNSET)
 
+        description = d.pop("description", UNSET)
+
         patched_science_domain_request = cls(
             code=code,
             name=name,
+            description=description,
         )
 
         patched_science_domain_request.additional_properties = d

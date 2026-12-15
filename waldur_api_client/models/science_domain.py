@@ -23,6 +23,7 @@ class ScienceDomain:
         modified (datetime.datetime):
         subdomains_count (int): Number of sub-domains in this domain
         code (Union[Unset, str]): Domain code (e.g. '1'). Auto-derived if left blank.
+        description (Union[Unset, str]):
     """
 
     uuid: UUID
@@ -32,6 +33,7 @@ class ScienceDomain:
     modified: datetime.datetime
     subdomains_count: int
     code: Union[Unset, str] = UNSET
+    description: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,6 +51,8 @@ class ScienceDomain:
 
         code = self.code
 
+        description = self.description
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -63,6 +67,8 @@ class ScienceDomain:
         )
         if code is not UNSET:
             field_dict["code"] = code
+        if description is not UNSET:
+            field_dict["description"] = description
 
         return field_dict
 
@@ -83,6 +89,8 @@ class ScienceDomain:
 
         code = d.pop("code", UNSET)
 
+        description = d.pop("description", UNSET)
+
         science_domain = cls(
             uuid=uuid,
             url=url,
@@ -91,6 +99,7 @@ class ScienceDomain:
             modified=modified,
             subdomains_count=subdomains_count,
             code=code,
+            description=description,
         )
 
         science_domain.additional_properties = d

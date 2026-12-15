@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.13.dev.20261214202122).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.13.dev.20261215103852).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -117,7 +117,7 @@ waldur_api_client/
 - **feature-values** (1 endpoint)
 - **feedback-collectors** (12 endpoints)
 - **feedback-reports** (6 endpoints)
-- **feedback-requests** (8 endpoints)
+- **feedback-requests** (9 endpoints)
 - **feedback-surveys** (11 endpoints)
 - **financial-reports** (3 endpoints)
 - **freeipa-profiles** (7 endpoints)
@@ -187,7 +187,7 @@ waldur_api_client/
 - **marketplace-offering-terms-of-service** (7 endpoints)
 - **marketplace-offering-usage-policies** (9 endpoints)
 - **marketplace-offering-user-checklist-completions** (3 endpoints)
-- **marketplace-offering-users** (36 endpoints)
+- **marketplace-offering-users** (37 endpoints)
 - **marketplace-openstack-duplicate-offerings** (2 endpoints)
 - **marketplace-openstack-instance-metrics** (4 endpoints)
 - **marketplace-orders** (27 endpoints)
@@ -257,7 +257,7 @@ waldur_api_client/
 - **onboarding** (2 endpoints)
 - **onboarding-justifications** (10 endpoints)
 - **onboarding-question-metadata** (7 endpoints)
-- **onboarding-verifications** (14 endpoints)
+- **onboarding-verifications** (15 endpoints)
 - **openportal** (5 endpoints)
 - **openportal-accounting-summary** (3 endpoints)
 - **openportal-allocation-user-usage** (3 endpoints)
@@ -274,7 +274,7 @@ waldur_api_client/
 - **openportal-remote-project-allocations** (3 endpoints)
 - **openportal-remote-project-audit** (3 endpoints)
 - **openportal-remote-projects** (15 endpoints)
-- **openportal-unmanaged-projects** (24 endpoints)
+- **openportal-unmanaged-projects** (25 endpoints)
 - **openportal-userinfo** (10 endpoints)
 - **openstack** (7 endpoints)
 - **openstack-backups** (11 endpoints)
@@ -317,7 +317,7 @@ waldur_api_client/
 - **project-permissions-reviews** (4 endpoints)
 - **project-quotas** (2 endpoints)
 - **project-types** (3 endpoints)
-- **projects** (27 endpoints)
+- **projects** (28 endpoints)
 - **promotions-campaigns** (10 endpoints)
 - **proposal-bulk-step-decisions** (3 endpoints)
 - **proposal-calendar-feed** (4 endpoints)
@@ -325,8 +325,8 @@ waldur_api_client/
 - **proposal-my-requested-resources** (3 endpoints)
 - **proposal-my-tasks** (3 endpoints)
 - **proposal-offering-demand** (2 endpoints)
-- **proposal-proposals** (89 endpoints)
-- **proposal-protected-calls** (153 endpoints)
+- **proposal-proposals** (92 endpoints)
+- **proposal-protected-calls** (155 endpoints)
 - **proposal-public-calls** (5 endpoints)
 - **proposal-rankings** (8 endpoints)
 - **proposal-requested-offerings** (13 endpoints)
@@ -371,7 +371,7 @@ waldur_api_client/
 - **reviewer-suggestions** (6 endpoints)
 - **role-availabilities** (4 endpoints)
 - **roles** (13 endpoints)
-- **round-meeting-notes** (11 endpoints)
+- **round-meeting-notes** (12 endpoints)
 - **science-domains** (10 endpoints)
 - **science-sub-domains** (7 endpoints)
 - **service-account-tokens** (7 endpoints)

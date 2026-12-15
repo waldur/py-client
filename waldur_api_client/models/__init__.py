@@ -170,6 +170,8 @@ from .anonymous_chat_stream_request_request import AnonymousChatStreamRequestReq
 from .anonymous_chat_user_aggregate import AnonymousChatUserAggregate
 from .answer import Answer
 from .answer_answer_data import AnswerAnswerData
+from .answer_file_upload_request import AnswerFileUploadRequest
+from .answer_file_upload_response import AnswerFileUploadResponse
 from .answer_submit_request import AnswerSubmitRequest
 from .answer_submit_response import AnswerSubmitResponse
 from .api_auth_token_exchange_response_400 import ApiAuthTokenExchangeResponse400
@@ -440,6 +442,9 @@ from .call_panel import CallPanel
 from .call_panel_domain import CallPanelDomain
 from .call_panel_person import CallPanelPerson
 from .call_panel_request import CallPanelRequest
+from .call_person import CallPerson
+from .call_person_kind_enum import CallPersonKindEnum
+from .call_person_scope_type_enum import CallPersonScopeTypeEnum
 from .call_pool_summary import CallPoolSummary
 from .call_positions_enum import CallPositionsEnum
 from .call_proposal_field_config import CallProposalFieldConfig
@@ -932,6 +937,7 @@ from .digital_ocean_image import DigitalOceanImage
 from .digital_ocean_image_o_enum import DigitalOceanImageOEnum
 from .digital_ocean_region import DigitalOceanRegion
 from .digital_ocean_size import DigitalOceanSize
+from .discarded_answer_file import DiscardedAnswerFile
 from .discount_aggregation_enum import DiscountAggregationEnum
 from .discount_config_request import DiscountConfigRequest
 from .discount_type_enum import DiscountTypeEnum
@@ -4391,6 +4397,8 @@ __all__ = (
     "AnonymousChatUserAggregate",
     "Answer",
     "AnswerAnswerData",
+    "AnswerFileUploadRequest",
+    "AnswerFileUploadResponse",
     "AnswerSubmitRequest",
     "AnswerSubmitResponse",
     "ApiAuthTokenExchangeResponse400",
@@ -4658,6 +4666,9 @@ __all__ = (
     "CallPanelDomain",
     "CallPanelPerson",
     "CallPanelRequest",
+    "CallPerson",
+    "CallPersonKindEnum",
+    "CallPersonScopeTypeEnum",
     "CallPoolSummary",
     "CallPositionsEnum",
     "CallProposalFieldConfig",
@@ -5141,6 +5152,7 @@ __all__ = (
     "DigitalOceanImageOEnum",
     "DigitalOceanRegion",
     "DigitalOceanSize",
+    "DiscardedAnswerFile",
     "DiscountAggregationEnum",
     "DiscountConfigRequest",
     "DiscountsUpdateRequest",

@@ -941,6 +941,7 @@ Module: `waldur_api_client.api.feedback_requests`
 - `feedback_requests_dismiss` POST `/api/feedback-requests/{uuid}/dismiss/` (path: uuid)
 - `feedback_requests_later` POST `/api/feedback-requests/{uuid}/later/` — Postpone the prompt (path: uuid | request body)
 - `feedback_requests_submit_answers` POST `/api/feedback-requests/{uuid}/submit_answers/` — Submit answers (path: uuid | request body)
+- `feedback_requests_upload_answer_file` POST `/api/feedback-requests/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 
 ## feedback-surveys
 Module: `waldur_api_client.api.feedback_surveys`
@@ -1686,6 +1687,7 @@ Module: `waldur_api_client.api.marketplace_offering_users`
 - `marketplace_offering_users_update_comments_partial_update` PATCH `/api/marketplace-offering-users/{uuid}/update_comments/` — Update service provider comments (path: uuid | request body)
 - `marketplace_offering_users_update_restricted` POST `/api/marketplace-offering-users/{uuid}/update_restricted/` — Update restriction status (path: uuid | request body)
 - `marketplace_offering_users_update_runtime_state` POST `/api/marketplace-offering-users/{uuid}/update_runtime_state/` — Update runtime state (path: uuid | request body)
+- `marketplace_offering_users_upload_answer_file` POST `/api/marketplace-offering-users/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 
 ## marketplace-openstack-duplicate-offerings
 Module: `waldur_api_client.api.marketplace_openstack_duplicate_offerings`
@@ -2781,6 +2783,7 @@ Module: `waldur_api_client.api.onboarding_verifications`
 - `onboarding_verifications_create_customer` POST `/api/onboarding-verifications/{uuid}/create_customer/` — Create customer from successful verification (path: uuid)
 - `onboarding_verifications_run_validation` POST `/api/onboarding-verifications/{uuid}/run_validation/` — Run automatic validation using the required fields provided during verification creation (path: uuid | request body)
 - `onboarding_verifications_submit_answers` POST `/api/onboarding-verifications/{uuid}/submit_answers/` — Submit answers to checklist questions (path: uuid | request body)
+- `onboarding_verifications_upload_answer_file` POST `/api/onboarding-verifications/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 
 ## openportal
 Module: `waldur_api_client.api.openportal`
@@ -2971,6 +2974,7 @@ Module: `waldur_api_client.api.openportal_unmanaged_projects`
 - `openportal_unmanaged_projects_submit_answers` POST `/api/openportal-unmanaged-projects/{uuid}/submit_answers/` — Submit checklist answers (path: uuid | request body)
 - `openportal_unmanaged_projects_update_affiliation` POST `/api/openportal-unmanaged-projects/{uuid}/update_affiliation/` — Update affiliation for a project (path: uuid | request body)
 - `openportal_unmanaged_projects_update_user` POST `/api/openportal-unmanaged-projects/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
+- `openportal_unmanaged_projects_upload_answer_file` POST `/api/openportal-unmanaged-projects/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 
 ## openportal-userinfo
 Module: `waldur_api_client.api.openportal_userinfo`
@@ -3540,6 +3544,7 @@ Module: `waldur_api_client.api.projects`
 - `projects_sync_user_roles` POST `/api/projects/{uuid}/sync_user_roles/` — Trigger user role sync for this project (path: uuid)
 - `projects_update_affiliation` POST `/api/projects/{uuid}/update_affiliation/` — Update affiliation for a project (path: uuid | request body)
 - `projects_update_user` POST `/api/projects/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
+- `projects_upload_answer_file` POST `/api/projects/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 
 ## promotions-campaigns
 Module: `waldur_api_client.api.promotions_campaigns`
@@ -3666,6 +3671,7 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_resource_purchase_order_set` POST `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/` — Upload or replace the purchase order of a requested resource (path: obj_uuid, uuid | request body)
 - `proposal_proposals_resource_purchase_order_delete` DELETE `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/` — Remove the purchase order of a requested resource (path: obj_uuid, uuid)
 - `proposal_proposals_resource_submit_answers` POST `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/` — Answer the questions the call offering asks of this resource request (path: obj_uuid, uuid | request body)
+- `proposal_proposals_resource_upload_answer_file` POST `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/` — Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned (path: obj_uuid, uuid | request body)
 - `proposal_proposals_reviewer_suggestion_candidates_list` GET `/api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/` — Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address (path: uuid | 1 query param)
 - `proposal_proposals_revoke_role_assignment` POST `/api/proposal-proposals/{uuid}/revoke_role_assignment/` — Take an evaluator role away (path: uuid | request body)
 - `proposal_proposals_role_assignment_candidates_list` GET `/api/proposal-proposals/{uuid}/role_assignment_candidates/` — Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out (path: uuid | 2 query params)
@@ -3689,6 +3695,8 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_unlockable_parts_retrieve` GET `/api/proposal-proposals/{uuid}/unlockable_parts/` — The parts of the proposal a request for changes may unlock: the Project details fields the call collects, and its documents, requested resources, team and compliance answers (path: uuid | 1 query param)
 - `proposal_proposals_update_project_details` POST `/api/proposal-proposals/{uuid}/update_project_details/` — Update project details of a proposal (path: uuid | request body)
 - `proposal_proposals_update_user` POST `/api/proposal-proposals/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
+- `proposal_proposals_upload_step_checklist_answer_file` POST `/api/proposal-proposals/{uuid}/upload-step-checklist-answer-file/` — Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned (path: uuid | 3 query params | request body)
+- `proposal_proposals_upload_answer_file` POST `/api/proposal-proposals/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 - `proposal_proposals_withdraw` POST `/api/proposal-proposals/{uuid}/withdraw/` — Withdraw a submitted proposal from evaluation, at its applicant's request (path: uuid | request body)
 - `proposal_proposals_withdraw_reviewer_suggestion` POST `/api/proposal-proposals/{uuid}/withdraw_reviewer_suggestion/` — Take back one's own reviewer suggestion while it is pending and the step collecting it is active (path: uuid | request body)
 - `proposal_proposals_withdraw_run` POST `/api/proposal-proposals/{uuid}/withdraw_run/` — Call off the open extension request or final report (path: uuid | request body)
@@ -3778,6 +3786,8 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_panels_update` PUT `/api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_panels_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_panels_destroy` DELETE `/api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/` (path: obj_uuid, uuid)
+- `proposal_protected_calls_people_list` GET `/api/proposal-protected-calls/{uuid}/people/` — List the call's people and their positions (path: uuid | 5 query params)
+- `proposal_protected_calls_people_count` HEAD `/api/proposal-protected-calls/{uuid}/people/` — List the call's people and their positions (path: uuid | 5 query params)
 - `proposal_protected_calls_proposal_roles_list` GET `/api/proposal-protected-calls/{uuid}/proposal_roles/` — List the evaluator roles the call gives on its proposals, such as a lead and a second rapporteur (path: uuid)
 - `proposal_protected_calls_proposal_roles_set` POST `/api/proposal-protected-calls/{uuid}/proposal_roles/` — Add an evaluator role to the call (path: uuid | request body)
 - `proposal_protected_calls_proposal_roles_retrieve` GET `/api/proposal-protected-calls/{uuid}/proposal_roles/{obj_uuid}/` (path: obj_uuid, uuid)
@@ -4365,6 +4375,7 @@ Module: `waldur_api_client.api.round_meeting_notes`
 - `round_meeting_notes_reopen` POST `/api/round-meeting-notes/{uuid}/reopen/` — Hand a submitted round report back to its author, for the call's managers, while proposals stand at its step: a proposal that reached the step after the report was submitted then joins it (path: uuid)
 - `round_meeting_notes_submit` POST `/api/round-meeting-notes/{uuid}/submit/` — Submit a round report, as its author (path: uuid)
 - `round_meeting_notes_submit_answers` POST `/api/round-meeting-notes/{uuid}/submit_answers/` — Answer the round report's form, as its author, until the report is submitted (path: uuid | request body)
+- `round_meeting_notes_upload_answer_file` POST `/api/round-meeting-notes/{uuid}/upload_answer_file/` — Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers (path: uuid | request body)
 
 ## science-domains
 Module: `waldur_api_client.api.science_domains`
@@ -4383,8 +4394,8 @@ Module: `waldur_api_client.api.science_domains`
 ## science-sub-domains
 Module: `waldur_api_client.api.science_sub_domains`
 
-- `science_sub_domains_list` GET `/api/science-sub-domains/` (5 query params)
-- `science_sub_domains_count` HEAD `/api/science-sub-domains/` — Get number of items in the collection matching the request parameters (5 query params)
+- `science_sub_domains_list` GET `/api/science-sub-domains/` (6 query params)
+- `science_sub_domains_count` HEAD `/api/science-sub-domains/` — Get number of items in the collection matching the request parameters (6 query params)
 - `science_sub_domains_create` POST `/api/science-sub-domains/` (request body)
 - `science_sub_domains_retrieve` GET `/api/science-sub-domains/{uuid}/` (path: uuid)
 - `science_sub_domains_update` PUT `/api/science-sub-domains/{uuid}/` (path: uuid | request body)

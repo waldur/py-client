@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261214202122
+# Version: 8.1.5-rc.13.dev.20261215103852
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -5233,6 +5233,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### feedback_requests_upload_answer_file
+POST /api/feedback-requests/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
+Path parameters:
+  - uuid
+Request body: yes
+
 ============================================================
 ## feedback-surveys  (module: waldur_api_client.api.feedback_surveys)
 ============================================================
@@ -9313,6 +9321,14 @@ Request body: yes
 POST /api/marketplace-offering-users/{uuid}/update_runtime_state/
 Summary: Update runtime state
 Description: Allows a service provider to set the operational/access state of an offering user. Unlike the lifecycle state, this can be updated at any time (except when the account is Deleted). Use this to signal access blockers such as pending Terms of Use acceptance or pending account linking (e.g. MyAccess...
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_offering_users_upload_answer_file
+POST /api/marketplace-offering-users/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
 Path parameters:
   - uuid
 Request body: yes
@@ -17845,6 +17861,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### onboarding_verifications_upload_answer_file
+POST /api/onboarding-verifications/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
+Path parameters:
+  - uuid
+Request body: yes
+
 ============================================================
 ## openportal  (module: waldur_api_client.api.openportal)
 ============================================================
@@ -19027,6 +19051,14 @@ Request body: yes
 POST /api/openportal-unmanaged-projects/{uuid}/update_user/
 Summary: Update a user's role expiration
 Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
+Path parameters:
+  - uuid
+Request body: yes
+
+### openportal_unmanaged_projects_upload_answer_file
+POST /api/openportal-unmanaged-projects/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
 Path parameters:
   - uuid
 Request body: yes
@@ -22968,6 +23000,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### projects_upload_answer_file
+POST /api/projects/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
+Path parameters:
+  - uuid
+Request body: yes
+
 ============================================================
 ## promotions-campaigns  (module: waldur_api_client.api.promotions_campaigns)
 ============================================================
@@ -23943,6 +23983,15 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_proposals_resource_upload_answer_file
+POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/
+Summary: Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned
+Description: Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
+
 ### proposal_proposals_reviewer_suggestion_candidates_list
 GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/
 Summary: Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address
@@ -24203,6 +24252,26 @@ Request body: yes
 POST /api/proposal-proposals/{uuid}/update_user/
 Summary: Update a user's role expiration
 Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_proposals_upload_step_checklist_answer_file
+POST /api/proposal-proposals/{uuid}/upload-step-checklist-answer-file/
+Summary: Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned
+Description: Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned. The same caller, step and contribution as the answers.
+Path parameters:
+  - uuid
+Query parameters (3):
+  - contribution_uuid — UUID of the contribution whose answers are meant. The caller's own contribution to the step when left out.
+  - step — Key of the call step (e.g. technical_assessment). Either this or step_uuid is required.
+  - step_uuid — UUID of the call step.
+Request body: yes
+
+### proposal_proposals_upload_answer_file
+POST /api/proposal-proposals/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
 Path parameters:
   - uuid
 Request body: yes
@@ -25030,6 +25099,32 @@ DELETE /api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/
 Path parameters:
   - obj_uuid
   - uuid
+
+### proposal_protected_calls_people_list
+GET /api/proposal-protected-calls/{uuid}/people/
+Summary: List the call's people and their positions
+Description: One row per person and position on the call: roles granted on the call or its rounds, the panel chairs and vice-chairs of the call, its rounds and its domain panels, domain panel members, evaluator roles held on its proposals, and expert contracts. Ordered by kind, scope and name. Positions are c...
+Path parameters:
+  - uuid
+Query parameters (5):
+  - evaluator_role_uuid — An evaluator role of the call: its holders only.
+  - kind — Kind of position. Repeat to list several.
+  - panel_uuid — A domain panel of the call: its chair and members, and the evaluator roles on the proposals routed to it.
+  - search_string — Part of the user's first or last name, email or username.
+  - user_uuid
+
+### proposal_protected_calls_people_count
+HEAD /api/proposal-protected-calls/{uuid}/people/
+Summary: List the call's people and their positions
+Description: Get number of items in the collection matching the request parameters.
+Path parameters:
+  - uuid
+Query parameters (5):
+  - evaluator_role_uuid — An evaluator role of the call: its holders only.
+  - kind — Kind of position. Repeat to list several.
+  - panel_uuid — A domain panel of the call: its chair and members, and the evaluator roles on the proposals routed to it.
+  - search_string — Part of the user's first or last name, email or username.
+  - user_uuid
 
 ### proposal_protected_calls_proposal_roles_list
 GET /api/proposal-protected-calls/{uuid}/proposal_roles/
@@ -28461,6 +28556,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### round_meeting_notes_upload_answer_file
+POST /api/round-meeting-notes/{uuid}/upload_answer_file/
+Summary: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers
+Description: Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the ...
+Path parameters:
+  - uuid
+Request body: yes
+
 ============================================================
 ## science-domains  (module: waldur_api_client.api.science_domains)
 ============================================================
@@ -28535,23 +28638,25 @@ Path parameters:
 
 ### science_sub_domains_list
 GET /api/science-sub-domains/
-Query parameters (5):
+Query parameters (6):
   - domain_name — Domain name
   - domain_uuid — Domain UUID
   - name — Name
   - name_exact — Name (exact)
   - o — Ordering
+  - query — Sub-domains matching every word, each in the code or name of the sub-domain or the code, name or description of its domain
 
 ### science_sub_domains_count
 HEAD /api/science-sub-domains/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (5):
+Query parameters (6):
   - domain_name — Domain name
   - domain_uuid — Domain UUID
   - name — Name
   - name_exact — Name (exact)
   - o — Ordering
+  - query — Sub-domains matching every word, each in the code or name of the sub-domain or the code, name or description of its domain
 
 ### science_sub_domains_create
 POST /api/science-sub-domains/
