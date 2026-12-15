@@ -54,14 +54,6 @@ class MergedPluginOptions:
             are reminded, by email and on the dashboard. When empty or unset, the email follows
             RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the
             dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
-        service_provider_can_create_offering_user (Union[Unset, bool]): Service provider can create offering user
-        uses_robot_accounts (Union[Unset, bool]): This offering's identity model is per-resource robot accounts rather
-            than automatic offering users. Unset means false. Cannot be combined with
-            service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering
-            users.
-        offering_user_auto_deletion (Union[Unset, bool]): If set to True, offering users will be automatically marked
-            for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered
-            manually by the service provider. Default: False.
         max_resource_termination_offset_in_days (Union[Unset, int]): Maximum resource termination offset in days
         default_resource_termination_offset_in_days (Union[Unset, int]): If set, it will be used as a default resource
             termination offset in days
@@ -125,7 +117,6 @@ class MergedPluginOptions:
             RESOURCE.REQUEST_LIMITS_CHANGE who cannot change resource limits directly (RESOURCE.SET_LIMITS together with
             ORDER.CREATE) can request a limit change, and holders of RESOURCE.SET_LIMITS approve or reject. Approval submits
             an update order for the requested limits.
-        enable_resource_projects (Union[Unset, bool]): Enable sub-project management within resources.
         enable_membership_sync_status (Union[Unset, bool]): Enable per-member sync status reporting by the site agent:
             team views show whether each role grant has propagated to the provider backend, and providers can trigger a
             resync.
@@ -144,10 +135,6 @@ class MergedPluginOptions:
         conceal_subnet_restricted_resources (Union[Unset, bool]): If set to True, a resource of this offering that has
             access subnets is hidden from the consumer API unless the caller's IP is in the resource's allow-list. Staff and
             support are exempt; resources without any subnet stay visible.
-        resource_projects_limit_policy (Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset]): How parent
-            resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each
-            resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource
-            project limits must be within the parent limit).
         limit_decrease_policy (Union[LimitDecreasePolicyEnum, None, Unset]): What lowering a prepaid limit outside a
             renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the
             calendar months left, a partial month as the fraction of its own days, default) or 'stretch_paid_term' (nothing
@@ -158,15 +145,6 @@ class MergedPluginOptions:
             limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the
             value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs
             out). Neither refunds or credits anything.
-        auto_ok_resource_projects (Union[Unset, bool]): If set to True, newly-created resource projects are immediately
-            transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for
-            offerings that have no external backend to reconcile against.
-        resource_projects_limits_required (Union[Unset, bool]): If set to True, every limit-billing component declared
-            by the offering must have a value when creating or updating a resource project. Use this for backends that
-            reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit
-            cap).
-        create_orders_on_resource_project_change (Union[Unset, bool]): If set to True, create orders when resource
-            projects are created, updated or deleted.
         can_restore_resource (Union[Unset, bool]): If set to True, resource can be restored.
         enable_provider_consumer_messaging (Union[Unset, bool]): If set to True, service providers can send messages
             with attachments to consumers on pending orders, and consumers can respond.
@@ -280,22 +258,6 @@ class MergedPluginOptions:
             the chosen QoS on the SLURM association (QosLevel/DefaultQOS). When disabled (default), QoS is informational
             only — profiles are shown and the selection is recorded on the resource, but the agent does not touch SLURM QoS.
             The agent config may override this per deployment. Default: False.
-        enable_s3_browser (Union[Unset, bool]): Lets consumers browse, download from and manage the buckets of an S3
-            resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the
-            resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.
-        s3_browser_flavor (Union[Unset, S3BrowserFlavorEnum]):
-        enable_api_key_provisioning (Union[Unset, bool]): Declares that the site agent can govern resource API keys one
-            by one: request, assign, limit, pause, resume and delete them. Without it a resource's keys can only be revealed
-            and rotated. Nothing checks the claim: turn it on only if the agent's backend supports per-key commands (such as
-            the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.
-        api_key_limits (Union[Unset, bool]): Lets consumers set spending limits on API keys one by one. On unless set to
-            false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold
-            stay until cleared.
-        api_key_daily_usage (Union[Unset, bool]): Declares that the site agent reports each API key's usage per day.
-            Only then are keys offered the day and week periods, and the quarter and year, that a component offers to
-            resources; month, and total where the component offers it, are offered without it, as they need no usage per
-            day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent
-            reports per-key daily usage, or those limits are never reached.
         enable_issues_for_membership_changes (Union[Unset, bool]): Enable issues for membership changes
         ticket_description_format (Union[Unset, TicketDescriptionFormatEnum]):
         firecrest_api_url (Union[None, Unset, str]): FirecREST v2 API URL users of this SLURM offering work through
@@ -308,6 +270,44 @@ class MergedPluginOptions:
             their performance, job statistics and software.
         slurm_monitor_cluster_name (Union[None, Unset, str]): Name of the cluster in slurm-monitor (Sonar's cluster
             name).
+        service_provider_can_create_offering_user (Union[Unset, bool]): Service provider can create offering user
+        uses_robot_accounts (Union[Unset, bool]): This offering's identity model is per-resource robot accounts rather
+            than automatic offering users. Unset means false. Cannot be combined with
+            service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering
+            users.
+        offering_user_auto_deletion (Union[Unset, bool]): If set to True, offering users will be automatically marked
+            for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered
+            manually by the service provider. Default: False.
+        enable_api_key_provisioning (Union[Unset, bool]): Declares that the site agent can govern resource API keys one
+            by one: request, assign, limit, pause, resume and delete them. Without it a resource's keys can only be revealed
+            and rotated. Nothing checks the claim: turn it on only if the agent's backend supports per-key commands (such as
+            the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.
+        api_key_limits (Union[Unset, bool]): Lets consumers set spending limits on API keys one by one. On unless set to
+            false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold
+            stay until cleared.
+        api_key_daily_usage (Union[Unset, bool]): Declares that the site agent reports each API key's usage per day.
+            Only then are keys offered the day and week periods, and the quarter and year, that a component offers to
+            resources; month, and total where the component offers it, are offered without it, as they need no usage per
+            day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent
+            reports per-key daily usage, or those limits are never reached.
+        enable_resource_projects (Union[Unset, bool]): Enable sub-project management within resources.
+        resource_projects_limit_policy (Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset]): How parent
+            resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each
+            resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource
+            project limits must be within the parent limit).
+        auto_ok_resource_projects (Union[Unset, bool]): If set to True, newly-created resource projects are immediately
+            transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for
+            offerings that have no external backend to reconcile against.
+        resource_projects_limits_required (Union[Unset, bool]): If set to True, every limit-billing component declared
+            by the offering must have a value when creating or updating a resource project. Use this for backends that
+            reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit
+            cap).
+        create_orders_on_resource_project_change (Union[Unset, bool]): If set to True, create orders when resource
+            projects are created, updated or deleted.
+        enable_s3_browser (Union[Unset, bool]): Lets consumers browse, download from and manage the buckets of an S3
+            resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the
+            resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.
+        s3_browser_flavor (Union[Unset, S3BrowserFlavorEnum]):
         enable_posix_account (Union[Unset, bool]): Manage a POSIX/LDAP account (UID, GID, home directory, login shell
             and GLAuth exposure) for this offering's users. Disable for offerings that only need a username. Default: True.
         resource_role_map (Union[Unset, MergedPluginOptionsResourceRoleMap]): Mapping of Waldur role names (on Resource
@@ -341,9 +341,6 @@ class MergedPluginOptions:
     auto_approve_remote_orders: Union[Unset, bool] = UNSET
     resource_expiration_threshold: Union[Unset, int] = 30
     resource_expiration_reminders: Union[Unset, list[int]] = UNSET
-    service_provider_can_create_offering_user: Union[Unset, bool] = UNSET
-    uses_robot_accounts: Union[Unset, bool] = UNSET
-    offering_user_auto_deletion: Union[Unset, bool] = False
     max_resource_termination_offset_in_days: Union[Unset, int] = UNSET
     default_resource_termination_offset_in_days: Union[Unset, int] = UNSET
     is_resource_termination_date_required: Union[Unset, bool] = UNSET
@@ -369,19 +366,14 @@ class MergedPluginOptions:
     create_orders_on_resource_option_change: Union[Unset, bool] = UNSET
     enable_resource_end_date_change_requests: Union[Unset, bool] = UNSET
     enable_resource_limit_change_requests: Union[Unset, bool] = UNSET
-    enable_resource_projects: Union[Unset, bool] = UNSET
     enable_membership_sync_status: Union[Unset, bool] = UNSET
     enable_scim_entitlements: Union[Unset, bool] = UNSET
     scim_login_nodes: Union[Unset, list[str]] = UNSET
     scim_login_port: Union[None, Unset, int] = UNSET
     enable_resource_access_subnets: Union[Unset, bool] = UNSET
     conceal_subnet_restricted_resources: Union[Unset, bool] = UNSET
-    resource_projects_limit_policy: Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset] = UNSET
     limit_decrease_policy: Union[LimitDecreasePolicyEnum, None, Unset] = UNSET
     renewal_limit_decrease_policy: Union[None, RenewalLimitDecreasePolicyEnum, Unset] = UNSET
-    auto_ok_resource_projects: Union[Unset, bool] = UNSET
-    resource_projects_limits_required: Union[Unset, bool] = UNSET
-    create_orders_on_resource_project_change: Union[Unset, bool] = UNSET
     can_restore_resource: Union[Unset, bool] = UNSET
     enable_provider_consumer_messaging: Union[Unset, bool] = UNSET
     notify_about_provider_consumer_messages: Union[Unset, bool] = UNSET
@@ -443,17 +435,25 @@ class MergedPluginOptions:
     slurm_periodic_policy_enabled: Union[Unset, bool] = False
     slurm_maintenance_sync_enabled: Union[Unset, bool] = False
     enforce_qos: Union[Unset, bool] = False
-    enable_s3_browser: Union[Unset, bool] = UNSET
-    s3_browser_flavor: Union[Unset, S3BrowserFlavorEnum] = UNSET
-    enable_api_key_provisioning: Union[Unset, bool] = UNSET
-    api_key_limits: Union[Unset, bool] = UNSET
-    api_key_daily_usage: Union[Unset, bool] = UNSET
     enable_issues_for_membership_changes: Union[Unset, bool] = UNSET
     ticket_description_format: Union[Unset, TicketDescriptionFormatEnum] = UNSET
     firecrest_api_url: Union[None, Unset, str] = UNSET
     firecrest_system_name: Union[None, Unset, str] = UNSET
     slurm_monitor_api_url: Union[None, Unset, str] = UNSET
     slurm_monitor_cluster_name: Union[None, Unset, str] = UNSET
+    service_provider_can_create_offering_user: Union[Unset, bool] = UNSET
+    uses_robot_accounts: Union[Unset, bool] = UNSET
+    offering_user_auto_deletion: Union[Unset, bool] = False
+    enable_api_key_provisioning: Union[Unset, bool] = UNSET
+    api_key_limits: Union[Unset, bool] = UNSET
+    api_key_daily_usage: Union[Unset, bool] = UNSET
+    enable_resource_projects: Union[Unset, bool] = UNSET
+    resource_projects_limit_policy: Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset] = UNSET
+    auto_ok_resource_projects: Union[Unset, bool] = UNSET
+    resource_projects_limits_required: Union[Unset, bool] = UNSET
+    create_orders_on_resource_project_change: Union[Unset, bool] = UNSET
+    enable_s3_browser: Union[Unset, bool] = UNSET
+    s3_browser_flavor: Union[Unset, S3BrowserFlavorEnum] = UNSET
     enable_posix_account: Union[Unset, bool] = True
     resource_role_map: Union[Unset, "MergedPluginOptionsResourceRoleMap"] = UNSET
     resource_project_role_map: Union[Unset, "MergedPluginOptionsResourceProjectRoleMap"] = UNSET
@@ -507,12 +507,6 @@ class MergedPluginOptions:
         resource_expiration_reminders: Union[Unset, list[int]] = UNSET
         if not isinstance(self.resource_expiration_reminders, Unset):
             resource_expiration_reminders = self.resource_expiration_reminders
-
-        service_provider_can_create_offering_user = self.service_provider_can_create_offering_user
-
-        uses_robot_accounts = self.uses_robot_accounts
-
-        offering_user_auto_deletion = self.offering_user_auto_deletion
 
         max_resource_termination_offset_in_days = self.max_resource_termination_offset_in_days
 
@@ -584,8 +578,6 @@ class MergedPluginOptions:
 
         enable_resource_limit_change_requests = self.enable_resource_limit_change_requests
 
-        enable_resource_projects = self.enable_resource_projects
-
         enable_membership_sync_status = self.enable_membership_sync_status
 
         enable_scim_entitlements = self.enable_scim_entitlements
@@ -604,16 +596,6 @@ class MergedPluginOptions:
 
         conceal_subnet_restricted_resources = self.conceal_subnet_restricted_resources
 
-        resource_projects_limit_policy: Union[None, Unset, str]
-        if isinstance(self.resource_projects_limit_policy, Unset):
-            resource_projects_limit_policy = UNSET
-        elif isinstance(self.resource_projects_limit_policy, ResourceProjectsLimitPolicyEnum):
-            resource_projects_limit_policy = self.resource_projects_limit_policy.value
-        elif isinstance(self.resource_projects_limit_policy, BlankEnum):
-            resource_projects_limit_policy = self.resource_projects_limit_policy.value
-        else:
-            resource_projects_limit_policy = self.resource_projects_limit_policy
-
         limit_decrease_policy: Union[None, Unset, str]
         if isinstance(self.limit_decrease_policy, Unset):
             limit_decrease_policy = UNSET
@@ -629,12 +611,6 @@ class MergedPluginOptions:
             renewal_limit_decrease_policy = self.renewal_limit_decrease_policy.value
         else:
             renewal_limit_decrease_policy = self.renewal_limit_decrease_policy
-
-        auto_ok_resource_projects = self.auto_ok_resource_projects
-
-        resource_projects_limits_required = self.resource_projects_limits_required
-
-        create_orders_on_resource_project_change = self.create_orders_on_resource_project_change
 
         can_restore_resource = self.can_restore_resource
 
@@ -821,18 +797,6 @@ class MergedPluginOptions:
 
         enforce_qos = self.enforce_qos
 
-        enable_s3_browser = self.enable_s3_browser
-
-        s3_browser_flavor: Union[Unset, str] = UNSET
-        if not isinstance(self.s3_browser_flavor, Unset):
-            s3_browser_flavor = self.s3_browser_flavor.value
-
-        enable_api_key_provisioning = self.enable_api_key_provisioning
-
-        api_key_limits = self.api_key_limits
-
-        api_key_daily_usage = self.api_key_daily_usage
-
         enable_issues_for_membership_changes = self.enable_issues_for_membership_changes
 
         ticket_description_format: Union[Unset, str] = UNSET
@@ -862,6 +826,42 @@ class MergedPluginOptions:
             slurm_monitor_cluster_name = UNSET
         else:
             slurm_monitor_cluster_name = self.slurm_monitor_cluster_name
+
+        service_provider_can_create_offering_user = self.service_provider_can_create_offering_user
+
+        uses_robot_accounts = self.uses_robot_accounts
+
+        offering_user_auto_deletion = self.offering_user_auto_deletion
+
+        enable_api_key_provisioning = self.enable_api_key_provisioning
+
+        api_key_limits = self.api_key_limits
+
+        api_key_daily_usage = self.api_key_daily_usage
+
+        enable_resource_projects = self.enable_resource_projects
+
+        resource_projects_limit_policy: Union[None, Unset, str]
+        if isinstance(self.resource_projects_limit_policy, Unset):
+            resource_projects_limit_policy = UNSET
+        elif isinstance(self.resource_projects_limit_policy, ResourceProjectsLimitPolicyEnum):
+            resource_projects_limit_policy = self.resource_projects_limit_policy.value
+        elif isinstance(self.resource_projects_limit_policy, BlankEnum):
+            resource_projects_limit_policy = self.resource_projects_limit_policy.value
+        else:
+            resource_projects_limit_policy = self.resource_projects_limit_policy
+
+        auto_ok_resource_projects = self.auto_ok_resource_projects
+
+        resource_projects_limits_required = self.resource_projects_limits_required
+
+        create_orders_on_resource_project_change = self.create_orders_on_resource_project_change
+
+        enable_s3_browser = self.enable_s3_browser
+
+        s3_browser_flavor: Union[Unset, str] = UNSET
+        if not isinstance(self.s3_browser_flavor, Unset):
+            s3_browser_flavor = self.s3_browser_flavor.value
 
         enable_posix_account = self.enable_posix_account
 
@@ -916,12 +916,6 @@ class MergedPluginOptions:
             field_dict["resource_expiration_threshold"] = resource_expiration_threshold
         if resource_expiration_reminders is not UNSET:
             field_dict["resource_expiration_reminders"] = resource_expiration_reminders
-        if service_provider_can_create_offering_user is not UNSET:
-            field_dict["service_provider_can_create_offering_user"] = service_provider_can_create_offering_user
-        if uses_robot_accounts is not UNSET:
-            field_dict["uses_robot_accounts"] = uses_robot_accounts
-        if offering_user_auto_deletion is not UNSET:
-            field_dict["offering_user_auto_deletion"] = offering_user_auto_deletion
         if max_resource_termination_offset_in_days is not UNSET:
             field_dict["max_resource_termination_offset_in_days"] = max_resource_termination_offset_in_days
         if default_resource_termination_offset_in_days is not UNSET:
@@ -972,8 +966,6 @@ class MergedPluginOptions:
             field_dict["enable_resource_end_date_change_requests"] = enable_resource_end_date_change_requests
         if enable_resource_limit_change_requests is not UNSET:
             field_dict["enable_resource_limit_change_requests"] = enable_resource_limit_change_requests
-        if enable_resource_projects is not UNSET:
-            field_dict["enable_resource_projects"] = enable_resource_projects
         if enable_membership_sync_status is not UNSET:
             field_dict["enable_membership_sync_status"] = enable_membership_sync_status
         if enable_scim_entitlements is not UNSET:
@@ -986,18 +978,10 @@ class MergedPluginOptions:
             field_dict["enable_resource_access_subnets"] = enable_resource_access_subnets
         if conceal_subnet_restricted_resources is not UNSET:
             field_dict["conceal_subnet_restricted_resources"] = conceal_subnet_restricted_resources
-        if resource_projects_limit_policy is not UNSET:
-            field_dict["resource_projects_limit_policy"] = resource_projects_limit_policy
         if limit_decrease_policy is not UNSET:
             field_dict["limit_decrease_policy"] = limit_decrease_policy
         if renewal_limit_decrease_policy is not UNSET:
             field_dict["renewal_limit_decrease_policy"] = renewal_limit_decrease_policy
-        if auto_ok_resource_projects is not UNSET:
-            field_dict["auto_ok_resource_projects"] = auto_ok_resource_projects
-        if resource_projects_limits_required is not UNSET:
-            field_dict["resource_projects_limits_required"] = resource_projects_limits_required
-        if create_orders_on_resource_project_change is not UNSET:
-            field_dict["create_orders_on_resource_project_change"] = create_orders_on_resource_project_change
         if can_restore_resource is not UNSET:
             field_dict["can_restore_resource"] = can_restore_resource
         if enable_provider_consumer_messaging is not UNSET:
@@ -1134,16 +1118,6 @@ class MergedPluginOptions:
             field_dict["slurm_maintenance_sync_enabled"] = slurm_maintenance_sync_enabled
         if enforce_qos is not UNSET:
             field_dict["enforce_qos"] = enforce_qos
-        if enable_s3_browser is not UNSET:
-            field_dict["enable_s3_browser"] = enable_s3_browser
-        if s3_browser_flavor is not UNSET:
-            field_dict["s3_browser_flavor"] = s3_browser_flavor
-        if enable_api_key_provisioning is not UNSET:
-            field_dict["enable_api_key_provisioning"] = enable_api_key_provisioning
-        if api_key_limits is not UNSET:
-            field_dict["api_key_limits"] = api_key_limits
-        if api_key_daily_usage is not UNSET:
-            field_dict["api_key_daily_usage"] = api_key_daily_usage
         if enable_issues_for_membership_changes is not UNSET:
             field_dict["enable_issues_for_membership_changes"] = enable_issues_for_membership_changes
         if ticket_description_format is not UNSET:
@@ -1156,6 +1130,32 @@ class MergedPluginOptions:
             field_dict["slurm_monitor_api_url"] = slurm_monitor_api_url
         if slurm_monitor_cluster_name is not UNSET:
             field_dict["slurm_monitor_cluster_name"] = slurm_monitor_cluster_name
+        if service_provider_can_create_offering_user is not UNSET:
+            field_dict["service_provider_can_create_offering_user"] = service_provider_can_create_offering_user
+        if uses_robot_accounts is not UNSET:
+            field_dict["uses_robot_accounts"] = uses_robot_accounts
+        if offering_user_auto_deletion is not UNSET:
+            field_dict["offering_user_auto_deletion"] = offering_user_auto_deletion
+        if enable_api_key_provisioning is not UNSET:
+            field_dict["enable_api_key_provisioning"] = enable_api_key_provisioning
+        if api_key_limits is not UNSET:
+            field_dict["api_key_limits"] = api_key_limits
+        if api_key_daily_usage is not UNSET:
+            field_dict["api_key_daily_usage"] = api_key_daily_usage
+        if enable_resource_projects is not UNSET:
+            field_dict["enable_resource_projects"] = enable_resource_projects
+        if resource_projects_limit_policy is not UNSET:
+            field_dict["resource_projects_limit_policy"] = resource_projects_limit_policy
+        if auto_ok_resource_projects is not UNSET:
+            field_dict["auto_ok_resource_projects"] = auto_ok_resource_projects
+        if resource_projects_limits_required is not UNSET:
+            field_dict["resource_projects_limits_required"] = resource_projects_limits_required
+        if create_orders_on_resource_project_change is not UNSET:
+            field_dict["create_orders_on_resource_project_change"] = create_orders_on_resource_project_change
+        if enable_s3_browser is not UNSET:
+            field_dict["enable_s3_browser"] = enable_s3_browser
+        if s3_browser_flavor is not UNSET:
+            field_dict["s3_browser_flavor"] = s3_browser_flavor
         if enable_posix_account is not UNSET:
             field_dict["enable_posix_account"] = enable_posix_account
         if resource_role_map is not UNSET:
@@ -1251,12 +1251,6 @@ class MergedPluginOptions:
 
         resource_expiration_reminders = cast(list[int], d.pop("resource_expiration_reminders", UNSET))
 
-        service_provider_can_create_offering_user = d.pop("service_provider_can_create_offering_user", UNSET)
-
-        uses_robot_accounts = d.pop("uses_robot_accounts", UNSET)
-
-        offering_user_auto_deletion = d.pop("offering_user_auto_deletion", UNSET)
-
         max_resource_termination_offset_in_days = d.pop("max_resource_termination_offset_in_days", UNSET)
 
         default_resource_termination_offset_in_days = d.pop("default_resource_termination_offset_in_days", UNSET)
@@ -1346,8 +1340,6 @@ class MergedPluginOptions:
 
         enable_resource_limit_change_requests = d.pop("enable_resource_limit_change_requests", UNSET)
 
-        enable_resource_projects = d.pop("enable_resource_projects", UNSET)
-
         enable_membership_sync_status = d.pop("enable_membership_sync_status", UNSET)
 
         enable_scim_entitlements = d.pop("enable_scim_entitlements", UNSET)
@@ -1366,35 +1358,6 @@ class MergedPluginOptions:
         enable_resource_access_subnets = d.pop("enable_resource_access_subnets", UNSET)
 
         conceal_subnet_restricted_resources = d.pop("conceal_subnet_restricted_resources", UNSET)
-
-        def _parse_resource_projects_limit_policy(
-            data: object,
-        ) -> Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                resource_projects_limit_policy_type_0 = ResourceProjectsLimitPolicyEnum(data)
-
-                return resource_projects_limit_policy_type_0
-            except:  # noqa: E722
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                resource_projects_limit_policy_type_1 = BlankEnum(data)
-
-                return resource_projects_limit_policy_type_1
-            except:  # noqa: E722
-                pass
-            return cast(Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset], data)
-
-        resource_projects_limit_policy = _parse_resource_projects_limit_policy(
-            d.pop("resource_projects_limit_policy", UNSET)
-        )
 
         def _parse_limit_decrease_policy(data: object) -> Union[LimitDecreasePolicyEnum, None, Unset]:
             if data is None:
@@ -1431,12 +1394,6 @@ class MergedPluginOptions:
         renewal_limit_decrease_policy = _parse_renewal_limit_decrease_policy(
             d.pop("renewal_limit_decrease_policy", UNSET)
         )
-
-        auto_ok_resource_projects = d.pop("auto_ok_resource_projects", UNSET)
-
-        resource_projects_limits_required = d.pop("resource_projects_limits_required", UNSET)
-
-        create_orders_on_resource_project_change = d.pop("create_orders_on_resource_project_change", UNSET)
 
         can_restore_resource = d.pop("can_restore_resource", UNSET)
 
@@ -1677,21 +1634,6 @@ class MergedPluginOptions:
 
         enforce_qos = d.pop("enforce_qos", UNSET)
 
-        enable_s3_browser = d.pop("enable_s3_browser", UNSET)
-
-        _s3_browser_flavor = d.pop("s3_browser_flavor", UNSET)
-        s3_browser_flavor: Union[Unset, S3BrowserFlavorEnum]
-        if isinstance(_s3_browser_flavor, Unset):
-            s3_browser_flavor = UNSET
-        else:
-            s3_browser_flavor = S3BrowserFlavorEnum(_s3_browser_flavor)
-
-        enable_api_key_provisioning = d.pop("enable_api_key_provisioning", UNSET)
-
-        api_key_limits = d.pop("api_key_limits", UNSET)
-
-        api_key_daily_usage = d.pop("api_key_daily_usage", UNSET)
-
         enable_issues_for_membership_changes = d.pop("enable_issues_for_membership_changes", UNSET)
 
         _ticket_description_format = d.pop("ticket_description_format", UNSET)
@@ -1736,6 +1678,64 @@ class MergedPluginOptions:
             return cast(Union[None, Unset, str], data)
 
         slurm_monitor_cluster_name = _parse_slurm_monitor_cluster_name(d.pop("slurm_monitor_cluster_name", UNSET))
+
+        service_provider_can_create_offering_user = d.pop("service_provider_can_create_offering_user", UNSET)
+
+        uses_robot_accounts = d.pop("uses_robot_accounts", UNSET)
+
+        offering_user_auto_deletion = d.pop("offering_user_auto_deletion", UNSET)
+
+        enable_api_key_provisioning = d.pop("enable_api_key_provisioning", UNSET)
+
+        api_key_limits = d.pop("api_key_limits", UNSET)
+
+        api_key_daily_usage = d.pop("api_key_daily_usage", UNSET)
+
+        enable_resource_projects = d.pop("enable_resource_projects", UNSET)
+
+        def _parse_resource_projects_limit_policy(
+            data: object,
+        ) -> Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                resource_projects_limit_policy_type_0 = ResourceProjectsLimitPolicyEnum(data)
+
+                return resource_projects_limit_policy_type_0
+            except:  # noqa: E722
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                resource_projects_limit_policy_type_1 = BlankEnum(data)
+
+                return resource_projects_limit_policy_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union[BlankEnum, None, ResourceProjectsLimitPolicyEnum, Unset], data)
+
+        resource_projects_limit_policy = _parse_resource_projects_limit_policy(
+            d.pop("resource_projects_limit_policy", UNSET)
+        )
+
+        auto_ok_resource_projects = d.pop("auto_ok_resource_projects", UNSET)
+
+        resource_projects_limits_required = d.pop("resource_projects_limits_required", UNSET)
+
+        create_orders_on_resource_project_change = d.pop("create_orders_on_resource_project_change", UNSET)
+
+        enable_s3_browser = d.pop("enable_s3_browser", UNSET)
+
+        _s3_browser_flavor = d.pop("s3_browser_flavor", UNSET)
+        s3_browser_flavor: Union[Unset, S3BrowserFlavorEnum]
+        if isinstance(_s3_browser_flavor, Unset):
+            s3_browser_flavor = UNSET
+        else:
+            s3_browser_flavor = S3BrowserFlavorEnum(_s3_browser_flavor)
 
         enable_posix_account = d.pop("enable_posix_account", UNSET)
 
@@ -1788,9 +1788,6 @@ class MergedPluginOptions:
             auto_approve_remote_orders=auto_approve_remote_orders,
             resource_expiration_threshold=resource_expiration_threshold,
             resource_expiration_reminders=resource_expiration_reminders,
-            service_provider_can_create_offering_user=service_provider_can_create_offering_user,
-            uses_robot_accounts=uses_robot_accounts,
-            offering_user_auto_deletion=offering_user_auto_deletion,
             max_resource_termination_offset_in_days=max_resource_termination_offset_in_days,
             default_resource_termination_offset_in_days=default_resource_termination_offset_in_days,
             is_resource_termination_date_required=is_resource_termination_date_required,
@@ -1816,19 +1813,14 @@ class MergedPluginOptions:
             create_orders_on_resource_option_change=create_orders_on_resource_option_change,
             enable_resource_end_date_change_requests=enable_resource_end_date_change_requests,
             enable_resource_limit_change_requests=enable_resource_limit_change_requests,
-            enable_resource_projects=enable_resource_projects,
             enable_membership_sync_status=enable_membership_sync_status,
             enable_scim_entitlements=enable_scim_entitlements,
             scim_login_nodes=scim_login_nodes,
             scim_login_port=scim_login_port,
             enable_resource_access_subnets=enable_resource_access_subnets,
             conceal_subnet_restricted_resources=conceal_subnet_restricted_resources,
-            resource_projects_limit_policy=resource_projects_limit_policy,
             limit_decrease_policy=limit_decrease_policy,
             renewal_limit_decrease_policy=renewal_limit_decrease_policy,
-            auto_ok_resource_projects=auto_ok_resource_projects,
-            resource_projects_limits_required=resource_projects_limits_required,
-            create_orders_on_resource_project_change=create_orders_on_resource_project_change,
             can_restore_resource=can_restore_resource,
             enable_provider_consumer_messaging=enable_provider_consumer_messaging,
             notify_about_provider_consumer_messages=notify_about_provider_consumer_messages,
@@ -1890,17 +1882,25 @@ class MergedPluginOptions:
             slurm_periodic_policy_enabled=slurm_periodic_policy_enabled,
             slurm_maintenance_sync_enabled=slurm_maintenance_sync_enabled,
             enforce_qos=enforce_qos,
-            enable_s3_browser=enable_s3_browser,
-            s3_browser_flavor=s3_browser_flavor,
-            enable_api_key_provisioning=enable_api_key_provisioning,
-            api_key_limits=api_key_limits,
-            api_key_daily_usage=api_key_daily_usage,
             enable_issues_for_membership_changes=enable_issues_for_membership_changes,
             ticket_description_format=ticket_description_format,
             firecrest_api_url=firecrest_api_url,
             firecrest_system_name=firecrest_system_name,
             slurm_monitor_api_url=slurm_monitor_api_url,
             slurm_monitor_cluster_name=slurm_monitor_cluster_name,
+            service_provider_can_create_offering_user=service_provider_can_create_offering_user,
+            uses_robot_accounts=uses_robot_accounts,
+            offering_user_auto_deletion=offering_user_auto_deletion,
+            enable_api_key_provisioning=enable_api_key_provisioning,
+            api_key_limits=api_key_limits,
+            api_key_daily_usage=api_key_daily_usage,
+            enable_resource_projects=enable_resource_projects,
+            resource_projects_limit_policy=resource_projects_limit_policy,
+            auto_ok_resource_projects=auto_ok_resource_projects,
+            resource_projects_limits_required=resource_projects_limits_required,
+            create_orders_on_resource_project_change=create_orders_on_resource_project_change,
+            enable_s3_browser=enable_s3_browser,
+            s3_browser_flavor=s3_browser_flavor,
             enable_posix_account=enable_posix_account,
             resource_role_map=resource_role_map,
             resource_project_role_map=resource_project_role_map,

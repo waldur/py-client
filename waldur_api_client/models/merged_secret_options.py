@@ -34,21 +34,10 @@ class MergedSecretOptions:
         openstack_api_tls_certificate (Union[Unset, str]): TLS certificate for OpenStack API connection verification
         dns_nameservers (Union[Unset, list[str]]): Default value for new subnets DNS name servers. Should be defined as
             list.
-        shared_user_password (Union[Unset, str]): GLAuth shared user password
-        template_confirmation_comment (Union[Unset, str]): Template confirmation comment
-        language (Union[Unset, str]): Script language: Python or Bash
-        environ (Union[Unset, list['ScriptEnvVar']]): Script environment variables
-        create (Union[Unset, str]): Script for resource creation
-        terminate (Union[Unset, str]): Script for resource termination
-        update (Union[Unset, str]): Script for resource update
-        pull (Union[Unset, str]): Script for regular resource pull
-        resource_options_handler (Union[Unset, str]): Script run when a resource's options change
-        api_url (Union[Unset, str]): API URL
-        token (Union[Unset, str]): Waldur access token
-        customer_uuid (Union[Unset, str]): Organization UUID
         backend_url (Union[Unset, str]):
         username (Union[Unset, str]):
         password (Union[Unset, str]):
+        customer_uuid (Union[Unset, str]): UUID of organization where project can be created
         cloud_init_template (Union[Unset, str]): Cloud-init template for Rancher cluster node initialization
         managed_rancher_load_balancer_cloud_init_template (Union[Unset, str]): Cloud-init template for managed Rancher
             load balancer initialization
@@ -71,6 +60,17 @@ class MergedSecretOptions:
         private_registry_password (Union[Unset, str]): Password for accessing a private registry
         k8s_version (Union[Unset, str]): Kubernetes version
         node_disk_driver (Union[Unset, NodeDiskDriverEnum]):
+        api_url (Union[Unset, str]): API URL
+        token (Union[Unset, str]): Waldur access token
+        language (Union[Unset, str]): Script language: Python or Bash
+        environ (Union[Unset, list['ScriptEnvVar']]): Script environment variables
+        create (Union[Unset, str]): Script for resource creation
+        terminate (Union[Unset, str]): Script for resource termination
+        update (Union[Unset, str]): Script for resource update
+        pull (Union[Unset, str]): Script for regular resource pull
+        resource_options_handler (Union[Unset, str]): Script run when a resource's options change
+        template_confirmation_comment (Union[Unset, str]): Template confirmation comment
+        shared_user_password (Union[Unset, str]): GLAuth shared user password
     """
 
     order_notification_emails: Union[Unset, list[str]] = UNSET
@@ -80,21 +80,10 @@ class MergedSecretOptions:
     ipv4_external_ip_mapping: Union[Unset, list["IPMapping"]] = UNSET
     openstack_api_tls_certificate: Union[Unset, str] = UNSET
     dns_nameservers: Union[Unset, list[str]] = UNSET
-    shared_user_password: Union[Unset, str] = UNSET
-    template_confirmation_comment: Union[Unset, str] = UNSET
-    language: Union[Unset, str] = UNSET
-    environ: Union[Unset, list["ScriptEnvVar"]] = UNSET
-    create: Union[Unset, str] = UNSET
-    terminate: Union[Unset, str] = UNSET
-    update: Union[Unset, str] = UNSET
-    pull: Union[Unset, str] = UNSET
-    resource_options_handler: Union[Unset, str] = UNSET
-    api_url: Union[Unset, str] = UNSET
-    token: Union[Unset, str] = UNSET
-    customer_uuid: Union[Unset, str] = UNSET
     backend_url: Union[Unset, str] = UNSET
     username: Union[Unset, str] = UNSET
     password: Union[Unset, str] = UNSET
+    customer_uuid: Union[Unset, str] = UNSET
     cloud_init_template: Union[Unset, str] = UNSET
     managed_rancher_load_balancer_cloud_init_template: Union[Unset, str] = UNSET
     vault_host: Union[Unset, str] = UNSET
@@ -116,6 +105,17 @@ class MergedSecretOptions:
     private_registry_password: Union[Unset, str] = UNSET
     k8s_version: Union[Unset, str] = UNSET
     node_disk_driver: Union[Unset, NodeDiskDriverEnum] = UNSET
+    api_url: Union[Unset, str] = UNSET
+    token: Union[Unset, str] = UNSET
+    language: Union[Unset, str] = UNSET
+    environ: Union[Unset, list["ScriptEnvVar"]] = UNSET
+    create: Union[Unset, str] = UNSET
+    terminate: Union[Unset, str] = UNSET
+    update: Union[Unset, str] = UNSET
+    pull: Union[Unset, str] = UNSET
+    resource_options_handler: Union[Unset, str] = UNSET
+    template_confirmation_comment: Union[Unset, str] = UNSET
+    shared_user_password: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -152,40 +152,13 @@ class MergedSecretOptions:
         if not isinstance(self.dns_nameservers, Unset):
             dns_nameservers = self.dns_nameservers
 
-        shared_user_password = self.shared_user_password
-
-        template_confirmation_comment = self.template_confirmation_comment
-
-        language = self.language
-
-        environ: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.environ, Unset):
-            environ = []
-            for environ_item_data in self.environ:
-                environ_item = environ_item_data.to_dict()
-                environ.append(environ_item)
-
-        create = self.create
-
-        terminate = self.terminate
-
-        update = self.update
-
-        pull = self.pull
-
-        resource_options_handler = self.resource_options_handler
-
-        api_url = self.api_url
-
-        token = self.token
-
-        customer_uuid = self.customer_uuid
-
         backend_url = self.backend_url
 
         username = self.username
 
         password = self.password
+
+        customer_uuid = self.customer_uuid
 
         cloud_init_template = self.cloud_init_template
 
@@ -231,6 +204,33 @@ class MergedSecretOptions:
         if not isinstance(self.node_disk_driver, Unset):
             node_disk_driver = self.node_disk_driver.value
 
+        api_url = self.api_url
+
+        token = self.token
+
+        language = self.language
+
+        environ: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.environ, Unset):
+            environ = []
+            for environ_item_data in self.environ:
+                environ_item = environ_item_data.to_dict()
+                environ.append(environ_item)
+
+        create = self.create
+
+        terminate = self.terminate
+
+        update = self.update
+
+        pull = self.pull
+
+        resource_options_handler = self.resource_options_handler
+
+        template_confirmation_comment = self.template_confirmation_comment
+
+        shared_user_password = self.shared_user_password
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -248,36 +248,14 @@ class MergedSecretOptions:
             field_dict["openstack_api_tls_certificate"] = openstack_api_tls_certificate
         if dns_nameservers is not UNSET:
             field_dict["dns_nameservers"] = dns_nameservers
-        if shared_user_password is not UNSET:
-            field_dict["shared_user_password"] = shared_user_password
-        if template_confirmation_comment is not UNSET:
-            field_dict["template_confirmation_comment"] = template_confirmation_comment
-        if language is not UNSET:
-            field_dict["language"] = language
-        if environ is not UNSET:
-            field_dict["environ"] = environ
-        if create is not UNSET:
-            field_dict["create"] = create
-        if terminate is not UNSET:
-            field_dict["terminate"] = terminate
-        if update is not UNSET:
-            field_dict["update"] = update
-        if pull is not UNSET:
-            field_dict["pull"] = pull
-        if resource_options_handler is not UNSET:
-            field_dict["resource_options_handler"] = resource_options_handler
-        if api_url is not UNSET:
-            field_dict["api_url"] = api_url
-        if token is not UNSET:
-            field_dict["token"] = token
-        if customer_uuid is not UNSET:
-            field_dict["customer_uuid"] = customer_uuid
         if backend_url is not UNSET:
             field_dict["backend_url"] = backend_url
         if username is not UNSET:
             field_dict["username"] = username
         if password is not UNSET:
             field_dict["password"] = password
+        if customer_uuid is not UNSET:
+            field_dict["customer_uuid"] = customer_uuid
         if cloud_init_template is not UNSET:
             field_dict["cloud_init_template"] = cloud_init_template
         if managed_rancher_load_balancer_cloud_init_template is not UNSET:
@@ -322,6 +300,28 @@ class MergedSecretOptions:
             field_dict["k8s_version"] = k8s_version
         if node_disk_driver is not UNSET:
             field_dict["node_disk_driver"] = node_disk_driver
+        if api_url is not UNSET:
+            field_dict["api_url"] = api_url
+        if token is not UNSET:
+            field_dict["token"] = token
+        if language is not UNSET:
+            field_dict["language"] = language
+        if environ is not UNSET:
+            field_dict["environ"] = environ
+        if create is not UNSET:
+            field_dict["create"] = create
+        if terminate is not UNSET:
+            field_dict["terminate"] = terminate
+        if update is not UNSET:
+            field_dict["update"] = update
+        if pull is not UNSET:
+            field_dict["pull"] = pull
+        if resource_options_handler is not UNSET:
+            field_dict["resource_options_handler"] = resource_options_handler
+        if template_confirmation_comment is not UNSET:
+            field_dict["template_confirmation_comment"] = template_confirmation_comment
+        if shared_user_password is not UNSET:
+            field_dict["shared_user_password"] = shared_user_password
 
         return field_dict
 
@@ -364,40 +364,13 @@ class MergedSecretOptions:
 
         dns_nameservers = cast(list[str], d.pop("dns_nameservers", UNSET))
 
-        shared_user_password = d.pop("shared_user_password", UNSET)
-
-        template_confirmation_comment = d.pop("template_confirmation_comment", UNSET)
-
-        language = d.pop("language", UNSET)
-
-        environ = []
-        _environ = d.pop("environ", UNSET)
-        for environ_item_data in _environ or []:
-            environ_item = ScriptEnvVar.from_dict(environ_item_data)
-
-            environ.append(environ_item)
-
-        create = d.pop("create", UNSET)
-
-        terminate = d.pop("terminate", UNSET)
-
-        update = d.pop("update", UNSET)
-
-        pull = d.pop("pull", UNSET)
-
-        resource_options_handler = d.pop("resource_options_handler", UNSET)
-
-        api_url = d.pop("api_url", UNSET)
-
-        token = d.pop("token", UNSET)
-
-        customer_uuid = d.pop("customer_uuid", UNSET)
-
         backend_url = d.pop("backend_url", UNSET)
 
         username = d.pop("username", UNSET)
 
         password = d.pop("password", UNSET)
+
+        customer_uuid = d.pop("customer_uuid", UNSET)
 
         cloud_init_template = d.pop("cloud_init_template", UNSET)
 
@@ -448,6 +421,33 @@ class MergedSecretOptions:
         else:
             node_disk_driver = NodeDiskDriverEnum(_node_disk_driver)
 
+        api_url = d.pop("api_url", UNSET)
+
+        token = d.pop("token", UNSET)
+
+        language = d.pop("language", UNSET)
+
+        environ = []
+        _environ = d.pop("environ", UNSET)
+        for environ_item_data in _environ or []:
+            environ_item = ScriptEnvVar.from_dict(environ_item_data)
+
+            environ.append(environ_item)
+
+        create = d.pop("create", UNSET)
+
+        terminate = d.pop("terminate", UNSET)
+
+        update = d.pop("update", UNSET)
+
+        pull = d.pop("pull", UNSET)
+
+        resource_options_handler = d.pop("resource_options_handler", UNSET)
+
+        template_confirmation_comment = d.pop("template_confirmation_comment", UNSET)
+
+        shared_user_password = d.pop("shared_user_password", UNSET)
+
         merged_secret_options = cls(
             order_notification_emails=order_notification_emails,
             order_notification_roles=order_notification_roles,
@@ -456,21 +456,10 @@ class MergedSecretOptions:
             ipv4_external_ip_mapping=ipv4_external_ip_mapping,
             openstack_api_tls_certificate=openstack_api_tls_certificate,
             dns_nameservers=dns_nameservers,
-            shared_user_password=shared_user_password,
-            template_confirmation_comment=template_confirmation_comment,
-            language=language,
-            environ=environ,
-            create=create,
-            terminate=terminate,
-            update=update,
-            pull=pull,
-            resource_options_handler=resource_options_handler,
-            api_url=api_url,
-            token=token,
-            customer_uuid=customer_uuid,
             backend_url=backend_url,
             username=username,
             password=password,
+            customer_uuid=customer_uuid,
             cloud_init_template=cloud_init_template,
             managed_rancher_load_balancer_cloud_init_template=managed_rancher_load_balancer_cloud_init_template,
             vault_host=vault_host,
@@ -492,6 +481,17 @@ class MergedSecretOptions:
             private_registry_password=private_registry_password,
             k8s_version=k8s_version,
             node_disk_driver=node_disk_driver,
+            api_url=api_url,
+            token=token,
+            language=language,
+            environ=environ,
+            create=create,
+            terminate=terminate,
+            update=update,
+            pull=pull,
+            resource_options_handler=resource_options_handler,
+            template_confirmation_comment=template_confirmation_comment,
+            shared_user_password=shared_user_password,
         )
 
         merged_secret_options.additional_properties = d
