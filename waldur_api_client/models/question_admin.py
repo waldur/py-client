@@ -5,6 +5,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.autofill_source_enum import AutofillSourceEnum
 from ..models.blank_enum import BlankEnum
 from ..models.checklist_operators import ChecklistOperators
 from ..models.dependency_logic_operator_enum import DependencyLogicOperatorEnum
@@ -76,6 +77,10 @@ class QuestionAdmin:
             If not set, no limit is enforced.
         rich_text_toolbar_level (Union[BlankEnum, RichTextToolbarLevelEnum, Unset]): Toolbar level for the rich text
             editor: 'minimal', 'standard', or 'extended'.
+        export_alias (Union[Unset, str]): Column header of the question's answers in exports, in place of its text.
+            Unique within the checklist.
+        autofill_source (Union[AutofillSourceEnum, BlankEnum, Unset]): Profile field of the user filling in the form
+            that is suggested as the answer while the question has none.
         operator (Union[BlankEnum, ChecklistOperators, Unset]):
         review_answer_value (Union[Unset, Any]):
         always_requires_review (Union[Unset, bool]): This question always requires review regardless of answer
@@ -123,6 +128,8 @@ class QuestionAdmin:
     likert_allow_na: Union[Unset, bool] = UNSET
     rich_text_char_limit: Union[None, Unset, int] = UNSET
     rich_text_toolbar_level: Union[BlankEnum, RichTextToolbarLevelEnum, Unset] = UNSET
+    export_alias: Union[Unset, str] = UNSET
+    autofill_source: Union[AutofillSourceEnum, BlankEnum, Unset] = UNSET
     operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
     review_answer_value: Union[Unset, Any] = UNSET
     always_requires_review: Union[Unset, bool] = UNSET
@@ -289,6 +296,16 @@ class QuestionAdmin:
         else:
             rich_text_toolbar_level = self.rich_text_toolbar_level.value
 
+        export_alias = self.export_alias
+
+        autofill_source: Union[Unset, str]
+        if isinstance(self.autofill_source, Unset):
+            autofill_source = UNSET
+        elif isinstance(self.autofill_source, AutofillSourceEnum):
+            autofill_source = self.autofill_source.value
+        else:
+            autofill_source = self.autofill_source.value
+
         operator: Union[Unset, str]
         if isinstance(self.operator, Unset):
             operator = UNSET
@@ -391,6 +408,10 @@ class QuestionAdmin:
             field_dict["rich_text_char_limit"] = rich_text_char_limit
         if rich_text_toolbar_level is not UNSET:
             field_dict["rich_text_toolbar_level"] = rich_text_toolbar_level
+        if export_alias is not UNSET:
+            field_dict["export_alias"] = export_alias
+        if autofill_source is not UNSET:
+            field_dict["autofill_source"] = autofill_source
         if operator is not UNSET:
             field_dict["operator"] = operator
         if review_answer_value is not UNSET:
@@ -639,6 +660,27 @@ class QuestionAdmin:
 
         rich_text_toolbar_level = _parse_rich_text_toolbar_level(d.pop("rich_text_toolbar_level", UNSET))
 
+        export_alias = d.pop("export_alias", UNSET)
+
+        def _parse_autofill_source(data: object) -> Union[AutofillSourceEnum, BlankEnum, Unset]:
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                autofill_source_type_0 = AutofillSourceEnum(data)
+
+                return autofill_source_type_0
+            except:  # noqa: E722
+                pass
+            if not isinstance(data, str):
+                raise TypeError()
+            autofill_source_type_1 = BlankEnum(data)
+
+            return autofill_source_type_1
+
+        autofill_source = _parse_autofill_source(d.pop("autofill_source", UNSET))
+
         def _parse_operator(data: object) -> Union[BlankEnum, ChecklistOperators, Unset]:
             if isinstance(data, Unset):
                 return data
@@ -743,6 +785,8 @@ class QuestionAdmin:
             likert_allow_na=likert_allow_na,
             rich_text_char_limit=rich_text_char_limit,
             rich_text_toolbar_level=rich_text_toolbar_level,
+            export_alias=export_alias,
+            autofill_source=autofill_source,
             operator=operator,
             review_answer_value=review_answer_value,
             always_requires_review=always_requires_review,

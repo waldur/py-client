@@ -19,6 +19,7 @@ class TechnicalAssessmentAnswer:
         question_uuid (UUID):
         question_description (str):
         question_type (str):
+        question_export_alias (str):
         answer_data (TechnicalAssessmentAnswerAnswerData):
         answer_display (Union[None, str]):
     """
@@ -26,6 +27,7 @@ class TechnicalAssessmentAnswer:
     question_uuid: UUID
     question_description: str
     question_type: str
+    question_export_alias: str
     answer_data: "TechnicalAssessmentAnswerAnswerData"
     answer_display: Union[None, str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -36,6 +38,8 @@ class TechnicalAssessmentAnswer:
         question_description = self.question_description
 
         question_type = self.question_type
+
+        question_export_alias = self.question_export_alias
 
         answer_data = self.answer_data.to_dict()
 
@@ -49,6 +53,7 @@ class TechnicalAssessmentAnswer:
                 "question_uuid": question_uuid,
                 "question_description": question_description,
                 "question_type": question_type,
+                "question_export_alias": question_export_alias,
                 "answer_data": answer_data,
                 "answer_display": answer_display,
             }
@@ -67,6 +72,8 @@ class TechnicalAssessmentAnswer:
 
         question_type = d.pop("question_type")
 
+        question_export_alias = d.pop("question_export_alias")
+
         answer_data = TechnicalAssessmentAnswerAnswerData.from_dict(d.pop("answer_data"))
 
         def _parse_answer_display(data: object) -> Union[None, str]:
@@ -80,6 +87,7 @@ class TechnicalAssessmentAnswer:
             question_uuid=question_uuid,
             question_description=question_description,
             question_type=question_type,
+            question_export_alias=question_export_alias,
             answer_data=answer_data,
             answer_display=answer_display,
         )

@@ -266,6 +266,7 @@ from .auth_token_challenge import AuthTokenChallenge
 from .auth_type_enum import AuthTypeEnum
 from .authorized_via_enum import AuthorizedViaEnum
 from .auto_approved_by_rule_scope_enum import AutoApprovedByRuleScopeEnum
+from .autofill_source_enum import AutofillSourceEnum
 from .automatic_decision_guard_enum import AutomaticDecisionGuardEnum
 from .availability_zone_response import AvailabilityZoneResponse
 from .available_arrow_customers_response import AvailableArrowCustomersResponse
@@ -4493,6 +4494,7 @@ __all__ = (
     "AuthTokenChallenge",
     "AuthTypeEnum",
     "AutoApprovedByRuleScopeEnum",
+    "AutofillSourceEnum",
     "AutomaticDecisionGuardEnum",
     "AvailabilityZoneResponse",
     "AvailableArrowCustomersResponse",

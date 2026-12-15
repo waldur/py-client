@@ -5,6 +5,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.autofill_source_enum import AutofillSourceEnum
 from ..models.likert_scale_length_enum import LikertScaleLengthEnum
 from ..models.question_type_enum import QuestionTypeEnum
 from ..models.rich_text_toolbar_level_enum import RichTextToolbarLevelEnum
@@ -66,6 +67,11 @@ class QuestionWithAnswer:
         rich_text_char_limit (Union[None, int]): Maximum number of characters allowed in RICH_TEXT type answers. If not
             set, no limit is enforced.
         rich_text_toolbar_level (RichTextToolbarLevelEnum):
+        export_alias (str): Column header of the question's answers in exports, in place of its text. Unique within the
+            checklist.
+        autofill_source (AutofillSourceEnum):
+        autofill_value (Union[None, str]): The requesting user's profile value the question's autofill source names, to
+            suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
         dependencies_info (Union['QuestionDependencyInfo', None]):
     """
 
@@ -99,6 +105,9 @@ class QuestionWithAnswer:
     likert_allow_na: bool
     rich_text_char_limit: Union[None, int]
     rich_text_toolbar_level: RichTextToolbarLevelEnum
+    export_alias: str
+    autofill_source: AutofillSourceEnum
+    autofill_value: Union[None, str]
     dependencies_info: Union["QuestionDependencyInfo", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -201,6 +210,13 @@ class QuestionWithAnswer:
 
         rich_text_toolbar_level = self.rich_text_toolbar_level.value
 
+        export_alias = self.export_alias
+
+        autofill_source = self.autofill_source.value
+
+        autofill_value: Union[None, str]
+        autofill_value = self.autofill_value
+
         dependencies_info: Union[None, dict[str, Any]]
         if isinstance(self.dependencies_info, QuestionDependencyInfo):
             dependencies_info = self.dependencies_info.to_dict()
@@ -241,6 +257,9 @@ class QuestionWithAnswer:
                 "likert_allow_na": likert_allow_na,
                 "rich_text_char_limit": rich_text_char_limit,
                 "rich_text_toolbar_level": rich_text_toolbar_level,
+                "export_alias": export_alias,
+                "autofill_source": autofill_source,
+                "autofill_value": autofill_value,
                 "dependencies_info": dependencies_info,
             }
         )
@@ -439,6 +458,17 @@ class QuestionWithAnswer:
 
         rich_text_toolbar_level = RichTextToolbarLevelEnum(d.pop("rich_text_toolbar_level"))
 
+        export_alias = d.pop("export_alias")
+
+        autofill_source = AutofillSourceEnum(d.pop("autofill_source"))
+
+        def _parse_autofill_value(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        autofill_value = _parse_autofill_value(d.pop("autofill_value"))
+
         def _parse_dependencies_info(data: object) -> Union["QuestionDependencyInfo", None]:
             if data is None:
                 return data
@@ -485,6 +515,9 @@ class QuestionWithAnswer:
             likert_allow_na=likert_allow_na,
             rich_text_char_limit=rich_text_char_limit,
             rich_text_toolbar_level=rich_text_toolbar_level,
+            export_alias=export_alias,
+            autofill_source=autofill_source,
+            autofill_value=autofill_value,
             dependencies_info=dependencies_info,
         )
 
