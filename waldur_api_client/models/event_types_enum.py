@@ -57,6 +57,7 @@ class EventTypesEnum(str, Enum):
     FEATURE_RULE_DELETED = "feature_rule_deleted"
     FEATURE_RULE_UPDATED = "feature_rule_updated"
     FEEDBACK_REPORT_CREATED = "feedback_report_created"
+    FEEDBACK_REPORT_DELETED = "feedback_report_deleted"
     FEEDBACK_SURVEY_ANSWERED = "feedback_survey_answered"
     FREEIPA_PROFILE_CREATED = "freeipa_profile_created"
     FREEIPA_PROFILE_DELETED = "freeipa_profile_deleted"

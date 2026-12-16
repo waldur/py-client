@@ -1157,6 +1157,8 @@ from .feedback_distribution_item import FeedbackDistributionItem
 from .feedback_prompt import FeedbackPrompt
 from .feedback_question_summary import FeedbackQuestionSummary
 from .feedback_report import FeedbackReport
+from .feedback_report_bulk_delete_request import FeedbackReportBulkDeleteRequest
+from .feedback_report_bulk_delete_result import FeedbackReportBulkDeleteResult
 from .feedback_report_context import FeedbackReportContext
 from .feedback_report_request import FeedbackReportRequest
 from .feedback_report_request_context import FeedbackReportRequestContext
@@ -5369,6 +5371,8 @@ __all__ = (
     "FeedbackPrompt",
     "FeedbackQuestionSummary",
     "FeedbackReport",
+    "FeedbackReportBulkDeleteRequest",
+    "FeedbackReportBulkDeleteResult",
     "FeedbackReportContext",
     "FeedbackReportRequest",
     "FeedbackReportRequestContext",

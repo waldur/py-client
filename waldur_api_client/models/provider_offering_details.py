@@ -84,6 +84,7 @@ class ProviderOfferingDetails:
         resource_options (Union[Unset, OfferingOptions]):
         components (Union[Unset, list['OfferingComponent']]):
         limit_precision_advisory (Union[None, Unset, str]):
+        release_advisory (Union[None, Unset, str]):
         plugin_options (Union[Unset, MergedPluginOptions]):
         account_settings (Union[Unset, OfferingAccountSettings]):
         secret_options (Union[Unset, MergedSecretOptions]):
@@ -180,6 +181,7 @@ class ProviderOfferingDetails:
     resource_options: Union[Unset, "OfferingOptions"] = UNSET
     components: Union[Unset, list["OfferingComponent"]] = UNSET
     limit_precision_advisory: Union[None, Unset, str] = UNSET
+    release_advisory: Union[None, Unset, str] = UNSET
     plugin_options: Union[Unset, "MergedPluginOptions"] = UNSET
     account_settings: Union[Unset, "OfferingAccountSettings"] = UNSET
     secret_options: Union[Unset, "MergedSecretOptions"] = UNSET
@@ -386,6 +388,12 @@ class ProviderOfferingDetails:
             limit_precision_advisory = UNSET
         else:
             limit_precision_advisory = self.limit_precision_advisory
+
+        release_advisory: Union[None, Unset, str]
+        if isinstance(self.release_advisory, Unset):
+            release_advisory = UNSET
+        else:
+            release_advisory = self.release_advisory
 
         plugin_options: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.plugin_options, Unset):
@@ -760,6 +768,8 @@ class ProviderOfferingDetails:
             field_dict["components"] = components
         if limit_precision_advisory is not UNSET:
             field_dict["limit_precision_advisory"] = limit_precision_advisory
+        if release_advisory is not UNSET:
+            field_dict["release_advisory"] = release_advisory
         if plugin_options is not UNSET:
             field_dict["plugin_options"] = plugin_options
         if account_settings is not UNSET:
@@ -1114,6 +1124,15 @@ class ProviderOfferingDetails:
             return cast(Union[None, Unset, str], data)
 
         limit_precision_advisory = _parse_limit_precision_advisory(d.pop("limit_precision_advisory", UNSET))
+
+        def _parse_release_advisory(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        release_advisory = _parse_release_advisory(d.pop("release_advisory", UNSET))
 
         _plugin_options = d.pop("plugin_options", UNSET)
         plugin_options: Union[Unset, MergedPluginOptions]
@@ -1620,6 +1639,7 @@ class ProviderOfferingDetails:
             resource_options=resource_options,
             components=components,
             limit_precision_advisory=limit_precision_advisory,
+            release_advisory=release_advisory,
             plugin_options=plugin_options,
             account_settings=account_settings,
             secret_options=secret_options,

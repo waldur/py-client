@@ -40,8 +40,8 @@ class SiteAgentOfferingSettings:
             withholding the whole report.
         release_changes_enabled (Union[Unset, bool]): Carry out the offering's releases: create a resource on the
             release its order names and move it to another release. Takes effect only with an order-processing backend that
-            supports release changes; the agent then reports the release_changes capability, which lets the offering publish
-            releases.
+            supports release changes; the agent then reports the release_changes capability, which lets customers move
+            resources between releases.
         order_processing_backend (Union[Unset, str]):
         membership_sync_backend (Union[Unset, str]):
         reporting_backend (Union[Unset, str]):

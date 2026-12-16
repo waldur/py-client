@@ -66,6 +66,7 @@ class ProviderOfferingDetailsFieldEnum(str, Enum):
     PROJECT_UUID = "project_uuid"
     QOS_PROFILES = "qos_profiles"
     QUOTAS = "quotas"
+    RELEASE_ADVISORY = "release_advisory"
     RESOURCE_OPTIONS = "resource_options"
     SCOPE = "scope"
     SCOPE_ERROR_MESSAGE = "scope_error_message"

@@ -22,6 +22,7 @@ def _get_kwargs(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -60,6 +61,15 @@ def _get_kwargs(
     if not isinstance(customer_uuid, Unset):
         json_customer_uuid = str(customer_uuid)
     params["customer_uuid"] = json_customer_uuid
+
+    json_duplicate_of_uuid: Union[Unset, list[str]] = UNSET
+    if not isinstance(duplicate_of_uuid, Unset):
+        json_duplicate_of_uuid = []
+        for duplicate_of_uuid_item_data in duplicate_of_uuid:
+            duplicate_of_uuid_item = str(duplicate_of_uuid_item_data)
+            json_duplicate_of_uuid.append(duplicate_of_uuid_item)
+
+    params["duplicate_of_uuid"] = json_duplicate_of_uuid
 
     params["has_screenshot"] = has_screenshot
 
@@ -154,6 +164,7 @@ def sync_detailed(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -173,6 +184,7 @@ def sync_detailed(
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -199,6 +211,7 @@ def sync_detailed(
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -227,6 +240,7 @@ def sync(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -246,6 +260,7 @@ def sync(
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -273,6 +288,7 @@ def sync(
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -295,6 +311,7 @@ async def asyncio_detailed(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -314,6 +331,7 @@ async def asyncio_detailed(
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -340,6 +358,7 @@ async def asyncio_detailed(
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -366,6 +385,7 @@ async def asyncio(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -385,6 +405,7 @@ async def asyncio(
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -413,6 +434,7 @@ async def asyncio(
             created_after=created_after,
             created_before=created_before,
             customer_uuid=customer_uuid,
+            duplicate_of_uuid=duplicate_of_uuid,
             has_screenshot=has_screenshot,
             micro_app=micro_app,
             o=o,
@@ -436,6 +458,7 @@ def sync_all(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -459,6 +482,7 @@ def sync_all(
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -487,6 +511,7 @@ def sync_all(
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -548,6 +573,7 @@ async def asyncio_all(
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -571,6 +597,7 @@ async def asyncio_all(
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -599,6 +626,7 @@ async def asyncio_all(
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,

@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261215204937
+# Version: 8.1.5-rc.13.dev.20261216122550
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -5107,12 +5107,13 @@ Query parameters (1):
 
 ### feedback_reports_list
 GET /api/feedback-reports/
-Query parameters (14):
+Query parameters (15):
   - assignee_uuid
   - collector_uuid
   - created_after
   - created_before
   - customer_uuid
+  - duplicate_of_uuid — Multiple values may be separated by commas.
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5127,12 +5128,13 @@ Query parameters (14):
 HEAD /api/feedback-reports/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (14):
+Query parameters (15):
   - assignee_uuid
   - collector_uuid
   - created_after
   - created_before
   - customer_uuid
+  - duplicate_of_uuid — Multiple values may be separated by commas.
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5147,6 +5149,12 @@ Query parameters (14):
 POST /api/feedback-reports/
 Request body: yes
 
+### feedback_reports_bulk_delete
+POST /api/feedback-reports/bulk_delete/
+Summary: Delete every listed report, or none of them if any is unknown
+Description: Delete every listed report, or none of them if any is unknown.
+Request body: yes
+
 ### feedback_reports_retrieve
 GET /api/feedback-reports/{uuid}/
 Path parameters:
@@ -5157,6 +5165,11 @@ PATCH /api/feedback-reports/{uuid}/
 Path parameters:
   - uuid
 Request body: yes
+
+### feedback_reports_destroy
+DELETE /api/feedback-reports/{uuid}/
+Path parameters:
+  - uuid
 
 ### feedback_reports_escalate
 POST /api/feedback-reports/{uuid}/escalate/
