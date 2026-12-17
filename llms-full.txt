@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261217115026
+# Version: 8.1.5-rc.13.dev.20261217162807
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2396,6 +2396,19 @@ Path parameters:
   - uuid
 Request body: yes
 
+### call_rounds_export_sent_emails
+GET /api/call-rounds/{uuid}/export-sent-emails/
+Summary: Export the workflow mail sent for the round's proposals
+Description: The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.
+Path parameters:
+  - uuid
+Query parameters (5):
+  - file_format — csv (the default) or xlsx, an Excel workbook of the same header and rows. Named file_format because a bare `format` is read by the API itself.
+  - proposal_uuid — Only the mail of this proposal of the round.
+  - status — Only copies in these states.
+  - template — Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
+  - trigger — Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
+
 ### call_rounds_list_users_list
 GET /api/call-rounds/{uuid}/list_users/
 Summary: List users and their roles in a scope
@@ -2440,6 +2453,18 @@ Summary: Return list of reviewers for round
 Description: Return list of reviewers for round.
 Path parameters:
   - uuid
+
+### call_rounds_sent_emails_list
+GET /api/call-rounds/{uuid}/sent-emails/
+Summary: Workflow mail sent for the round's proposals
+Description: One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover...
+Path parameters:
+  - uuid
+Query parameters (4):
+  - proposal_uuid — Only the mail of this proposal of the round.
+  - status — Only copies in these states.
+  - template — Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
+  - trigger — Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
 
 ### call_rounds_set_panel_chairs
 POST /api/call-rounds/{uuid}/set_panel_chairs/
@@ -12545,6 +12570,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### marketplace_provider_offerings_set_software_availability
+POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/
+Summary: Record which software versions are installed
+Description: Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match ...
+Path parameters:
+  - uuid
+Request body: yes
+
 ### marketplace_provider_offerings_site_agent_config_retrieve
 GET /api/marketplace-provider-offerings/{uuid}/site_agent_config/
 Summary: Site agent configuration of an offering
@@ -12756,7 +12789,7 @@ Request body: yes
 ### marketplace_provider_offerings_update_software_catalog_partial_update
 PATCH /api/marketplace-provider-offerings/{uuid}/update_software_catalog/
 Summary: Update software catalog configuration
-Description: Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+Description: Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 Path parameters:
   - uuid
 Request body: yes
@@ -16963,24 +16996,30 @@ Request body: yes
 GET /api/marketplace-software-catalogs/
 Summary: List software catalogs
 Description: Returns a paginated list of available software catalogs, such as EESSI or Spack.
-Query parameters (6):
+Query parameters (9):
   - auto_update_enabled — Filter catalogs by auto-update status
   - catalog_type — Filter by catalog type (binary_runtime, source_package, package_manager)
   - description — Filter catalogs by description (case-insensitive partial match)
+  - linkable_by_customer_uuid — Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
   - name
   - o — Ordering
+  - owner_customer_uuid — Filter pushed catalogs owned by an organization
+  - pushed — Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
   - version
 
 ### marketplace_software_catalogs_count
 HEAD /api/marketplace-software-catalogs/
 Summary: List software catalogs
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (6):
+Query parameters (9):
   - auto_update_enabled — Filter catalogs by auto-update status
   - catalog_type — Filter by catalog type (binary_runtime, source_package, package_manager)
   - description — Filter catalogs by description (case-insensitive partial match)
+  - linkable_by_customer_uuid — Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
   - name
   - o — Ordering
+  - owner_customer_uuid — Filter pushed catalogs owned by an organization
+  - pushed — Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
   - version
 
 ### marketplace_software_catalogs_create
@@ -16993,30 +17032,42 @@ Request body: yes
 GET /api/marketplace-software-catalogs/discover/
 Summary: Discover available software catalog versions
 Description: Queries upstream sources (EESSI, Spack) for available catalog versions without creating anything. Returns detected versions and whether an update is available compared to existing database records.
-Query parameters (6):
+Query parameters (9):
   - auto_update_enabled — Filter catalogs by auto-update status
   - catalog_type — Filter by catalog type (binary_runtime, source_package, package_manager)
   - description — Filter catalogs by description (case-insensitive partial match)
+  - linkable_by_customer_uuid — Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
   - name
   - o — Ordering
+  - owner_customer_uuid — Filter pushed catalogs owned by an organization
+  - pushed — Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
   - version
 
 ### marketplace_software_catalogs_discover_count
 HEAD /api/marketplace-software-catalogs/discover/
 Summary: Discover available software catalog versions
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (6):
+Query parameters (9):
   - auto_update_enabled — Filter catalogs by auto-update status
   - catalog_type — Filter by catalog type (binary_runtime, source_package, package_manager)
   - description — Filter catalogs by description (case-insensitive partial match)
+  - linkable_by_customer_uuid — Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
   - name
   - o — Ordering
+  - owner_customer_uuid — Filter pushed catalogs owned by an organization
+  - pushed — Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
   - version
 
 ### marketplace_software_catalogs_import_catalog
 POST /api/marketplace-software-catalogs/import_catalog/
 Summary: Import a new software catalog
 Description: Creates a new catalog record and triggers async data loading via Celery. Returns 202 Accepted immediately. Staff only.
+Request body: yes
+
+### marketplace_software_catalogs_push_catalog
+POST /api/marketplace-software-catalogs/push_catalog/
+Summary: Push a software catalog
+Description: Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery ...
 Request body: yes
 
 ### marketplace_software_catalogs_retrieve
@@ -17045,7 +17096,7 @@ Request body: yes
 ### marketplace_software_catalogs_destroy
 DELETE /api/marketplace-software-catalogs/{uuid}/
 Summary: Delete a software catalog
-Description: Deletes a software catalog. Requires staff permissions.
+Description: Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service provider.
 Path parameters:
   - uuid
 
@@ -17071,7 +17122,7 @@ Path parameters:
 GET /api/marketplace-software-packages/
 Summary: List software packages
 Description: Returns a paginated list of software packages available in the catalogs. Can be filtered by catalog, offering, or various package attributes.
-Query parameters (25):
+Query parameters (26):
   - catalog_name — Filter packages by catalog name (case-insensitive partial match)
   - catalog_name_exact — Filter packages by exact catalog name
   - catalog_type — Filter packages by catalog type (binary_runtime, source_package, package_manager)
@@ -17079,20 +17130,21 @@ Query parameters (25):
   - catalog_version — Filter packages by catalog version (case-insensitive partial match)
   - catalog_version_exact — Filter packages by exact catalog version
   - category — Filter packages by category (e.g., bio, hpc, chemistry)
-  - cpu_family — Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)
-  - cpu_microarchitecture — Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)
+  - cpu_family — Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.
+  - cpu_microarchitecture — Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.
   - description — Filter packages by description (case-insensitive partial match)
   - extension_name — Filter packages having extensions with a specific name
   - extension_type — Filter packages having extensions of a specific type (e.g., 'python')
   - gpu_arch — Filter packages by GPU architecture (e.g., nvidia/cc90)
   - has_gpu — Filter packages that have GPU-enabled builds
   - has_version — Filter packages that have a specific version
+  - installed — Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - is_extension — Filter packages that are extensions of other packages
   - license — Filter packages by license (e.g., GPL-3.0, MIT)
   - name — Filter packages by name (case-insensitive partial match)
   - name_exact — Filter packages by exact name (case-insensitive)
   - o — Ordering
-  - offering_uuid — Filter packages available for a specific offering
+  - offering_uuid — Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
   - parent_software_uuid — Filter extension packages belonging to a specific parent package
   - query — Query packages by name, description, or version (case-insensitive partial match)
   - toolchain_families_compatibility — Filter packages compatible with a specific toolchain family (e.g., foss_2022b)
@@ -17102,7 +17154,7 @@ Query parameters (25):
 HEAD /api/marketplace-software-packages/
 Summary: List software packages
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (25):
+Query parameters (26):
   - catalog_name — Filter packages by catalog name (case-insensitive partial match)
   - catalog_name_exact — Filter packages by exact catalog name
   - catalog_type — Filter packages by catalog type (binary_runtime, source_package, package_manager)
@@ -17110,20 +17162,21 @@ Query parameters (25):
   - catalog_version — Filter packages by catalog version (case-insensitive partial match)
   - catalog_version_exact — Filter packages by exact catalog version
   - category — Filter packages by category (e.g., bio, hpc, chemistry)
-  - cpu_family — Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)
-  - cpu_microarchitecture — Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)
+  - cpu_family — Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.
+  - cpu_microarchitecture — Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.
   - description — Filter packages by description (case-insensitive partial match)
   - extension_name — Filter packages having extensions with a specific name
   - extension_type — Filter packages having extensions of a specific type (e.g., 'python')
   - gpu_arch — Filter packages by GPU architecture (e.g., nvidia/cc90)
   - has_gpu — Filter packages that have GPU-enabled builds
   - has_version — Filter packages that have a specific version
+  - installed — Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - is_extension — Filter packages that are extensions of other packages
   - license — Filter packages by license (e.g., GPL-3.0, MIT)
   - name — Filter packages by name (case-insensitive partial match)
   - name_exact — Filter packages by exact name (case-insensitive)
   - o — Ordering
-  - offering_uuid — Filter packages available for a specific offering
+  - offering_uuid — Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
   - parent_software_uuid — Filter extension packages belonging to a specific parent package
   - query — Query packages by name, description, or version (case-insensitive partial match)
   - toolchain_families_compatibility — Filter packages compatible with a specific toolchain family (e.g., foss_2022b)
@@ -17139,7 +17192,7 @@ Request body: yes
 GET /api/marketplace-software-packages/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (28):
+Query parameters (29):
   - catalog_name — Filter packages by catalog name (case-insensitive partial match)
   - catalog_name_exact — Filter packages by exact catalog name
   - catalog_type — Filter packages by catalog type (binary_runtime, source_package, package_manager)
@@ -17147,8 +17200,8 @@ Query parameters (28):
   - catalog_version — Filter packages by catalog version (case-insensitive partial match)
   - catalog_version_exact — Filter packages by exact catalog version
   - category — Filter packages by category (e.g., bio, hpc, chemistry)
-  - cpu_family — Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)
-  - cpu_microarchitecture — Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)
+  - cpu_family — Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.
+  - cpu_microarchitecture — Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.
   - description — Filter packages by description (case-insensitive partial match)
   - extension_name — Filter packages having extensions with a specific name
   - extension_type — Filter packages having extensions of a specific type (e.g., 'python')
@@ -17158,12 +17211,13 @@ Query parameters (28):
   - gpu_arch — Filter packages by GPU architecture (e.g., nvidia/cc90)
   - has_gpu — Filter packages that have GPU-enabled builds
   - has_version — Filter packages that have a specific version
+  - installed — Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - is_extension — Filter packages that are extensions of other packages
   - license — Filter packages by license (e.g., GPL-3.0, MIT)
   - name — Filter packages by name (case-insensitive partial match)
   - name_exact — Filter packages by exact name (case-insensitive)
   - o — Ordering
-  - offering_uuid — Filter packages available for a specific offering
+  - offering_uuid — Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
   - parent_software_uuid — Filter extension packages belonging to a specific parent package
   - query — Query packages by name, description, or version (case-insensitive partial match)
   - toolchain_families_compatibility — Filter packages compatible with a specific toolchain family (e.g., foss_2022b)
@@ -17282,13 +17336,14 @@ Path parameters:
 GET /api/marketplace-software-versions/
 Summary: List software versions
 Description: Returns a paginated list of software versions. Can be filtered by package, catalog, offering, or CPU architecture.
-Query parameters (17):
+Query parameters (18):
   - catalog_type — Filter versions by catalog type (binary_runtime, source_package, package_manager)
   - catalog_uuid
   - cpu_family
   - cpu_microarchitecture
   - gpu_arch — Filter versions by GPU architecture (e.g., nvidia/cc90)
   - has_gpu — Filter versions that have GPU-enabled builds
+  - installed — Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - o — Ordering
   - offering_uuid
   - package_name
@@ -17305,13 +17360,14 @@ Query parameters (17):
 HEAD /api/marketplace-software-versions/
 Summary: List software versions
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (17):
+Query parameters (18):
   - catalog_type — Filter versions by catalog type (binary_runtime, source_package, package_manager)
   - catalog_uuid
   - cpu_family
   - cpu_microarchitecture
   - gpu_arch — Filter versions by GPU architecture (e.g., nvidia/cc90)
   - has_gpu — Filter versions that have GPU-enabled builds
+  - installed — Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - o — Ordering
   - offering_uuid
   - package_name
@@ -24924,7 +24980,7 @@ Request body: yes
 ### proposal_proposals_released_reports_list
 GET /api/proposal-proposals/{uuid}/released_reports/
 Summary: The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback
-Description: The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
+Description: The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a...
 Path parameters:
   - uuid
 Query parameters (22):

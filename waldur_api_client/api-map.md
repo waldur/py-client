@@ -414,9 +414,11 @@ Module: `waldur_api_client.api.call_rounds`
 - `call_rounds_add_user` POST `/api/call-rounds/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
 - `call_rounds_copy_team` POST `/api/call-rounds/{uuid}/copy_team/` — Copy another round's team to the round (path: uuid | request body)
 - `call_rounds_delete_user` POST `/api/call-rounds/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
+- `call_rounds_export_sent_emails` GET `/api/call-rounds/{uuid}/export-sent-emails/` — Export the workflow mail sent for the round's proposals (path: uuid | 5 query params)
 - `call_rounds_list_users_list` GET `/api/call-rounds/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `call_rounds_list_users_count` HEAD `/api/call-rounds/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `call_rounds_reviewers_list` GET `/api/call-rounds/{uuid}/reviewers/` — Return list of reviewers for round (path: uuid)
+- `call_rounds_sent_emails_list` GET `/api/call-rounds/{uuid}/sent-emails/` — Workflow mail sent for the round's proposals (path: uuid | 4 query params)
 - `call_rounds_set_panel_chairs` POST `/api/call-rounds/{uuid}/set_panel_chairs/` — Set the round's panel chair and vice-chair (path: uuid | request body)
 - `call_rounds_update_user` POST `/api/call-rounds/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
 
@@ -2151,6 +2153,7 @@ Module: `waldur_api_client.api.marketplace_provider_offerings`
 - `marketplace_provider_offerings_set_offering_group` POST `/api/marketplace-provider-offerings/{uuid}/set_offering_group/` — Assign or clear the offering group (path: uuid | request body)
 - `marketplace_provider_offerings_set_partition_qos` POST `/api/marketplace-provider-offerings/{uuid}/set_partition_qos/` — Set the QoS allow-list of a partition (path: uuid | request body)
 - `marketplace_provider_offerings_set_profile` POST `/api/marketplace-provider-offerings/{uuid}/set_profile/` — Bind / unbind offering to a service profile (path: uuid | request body)
+- `marketplace_provider_offerings_set_software_availability` POST `/api/marketplace-provider-offerings/{uuid}/set_software_availability/` — Record which software versions are installed (path: uuid | request body)
 - `marketplace_provider_offerings_site_agent_config_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/site_agent_config/` — Site agent configuration of an offering (path: uuid)
 - `marketplace_provider_offerings_state_counters_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/state_counters/` — Get offering resource and user state counters (path: uuid)
 - `marketplace_provider_offerings_stats_retrieve` GET `/api/marketplace-provider-offerings/{uuid}/stats/` — Get offering statistics (path: uuid)
@@ -2660,12 +2663,13 @@ Module: `waldur_api_client.api.marketplace_slurm_periodic_usage_policies`
 ## marketplace-software-catalogs
 Module: `waldur_api_client.api.marketplace_software_catalogs`
 
-- `marketplace_software_catalogs_list` GET `/api/marketplace-software-catalogs/` — List software catalogs (6 query params)
-- `marketplace_software_catalogs_count` HEAD `/api/marketplace-software-catalogs/` — List software catalogs (6 query params)
+- `marketplace_software_catalogs_list` GET `/api/marketplace-software-catalogs/` — List software catalogs (9 query params)
+- `marketplace_software_catalogs_count` HEAD `/api/marketplace-software-catalogs/` — List software catalogs (9 query params)
 - `marketplace_software_catalogs_create` POST `/api/marketplace-software-catalogs/` — Create a software catalog (request body)
-- `marketplace_software_catalogs_discover_list` GET `/api/marketplace-software-catalogs/discover/` — Discover available software catalog versions (6 query params)
-- `marketplace_software_catalogs_discover_count` HEAD `/api/marketplace-software-catalogs/discover/` — Discover available software catalog versions (6 query params)
+- `marketplace_software_catalogs_discover_list` GET `/api/marketplace-software-catalogs/discover/` — Discover available software catalog versions (9 query params)
+- `marketplace_software_catalogs_discover_count` HEAD `/api/marketplace-software-catalogs/discover/` — Discover available software catalog versions (9 query params)
 - `marketplace_software_catalogs_import_catalog` POST `/api/marketplace-software-catalogs/import_catalog/` — Import a new software catalog (request body)
+- `marketplace_software_catalogs_push_catalog` POST `/api/marketplace-software-catalogs/push_catalog/` — Push a software catalog (request body)
 - `marketplace_software_catalogs_retrieve` GET `/api/marketplace-software-catalogs/{uuid}/` — Retrieve a software catalog (path: uuid)
 - `marketplace_software_catalogs_update` PUT `/api/marketplace-software-catalogs/{uuid}/` — Update a software catalog (path: uuid | request body)
 - `marketplace_software_catalogs_partial_update` PATCH `/api/marketplace-software-catalogs/{uuid}/` — Partially update a software catalog (path: uuid | request body)
@@ -2676,10 +2680,10 @@ Module: `waldur_api_client.api.marketplace_software_catalogs`
 ## marketplace-software-packages
 Module: `waldur_api_client.api.marketplace_software_packages`
 
-- `marketplace_software_packages_list` GET `/api/marketplace-software-packages/` — List software packages (25 query params)
-- `marketplace_software_packages_count` HEAD `/api/marketplace-software-packages/` — List software packages (25 query params)
+- `marketplace_software_packages_list` GET `/api/marketplace-software-packages/` — List software packages (26 query params)
+- `marketplace_software_packages_count` HEAD `/api/marketplace-software-packages/` — List software packages (26 query params)
 - `marketplace_software_packages_create` POST `/api/marketplace-software-packages/` — Create a software package (request body)
-- `marketplace_software_packages_facets_list` GET `/api/marketplace-software-packages/facets/` — Count the values each filter can still take (28 query params)
+- `marketplace_software_packages_facets_list` GET `/api/marketplace-software-packages/facets/` — Count the values each filter can still take (29 query params)
 - `marketplace_software_packages_retrieve` GET `/api/marketplace-software-packages/{uuid}/` — Retrieve a software package (path: uuid)
 - `marketplace_software_packages_update` PUT `/api/marketplace-software-packages/{uuid}/` — Update a software package (path: uuid | request body)
 - `marketplace_software_packages_partial_update` PATCH `/api/marketplace-software-packages/{uuid}/` — Partially update a software package (path: uuid | request body)
@@ -2699,8 +2703,8 @@ Module: `waldur_api_client.api.marketplace_software_targets`
 ## marketplace-software-versions
 Module: `waldur_api_client.api.marketplace_software_versions`
 
-- `marketplace_software_versions_list` GET `/api/marketplace-software-versions/` — List software versions (17 query params)
-- `marketplace_software_versions_count` HEAD `/api/marketplace-software-versions/` — List software versions (17 query params)
+- `marketplace_software_versions_list` GET `/api/marketplace-software-versions/` — List software versions (18 query params)
+- `marketplace_software_versions_count` HEAD `/api/marketplace-software-versions/` — List software versions (18 query params)
 - `marketplace_software_versions_create` POST `/api/marketplace-software-versions/` — Create a software version (no params)
 - `marketplace_software_versions_resolve` POST `/api/marketplace-software-versions/resolve/` — Resolve software module names against an offering's catalogs (request body)
 - `marketplace_software_versions_retrieve` GET `/api/marketplace-software-versions/{uuid}/` — Retrieve a software version (path: uuid)

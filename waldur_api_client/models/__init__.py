@@ -183,6 +183,7 @@ from .answer_file_upload_response import AnswerFileUploadResponse
 from .answer_submit_request import AnswerSubmitRequest
 from .answer_submit_response import AnswerSubmitResponse
 from .api_auth_token_exchange_response_400 import ApiAuthTokenExchangeResponse400
+from .applicant_visibility_timing_enum import ApplicantVisibilityTimingEnum
 from .apply_component_request import ApplyComponentRequest
 from .apply_round_schedule_response import ApplyRoundScheduleResponse
 from .archive_call_request import ArchiveCallRequest
@@ -3803,6 +3804,7 @@ from .round_schedule_source_enum import RoundScheduleSourceEnum
 from .round_schedule_stage import RoundScheduleStage
 from .round_schedule_step import RoundScheduleStep
 from .round_schedule_warning_enum import RoundScheduleWarningEnum
+from .round_sent_mail import RoundSentMail
 from .round_status import RoundStatus
 from .round_status_enum import RoundStatusEnum
 from .round_step import RoundStep
@@ -3984,6 +3986,7 @@ from .set_resource_spending_limits_spending_limits import SetResourceSpendingLim
 from .set_resource_spending_limits_spending_limits_additional_property_type_0 import (
     SetResourceSpendingLimitsSpendingLimitsAdditionalPropertyType0,
 )
+from .set_software_availability_request import SetSoftwareAvailabilityRequest
 from .set_token_quota_request import SetTokenQuotaRequest
 from .set_user_shortname_request import SetUserShortnameRequest
 from .setting_source import SettingSource
@@ -4048,12 +4051,24 @@ from .slurm_policy_preview_response import SlurmPolicyPreviewResponse
 from .slurm_policy_thresholds import SlurmPolicyThresholds
 from .smax_web_hook_receiver import SmaxWebHookReceiver
 from .smax_web_hook_receiver_request import SmaxWebHookReceiverRequest
+from .software_availability_item import SoftwareAvailabilityItem
+from .software_availability_item_request import SoftwareAvailabilityItemRequest
+from .software_availability_result import SoftwareAvailabilityResult
 from .software_catalog import SoftwareCatalog
 from .software_catalog_cpu_target import SoftwareCatalogCpuTarget
 from .software_catalog_discover import SoftwareCatalogDiscover
 from .software_catalog_import_request import SoftwareCatalogImportRequest
 from .software_catalog_metadata import SoftwareCatalogMetadata
 from .software_catalog_o_enum import SoftwareCatalogOEnum
+from .software_catalog_push_package_request import SoftwareCatalogPushPackageRequest
+from .software_catalog_push_request import SoftwareCatalogPushRequest
+from .software_catalog_push_request_metadata import SoftwareCatalogPushRequestMetadata
+from .software_catalog_push_response import SoftwareCatalogPushResponse
+from .software_catalog_push_target_request import SoftwareCatalogPushTargetRequest
+from .software_catalog_push_target_request_metadata import SoftwareCatalogPushTargetRequestMetadata
+from .software_catalog_push_version_request import SoftwareCatalogPushVersionRequest
+from .software_catalog_push_version_request_dependencies_item import SoftwareCatalogPushVersionRequestDependenciesItem
+from .software_catalog_push_version_request_metadata import SoftwareCatalogPushVersionRequestMetadata
 from .software_catalog_request import SoftwareCatalogRequest
 from .software_catalog_request_metadata import SoftwareCatalogRequestMetadata
 from .software_catalog_uuid import SoftwareCatalogUUID
@@ -4702,6 +4717,7 @@ __all__ = (
     "AnswerSubmitRequest",
     "AnswerSubmitResponse",
     "ApiAuthTokenExchangeResponse400",
+    "ApplicantVisibilityTimingEnum",
     "ApplyComponentRequest",
     "ApplyRoundScheduleResponse",
     "ArchiveCallRequest",
@@ -8168,6 +8184,7 @@ __all__ = (
     "RoundScheduleStage",
     "RoundScheduleStep",
     "RoundScheduleWarningEnum",
+    "RoundSentMail",
     "RoundStatus",
     "RoundStatusEnum",
     "RoundStep",
@@ -8345,6 +8362,7 @@ __all__ = (
     "SetResourceSpendingLimitsRequestSpendingLimitsAdditionalPropertyType0",
     "SetResourceSpendingLimitsSpendingLimits",
     "SetResourceSpendingLimitsSpendingLimitsAdditionalPropertyType0",
+    "SetSoftwareAvailabilityRequest",
     "SettingsItem",
     "SettingsItemDefault",
     "SettingsItemOption",
@@ -8407,12 +8425,24 @@ __all__ = (
     "SlurmPolicyThresholds",
     "SmaxWebHookReceiver",
     "SmaxWebHookReceiverRequest",
+    "SoftwareAvailabilityItem",
+    "SoftwareAvailabilityItemRequest",
+    "SoftwareAvailabilityResult",
     "SoftwareCatalog",
     "SoftwareCatalogCpuTarget",
     "SoftwareCatalogDiscover",
     "SoftwareCatalogImportRequest",
     "SoftwareCatalogMetadata",
     "SoftwareCatalogOEnum",
+    "SoftwareCatalogPushPackageRequest",
+    "SoftwareCatalogPushRequest",
+    "SoftwareCatalogPushRequestMetadata",
+    "SoftwareCatalogPushResponse",
+    "SoftwareCatalogPushTargetRequest",
+    "SoftwareCatalogPushTargetRequestMetadata",
+    "SoftwareCatalogPushVersionRequest",
+    "SoftwareCatalogPushVersionRequestDependenciesItem",
+    "SoftwareCatalogPushVersionRequestMetadata",
     "SoftwareCatalogRequest",
     "SoftwareCatalogRequestMetadata",
     "SoftwareCatalogUUID",

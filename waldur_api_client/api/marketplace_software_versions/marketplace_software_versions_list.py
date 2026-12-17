@@ -22,6 +22,7 @@ def _get_kwargs(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -64,6 +65,8 @@ def _get_kwargs(
     params["gpu_arch"] = gpu_arch
 
     params["has_gpu"] = has_gpu
+
+    params["installed"] = installed
 
     json_o: Union[Unset, list[str]] = UNSET
     if not isinstance(o, Unset):
@@ -156,6 +159,7 @@ def sync_detailed(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -182,6 +186,7 @@ def sync_detailed(
         cpu_microarchitecture (Union[Unset, list[str]]):
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
+        installed (Union[Unset, bool]):
         o (Union[Unset, list[SoftwareVersionOEnum]]):
         offering_uuid (Union[Unset, UUID]):
         package_name (Union[Unset, str]):
@@ -211,6 +216,7 @@ def sync_detailed(
         cpu_microarchitecture=cpu_microarchitecture,
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
+        installed=installed,
         o=o,
         offering_uuid=offering_uuid,
         package_name=package_name,
@@ -242,6 +248,7 @@ def sync(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -268,6 +275,7 @@ def sync(
         cpu_microarchitecture (Union[Unset, list[str]]):
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
+        installed (Union[Unset, bool]):
         o (Union[Unset, list[SoftwareVersionOEnum]]):
         offering_uuid (Union[Unset, UUID]):
         package_name (Union[Unset, str]):
@@ -298,6 +306,7 @@ def sync(
         cpu_microarchitecture=cpu_microarchitecture,
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
+        installed=installed,
         o=o,
         offering_uuid=offering_uuid,
         package_name=package_name,
@@ -323,6 +332,7 @@ async def asyncio_detailed(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -349,6 +359,7 @@ async def asyncio_detailed(
         cpu_microarchitecture (Union[Unset, list[str]]):
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
+        installed (Union[Unset, bool]):
         o (Union[Unset, list[SoftwareVersionOEnum]]):
         offering_uuid (Union[Unset, UUID]):
         package_name (Union[Unset, str]):
@@ -378,6 +389,7 @@ async def asyncio_detailed(
         cpu_microarchitecture=cpu_microarchitecture,
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
+        installed=installed,
         o=o,
         offering_uuid=offering_uuid,
         package_name=package_name,
@@ -407,6 +419,7 @@ async def asyncio(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -433,6 +446,7 @@ async def asyncio(
         cpu_microarchitecture (Union[Unset, list[str]]):
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
+        installed (Union[Unset, bool]):
         o (Union[Unset, list[SoftwareVersionOEnum]]):
         offering_uuid (Union[Unset, UUID]):
         package_name (Union[Unset, str]):
@@ -464,6 +478,7 @@ async def asyncio(
             cpu_microarchitecture=cpu_microarchitecture,
             gpu_arch=gpu_arch,
             has_gpu=has_gpu,
+            installed=installed,
             o=o,
             offering_uuid=offering_uuid,
             package_name=package_name,
@@ -490,6 +505,7 @@ def sync_all(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -516,6 +532,7 @@ def sync_all(
         cpu_microarchitecture (Union[Unset, list[str]]):
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
+        installed (Union[Unset, bool]):
         o (Union[Unset, list[SoftwareVersionOEnum]]):
         offering_uuid (Union[Unset, UUID]):
         package_name (Union[Unset, str]):
@@ -547,6 +564,7 @@ def sync_all(
         cpu_microarchitecture=cpu_microarchitecture,
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
+        installed=installed,
         o=o,
         offering_uuid=offering_uuid,
         package_name=package_name,
@@ -611,6 +629,7 @@ async def asyncio_all(
     cpu_microarchitecture: Union[Unset, list[str]] = UNSET,
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[SoftwareVersionOEnum]] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     package_name: Union[Unset, str] = UNSET,
@@ -637,6 +656,7 @@ async def asyncio_all(
         cpu_microarchitecture (Union[Unset, list[str]]):
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
+        installed (Union[Unset, bool]):
         o (Union[Unset, list[SoftwareVersionOEnum]]):
         offering_uuid (Union[Unset, UUID]):
         package_name (Union[Unset, str]):
@@ -668,6 +688,7 @@ async def asyncio_all(
         cpu_microarchitecture=cpu_microarchitecture,
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
+        installed=installed,
         o=o,
         offering_uuid=offering_uuid,
         package_name=package_name,

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.applicant_visibility_timing_enum import ApplicantVisibilityTimingEnum
 from ..models.label_kind_enum import LabelKindEnum
 
 if TYPE_CHECKING:
@@ -18,6 +19,7 @@ class WorkflowDescriptionApplicant:
     """
     Attributes:
         visible (bool):
+        visibility_timing (ApplicantVisibilityTimingEnum):
         label_kind (LabelKindEnum):
         label (str): What the applicant's tracker shows while the step is current.
         labels (StepAudienceStatusLabels):
@@ -25,6 +27,7 @@ class WorkflowDescriptionApplicant:
     """
 
     visible: bool
+    visibility_timing: ApplicantVisibilityTimingEnum
     label_kind: LabelKindEnum
     label: str
     labels: "StepAudienceStatusLabels"
@@ -33,6 +36,8 @@ class WorkflowDescriptionApplicant:
 
     def to_dict(self) -> dict[str, Any]:
         visible = self.visible
+
+        visibility_timing = self.visibility_timing.value
 
         label_kind = self.label_kind.value
 
@@ -47,6 +52,7 @@ class WorkflowDescriptionApplicant:
         field_dict.update(
             {
                 "visible": visible,
+                "visibility_timing": visibility_timing,
                 "label_kind": label_kind,
                 "label": label,
                 "labels": labels,
@@ -63,6 +69,8 @@ class WorkflowDescriptionApplicant:
         d = dict(src_dict)
         visible = d.pop("visible")
 
+        visibility_timing = ApplicantVisibilityTimingEnum(d.pop("visibility_timing"))
+
         label_kind = LabelKindEnum(d.pop("label_kind"))
 
         label = d.pop("label")
@@ -73,6 +81,7 @@ class WorkflowDescriptionApplicant:
 
         workflow_description_applicant = cls(
             visible=visible,
+            visibility_timing=visibility_timing,
             label_kind=label_kind,
             label=label,
             labels=labels,

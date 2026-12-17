@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Union
+from typing import Any, Union, cast
 from uuid import UUID
 
 import httpx
@@ -31,19 +31,27 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> OfferingSoftwareCatalog:
+def _parse_response(
+    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+) -> Union[Any, OfferingSoftwareCatalog]:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
     if response.status_code == 200:
         response_200 = OfferingSoftwareCatalog.from_dict(response.json())
 
         return response_200
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 
 def _build_response(
     *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[OfferingSoftwareCatalog]:
+) -> Response[Union[Any, OfferingSoftwareCatalog]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -57,11 +65,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchedOfferingSoftwareCatalogUpdateRequest,
-) -> Response[OfferingSoftwareCatalog]:
+) -> Response[Union[Any, OfferingSoftwareCatalog]]:
     """Update software catalog configuration
 
      Updates the configuration of a software catalog associated with an offering, such as enabled
-    architectures or partition.
+    architectures or partition. Switching tracks_installation off deletes the link's installation state.
 
     Args:
         uuid (UUID):
@@ -72,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OfferingSoftwareCatalog]
+        Response[Union[Any, OfferingSoftwareCatalog]]
     """
 
     kwargs = _get_kwargs(
@@ -92,11 +100,11 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PatchedOfferingSoftwareCatalogUpdateRequest,
-) -> OfferingSoftwareCatalog:
+) -> Union[Any, OfferingSoftwareCatalog]:
     """Update software catalog configuration
 
      Updates the configuration of a software catalog associated with an offering, such as enabled
-    architectures or partition.
+    architectures or partition. Switching tracks_installation off deletes the link's installation state.
 
     Args:
         uuid (UUID):
@@ -107,7 +115,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OfferingSoftwareCatalog
+        Union[Any, OfferingSoftwareCatalog]
     """
 
     return sync_detailed(
@@ -122,11 +130,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchedOfferingSoftwareCatalogUpdateRequest,
-) -> Response[OfferingSoftwareCatalog]:
+) -> Response[Union[Any, OfferingSoftwareCatalog]]:
     """Update software catalog configuration
 
      Updates the configuration of a software catalog associated with an offering, such as enabled
-    architectures or partition.
+    architectures or partition. Switching tracks_installation off deletes the link's installation state.
 
     Args:
         uuid (UUID):
@@ -137,7 +145,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OfferingSoftwareCatalog]
+        Response[Union[Any, OfferingSoftwareCatalog]]
     """
 
     kwargs = _get_kwargs(
@@ -155,11 +163,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PatchedOfferingSoftwareCatalogUpdateRequest,
-) -> OfferingSoftwareCatalog:
+) -> Union[Any, OfferingSoftwareCatalog]:
     """Update software catalog configuration
 
      Updates the configuration of a software catalog associated with an offering, such as enabled
-    architectures or partition.
+    architectures or partition. Switching tracks_installation off deletes the link's installation state.
 
     Args:
         uuid (UUID):
@@ -170,7 +178,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OfferingSoftwareCatalog
+        Union[Any, OfferingSoftwareCatalog]
     """
 
     return (

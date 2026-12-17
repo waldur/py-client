@@ -341,6 +341,8 @@ class ConstanceSettingsRequest:
         software_catalog_update_existing_packages (Union[Unset, bool]):
         software_catalog_cleanup_enabled (Union[Unset, bool]):
         software_catalog_retention_days (Union[Unset, int]):
+        software_catalog_push_max_entries (Union[Unset, int]):
+        software_catalog_push_max_catalogs (Union[Unset, int]):
         system_log_enabled (Union[Unset, bool]):
         system_log_max_rows_per_source (Union[Unset, int]):
         table_growth_monitoring_enabled (Union[Unset, bool]):
@@ -731,6 +733,8 @@ class ConstanceSettingsRequest:
     software_catalog_update_existing_packages: Union[Unset, bool] = UNSET
     software_catalog_cleanup_enabled: Union[Unset, bool] = UNSET
     software_catalog_retention_days: Union[Unset, int] = UNSET
+    software_catalog_push_max_entries: Union[Unset, int] = UNSET
+    software_catalog_push_max_catalogs: Union[Unset, int] = UNSET
     system_log_enabled: Union[Unset, bool] = UNSET
     system_log_max_rows_per_source: Union[Unset, int] = UNSET
     table_growth_monitoring_enabled: Union[Unset, bool] = UNSET
@@ -1672,6 +1676,10 @@ class ConstanceSettingsRequest:
 
         software_catalog_retention_days = self.software_catalog_retention_days
 
+        software_catalog_push_max_entries = self.software_catalog_push_max_entries
+
+        software_catalog_push_max_catalogs = self.software_catalog_push_max_catalogs
+
         system_log_enabled = self.system_log_enabled
 
         system_log_max_rows_per_source = self.system_log_max_rows_per_source
@@ -2513,6 +2521,10 @@ class ConstanceSettingsRequest:
             field_dict["SOFTWARE_CATALOG_CLEANUP_ENABLED"] = software_catalog_cleanup_enabled
         if software_catalog_retention_days is not UNSET:
             field_dict["SOFTWARE_CATALOG_RETENTION_DAYS"] = software_catalog_retention_days
+        if software_catalog_push_max_entries is not UNSET:
+            field_dict["SOFTWARE_CATALOG_PUSH_MAX_ENTRIES"] = software_catalog_push_max_entries
+        if software_catalog_push_max_catalogs is not UNSET:
+            field_dict["SOFTWARE_CATALOG_PUSH_MAX_CATALOGS"] = software_catalog_push_max_catalogs
         if system_log_enabled is not UNSET:
             field_dict["SYSTEM_LOG_ENABLED"] = system_log_enabled
         if system_log_max_rows_per_source is not UNSET:
@@ -3847,6 +3859,10 @@ class ConstanceSettingsRequest:
 
         software_catalog_retention_days = d.pop("SOFTWARE_CATALOG_RETENTION_DAYS", UNSET)
 
+        software_catalog_push_max_entries = d.pop("SOFTWARE_CATALOG_PUSH_MAX_ENTRIES", UNSET)
+
+        software_catalog_push_max_catalogs = d.pop("SOFTWARE_CATALOG_PUSH_MAX_CATALOGS", UNSET)
+
         system_log_enabled = d.pop("SYSTEM_LOG_ENABLED", UNSET)
 
         system_log_max_rows_per_source = d.pop("SYSTEM_LOG_MAX_ROWS_PER_SOURCE", UNSET)
@@ -4431,6 +4447,8 @@ class ConstanceSettingsRequest:
             software_catalog_update_existing_packages=software_catalog_update_existing_packages,
             software_catalog_cleanup_enabled=software_catalog_cleanup_enabled,
             software_catalog_retention_days=software_catalog_retention_days,
+            software_catalog_push_max_entries=software_catalog_push_max_entries,
+            software_catalog_push_max_catalogs=software_catalog_push_max_catalogs,
             system_log_enabled=system_log_enabled,
             system_log_max_rows_per_source=system_log_max_rows_per_source,
             table_growth_monitoring_enabled=table_growth_monitoring_enabled,

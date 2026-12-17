@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.applicant_visibility_timing_enum import ApplicantVisibilityTimingEnum
 from ..models.call_step_kind_enum import CallStepKindEnum
 from ..models.on_negative_enum import OnNegativeEnum
 from ..models.outcome_set_enum import OutcomeSetEnum
@@ -85,6 +86,7 @@ class ProposalWorkflowStepInstance:
         deadline (Union[None, datetime.datetime]): When the step is due: its round's due date for it, or its duration
             counted on the call's working calendar.
         applicant_visible (bool):
+        applicant_visibility_timing (ApplicantVisibilityTimingEnum):
         duration_in_days (Union[None, int]):
         is_required (bool):
         checklist_status (Union['StepChecklistStatus', None]):
@@ -153,6 +155,7 @@ class ProposalWorkflowStepInstance:
     completed_by: Union[None, UUID]
     deadline: Union[None, datetime.datetime]
     applicant_visible: bool
+    applicant_visibility_timing: ApplicantVisibilityTimingEnum
     duration_in_days: Union[None, int]
     is_required: bool
     checklist_status: Union["StepChecklistStatus", None]
@@ -300,6 +303,8 @@ class ProposalWorkflowStepInstance:
 
         applicant_visible = self.applicant_visible
 
+        applicant_visibility_timing = self.applicant_visibility_timing.value
+
         duration_in_days: Union[None, int]
         duration_in_days = self.duration_in_days
 
@@ -394,6 +399,7 @@ class ProposalWorkflowStepInstance:
                 "completed_by": completed_by,
                 "deadline": deadline,
                 "applicant_visible": applicant_visible,
+                "applicant_visibility_timing": applicant_visibility_timing,
                 "duration_in_days": duration_in_days,
                 "is_required": is_required,
                 "checklist_status": checklist_status,
@@ -659,6 +665,8 @@ class ProposalWorkflowStepInstance:
 
         applicant_visible = d.pop("applicant_visible")
 
+        applicant_visibility_timing = ApplicantVisibilityTimingEnum(d.pop("applicant_visibility_timing"))
+
         def _parse_duration_in_days(data: object) -> Union[None, int]:
             if data is None:
                 return data
@@ -792,6 +800,7 @@ class ProposalWorkflowStepInstance:
             completed_by=completed_by,
             deadline=deadline,
             applicant_visible=applicant_visible,
+            applicant_visibility_timing=applicant_visibility_timing,
             duration_in_days=duration_in_days,
             is_required=is_required,
             checklist_status=checklist_status,

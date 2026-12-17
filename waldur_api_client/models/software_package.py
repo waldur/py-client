@@ -39,6 +39,9 @@ class SoftwarePackage:
         version_count (int):
         extension_count (int):
         versions (list['NestedSoftwareVersion']):
+        installed (Union[None, bool]): Whether any version is installed for the offering given by offering_uuid. Null
+            without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when
+            the offering's link to the catalog does not track installation.
         description (Union[Unset, str]):
         homepage (Union[None, Unset, str]):
         is_extension (Union[Unset, bool]): Whether this package is an extension of another package
@@ -62,6 +65,7 @@ class SoftwarePackage:
     version_count: int
     extension_count: int
     versions: list["NestedSoftwareVersion"]
+    installed: Union[None, bool]
     description: Union[Unset, str] = UNSET
     homepage: Union[None, Unset, str] = UNSET
     is_extension: Union[Unset, bool] = UNSET
@@ -113,6 +117,9 @@ class SoftwarePackage:
             versions_item = versions_item_data.to_dict()
             versions.append(versions_item)
 
+        installed: Union[None, bool]
+        installed = self.installed
+
         description = self.description
 
         homepage: Union[None, Unset, str]
@@ -145,6 +152,7 @@ class SoftwarePackage:
                 "version_count": version_count,
                 "extension_count": extension_count,
                 "versions": versions,
+                "installed": installed,
             }
         )
         if description is not UNSET:
@@ -213,6 +221,13 @@ class SoftwarePackage:
 
             versions.append(versions_item)
 
+        def _parse_installed(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        installed = _parse_installed(d.pop("installed"))
+
         description = d.pop("description", UNSET)
 
         def _parse_homepage(data: object) -> Union[None, Unset, str]:
@@ -245,6 +260,7 @@ class SoftwarePackage:
             version_count=version_count,
             extension_count=extension_count,
             versions=versions,
+            installed=installed,
             description=description,
             homepage=homepage,
             is_extension=is_extension,

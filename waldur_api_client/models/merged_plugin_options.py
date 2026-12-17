@@ -123,6 +123,8 @@ class MergedPluginOptions:
         enable_scim_entitlements (Union[Unset, bool]): Include this offering in outbound SCIM user entitlement sync.
             Login hosts are read from scim_login_nodes. When unset or false, this offering is not pushed to the remote SCIM
             service even if SCIM_MEMBERSHIP_SYNC_ENABLED is on.
+        software_requests_enabled (Union[Unset, bool]): Let signed-in users request installation of software from the
+            offering's Software tab. Off when unset.
         scim_login_nodes (Union[Unset, list[str]]): Bare hostnames of login nodes included in outbound SCIM entitlements
             when enable_scim_entitlements is set. Each entry is a DNS hostname only (for example login.example.org): stored
             lowercased, with no ssh:// URL, user@host, or host:port. These are not access links and do not appear in the
@@ -368,6 +370,7 @@ class MergedPluginOptions:
     enable_resource_limit_change_requests: Union[Unset, bool] = UNSET
     enable_membership_sync_status: Union[Unset, bool] = UNSET
     enable_scim_entitlements: Union[Unset, bool] = UNSET
+    software_requests_enabled: Union[Unset, bool] = UNSET
     scim_login_nodes: Union[Unset, list[str]] = UNSET
     scim_login_port: Union[None, Unset, int] = UNSET
     enable_resource_access_subnets: Union[Unset, bool] = UNSET
@@ -581,6 +584,8 @@ class MergedPluginOptions:
         enable_membership_sync_status = self.enable_membership_sync_status
 
         enable_scim_entitlements = self.enable_scim_entitlements
+
+        software_requests_enabled = self.software_requests_enabled
 
         scim_login_nodes: Union[Unset, list[str]] = UNSET
         if not isinstance(self.scim_login_nodes, Unset):
@@ -970,6 +975,8 @@ class MergedPluginOptions:
             field_dict["enable_membership_sync_status"] = enable_membership_sync_status
         if enable_scim_entitlements is not UNSET:
             field_dict["enable_scim_entitlements"] = enable_scim_entitlements
+        if software_requests_enabled is not UNSET:
+            field_dict["software_requests_enabled"] = software_requests_enabled
         if scim_login_nodes is not UNSET:
             field_dict["scim_login_nodes"] = scim_login_nodes
         if scim_login_port is not UNSET:
@@ -1343,6 +1350,8 @@ class MergedPluginOptions:
         enable_membership_sync_status = d.pop("enable_membership_sync_status", UNSET)
 
         enable_scim_entitlements = d.pop("enable_scim_entitlements", UNSET)
+
+        software_requests_enabled = d.pop("software_requests_enabled", UNSET)
 
         scim_login_nodes = cast(list[str], d.pop("scim_login_nodes", UNSET))
 
@@ -1815,6 +1824,7 @@ class MergedPluginOptions:
             enable_resource_limit_change_requests=enable_resource_limit_change_requests,
             enable_membership_sync_status=enable_membership_sync_status,
             enable_scim_entitlements=enable_scim_entitlements,
+            software_requests_enabled=software_requests_enabled,
             scim_login_nodes=scim_login_nodes,
             scim_login_port=scim_login_port,
             enable_resource_access_subnets=enable_resource_access_subnets,

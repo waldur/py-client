@@ -1,5 +1,6 @@
 from http import HTTPStatus
 from typing import Any, Union
+from uuid import UUID
 
 import httpx
 
@@ -15,10 +16,13 @@ def _get_kwargs(
     auto_update_enabled: Union[Unset, bool] = UNSET,
     catalog_type: Union[Unset, CatalogTypeEnum] = UNSET,
     description: Union[Unset, str] = UNSET,
+    linkable_by_customer_uuid: Union[Unset, UUID] = UNSET,
     name: Union[Unset, str] = UNSET,
     o: Union[Unset, list[SoftwareCatalogOEnum]] = UNSET,
+    owner_customer_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    pushed: Union[Unset, bool] = UNSET,
     version: Union[Unset, str] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
@@ -33,6 +37,11 @@ def _get_kwargs(
 
     params["description"] = description
 
+    json_linkable_by_customer_uuid: Union[Unset, str] = UNSET
+    if not isinstance(linkable_by_customer_uuid, Unset):
+        json_linkable_by_customer_uuid = str(linkable_by_customer_uuid)
+    params["linkable_by_customer_uuid"] = json_linkable_by_customer_uuid
+
     params["name"] = name
 
     json_o: Union[Unset, list[str]] = UNSET
@@ -44,9 +53,16 @@ def _get_kwargs(
 
     params["o"] = json_o
 
+    json_owner_customer_uuid: Union[Unset, str] = UNSET
+    if not isinstance(owner_customer_uuid, Unset):
+        json_owner_customer_uuid = str(owner_customer_uuid)
+    params["owner_customer_uuid"] = json_owner_customer_uuid
+
     params["page"] = page
 
     params["page_size"] = page_size
+
+    params["pushed"] = pushed
 
     params["version"] = version
 
@@ -93,10 +109,13 @@ def sync_detailed(
     auto_update_enabled: Union[Unset, bool] = UNSET,
     catalog_type: Union[Unset, CatalogTypeEnum] = UNSET,
     description: Union[Unset, str] = UNSET,
+    linkable_by_customer_uuid: Union[Unset, UUID] = UNSET,
     name: Union[Unset, str] = UNSET,
     o: Union[Unset, list[SoftwareCatalogOEnum]] = UNSET,
+    owner_customer_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    pushed: Union[Unset, bool] = UNSET,
     version: Union[Unset, str] = UNSET,
 ) -> Response[int]:
     """Discover available software catalog versions
@@ -107,10 +126,13 @@ def sync_detailed(
         auto_update_enabled (Union[Unset, bool]):
         catalog_type (Union[Unset, CatalogTypeEnum]):
         description (Union[Unset, str]):
+        linkable_by_customer_uuid (Union[Unset, UUID]):
         name (Union[Unset, str]):
         o (Union[Unset, list[SoftwareCatalogOEnum]]):
+        owner_customer_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        pushed (Union[Unset, bool]):
         version (Union[Unset, str]):
 
     Raises:
@@ -125,10 +147,13 @@ def sync_detailed(
         auto_update_enabled=auto_update_enabled,
         catalog_type=catalog_type,
         description=description,
+        linkable_by_customer_uuid=linkable_by_customer_uuid,
         name=name,
         o=o,
+        owner_customer_uuid=owner_customer_uuid,
         page=page,
         page_size=page_size,
+        pushed=pushed,
         version=version,
     )
 
@@ -145,10 +170,13 @@ def sync(
     auto_update_enabled: Union[Unset, bool] = UNSET,
     catalog_type: Union[Unset, CatalogTypeEnum] = UNSET,
     description: Union[Unset, str] = UNSET,
+    linkable_by_customer_uuid: Union[Unset, UUID] = UNSET,
     name: Union[Unset, str] = UNSET,
     o: Union[Unset, list[SoftwareCatalogOEnum]] = UNSET,
+    owner_customer_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    pushed: Union[Unset, bool] = UNSET,
     version: Union[Unset, str] = UNSET,
 ) -> int:
     """Discover available software catalog versions
@@ -159,10 +187,13 @@ def sync(
         auto_update_enabled (Union[Unset, bool]):
         catalog_type (Union[Unset, CatalogTypeEnum]):
         description (Union[Unset, str]):
+        linkable_by_customer_uuid (Union[Unset, UUID]):
         name (Union[Unset, str]):
         o (Union[Unset, list[SoftwareCatalogOEnum]]):
+        owner_customer_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        pushed (Union[Unset, bool]):
         version (Union[Unset, str]):
 
     Raises:
@@ -178,10 +209,13 @@ def sync(
         auto_update_enabled=auto_update_enabled,
         catalog_type=catalog_type,
         description=description,
+        linkable_by_customer_uuid=linkable_by_customer_uuid,
         name=name,
         o=o,
+        owner_customer_uuid=owner_customer_uuid,
         page=page,
         page_size=page_size,
+        pushed=pushed,
         version=version,
     ).parsed
 
@@ -192,10 +226,13 @@ async def asyncio_detailed(
     auto_update_enabled: Union[Unset, bool] = UNSET,
     catalog_type: Union[Unset, CatalogTypeEnum] = UNSET,
     description: Union[Unset, str] = UNSET,
+    linkable_by_customer_uuid: Union[Unset, UUID] = UNSET,
     name: Union[Unset, str] = UNSET,
     o: Union[Unset, list[SoftwareCatalogOEnum]] = UNSET,
+    owner_customer_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    pushed: Union[Unset, bool] = UNSET,
     version: Union[Unset, str] = UNSET,
 ) -> Response[int]:
     """Discover available software catalog versions
@@ -206,10 +243,13 @@ async def asyncio_detailed(
         auto_update_enabled (Union[Unset, bool]):
         catalog_type (Union[Unset, CatalogTypeEnum]):
         description (Union[Unset, str]):
+        linkable_by_customer_uuid (Union[Unset, UUID]):
         name (Union[Unset, str]):
         o (Union[Unset, list[SoftwareCatalogOEnum]]):
+        owner_customer_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        pushed (Union[Unset, bool]):
         version (Union[Unset, str]):
 
     Raises:
@@ -224,10 +264,13 @@ async def asyncio_detailed(
         auto_update_enabled=auto_update_enabled,
         catalog_type=catalog_type,
         description=description,
+        linkable_by_customer_uuid=linkable_by_customer_uuid,
         name=name,
         o=o,
+        owner_customer_uuid=owner_customer_uuid,
         page=page,
         page_size=page_size,
+        pushed=pushed,
         version=version,
     )
 
@@ -242,10 +285,13 @@ async def asyncio(
     auto_update_enabled: Union[Unset, bool] = UNSET,
     catalog_type: Union[Unset, CatalogTypeEnum] = UNSET,
     description: Union[Unset, str] = UNSET,
+    linkable_by_customer_uuid: Union[Unset, UUID] = UNSET,
     name: Union[Unset, str] = UNSET,
     o: Union[Unset, list[SoftwareCatalogOEnum]] = UNSET,
+    owner_customer_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
+    pushed: Union[Unset, bool] = UNSET,
     version: Union[Unset, str] = UNSET,
 ) -> int:
     """Discover available software catalog versions
@@ -256,10 +302,13 @@ async def asyncio(
         auto_update_enabled (Union[Unset, bool]):
         catalog_type (Union[Unset, CatalogTypeEnum]):
         description (Union[Unset, str]):
+        linkable_by_customer_uuid (Union[Unset, UUID]):
         name (Union[Unset, str]):
         o (Union[Unset, list[SoftwareCatalogOEnum]]):
+        owner_customer_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
+        pushed (Union[Unset, bool]):
         version (Union[Unset, str]):
 
     Raises:
@@ -276,10 +325,13 @@ async def asyncio(
             auto_update_enabled=auto_update_enabled,
             catalog_type=catalog_type,
             description=description,
+            linkable_by_customer_uuid=linkable_by_customer_uuid,
             name=name,
             o=o,
+            owner_customer_uuid=owner_customer_uuid,
             page=page,
             page_size=page_size,
+            pushed=pushed,
             version=version,
         )
     ).parsed

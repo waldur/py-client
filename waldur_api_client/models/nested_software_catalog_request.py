@@ -16,10 +16,13 @@ class NestedSoftwareCatalogRequest:
         enabled_cpu_family (Union[Unset, list[str]]): List of enabled CPU families: ['x86_64', 'aarch64']
         enabled_cpu_microarchitectures (Union[Unset, list[str]]): List of enabled CPU microarchitectures: ['generic',
             'zen3']
+        tracks_installation (Union[Unset, bool]): Whether the offering records which versions of this catalog are
+            installed. When disabled, every version counts as available.
     """
 
     enabled_cpu_family: Union[Unset, list[str]] = UNSET
     enabled_cpu_microarchitectures: Union[Unset, list[str]] = UNSET
+    tracks_installation: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +34,8 @@ class NestedSoftwareCatalogRequest:
         if not isinstance(self.enabled_cpu_microarchitectures, Unset):
             enabled_cpu_microarchitectures = self.enabled_cpu_microarchitectures
 
+        tracks_installation = self.tracks_installation
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -38,6 +43,8 @@ class NestedSoftwareCatalogRequest:
             field_dict["enabled_cpu_family"] = enabled_cpu_family
         if enabled_cpu_microarchitectures is not UNSET:
             field_dict["enabled_cpu_microarchitectures"] = enabled_cpu_microarchitectures
+        if tracks_installation is not UNSET:
+            field_dict["tracks_installation"] = tracks_installation
 
         return field_dict
 
@@ -48,9 +55,12 @@ class NestedSoftwareCatalogRequest:
 
         enabled_cpu_microarchitectures = cast(list[str], d.pop("enabled_cpu_microarchitectures", UNSET))
 
+        tracks_installation = d.pop("tracks_installation", UNSET)
+
         nested_software_catalog_request = cls(
             enabled_cpu_family=enabled_cpu_family,
             enabled_cpu_microarchitectures=enabled_cpu_microarchitectures,
+            tracks_installation=tracks_installation,
         )
 
         nested_software_catalog_request.additional_properties = d

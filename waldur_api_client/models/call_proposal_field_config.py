@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,6 +23,9 @@ class CallProposalFieldConfig:
             be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
         supporting_documentation_types (Union[Unset, list[SupportingDocumentationTypesEnum]]): The document formats a
             supporting document may have. Empty accepts every format.
+        supporting_documents_max_pdf_pages (Union[None, Unset, int]): How many pages a supporting document in PDF may
+            have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other
+            formats are not counted.
     """
 
     field_project_summary: Union[Unset, ProposalFieldStateEnum] = UNSET
@@ -31,6 +34,7 @@ class CallProposalFieldConfig:
     field_supporting_documentation: Union[Unset, ProposalFieldStateEnum] = UNSET
     minimum_supporting_documents: Union[Unset, int] = UNSET
     supporting_documentation_types: Union[Unset, list[SupportingDocumentationTypesEnum]] = UNSET
+    supporting_documents_max_pdf_pages: Union[None, Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,6 +63,12 @@ class CallProposalFieldConfig:
                 supporting_documentation_types_item = supporting_documentation_types_item_data.value
                 supporting_documentation_types.append(supporting_documentation_types_item)
 
+        supporting_documents_max_pdf_pages: Union[None, Unset, int]
+        if isinstance(self.supporting_documents_max_pdf_pages, Unset):
+            supporting_documents_max_pdf_pages = UNSET
+        else:
+            supporting_documents_max_pdf_pages = self.supporting_documents_max_pdf_pages
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -74,6 +84,8 @@ class CallProposalFieldConfig:
             field_dict["minimum_supporting_documents"] = minimum_supporting_documents
         if supporting_documentation_types is not UNSET:
             field_dict["supporting_documentation_types"] = supporting_documentation_types
+        if supporting_documents_max_pdf_pages is not UNSET:
+            field_dict["supporting_documents_max_pdf_pages"] = supporting_documents_max_pdf_pages
 
         return field_dict
 
@@ -119,6 +131,17 @@ class CallProposalFieldConfig:
 
             supporting_documentation_types.append(supporting_documentation_types_item)
 
+        def _parse_supporting_documents_max_pdf_pages(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        supporting_documents_max_pdf_pages = _parse_supporting_documents_max_pdf_pages(
+            d.pop("supporting_documents_max_pdf_pages", UNSET)
+        )
+
         call_proposal_field_config = cls(
             field_project_summary=field_project_summary,
             field_description=field_description,
@@ -126,6 +149,7 @@ class CallProposalFieldConfig:
             field_supporting_documentation=field_supporting_documentation,
             minimum_supporting_documents=minimum_supporting_documents,
             supporting_documentation_types=supporting_documentation_types,
+            supporting_documents_max_pdf_pages=supporting_documents_max_pdf_pages,
         )
 
         call_proposal_field_config.additional_properties = d

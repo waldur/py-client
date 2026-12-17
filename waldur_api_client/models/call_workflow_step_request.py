@@ -6,6 +6,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.allocation_time_enum import AllocationTimeEnum
+from ..models.applicant_visibility_timing_enum import ApplicantVisibilityTimingEnum
 from ..models.automatic_decision_guard_enum import AutomaticDecisionGuardEnum
 from ..models.blank_enum import BlankEnum
 from ..models.call_step_kind_enum import CallStepKindEnum
@@ -71,6 +72,7 @@ class CallWorkflowStepRequest:
             latest completed input step that has one: the average of its reviews, else of the rating answers in its
             checklists. Otherwise all the proposal's submitted reviews count.
         applicant_visible (Union[Unset, bool]): Whether the applicant can see step details (not just status).
+        applicant_visibility_timing (Union[Unset, ApplicantVisibilityTimingEnum]):
         completer (Union[BlankEnum, None, ResponsibleRoleEnum, Unset]): Role expected to complete this step.
         responsible_role (Union[None, ResponsibleRoleEnum, Unset]): Deprecated alias of completer.
         completer_proposal_role (Union[None, UUID, Unset]): The call's evaluator role whose holders complete the step;
@@ -149,6 +151,7 @@ class CallWorkflowStepRequest:
     min_reviewers: Union[None, Unset, int] = UNSET
     min_score_threshold: Union[None, Unset, str] = UNSET
     applicant_visible: Union[Unset, bool] = UNSET
+    applicant_visibility_timing: Union[Unset, ApplicantVisibilityTimingEnum] = UNSET
     completer: Union[BlankEnum, None, ResponsibleRoleEnum, Unset] = UNSET
     responsible_role: Union[None, ResponsibleRoleEnum, Unset] = UNSET
     completer_proposal_role: Union[None, UUID, Unset] = UNSET
@@ -261,6 +264,10 @@ class CallWorkflowStepRequest:
             min_score_threshold = self.min_score_threshold
 
         applicant_visible = self.applicant_visible
+
+        applicant_visibility_timing: Union[Unset, str] = UNSET
+        if not isinstance(self.applicant_visibility_timing, Unset):
+            applicant_visibility_timing = self.applicant_visibility_timing.value
 
         completer: Union[None, Unset, str]
         if isinstance(self.completer, Unset):
@@ -428,6 +435,8 @@ class CallWorkflowStepRequest:
             field_dict["min_score_threshold"] = min_score_threshold
         if applicant_visible is not UNSET:
             field_dict["applicant_visible"] = applicant_visible
+        if applicant_visibility_timing is not UNSET:
+            field_dict["applicant_visibility_timing"] = applicant_visibility_timing
         if completer is not UNSET:
             field_dict["completer"] = completer
         if responsible_role is not UNSET:
@@ -602,6 +611,13 @@ class CallWorkflowStepRequest:
         min_score_threshold = _parse_min_score_threshold(d.pop("min_score_threshold", UNSET))
 
         applicant_visible = d.pop("applicant_visible", UNSET)
+
+        _applicant_visibility_timing = d.pop("applicant_visibility_timing", UNSET)
+        applicant_visibility_timing: Union[Unset, ApplicantVisibilityTimingEnum]
+        if isinstance(_applicant_visibility_timing, Unset):
+            applicant_visibility_timing = UNSET
+        else:
+            applicant_visibility_timing = ApplicantVisibilityTimingEnum(_applicant_visibility_timing)
 
         def _parse_completer(data: object) -> Union[BlankEnum, None, ResponsibleRoleEnum, Unset]:
             if data is None:
@@ -811,6 +827,7 @@ class CallWorkflowStepRequest:
             min_reviewers=min_reviewers,
             min_score_threshold=min_score_threshold,
             applicant_visible=applicant_visible,
+            applicant_visibility_timing=applicant_visibility_timing,
             completer=completer,
             responsible_role=responsible_role,
             completer_proposal_role=completer_proposal_role,

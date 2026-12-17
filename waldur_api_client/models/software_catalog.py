@@ -29,6 +29,10 @@ class SoftwareCatalog:
         version (str): Catalog version (e.g., 2023.06, 0.21.0)
         catalog_type_display (str):
         supports_cpu_target_restrictions (bool):
+        pushed (bool): Whether push_catalog created this catalog; only such catalogs accept pushes
+        owner_uuid (Union[None, UUID]): Organization that owns this pushed catalog: only its offerings may push to it or
+            link it, except by staff
+        owner_name (Union[None, str]):
         last_update_attempt (Union[None, datetime.datetime]):
         last_successful_update (Union[None, datetime.datetime]):
         package_count (int):
@@ -51,6 +55,9 @@ class SoftwareCatalog:
     version: str
     catalog_type_display: str
     supports_cpu_target_restrictions: bool
+    pushed: bool
+    owner_uuid: Union[None, UUID]
+    owner_name: Union[None, str]
     last_update_attempt: Union[None, datetime.datetime]
     last_successful_update: Union[None, datetime.datetime]
     package_count: int
@@ -80,6 +87,17 @@ class SoftwareCatalog:
         catalog_type_display = self.catalog_type_display
 
         supports_cpu_target_restrictions = self.supports_cpu_target_restrictions
+
+        pushed = self.pushed
+
+        owner_uuid: Union[None, str]
+        if isinstance(self.owner_uuid, UUID):
+            owner_uuid = str(self.owner_uuid)
+        else:
+            owner_uuid = self.owner_uuid
+
+        owner_name: Union[None, str]
+        owner_name = self.owner_name
 
         last_update_attempt: Union[None, str]
         if isinstance(self.last_update_attempt, datetime.datetime):
@@ -127,6 +145,9 @@ class SoftwareCatalog:
                 "version": version,
                 "catalog_type_display": catalog_type_display,
                 "supports_cpu_target_restrictions": supports_cpu_target_restrictions,
+                "pushed": pushed,
+                "owner_uuid": owner_uuid,
+                "owner_name": owner_name,
                 "last_update_attempt": last_update_attempt,
                 "last_successful_update": last_successful_update,
                 "package_count": package_count,
@@ -169,6 +190,30 @@ class SoftwareCatalog:
         catalog_type_display = d.pop("catalog_type_display")
 
         supports_cpu_target_restrictions = d.pop("supports_cpu_target_restrictions")
+
+        pushed = d.pop("pushed")
+
+        def _parse_owner_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                owner_uuid_type_0 = UUID(data)
+
+                return owner_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        owner_uuid = _parse_owner_uuid(d.pop("owner_uuid"))
+
+        def _parse_owner_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        owner_name = _parse_owner_name(d.pop("owner_name"))
 
         def _parse_last_update_attempt(data: object) -> Union[None, datetime.datetime]:
             if data is None:
@@ -237,6 +282,9 @@ class SoftwareCatalog:
             version=version,
             catalog_type_display=catalog_type_display,
             supports_cpu_target_restrictions=supports_cpu_target_restrictions,
+            pushed=pushed,
+            owner_uuid=owner_uuid,
+            owner_name=owner_name,
             last_update_attempt=last_update_attempt,
             last_successful_update=last_successful_update,
             package_count=package_count,

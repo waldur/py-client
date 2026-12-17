@@ -30,6 +30,9 @@ class NestedSoftwareVersion:
         extensions (list[Any]):
         toolchain (Union['SoftwareToolchain', None]):
         toolchain_families_compatibility (list[Any]):
+        installed (Union[None, bool]): Whether this version is installed for the offering given by offering_uuid. Null
+            without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when
+            the offering's link to the catalog does not track installation.
         module_version (Union[Unset, str]): EESSI EasyBuild module version
         release_date (Union[None, Unset, datetime.date]):
     """
@@ -42,6 +45,7 @@ class NestedSoftwareVersion:
     extensions: list[Any]
     toolchain: Union["SoftwareToolchain", None]
     toolchain_families_compatibility: list[Any]
+    installed: Union[None, bool]
     module_version: Union[Unset, str] = UNSET
     release_date: Union[None, Unset, datetime.date] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -77,6 +81,9 @@ class NestedSoftwareVersion:
 
         toolchain_families_compatibility = self.toolchain_families_compatibility
 
+        installed: Union[None, bool]
+        installed = self.installed
+
         module_version = self.module_version
 
         release_date: Union[None, Unset, str]
@@ -99,6 +106,7 @@ class NestedSoftwareVersion:
                 "extensions": extensions,
                 "toolchain": toolchain,
                 "toolchain_families_compatibility": toolchain_families_compatibility,
+                "installed": installed,
             }
         )
         if module_version is not UNSET:
@@ -162,6 +170,13 @@ class NestedSoftwareVersion:
 
         toolchain_families_compatibility = cast(list[Any], d.pop("toolchain_families_compatibility"))
 
+        def _parse_installed(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        installed = _parse_installed(d.pop("installed"))
+
         module_version = d.pop("module_version", UNSET)
 
         def _parse_release_date(data: object) -> Union[None, Unset, datetime.date]:
@@ -190,6 +205,7 @@ class NestedSoftwareVersion:
             extensions=extensions,
             toolchain=toolchain,
             toolchain_families_compatibility=toolchain_families_compatibility,
+            installed=installed,
             module_version=module_version,
             release_date=release_date,
         )

@@ -224,7 +224,9 @@ def sync_detailed(
 ) -> Response[list["ReleasedReport"]]:
     """The reports of the proposal's steps released to the applicant, such as the consolidated report or
     final feedback. For the call team, and for the applicant team once released -- whatever the call
-    says about showing reviews -- unless the decision is held for the round's publication.
+    says about showing reviews -- unless the decision is held for the round's publication. The report of
+    a step shown at results publication reaches the applicant team only once the proposal's decision is
+    released to them.
 
     Args:
         uuid (UUID):
@@ -327,7 +329,9 @@ def sync(
 ) -> list["ReleasedReport"]:
     """The reports of the proposal's steps released to the applicant, such as the consolidated report or
     final feedback. For the call team, and for the applicant team once released -- whatever the call
-    says about showing reviews -- unless the decision is held for the round's publication.
+    says about showing reviews -- unless the decision is held for the round's publication. The report of
+    a step shown at results publication reaches the applicant team only once the proposal's decision is
+    released to them.
 
     Args:
         uuid (UUID):
@@ -425,7 +429,9 @@ async def asyncio_detailed(
 ) -> Response[list["ReleasedReport"]]:
     """The reports of the proposal's steps released to the applicant, such as the consolidated report or
     final feedback. For the call team, and for the applicant team once released -- whatever the call
-    says about showing reviews -- unless the decision is held for the round's publication.
+    says about showing reviews -- unless the decision is held for the round's publication. The report of
+    a step shown at results publication reaches the applicant team only once the proposal's decision is
+    released to them.
 
     Args:
         uuid (UUID):
@@ -526,7 +532,9 @@ async def asyncio(
 ) -> list["ReleasedReport"]:
     """The reports of the proposal's steps released to the applicant, such as the consolidated report or
     final feedback. For the call team, and for the applicant team once released -- whatever the call
-    says about showing reviews -- unless the decision is held for the round's publication.
+    says about showing reviews -- unless the decision is held for the round's publication. The report of
+    a step shown at results publication reaches the applicant team only once the proposal's decision is
+    released to them.
 
     Args:
         uuid (UUID):

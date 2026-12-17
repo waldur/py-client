@@ -20,6 +20,8 @@ class OfferingSoftwareCatalogRequest:
         enabled_cpu_microarchitectures (Union[Unset, list[str]]): List of enabled CPU microarchitectures: ['generic',
             'zen3']
         partition (Union[None, UUID, Unset]):
+        tracks_installation (Union[Unset, bool]): Whether the offering records which versions of this catalog are
+            installed. When disabled, every version counts as available.
     """
 
     offering: UUID
@@ -27,6 +29,7 @@ class OfferingSoftwareCatalogRequest:
     enabled_cpu_family: Union[Unset, list[str]] = UNSET
     enabled_cpu_microarchitectures: Union[Unset, list[str]] = UNSET
     partition: Union[None, UUID, Unset] = UNSET
+    tracks_installation: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,6 +53,8 @@ class OfferingSoftwareCatalogRequest:
         else:
             partition = self.partition
 
+        tracks_installation = self.tracks_installation
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -64,6 +69,8 @@ class OfferingSoftwareCatalogRequest:
             field_dict["enabled_cpu_microarchitectures"] = enabled_cpu_microarchitectures
         if partition is not UNSET:
             field_dict["partition"] = partition
+        if tracks_installation is not UNSET:
+            field_dict["tracks_installation"] = tracks_installation
 
         return field_dict
 
@@ -95,12 +102,15 @@ class OfferingSoftwareCatalogRequest:
 
         partition = _parse_partition(d.pop("partition", UNSET))
 
+        tracks_installation = d.pop("tracks_installation", UNSET)
+
         offering_software_catalog_request = cls(
             offering=offering,
             catalog=catalog,
             enabled_cpu_family=enabled_cpu_family,
             enabled_cpu_microarchitectures=enabled_cpu_microarchitectures,
             partition=partition,
+            tracks_installation=tracks_installation,
         )
 
         offering_software_catalog_request.additional_properties = d

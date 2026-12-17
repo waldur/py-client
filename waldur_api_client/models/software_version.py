@@ -38,6 +38,9 @@ class SoftwareVersion:
         extensions (list[Any]):
         toolchain (Union['SoftwareToolchain', None]):
         toolchain_families_compatibility (list[Any]):
+        installed (Union[None, bool]): Whether this version is installed for the offering given by offering_uuid. Null
+            without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when
+            the offering's link to the catalog does not track installation.
     """
 
     url: str
@@ -57,6 +60,7 @@ class SoftwareVersion:
     extensions: list[Any]
     toolchain: Union["SoftwareToolchain", None]
     toolchain_families_compatibility: list[Any]
+    installed: Union[None, bool]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -109,6 +113,9 @@ class SoftwareVersion:
 
         toolchain_families_compatibility = self.toolchain_families_compatibility
 
+        installed: Union[None, bool]
+        installed = self.installed
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -130,6 +137,7 @@ class SoftwareVersion:
                 "extensions": extensions,
                 "toolchain": toolchain,
                 "toolchain_families_compatibility": toolchain_families_compatibility,
+                "installed": installed,
             }
         )
 
@@ -216,6 +224,13 @@ class SoftwareVersion:
 
         toolchain_families_compatibility = cast(list[Any], d.pop("toolchain_families_compatibility"))
 
+        def _parse_installed(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        installed = _parse_installed(d.pop("installed"))
+
         software_version = cls(
             url=url,
             uuid=uuid,
@@ -234,6 +249,7 @@ class SoftwareVersion:
             extensions=extensions,
             toolchain=toolchain,
             toolchain_families_compatibility=toolchain_families_compatibility,
+            installed=installed,
         )
 
         software_version.additional_properties = d

@@ -44,7 +44,9 @@ def sync_detailed(
 ) -> Response[Any]:
     """Delete a software catalog
 
-     Deletes a software catalog. Requires staff permissions.
+     Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an
+    organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service
+    provider.
 
     Args:
         uuid (UUID):
@@ -75,7 +77,9 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """Delete a software catalog
 
-     Deletes a software catalog. Requires staff permissions.
+     Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an
+    organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service
+    provider.
 
     Args:
         uuid (UUID):

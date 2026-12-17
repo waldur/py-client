@@ -33,6 +33,7 @@ def _get_kwargs(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -96,6 +97,8 @@ def _get_kwargs(
     params["has_gpu"] = has_gpu
 
     params["has_version"] = has_version
+
+    params["installed"] = installed
 
     params["is_extension"] = is_extension
 
@@ -186,6 +189,7 @@ def sync_detailed(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -221,6 +225,7 @@ def sync_detailed(
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
         has_version (Union[Unset, str]):
+        installed (Union[Unset, bool]):
         is_extension (Union[Unset, bool]):
         license_ (Union[Unset, str]):
         name (Union[Unset, str]):
@@ -259,6 +264,7 @@ def sync_detailed(
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
         has_version=has_version,
+        installed=installed,
         is_extension=is_extension,
         license_=license_,
         name=name,
@@ -299,6 +305,7 @@ def sync(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -334,6 +341,7 @@ def sync(
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
         has_version (Union[Unset, str]):
+        installed (Union[Unset, bool]):
         is_extension (Union[Unset, bool]):
         license_ (Union[Unset, str]):
         name (Union[Unset, str]):
@@ -373,6 +381,7 @@ def sync(
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
         has_version=has_version,
+        installed=installed,
         is_extension=is_extension,
         license_=license_,
         name=name,
@@ -407,6 +416,7 @@ async def asyncio_detailed(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -442,6 +452,7 @@ async def asyncio_detailed(
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
         has_version (Union[Unset, str]):
+        installed (Union[Unset, bool]):
         is_extension (Union[Unset, bool]):
         license_ (Union[Unset, str]):
         name (Union[Unset, str]):
@@ -480,6 +491,7 @@ async def asyncio_detailed(
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
         has_version=has_version,
+        installed=installed,
         is_extension=is_extension,
         license_=license_,
         name=name,
@@ -518,6 +530,7 @@ async def asyncio(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -553,6 +566,7 @@ async def asyncio(
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
         has_version (Union[Unset, str]):
+        installed (Union[Unset, bool]):
         is_extension (Union[Unset, bool]):
         license_ (Union[Unset, str]):
         name (Union[Unset, str]):
@@ -593,6 +607,7 @@ async def asyncio(
             gpu_arch=gpu_arch,
             has_gpu=has_gpu,
             has_version=has_version,
+            installed=installed,
             is_extension=is_extension,
             license_=license_,
             name=name,
@@ -628,6 +643,7 @@ def sync_all(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -665,6 +681,7 @@ def sync_all(
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
         has_version (Union[Unset, str]):
+        installed (Union[Unset, bool]):
         is_extension (Union[Unset, bool]):
         license_ (Union[Unset, str]):
         name (Union[Unset, str]):
@@ -707,6 +724,7 @@ def sync_all(
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
         has_version=has_version,
+        installed=installed,
         is_extension=is_extension,
         license_=license_,
         name=name,
@@ -782,6 +800,7 @@ async def asyncio_all(
     gpu_arch: Union[Unset, str] = UNSET,
     has_gpu: Union[Unset, bool] = UNSET,
     has_version: Union[Unset, str] = UNSET,
+    installed: Union[Unset, bool] = UNSET,
     is_extension: Union[Unset, bool] = UNSET,
     license_: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -819,6 +838,7 @@ async def asyncio_all(
         gpu_arch (Union[Unset, str]):
         has_gpu (Union[Unset, bool]):
         has_version (Union[Unset, str]):
+        installed (Union[Unset, bool]):
         is_extension (Union[Unset, bool]):
         license_ (Union[Unset, str]):
         name (Union[Unset, str]):
@@ -861,6 +881,7 @@ async def asyncio_all(
         gpu_arch=gpu_arch,
         has_gpu=has_gpu,
         has_version=has_version,
+        installed=installed,
         is_extension=is_extension,
         license_=license_,
         name=name,

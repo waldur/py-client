@@ -26,6 +26,8 @@ class NestedSoftwareCatalog:
             'zen3']
         package_count (Union[Unset, int]):
         partition (Union['PartitionSummary', None, Unset]):
+        tracks_installation (Union[Unset, bool]): Whether the offering records which versions of this catalog are
+            installed. When disabled, every version counts as available.
     """
 
     uuid: Union[Unset, UUID] = UNSET
@@ -34,6 +36,7 @@ class NestedSoftwareCatalog:
     enabled_cpu_microarchitectures: Union[Unset, list[str]] = UNSET
     package_count: Union[Unset, int] = UNSET
     partition: Union["PartitionSummary", None, Unset] = UNSET
+    tracks_installation: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +68,8 @@ class NestedSoftwareCatalog:
         else:
             partition = self.partition
 
+        tracks_installation = self.tracks_installation
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -80,6 +85,8 @@ class NestedSoftwareCatalog:
             field_dict["package_count"] = package_count
         if partition is not UNSET:
             field_dict["partition"] = partition
+        if tracks_installation is not UNSET:
+            field_dict["tracks_installation"] = tracks_installation
 
         return field_dict
 
@@ -126,6 +133,8 @@ class NestedSoftwareCatalog:
 
         partition = _parse_partition(d.pop("partition", UNSET))
 
+        tracks_installation = d.pop("tracks_installation", UNSET)
+
         nested_software_catalog = cls(
             uuid=uuid,
             catalog=catalog,
@@ -133,6 +142,7 @@ class NestedSoftwareCatalog:
             enabled_cpu_microarchitectures=enabled_cpu_microarchitectures,
             package_count=package_count,
             partition=partition,
+            tracks_installation=tracks_installation,
         )
 
         nested_software_catalog.additional_properties = d
