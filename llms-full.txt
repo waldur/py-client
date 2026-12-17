@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261216122550
+# Version: 8.1.5-rc.13.dev.20261217115026
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -5107,13 +5107,15 @@ Query parameters (1):
 
 ### feedback_reports_list
 GET /api/feedback-reports/
-Query parameters (15):
+Query parameters (17):
   - assignee_uuid
+  - backend_version
   - collector_uuid
   - created_after
   - created_before
   - customer_uuid
   - duplicate_of_uuid — Multiple values may be separated by commas.
+  - frontend_version
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5128,13 +5130,15 @@ Query parameters (15):
 HEAD /api/feedback-reports/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (15):
+Query parameters (17):
   - assignee_uuid
+  - backend_version
   - collector_uuid
   - created_after
   - created_before
   - customer_uuid
   - duplicate_of_uuid — Multiple values may be separated by commas.
+  - frontend_version
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5154,6 +5158,32 @@ POST /api/feedback-reports/bulk_delete/
 Summary: Delete every listed report, or none of them if any is unknown
 Description: Delete every listed report, or none of them if any is unknown.
 Request body: yes
+
+### feedback_reports_facets_list
+GET /api/feedback-reports/facets/
+Summary: Count the values each filter can still take
+Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
+Query parameters (20):
+  - assignee_uuid
+  - backend_version
+  - collector_uuid
+  - created_after
+  - created_before
+  - customer_uuid
+  - duplicate_of_uuid — Multiple values may be separated by commas.
+  - facet — Comma-separated facet names to compute; all by default.
+  - facet_limit — Most values returned per facet, by count (default 100, at most 1000).
+  - facet_q — Keep only values whose label contains this text (at most 100 characters).
+  - frontend_version
+  - has_screenshot
+  - micro_app
+  - o — Ordering
+  - query
+  - route_name
+  - sentiment
+  - state
+  - tag
+  - user_uuid
 
 ### feedback_reports_retrieve
 GET /api/feedback-reports/{uuid}/
@@ -5852,6 +5882,1026 @@ Request body: yes
 DELETE /api/identity-providers/{provider}/
 Path parameters:
   - provider
+
+============================================================
+## infosystem-bindings  (module: waldur_api_client.api.infosystem_bindings)
+============================================================
+
+### infosystem_bindings_list
+GET /api/infosystem-bindings/
+Query parameters (5):
+  - component_uuid
+  - environment_uuid
+  - is_live
+  - resource_project_uuid
+  - resource_uuid
+
+### infosystem_bindings_count
+HEAD /api/infosystem-bindings/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (5):
+  - component_uuid
+  - environment_uuid
+  - is_live
+  - resource_project_uuid
+  - resource_uuid
+
+### infosystem_bindings_retrieve
+GET /api/infosystem-bindings/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-components  (module: waldur_api_client.api.infosystem_components)
+============================================================
+
+### infosystem_components_list
+GET /api/infosystem-components/
+Query parameters (3):
+  - environment_uuid
+  - kind
+  - role
+
+### infosystem_components_count
+HEAD /api/infosystem-components/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (3):
+  - environment_uuid
+  - kind
+  - role
+
+### infosystem_components_create
+POST /api/infosystem-components/
+Request body: yes
+
+### infosystem_components_retrieve
+GET /api/infosystem-components/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_components_update
+PUT /api/infosystem-components/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_components_partial_update
+PATCH /api/infosystem-components/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_components_destroy
+DELETE /api/infosystem-components/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_components_bind
+POST /api/infosystem-components/{uuid}/bind/
+Summary: Bind a resource, or an object inside it, to the component by hand
+Description: Bind a resource, or an object inside it, to the component by hand.
+Manual bindings survive re-evaluation.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_components_unbind
+POST /api/infosystem-components/{uuid}/unbind/
+Summary: End a binding of the component
+Description: End a binding of the component.
+Path parameters:
+  - uuid
+Request body: yes
+
+============================================================
+## infosystem-dependencies  (module: waldur_api_client.api.infosystem_dependencies)
+============================================================
+
+### infosystem_dependencies_list
+GET /api/infosystem-dependencies/
+Query parameters (4):
+  - component_uuid — Component UUID, at either end
+  - confirmed
+  - dismissed
+  - environment_uuid
+
+### infosystem_dependencies_count
+HEAD /api/infosystem-dependencies/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (4):
+  - component_uuid — Component UUID, at either end
+  - confirmed
+  - dismissed
+  - environment_uuid
+
+### infosystem_dependencies_create
+POST /api/infosystem-dependencies/
+Request body: yes
+
+### infosystem_dependencies_retrieve
+GET /api/infosystem-dependencies/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_dependencies_update
+PUT /api/infosystem-dependencies/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dependencies_partial_update
+PATCH /api/infosystem-dependencies/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dependencies_destroy
+DELETE /api/infosystem-dependencies/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-dr-gates  (module: waldur_api_client.api.infosystem_dr_gates)
+============================================================
+
+### infosystem_dr_gates_list
+GET /api/infosystem-dr-gates/
+Query parameters (3):
+  - environment_uuid
+  - kind
+  - operation — The operation the gate stops.
+
+### infosystem_dr_gates_count
+HEAD /api/infosystem-dr-gates/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (3):
+  - environment_uuid
+  - kind
+  - operation — The operation the gate stops.
+
+### infosystem_dr_gates_create
+POST /api/infosystem-dr-gates/
+Request body: yes
+
+### infosystem_dr_gates_reorder
+POST /api/infosystem-dr-gates/reorder/
+Summary: Set the order of an infosystem's gates; within a position a
+recovery passes them in this order
+Description: Set the order of an infosystem's gates; within a position a
+recovery passes them in this order.
+Query parameters (3):
+  - environment_uuid
+  - kind
+  - operation — The operation the gate stops.
+Request body: yes
+
+### infosystem_dr_gates_retrieve
+GET /api/infosystem-dr-gates/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_dr_gates_update
+PUT /api/infosystem-dr-gates/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_gates_partial_update
+PATCH /api/infosystem-dr-gates/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_gates_destroy
+DELETE /api/infosystem-dr-gates/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-dr-operations  (module: waldur_api_client.api.infosystem_dr_operations)
+============================================================
+
+### infosystem_dr_operations_list
+GET /api/infosystem-dr-operations/
+Query parameters (3):
+  - environment_uuid
+  - operation
+  - state
+
+### infosystem_dr_operations_count
+HEAD /api/infosystem-dr-operations/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (3):
+  - environment_uuid
+  - operation
+  - state
+
+### infosystem_dr_operations_retrieve
+GET /api/infosystem-dr-operations/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_dr_operations_abort
+POST /api/infosystem-dr-operations/{uuid}/abort/
+Path parameters:
+  - uuid
+
+### infosystem_dr_operations_command_retrieve
+GET /api/infosystem-dr-operations/{uuid}/command/
+Summary: The operation as a DR service executes it (DRIM §9
+Description: The operation as a DR service executes it (DRIM §9.2), with the
+manifest of a backup.
+Path parameters:
+  - uuid
+
+### infosystem_dr_operations_events
+POST /api/infosystem-dr-operations/{uuid}/events/
+Summary: An event from the DR service executing the operation (DRIM §9
+Description: An event from the DR service executing the operation (DRIM §9.3).
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_operations_gate_approve
+POST /api/infosystem-dr-operations/{uuid}/gate_approve/
+Summary: Approve the recovery at an approval gate
+Description: Approve the recovery at an approval gate. Approvals count from
+distinct DR approvers, never from whoever requested the recovery.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_operations_gate_complete
+POST /api/infosystem-dr-operations/{uuid}/gate_complete/
+Summary: Mark a manual step done
+Description: Mark a manual step done.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_operations_gate_confirm
+POST /api/infosystem-dr-operations/{uuid}/gate_confirm/
+Summary: Confirm, as a custodian, that a secret the gate waits for was
+supplied on the target
+Description: Confirm, as a custodian, that a secret the gate waits for was
+supplied on the target. Only the secret's name is sent: a request
+with any other field is refused.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_operations_timeline_list
+GET /api/infosystem-dr-operations/{uuid}/timeline/
+Summary: The events the DR service reported, in order: what it did, and
+where it is
+Description: The events the DR service reported, in order: what it did, and
+where it is.
+Path parameters:
+  - uuid
+Query parameters (3):
+  - environment_uuid
+  - operation
+  - state
+
+============================================================
+## infosystem-dr-packages  (module: waldur_api_client.api.infosystem_dr_packages)
+============================================================
+
+### infosystem_dr_packages_list
+GET /api/infosystem-dr-packages/
+Query parameters (1):
+  - environment_uuid
+
+### infosystem_dr_packages_count
+HEAD /api/infosystem-dr-packages/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (1):
+  - environment_uuid
+
+### infosystem_dr_packages_retrieve
+GET /api/infosystem-dr-packages/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-dr-profiles  (module: waldur_api_client.api.infosystem_dr_profiles)
+============================================================
+
+### infosystem_dr_profiles_list
+GET /api/infosystem-dr-profiles/
+Query parameters (2):
+  - customer_uuid
+  - name
+
+### infosystem_dr_profiles_count
+HEAD /api/infosystem-dr-profiles/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - customer_uuid
+  - name
+
+### infosystem_dr_profiles_create
+POST /api/infosystem-dr-profiles/
+Request body: yes
+
+### infosystem_dr_profiles_retrieve
+GET /api/infosystem-dr-profiles/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_dr_profiles_update
+PUT /api/infosystem-dr-profiles/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_profiles_partial_update
+PATCH /api/infosystem-dr-profiles/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_profiles_destroy
+DELETE /api/infosystem-dr-profiles/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-dr-status-links  (module: waldur_api_client.api.infosystem_dr_status_links)
+============================================================
+
+### infosystem_dr_status_links_list
+GET /api/infosystem-dr-status-links/
+Query parameters (1):
+  - environment_uuid
+
+### infosystem_dr_status_links_count
+HEAD /api/infosystem-dr-status-links/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (1):
+  - environment_uuid
+
+### infosystem_dr_status_links_create
+POST /api/infosystem-dr-status-links/
+Request body: yes
+
+### infosystem_dr_status_links_retrieve
+GET /api/infosystem-dr-status-links/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_dr_status_links_revoke
+POST /api/infosystem-dr-status-links/{uuid}/revoke/
+Summary: End the link now; whoever holds it sees nothing from then on
+Description: End the link now; whoever holds it sees nothing from then on.
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-dr-stores  (module: waldur_api_client.api.infosystem_dr_stores)
+============================================================
+
+### infosystem_dr_stores_list
+GET /api/infosystem-dr-stores/
+Query parameters (2):
+  - customer_uuid
+  - name
+
+### infosystem_dr_stores_count
+HEAD /api/infosystem-dr-stores/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - customer_uuid
+  - name
+
+### infosystem_dr_stores_create
+POST /api/infosystem-dr-stores/
+Request body: yes
+
+### infosystem_dr_stores_retrieve
+GET /api/infosystem-dr-stores/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_dr_stores_update
+PUT /api/infosystem-dr-stores/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_stores_partial_update
+PATCH /api/infosystem-dr-stores/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_dr_stores_destroy
+DELETE /api/infosystem-dr-stores/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-dr-validations  (module: waldur_api_client.api.infosystem_dr_validations)
+============================================================
+
+### infosystem_dr_validations_list
+GET /api/infosystem-dr-validations/
+Query parameters (6):
+  - customer_uuid
+  - environment_uuid
+  - finished_after
+  - finished_before
+  - format
+  - verdict
+
+### infosystem_dr_validations_count
+HEAD /api/infosystem-dr-validations/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (6):
+  - customer_uuid
+  - environment_uuid
+  - finished_after
+  - finished_before
+  - format
+  - verdict
+
+### infosystem_dr_validations_retrieve
+GET /api/infosystem-dr-validations/{uuid}/
+Path parameters:
+  - uuid
+Query parameters (1):
+  - format
+
+============================================================
+## infosystem-environments  (module: waldur_api_client.api.infosystem_environments)
+============================================================
+
+### infosystem_environments_list
+GET /api/infosystem-environments/
+Query parameters (8):
+  - customer_uuid
+  - infosystem_uuid
+  - kind
+  - linked_project_uuid — Infosystems of the project, and those of the organization with a resource of the project bound to one of their components now.
+  - name
+  - o — Ordering
+  - project_uuid
+  - state
+
+### infosystem_environments_count
+HEAD /api/infosystem-environments/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (8):
+  - customer_uuid
+  - infosystem_uuid
+  - kind
+  - linked_project_uuid — Infosystems of the project, and those of the organization with a resource of the project bound to one of their components now.
+  - name
+  - o — Ordering
+  - project_uuid
+  - state
+
+### infosystem_environments_create
+POST /api/infosystem-environments/
+Request body: yes
+
+### infosystem_environments_detect_proposed_dependencies
+POST /api/infosystem-environments/detect_dependencies/
+Summary: Suggest dependencies between proposed components, each a name and the resources it would hold, before the infosystem exists
+Description: Suggest dependencies between proposed components, each a name and the resources it would hold, before the infosystem exists. Read from the security-group rules of the OpenStack instances among the resources. Nothing is saved.
+Request body: yes
+
+### infosystem_environments_discover
+POST /api/infosystem-environments/discover/
+Summary: Suggest components for a new infosystem from the resources of an
+organization (or one of its projects) that no infosystem holds yet
+Description: Suggest components for a new infosystem from the resources of an
+organization (or one of its projects) that no infosystem holds yet.
+Request body: yes
+
+### infosystem_environments_retrieve
+GET /api/infosystem-environments/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_environments_update
+PUT /api/infosystem-environments/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_partial_update
+PATCH /api/infosystem-environments/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_destroy
+DELETE /api/infosystem-environments/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_environments_add_user
+POST /api/infosystem-environments/{uuid}/add_user/
+Summary: Grant a role to a user
+Description: Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_analysis_retrieve
+GET /api/infosystem-environments/{uuid}/analysis/
+Summary: Bindings, count drift and sites of each component, and the
+availability of the service calculated from the promises of the
+offerings along its service path, with the single points of failure
+on that path
+Description: Bindings, count drift and sites of each component, and the
+availability of the service calculated from the promises of the
+offerings along its service path, with the single points of failure
+on that path.
+Path parameters:
+  - uuid
+
+### infosystem_environments_clone
+POST /api/infosystem-environments/{uuid}/clone/
+Summary: A new environment of the same infosystem with this one's
+components and dependencies as planned ones, scaled to the kind of
+environment: what running a copy of it would cost
+Description: A new environment of the same infosystem with this one's
+components and dependencies as planned ones, scaled to the kind of
+environment: what running a copy of it would cost.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_copy_targets_list
+GET /api/infosystem-environments/{uuid}/copy_targets/
+Summary: Where a copy of a resource bound to the infosystem could go: offerings of its provider and category that the organization may order from, other sites first, each with the plan a copy would take
+Description: Where a copy of a resource bound to the infosystem could go: offerings of its provider and category that the organization may order from, other sites first, each with the plan a copy would take. Refused with 403 as the estimate is.
+Path parameters:
+  - uuid
+Query parameters (1):
+  - resource (required) — UUID of a resource bound to the infosystem.
+
+### infosystem_environments_delete_user
+POST /api/infosystem-environments/{uuid}/delete_user/
+Summary: Revoke a role from a user
+Description: Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_detect_dependencies
+POST /api/infosystem-environments/{uuid}/detect_dependencies/
+Summary: Suggest dependencies between the infosystem's components from the security-group rules of the OpenStack instances bound to them, and store them unconfirmed
+Description: Suggest dependencies between the infosystem's components from the security-group rules of the OpenStack instances bound to them, and store them unconfirmed. A dependency already stored, a dismissed one too, is not suggested again.
+Path parameters:
+  - uuid
+
+### infosystem_environments_discover_components
+POST /api/infosystem-environments/{uuid}/discover_components/
+Summary: Suggest more components for this infosystem from the resources of
+its organization (or its project) that no infosystem holds yet
+Description: Suggest more components for this infosystem from the resources of
+its organization (or its project) that no infosystem holds yet.
+Path parameters:
+  - uuid
+
+### infosystem_environments_dr_manifest_retrieve
+GET /api/infosystem-environments/{uuid}/dr_manifest/
+Summary: The DRIM manifest a backup would freeze now, and why one cannot be
+written if it cannot
+Description: The DRIM manifest a backup would freeze now, and why one cannot be
+written if it cannot.
+Path parameters:
+  - uuid
+
+### infosystem_environments_dr_operation
+POST /api/infosystem-environments/{uuid}/dr_operation/
+Summary: Start a DR operation; the policy's DR service picks it up
+Description: Start a DR operation; the policy's DR service picks it up.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_dr_plan_retrieve
+GET /api/infosystem-environments/{uuid}/dr_plan/
+Summary: The steps a recover, validate or failback operation runs in
+order, with the policy's gates of that operation between them,
+where another gate may go, the estimates against the RTO, and what
+stands in the way of the operation or its gates
+Description: The steps a recover, validate or failback operation runs in
+order, with the policy's gates of that operation between them,
+where another gate may go, the estimates against the RTO, and what
+stands in the way of the operation or its gates.
+Path parameters:
+  - uuid
+Query parameters (2):
+  - operation — The operation to plan; recover by default.
+  - profile_uuid — The DR profile whose target to estimate on; the policy's first profile by default.
+
+### infosystem_environments_dr_policy_retrieve
+GET /api/infosystem-environments/{uuid}/dr_policy/
+Summary: How the infosystem is protected; defaults until a policy is saved
+Description: How the infosystem is protected; defaults until a policy is saved.
+Path parameters:
+  - uuid
+
+### infosystem_environments_dr_policy_update
+PUT /api/infosystem-environments/{uuid}/dr_policy/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_dr_preflight_retrieve
+GET /api/infosystem-environments/{uuid}/dr_preflight/
+Summary: What the target can honour of the manifest (DRIM §10
+Description: What the target can honour of the manifest (DRIM §10.5).
+Path parameters:
+  - uuid
+Query parameters (1):
+  - profile_uuid — The DR profile whose target to check against; the policy's first profile by default.
+
+### infosystem_environments_dr_recovery_plan_retrieve
+GET /api/infosystem-environments/{uuid}/dr_recovery_plan/
+Summary: The stages a recovery would pass, with the gates between them, an
+estimate of each and its basis, the total against the RTO, and what
+the recovery would miss
+Description: The stages a recovery would pass, with the gates between them, an
+estimate of each and its basis, the total against the RTO, and what
+the recovery would miss.
+Path parameters:
+  - uuid
+Query parameters (1):
+  - profile_uuid — The DR profile whose target to plan for; the policy's first profile by default.
+
+### infosystem_environments_dr_validation_report_retrieve
+GET /api/infosystem-environments/{uuid}/dr_validation_report/
+Summary: The validation history of a period, as a page to archive or print
+Description: The validation history of a period, as a page to archive or print.
+Path parameters:
+  - uuid
+Query parameters (2):
+  - from — Start of the period, a date or a moment; a year before its end by default.
+  - to — End of the period, a date or a moment; now by default.
+
+### infosystem_environments_estimate
+POST /api/infosystem-environments/{uuid}/estimate/
+Summary: Price changes to the infosystem as the next invoice will bill them
+Description: Price changes to the infosystem as the next invoice will bill them. Nothing is saved. Not found (404) for everyone, staff and support included, while prices are concealed. A user with no role in the organization itself is refused while the organization hides billing in its projects, and otherwise...
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_list_users_list
+GET /api/infosystem-environments/{uuid}/list_users/
+Summary: List users and their roles in a scope
+Description: Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
+Path parameters:
+  - uuid
+Query parameters (11):
+  - field — Fields to include in response
+  - full_name — User full name
+  - native_name — User native name
+  - o — Ordering fields
+  - role — Role UUID or name. Repeat to filter by several roles.
+  - role_template — Role name. Matches that role and organization copies of it. Repeat to match several. Omit to leave the role filter unchanged.
+  - search_string — Search string for user
+  - user — User UUID
+  - user_slug — User slug
+  - user_url — User URL
+  - username — User username
+
+### infosystem_environments_list_users_count
+HEAD /api/infosystem-environments/{uuid}/list_users/
+Summary: List users and their roles in a scope
+Description: Get number of items in the collection matching the request parameters.
+Path parameters:
+  - uuid
+Query parameters (11):
+  - field — Fields to include in response
+  - full_name — User full name
+  - native_name — User native name
+  - o — Ordering fields
+  - role — Role UUID or name. Repeat to filter by several roles.
+  - role_template — Role name. Matches that role and organization copies of it. Repeat to match several. Omit to leave the role filter unchanged.
+  - search_string — Search string for user
+  - user — User UUID
+  - user_slug — User slug
+  - user_url — User URL
+  - username — User username
+
+### infosystem_environments_preview_selector
+POST /api/infosystem-environments/{uuid}/preview_selector/
+Summary: What a selector would bind now, without saving it
+Description: What a selector would bind now, without saving it. Given one of the
+infosystem's components, also what it would unbind of that
+component's selected resources.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_environments_reevaluate
+POST /api/infosystem-environments/{uuid}/reevaluate/
+Summary: Bind the resources the components select now, and end bindings
+that no longer fit
+Description: Bind the resources the components select now, and end bindings
+that no longer fit.
+Path parameters:
+  - uuid
+
+### infosystem_environments_suggestions_list
+GET /api/infosystem-environments/{uuid}/suggestions/
+Summary: What could change in the infosystem: copies of components that rest on one resource or have fewer than expected, planned components to order, cheaper plans in the same offering, scheduled price changes and resources on plans with no price
+Description: What could change in the infosystem: copies of components that rest on one resource or have fewer than expected, planned components to order, cheaper plans in the same offering, scheduled price changes and resources on plans with no price. Each change is priced as the estimate prices it; at most ...
+Path parameters:
+  - uuid
+Query parameters (1):
+  - month — First day of the month the suggestions are priced for, not before the current one; defaults to next month.
+
+### infosystem_environments_update_user
+POST /api/infosystem-environments/{uuid}/update_user/
+Summary: Update a user's role expiration
+Description: Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without o...
+Path parameters:
+  - uuid
+Request body: yes
+
+============================================================
+## infosystem-offering-promises  (module: waldur_api_client.api.infosystem_offering_promises)
+============================================================
+
+### infosystem_offering_promises_list
+GET /api/infosystem-offering-promises/
+Query parameters (1):
+  - offering_uuid
+
+### infosystem_offering_promises_count
+HEAD /api/infosystem-offering-promises/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (1):
+  - offering_uuid
+
+### infosystem_offering_promises_create
+POST /api/infosystem-offering-promises/
+Request body: yes
+
+### infosystem_offering_promises_retrieve
+GET /api/infosystem-offering-promises/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_offering_promises_update
+PUT /api/infosystem-offering-promises/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_offering_promises_partial_update
+PATCH /api/infosystem-offering-promises/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_offering_promises_destroy
+DELETE /api/infosystem-offering-promises/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
+## infosystem-templates  (module: waldur_api_client.api.infosystem_templates)
+============================================================
+
+### infosystem_templates_list
+GET /api/infosystem-templates/
+
+### infosystem_templates_count
+HEAD /api/infosystem-templates/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+
+### infosystem_templates_create
+POST /api/infosystem-templates/
+Request body: yes
+
+### infosystem_templates_capacity_quote
+POST /api/infosystem-templates/capacity_quote/
+Summary: Price raw capacity for an organization: each sizing (an
+environment in a year of a forecast) on the offerings of a category,
+with the cheapest plan that covers it
+Description: Price raw capacity for an organization: each sizing (an
+environment in a year of a forecast) on the offerings of a category,
+with the cheapest plan that covers it. By the plans' own estimates,
+or with ``exact`` by simulating the organization's month. Nothing is
+saved.
+Request body: yes
+
+### infosystem_templates_draft_apply
+POST /api/infosystem-templates/draft_apply/
+Summary: Start an environment from functions put together in the
+calculator, as apply starts one from a template: planned components
+on the offerings chosen (or the cheapest), in a new infosystem or the
+one named
+Description: Start an environment from functions put together in the
+calculator, as apply starts one from a template: planned components
+on the offerings chosen (or the cheapest), in a new infosystem or the
+one named.
+Request body: yes
+
+### infosystem_templates_draft_cost_plan_pdf
+POST /api/infosystem-templates/draft_cost_plan_pdf/
+Summary: The cost plan as PDF of functions put together in the calculator, as cost_plan_pdf makes it of a template
+Description: The cost plan as PDF of functions put together in the calculator, as cost_plan_pdf makes it of a template.
+Request body: yes
+
+### infosystem_templates_draft_quote
+POST /api/infosystem-templates/draft_quote/
+Summary: Price functions put together in the calculator, as quote prices a
+template's: each with the offerings that can provide it, the one
+chosen (or the cheapest), and the total
+Description: Price functions put together in the calculator, as quote prices a
+template's: each with the offerings that can provide it, the one
+chosen (or the cheapest), and the total. Nothing is saved.
+Request body: yes
+
+### infosystem_templates_platforms_list
+GET /api/infosystem-templates/platforms/
+Summary: The runtime platforms a template's compute functions can be
+priced on: Kubernetes, virtual machines, each with the category of
+this portal it is priced in
+Description: The runtime platforms a template's compute functions can be
+priced on: Kubernetes, virtual machines, each with the category of
+this portal it is priced in.
+
+### infosystem_templates_platforms_count
+HEAD /api/infosystem-templates/platforms/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+
+### infosystem_templates_service_offerings_list
+GET /api/infosystem-templates/service_offerings/
+Summary: The offerings of service categories, support, consulting, key
+management and data exchange, with the plans the organization may
+order and how each of their components is billed
+Description: The offerings of service categories, support, consulting, key
+management and data exchange, with the plans the organization may
+order and how each of their components is billed.
+Query parameters (2):
+  - customer — Its service offerings and plans; those every organization may order if empty.
+  - project — The project the plans are offered in.
+
+### infosystem_templates_service_offerings_count
+HEAD /api/infosystem-templates/service_offerings/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - customer — Its service offerings and plans; those every organization may order if empty.
+  - project — The project the plans are offered in.
+
+### infosystem_templates_service_quote
+POST /api/infosystem-templates/service_quote/
+Summary: Price services ordered with an infosystem: each a month and once,
+at the quantities given, and their totals
+Description: Price services ordered with an infosystem: each a month and once,
+at the quantities given, and their totals. Nothing is saved.
+Request body: yes
+
+### infosystem_templates_retrieve
+GET /api/infosystem-templates/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_templates_update
+PUT /api/infosystem-templates/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_templates_partial_update
+PATCH /api/infosystem-templates/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_templates_destroy
+DELETE /api/infosystem-templates/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystem_templates_apply
+POST /api/infosystem-templates/{uuid}/apply/
+Summary: Start an environment from the template: planned components on the
+offerings chosen (or the cheapest), with the template's
+dependencies, in a new infosystem or the one named
+Description: Start an environment from the template: planned components on the
+offerings chosen (or the cheapest), with the template's
+dependencies, in a new infosystem or the one named.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_templates_cost_plan_pdf
+POST /api/infosystem-templates/{uuid}/cost_plan_pdf/
+Summary: The template's cost plan as PDF: each function on the offering chosen for it, priced a month in test, staging and production
+Description: The template's cost plan as PDF: each function on the offering chosen for it, priced a month in test, staging and production. Every figure is priced again from the request, as quote prices it.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_templates_extend
+POST /api/infosystem-templates/{uuid}/extend/
+Summary: Add the template's functions to an environment that exists, as
+planned components sized for its kind, on the offerings chosen (or
+the cheapest), with the template's connections between them
+Description: Add the template's functions to an environment that exists, as
+planned components sized for its kind, on the offerings chosen (or
+the cheapest), with the template's connections between them.
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystem_templates_quote
+POST /api/infosystem-templates/{uuid}/quote/
+Summary: Price the template for an organization: every function with the
+offerings that can provide it at the template's sizing, the one
+chosen (or the cheapest), and the total
+Description: Price the template for an organization: every function with the
+offerings that can provide it at the template's sizing, the one
+chosen (or the cheapest), and the total. Nothing is saved.
+Path parameters:
+  - uuid
+Request body: yes
+
+============================================================
+## infosystems  (module: waldur_api_client.api.infosystems)
+============================================================
+
+### infosystems_list
+GET /api/infosystems/
+Query parameters (2):
+  - customer_uuid
+  - name
+
+### infosystems_count
+HEAD /api/infosystems/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - customer_uuid
+  - name
+
+### infosystems_create
+POST /api/infosystems/
+Request body: yes
+
+### infosystems_retrieve
+GET /api/infosystems/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystems_update
+PUT /api/infosystems/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystems_partial_update
+PATCH /api/infosystems/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### infosystems_destroy
+DELETE /api/infosystems/{uuid}/
+Path parameters:
+  - uuid
+
+### infosystems_capacity_retrieve
+GET /api/infosystems/{uuid}/capacity/
+Summary: What the infosystem runs on today, to start a capacity forecast
+from: each environment the caller may see, with the limits of the
+live resources bound to its components in a category, summed by the
+category's component types
+Description: What the infosystem runs on today, to start a capacity forecast
+from: each environment the caller may see, with the limits of the
+live resources bound to its components in a category, summed by the
+category's component types.
+Path parameters:
+  - uuid
+Query parameters (1):
+  - category (required) — The category whose components the capacity is summed in.
 
 ============================================================
 ## invoice  (module: waldur_api_client.api.invoice)
@@ -22051,7 +23101,8 @@ Path parameters:
 
 ### organization_groups_list
 GET /api/organization-groups/
-Query parameters (4):
+Query parameters (5):
+  - backend_id
   - name — Name
   - name_exact — Name (exact)
   - o — Which field to use when ordering the results.
@@ -22061,7 +23112,8 @@ Query parameters (4):
 HEAD /api/organization-groups/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (4):
+Query parameters (5):
+  - backend_id
   - name — Name
   - name_exact — Name (exact)
   - o — Which field to use when ordering the results.
@@ -26631,6 +27683,15 @@ Path parameters:
 POST /api/provider-tickets/{uuid}/resolve/
 Path parameters:
   - uuid
+
+============================================================
+## public  (module: waldur_api_client.api.public)
+============================================================
+
+### public_dr_status_retrieve
+GET /api/public/dr-status/{token}/
+Path parameters:
+  - token
 
 ============================================================
 ## public-maintenance-announcements  (module: waldur_api_client.api.public_maintenance_announcements)

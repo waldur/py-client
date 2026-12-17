@@ -13,6 +13,7 @@ from ...utils import parse_link_header
 
 def _get_kwargs(
     *,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -21,6 +22,8 @@ def _get_kwargs(
     parent: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
+
+    params["backend_id"] = backend_id
 
     params["name"] = name
 
@@ -79,6 +82,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -88,6 +92,7 @@ def sync_detailed(
 ) -> Response[list["OrganizationGroup"]]:
     """
     Args:
+        backend_id (Union[Unset, str]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         o (Union[Unset, str]):
@@ -104,6 +109,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        backend_id=backend_id,
         name=name,
         name_exact=name_exact,
         o=o,
@@ -122,6 +128,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -131,6 +138,7 @@ def sync(
 ) -> list["OrganizationGroup"]:
     """
     Args:
+        backend_id (Union[Unset, str]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         o (Union[Unset, str]):
@@ -148,6 +156,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        backend_id=backend_id,
         name=name,
         name_exact=name_exact,
         o=o,
@@ -160,6 +169,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -169,6 +179,7 @@ async def asyncio_detailed(
 ) -> Response[list["OrganizationGroup"]]:
     """
     Args:
+        backend_id (Union[Unset, str]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         o (Union[Unset, str]):
@@ -185,6 +196,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        backend_id=backend_id,
         name=name,
         name_exact=name_exact,
         o=o,
@@ -201,6 +213,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -210,6 +223,7 @@ async def asyncio(
 ) -> list["OrganizationGroup"]:
     """
     Args:
+        backend_id (Union[Unset, str]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         o (Union[Unset, str]):
@@ -228,6 +242,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            backend_id=backend_id,
             name=name,
             name_exact=name_exact,
             o=o,
@@ -241,6 +256,7 @@ async def asyncio(
 def sync_all(
     *,
     client: AuthenticatedClient,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -254,6 +270,7 @@ def sync_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        backend_id (Union[Unset, str]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         o (Union[Unset, str]):
@@ -272,6 +289,7 @@ def sync_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        backend_id=backend_id,
         name=name,
         name_exact=name_exact,
         o=o,
@@ -323,6 +341,7 @@ def sync_all(
 async def asyncio_all(
     *,
     client: AuthenticatedClient,
+    backend_id: Union[Unset, str] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     o: Union[Unset, str] = UNSET,
@@ -336,6 +355,7 @@ async def asyncio_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        backend_id (Union[Unset, str]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         o (Union[Unset, str]):
@@ -354,6 +374,7 @@ async def asyncio_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        backend_id=backend_id,
         name=name,
         name_exact=name_exact,
         o=o,

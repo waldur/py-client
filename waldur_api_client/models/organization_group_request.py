@@ -15,10 +15,12 @@ class OrganizationGroupRequest:
     Attributes:
         name (str):
         parent (Union[None, Unset, str]):
+        backend_id (Union[Unset, str]):
     """
 
     name: str
     parent: Union[None, Unset, str] = UNSET
+    backend_id: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,6 +32,8 @@ class OrganizationGroupRequest:
         else:
             parent = self.parent
 
+        backend_id = self.backend_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -39,6 +43,8 @@ class OrganizationGroupRequest:
         )
         if parent is not UNSET:
             field_dict["parent"] = parent
+        if backend_id is not UNSET:
+            field_dict["backend_id"] = backend_id
 
         return field_dict
 
@@ -56,9 +62,12 @@ class OrganizationGroupRequest:
 
         parent = _parse_parent(d.pop("parent", UNSET))
 
+        backend_id = d.pop("backend_id", UNSET)
+
         organization_group_request = cls(
             name=name,
             parent=parent,
+            backend_id=backend_id,
         )
 
         organization_group_request.additional_properties = d

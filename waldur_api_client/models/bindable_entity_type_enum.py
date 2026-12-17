@@ -5,6 +5,7 @@ class BindableEntityTypeEnum(str, Enum):
     CALL = "call"
     CALL_ORGANIZER = "call_organizer"
     CUSTOMER = "customer"
+    INFOSYSTEM = "infosystem"
     OFFERING = "offering"
     PROJECT = "project"
     PROPOSAL = "proposal"

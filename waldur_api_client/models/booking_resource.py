@@ -163,8 +163,8 @@ class BookingResource:
         project_slug (Union[Unset, str]):
         customer_slug (Union[Unset, str]):
         customer_abbreviation (Union[Unset, str]):
-        user_requires_reconsent (Union[Unset, bool]): Check if the current user needs to re-consent for this resource's
-            offering.
+        user_requires_reconsent (Union[Unset, bool]): Whether the current user is on the resource's project team and has
+            not accepted the offering's current Terms of Service.
         renewal_date (Union['BookingResourceRenewalDateType0', None, Unset]):
         offering_state (Union[Unset, OfferingState]):
         offering_components (Union[Unset, list['OfferingComponent']]):

@@ -21,6 +21,7 @@ class OrganizationGroup:
         parent_name (Union[Unset, str]): Name of the parent organization group
         parent (Union[None, Unset, str]):
         customers_count (Union[Unset, int]): Number of customers in this organization group
+        backend_id (Union[Unset, str]):
     """
 
     uuid: Union[Unset, UUID] = UNSET
@@ -30,6 +31,7 @@ class OrganizationGroup:
     parent_name: Union[Unset, str] = UNSET
     parent: Union[None, Unset, str] = UNSET
     customers_count: Union[Unset, int] = UNSET
+    backend_id: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,6 +57,8 @@ class OrganizationGroup:
 
         customers_count = self.customers_count
 
+        backend_id = self.backend_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -72,6 +76,8 @@ class OrganizationGroup:
             field_dict["parent"] = parent
         if customers_count is not UNSET:
             field_dict["customers_count"] = customers_count
+        if backend_id is not UNSET:
+            field_dict["backend_id"] = backend_id
 
         return field_dict
 
@@ -109,6 +115,8 @@ class OrganizationGroup:
 
         customers_count = d.pop("customers_count", UNSET)
 
+        backend_id = d.pop("backend_id", UNSET)
+
         organization_group = cls(
             uuid=uuid,
             url=url,
@@ -117,6 +125,7 @@ class OrganizationGroup:
             parent_name=parent_name,
             parent=parent,
             customers_count=customers_count,
+            backend_id=backend_id,
         )
 
         organization_group.additional_properties = d

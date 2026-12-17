@@ -38,7 +38,10 @@ class OrderCreateRequest:
             'VMwareVirtualMachineCreateOrderAttributes', Unset]): Attributes structure depends on the offering type
             specified in the parent object. Can also be a generic object for offerings without a specific attributes schema.
         limits (Union[Unset, OrderCreateRequestLimits]):
-        accepting_terms_of_service (Union[Unset, bool]):
+        accepting_terms_of_service (Union[Unset, bool]): Records the orderer's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the order does not need it, and the consent decides whether the provider sees the user's account and whether a
+            remote offering pushes them to the remote project.
         callback_url (Union[None, Unset, str]): Sent by a Waldur that orders from this one through a remote offering:
             its public order pull endpoint (.../api/remote-waldur-api/pull_order/<its order uuid>). No other URL is
             accepted. Not stored: order callbacks are off.

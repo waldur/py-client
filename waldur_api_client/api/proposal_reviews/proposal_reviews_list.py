@@ -6,9 +6,9 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
 from ...models.proposal_review import ProposalReview
 from ...models.proposal_review_field_enum import ProposalReviewFieldEnum
+from ...models.proposal_review_o_enum import ProposalReviewOEnum
 from ...models.proposal_review_state_enum import ProposalReviewStateEnum
 from ...types import UNSET, Response, Unset
 from ...utils import parse_link_header
@@ -20,7 +20,7 @@ def _get_kwargs(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -144,7 +144,7 @@ def sync_detailed(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -162,7 +162,7 @@ def sync_detailed(
         due_within_days (Union[Unset, float]):
         field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        o (Union[Unset, list[ProposalReviewOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -214,7 +214,7 @@ def sync(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -232,7 +232,7 @@ def sync(
         due_within_days (Union[Unset, float]):
         field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        o (Union[Unset, list[ProposalReviewOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -279,7 +279,7 @@ async def asyncio_detailed(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -297,7 +297,7 @@ async def asyncio_detailed(
         due_within_days (Union[Unset, float]):
         field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        o (Union[Unset, list[ProposalReviewOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -347,7 +347,7 @@ async def asyncio(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -365,7 +365,7 @@ async def asyncio(
         due_within_days (Union[Unset, float]):
         field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        o (Union[Unset, list[ProposalReviewOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -414,7 +414,7 @@ def sync_all(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -436,7 +436,7 @@ def sync_all(
         due_within_days (Union[Unset, float]):
         field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        o (Union[Unset, list[ProposalReviewOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):
@@ -523,7 +523,7 @@ async def asyncio_all(
     due_within_days: Union[Unset, float] = UNSET,
     field: Union[Unset, list[ProposalReviewFieldEnum]] = UNSET,
     managed_calls_only: Union[Unset, bool] = UNSET,
-    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    o: Union[Unset, list[ProposalReviewOEnum]] = UNSET,
     organization_uuid: Union[Unset, UUID] = UNSET,
     proposal: Union[Unset, str] = UNSET,
     proposal_name: Union[Unset, str] = UNSET,
@@ -545,7 +545,7 @@ async def asyncio_all(
         due_within_days (Union[Unset, float]):
         field (Union[Unset, list[ProposalReviewFieldEnum]]):
         managed_calls_only (Union[Unset, bool]):
-        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        o (Union[Unset, list[ProposalReviewOEnum]]):
         organization_uuid (Union[Unset, UUID]):
         proposal (Union[Unset, str]):
         proposal_name (Union[Unset, str]):

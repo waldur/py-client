@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, Union
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.stage_enum import StageEnum
+from ..models.offering_merge_verification_stage_enum import OfferingMergeVerificationStageEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -19,13 +19,13 @@ T = TypeVar("T", bound="OfferingMergeVerification")
 class OfferingMergeVerification:
     """
     Attributes:
-        stage (StageEnum):
+        stage (OfferingMergeVerificationStageEnum):
         passed (bool):
         execute (Union[Unset, OfferingMergeExecuteReport]):
         undo (Union[Unset, OfferingMergeUndoReport]):
     """
 
-    stage: StageEnum
+    stage: OfferingMergeVerificationStageEnum
     passed: bool
     execute: Union[Unset, "OfferingMergeExecuteReport"] = UNSET
     undo: Union[Unset, "OfferingMergeUndoReport"] = UNSET
@@ -65,7 +65,7 @@ class OfferingMergeVerification:
         from ..models.offering_merge_undo_report import OfferingMergeUndoReport
 
         d = dict(src_dict)
-        stage = StageEnum(d.pop("stage"))
+        stage = OfferingMergeVerificationStageEnum(d.pop("stage"))
 
         passed = d.pop("passed")
 

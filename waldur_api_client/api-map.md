@@ -923,10 +923,11 @@ Module: `waldur_api_client.api.feedback_collectors`
 ## feedback-reports
 Module: `waldur_api_client.api.feedback_reports`
 
-- `feedback_reports_list` GET `/api/feedback-reports/` (15 query params)
-- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (15 query params)
+- `feedback_reports_list` GET `/api/feedback-reports/` (17 query params)
+- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (17 query params)
 - `feedback_reports_create` POST `/api/feedback-reports/` (request body)
 - `feedback_reports_bulk_delete` POST `/api/feedback-reports/bulk_delete/` — Delete every listed report, or none of them if any is unknown (request body)
+- `feedback_reports_facets_list` GET `/api/feedback-reports/facets/` — Count the values each filter can still take (20 query params)
 - `feedback_reports_retrieve` GET `/api/feedback-reports/{uuid}/` (path: uuid)
 - `feedback_reports_partial_update` PATCH `/api/feedback-reports/{uuid}/` (path: uuid | request body)
 - `feedback_reports_destroy` DELETE `/api/feedback-reports/{uuid}/` (path: uuid)
@@ -1068,6 +1069,228 @@ Module: `waldur_api_client.api.identity_providers`
 - `identity_providers_update` PUT `/api/identity-providers/{provider}/` (path: provider | request body)
 - `identity_providers_partial_update` PATCH `/api/identity-providers/{provider}/` (path: provider | request body)
 - `identity_providers_destroy` DELETE `/api/identity-providers/{provider}/` (path: provider)
+
+## infosystem-bindings
+Module: `waldur_api_client.api.infosystem_bindings`
+
+- `infosystem_bindings_list` GET `/api/infosystem-bindings/` (5 query params)
+- `infosystem_bindings_count` HEAD `/api/infosystem-bindings/` — Get number of items in the collection matching the request parameters (5 query params)
+- `infosystem_bindings_retrieve` GET `/api/infosystem-bindings/{uuid}/` (path: uuid)
+
+## infosystem-components
+Module: `waldur_api_client.api.infosystem_components`
+
+- `infosystem_components_list` GET `/api/infosystem-components/` (3 query params)
+- `infosystem_components_count` HEAD `/api/infosystem-components/` — Get number of items in the collection matching the request parameters (3 query params)
+- `infosystem_components_create` POST `/api/infosystem-components/` (request body)
+- `infosystem_components_retrieve` GET `/api/infosystem-components/{uuid}/` (path: uuid)
+- `infosystem_components_update` PUT `/api/infosystem-components/{uuid}/` (path: uuid | request body)
+- `infosystem_components_partial_update` PATCH `/api/infosystem-components/{uuid}/` (path: uuid | request body)
+- `infosystem_components_destroy` DELETE `/api/infosystem-components/{uuid}/` (path: uuid)
+- `infosystem_components_bind` POST `/api/infosystem-components/{uuid}/bind/` — Bind a resource, or an object inside it, to the component by hand (path: uuid | request body)
+- `infosystem_components_unbind` POST `/api/infosystem-components/{uuid}/unbind/` — End a binding of the component (path: uuid | request body)
+
+## infosystem-dependencies
+Module: `waldur_api_client.api.infosystem_dependencies`
+
+- `infosystem_dependencies_list` GET `/api/infosystem-dependencies/` (4 query params)
+- `infosystem_dependencies_count` HEAD `/api/infosystem-dependencies/` — Get number of items in the collection matching the request parameters (4 query params)
+- `infosystem_dependencies_create` POST `/api/infosystem-dependencies/` (request body)
+- `infosystem_dependencies_retrieve` GET `/api/infosystem-dependencies/{uuid}/` (path: uuid)
+- `infosystem_dependencies_update` PUT `/api/infosystem-dependencies/{uuid}/` (path: uuid | request body)
+- `infosystem_dependencies_partial_update` PATCH `/api/infosystem-dependencies/{uuid}/` (path: uuid | request body)
+- `infosystem_dependencies_destroy` DELETE `/api/infosystem-dependencies/{uuid}/` (path: uuid)
+
+## infosystem-dr-gates
+Module: `waldur_api_client.api.infosystem_dr_gates`
+
+- `infosystem_dr_gates_list` GET `/api/infosystem-dr-gates/` (3 query params)
+- `infosystem_dr_gates_count` HEAD `/api/infosystem-dr-gates/` — Get number of items in the collection matching the request parameters (3 query params)
+- `infosystem_dr_gates_create` POST `/api/infosystem-dr-gates/` (request body)
+- `infosystem_dr_gates_reorder` POST `/api/infosystem-dr-gates/reorder/` — Set the order of an infosystem's gates; within a position a
+recovery passes them in this order (3 query params | request body)
+- `infosystem_dr_gates_retrieve` GET `/api/infosystem-dr-gates/{uuid}/` (path: uuid)
+- `infosystem_dr_gates_update` PUT `/api/infosystem-dr-gates/{uuid}/` (path: uuid | request body)
+- `infosystem_dr_gates_partial_update` PATCH `/api/infosystem-dr-gates/{uuid}/` (path: uuid | request body)
+- `infosystem_dr_gates_destroy` DELETE `/api/infosystem-dr-gates/{uuid}/` (path: uuid)
+
+## infosystem-dr-operations
+Module: `waldur_api_client.api.infosystem_dr_operations`
+
+- `infosystem_dr_operations_list` GET `/api/infosystem-dr-operations/` (3 query params)
+- `infosystem_dr_operations_count` HEAD `/api/infosystem-dr-operations/` — Get number of items in the collection matching the request parameters (3 query params)
+- `infosystem_dr_operations_retrieve` GET `/api/infosystem-dr-operations/{uuid}/` (path: uuid)
+- `infosystem_dr_operations_abort` POST `/api/infosystem-dr-operations/{uuid}/abort/` (path: uuid)
+- `infosystem_dr_operations_command_retrieve` GET `/api/infosystem-dr-operations/{uuid}/command/` — The operation as a DR service executes it (DRIM §9 (path: uuid)
+- `infosystem_dr_operations_events` POST `/api/infosystem-dr-operations/{uuid}/events/` — An event from the DR service executing the operation (DRIM §9 (path: uuid | request body)
+- `infosystem_dr_operations_gate_approve` POST `/api/infosystem-dr-operations/{uuid}/gate_approve/` — Approve the recovery at an approval gate (path: uuid | request body)
+- `infosystem_dr_operations_gate_complete` POST `/api/infosystem-dr-operations/{uuid}/gate_complete/` — Mark a manual step done (path: uuid | request body)
+- `infosystem_dr_operations_gate_confirm` POST `/api/infosystem-dr-operations/{uuid}/gate_confirm/` — Confirm, as a custodian, that a secret the gate waits for was
+supplied on the target (path: uuid | request body)
+- `infosystem_dr_operations_timeline_list` GET `/api/infosystem-dr-operations/{uuid}/timeline/` — The events the DR service reported, in order: what it did, and
+where it is (path: uuid | 3 query params)
+
+## infosystem-dr-packages
+Module: `waldur_api_client.api.infosystem_dr_packages`
+
+- `infosystem_dr_packages_list` GET `/api/infosystem-dr-packages/` (1 query param)
+- `infosystem_dr_packages_count` HEAD `/api/infosystem-dr-packages/` — Get number of items in the collection matching the request parameters (1 query param)
+- `infosystem_dr_packages_retrieve` GET `/api/infosystem-dr-packages/{uuid}/` (path: uuid)
+
+## infosystem-dr-profiles
+Module: `waldur_api_client.api.infosystem_dr_profiles`
+
+- `infosystem_dr_profiles_list` GET `/api/infosystem-dr-profiles/` (2 query params)
+- `infosystem_dr_profiles_count` HEAD `/api/infosystem-dr-profiles/` — Get number of items in the collection matching the request parameters (2 query params)
+- `infosystem_dr_profiles_create` POST `/api/infosystem-dr-profiles/` (request body)
+- `infosystem_dr_profiles_retrieve` GET `/api/infosystem-dr-profiles/{uuid}/` (path: uuid)
+- `infosystem_dr_profiles_update` PUT `/api/infosystem-dr-profiles/{uuid}/` (path: uuid | request body)
+- `infosystem_dr_profiles_partial_update` PATCH `/api/infosystem-dr-profiles/{uuid}/` (path: uuid | request body)
+- `infosystem_dr_profiles_destroy` DELETE `/api/infosystem-dr-profiles/{uuid}/` (path: uuid)
+
+## infosystem-dr-status-links
+Module: `waldur_api_client.api.infosystem_dr_status_links`
+
+- `infosystem_dr_status_links_list` GET `/api/infosystem-dr-status-links/` (1 query param)
+- `infosystem_dr_status_links_count` HEAD `/api/infosystem-dr-status-links/` — Get number of items in the collection matching the request parameters (1 query param)
+- `infosystem_dr_status_links_create` POST `/api/infosystem-dr-status-links/` (request body)
+- `infosystem_dr_status_links_retrieve` GET `/api/infosystem-dr-status-links/{uuid}/` (path: uuid)
+- `infosystem_dr_status_links_revoke` POST `/api/infosystem-dr-status-links/{uuid}/revoke/` — End the link now; whoever holds it sees nothing from then on (path: uuid)
+
+## infosystem-dr-stores
+Module: `waldur_api_client.api.infosystem_dr_stores`
+
+- `infosystem_dr_stores_list` GET `/api/infosystem-dr-stores/` (2 query params)
+- `infosystem_dr_stores_count` HEAD `/api/infosystem-dr-stores/` — Get number of items in the collection matching the request parameters (2 query params)
+- `infosystem_dr_stores_create` POST `/api/infosystem-dr-stores/` (request body)
+- `infosystem_dr_stores_retrieve` GET `/api/infosystem-dr-stores/{uuid}/` (path: uuid)
+- `infosystem_dr_stores_update` PUT `/api/infosystem-dr-stores/{uuid}/` (path: uuid | request body)
+- `infosystem_dr_stores_partial_update` PATCH `/api/infosystem-dr-stores/{uuid}/` (path: uuid | request body)
+- `infosystem_dr_stores_destroy` DELETE `/api/infosystem-dr-stores/{uuid}/` (path: uuid)
+
+## infosystem-dr-validations
+Module: `waldur_api_client.api.infosystem_dr_validations`
+
+- `infosystem_dr_validations_list` GET `/api/infosystem-dr-validations/` (6 query params)
+- `infosystem_dr_validations_count` HEAD `/api/infosystem-dr-validations/` — Get number of items in the collection matching the request parameters (6 query params)
+- `infosystem_dr_validations_retrieve` GET `/api/infosystem-dr-validations/{uuid}/` (path: uuid | 1 query param)
+
+## infosystem-environments
+Module: `waldur_api_client.api.infosystem_environments`
+
+- `infosystem_environments_list` GET `/api/infosystem-environments/` (8 query params)
+- `infosystem_environments_count` HEAD `/api/infosystem-environments/` — Get number of items in the collection matching the request parameters (8 query params)
+- `infosystem_environments_create` POST `/api/infosystem-environments/` (request body)
+- `infosystem_environments_detect_proposed_dependencies` POST `/api/infosystem-environments/detect_dependencies/` — Suggest dependencies between proposed components, each a name and the resources it would hold, before the infosystem exists (request body)
+- `infosystem_environments_discover` POST `/api/infosystem-environments/discover/` — Suggest components for a new infosystem from the resources of an
+organization (or one of its projects) that no infosystem holds yet (request body)
+- `infosystem_environments_retrieve` GET `/api/infosystem-environments/{uuid}/` (path: uuid)
+- `infosystem_environments_update` PUT `/api/infosystem-environments/{uuid}/` (path: uuid | request body)
+- `infosystem_environments_partial_update` PATCH `/api/infosystem-environments/{uuid}/` (path: uuid | request body)
+- `infosystem_environments_destroy` DELETE `/api/infosystem-environments/{uuid}/` (path: uuid)
+- `infosystem_environments_add_user` POST `/api/infosystem-environments/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
+- `infosystem_environments_analysis_retrieve` GET `/api/infosystem-environments/{uuid}/analysis/` — Bindings, count drift and sites of each component, and the
+availability of the service calculated from the promises of the
+offerings along its service path, with the single points of failure
+on that path (path: uuid)
+- `infosystem_environments_clone` POST `/api/infosystem-environments/{uuid}/clone/` — A new environment of the same infosystem with this one's
+components and dependencies as planned ones, scaled to the kind of
+environment: what running a copy of it would cost (path: uuid | request body)
+- `infosystem_environments_copy_targets_list` GET `/api/infosystem-environments/{uuid}/copy_targets/` — Where a copy of a resource bound to the infosystem could go: offerings of its provider and category that the organization may order from, other sites first, each with the plan a copy would take (path: uuid | 1 query param)
+- `infosystem_environments_delete_user` POST `/api/infosystem-environments/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
+- `infosystem_environments_detect_dependencies` POST `/api/infosystem-environments/{uuid}/detect_dependencies/` — Suggest dependencies between the infosystem's components from the security-group rules of the OpenStack instances bound to them, and store them unconfirmed (path: uuid)
+- `infosystem_environments_discover_components` POST `/api/infosystem-environments/{uuid}/discover_components/` — Suggest more components for this infosystem from the resources of
+its organization (or its project) that no infosystem holds yet (path: uuid)
+- `infosystem_environments_dr_manifest_retrieve` GET `/api/infosystem-environments/{uuid}/dr_manifest/` — The DRIM manifest a backup would freeze now, and why one cannot be
+written if it cannot (path: uuid)
+- `infosystem_environments_dr_operation` POST `/api/infosystem-environments/{uuid}/dr_operation/` — Start a DR operation; the policy's DR service picks it up (path: uuid | request body)
+- `infosystem_environments_dr_plan_retrieve` GET `/api/infosystem-environments/{uuid}/dr_plan/` — The steps a recover, validate or failback operation runs in
+order, with the policy's gates of that operation between them,
+where another gate may go, the estimates against the RTO, and what
+stands in the way of the operation or its gates (path: uuid | 2 query params)
+- `infosystem_environments_dr_policy_retrieve` GET `/api/infosystem-environments/{uuid}/dr_policy/` — How the infosystem is protected; defaults until a policy is saved (path: uuid)
+- `infosystem_environments_dr_policy_update` PUT `/api/infosystem-environments/{uuid}/dr_policy/` (path: uuid | request body)
+- `infosystem_environments_dr_preflight_retrieve` GET `/api/infosystem-environments/{uuid}/dr_preflight/` — What the target can honour of the manifest (DRIM §10 (path: uuid | 1 query param)
+- `infosystem_environments_dr_recovery_plan_retrieve` GET `/api/infosystem-environments/{uuid}/dr_recovery_plan/` — The stages a recovery would pass, with the gates between them, an
+estimate of each and its basis, the total against the RTO, and what
+the recovery would miss (path: uuid | 1 query param)
+- `infosystem_environments_dr_validation_report_retrieve` GET `/api/infosystem-environments/{uuid}/dr_validation_report/` — The validation history of a period, as a page to archive or print (path: uuid | 2 query params)
+- `infosystem_environments_estimate` POST `/api/infosystem-environments/{uuid}/estimate/` — Price changes to the infosystem as the next invoice will bill them (path: uuid | request body)
+- `infosystem_environments_list_users_list` GET `/api/infosystem-environments/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
+- `infosystem_environments_list_users_count` HEAD `/api/infosystem-environments/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
+- `infosystem_environments_preview_selector` POST `/api/infosystem-environments/{uuid}/preview_selector/` — What a selector would bind now, without saving it (path: uuid | request body)
+- `infosystem_environments_reevaluate` POST `/api/infosystem-environments/{uuid}/reevaluate/` — Bind the resources the components select now, and end bindings
+that no longer fit (path: uuid)
+- `infosystem_environments_suggestions_list` GET `/api/infosystem-environments/{uuid}/suggestions/` — What could change in the infosystem: copies of components that rest on one resource or have fewer than expected, planned components to order, cheaper plans in the same offering, scheduled price changes and resources on plans with no price (path: uuid | 1 query param)
+- `infosystem_environments_update_user` POST `/api/infosystem-environments/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
+
+## infosystem-offering-promises
+Module: `waldur_api_client.api.infosystem_offering_promises`
+
+- `infosystem_offering_promises_list` GET `/api/infosystem-offering-promises/` (1 query param)
+- `infosystem_offering_promises_count` HEAD `/api/infosystem-offering-promises/` — Get number of items in the collection matching the request parameters (1 query param)
+- `infosystem_offering_promises_create` POST `/api/infosystem-offering-promises/` (request body)
+- `infosystem_offering_promises_retrieve` GET `/api/infosystem-offering-promises/{uuid}/` (path: uuid)
+- `infosystem_offering_promises_update` PUT `/api/infosystem-offering-promises/{uuid}/` (path: uuid | request body)
+- `infosystem_offering_promises_partial_update` PATCH `/api/infosystem-offering-promises/{uuid}/` (path: uuid | request body)
+- `infosystem_offering_promises_destroy` DELETE `/api/infosystem-offering-promises/{uuid}/` (path: uuid)
+
+## infosystem-templates
+Module: `waldur_api_client.api.infosystem_templates`
+
+- `infosystem_templates_list` GET `/api/infosystem-templates/` (no params)
+- `infosystem_templates_count` HEAD `/api/infosystem-templates/` — Get number of items in the collection matching the request parameters (no params)
+- `infosystem_templates_create` POST `/api/infosystem-templates/` (request body)
+- `infosystem_templates_capacity_quote` POST `/api/infosystem-templates/capacity_quote/` — Price raw capacity for an organization: each sizing (an
+environment in a year of a forecast) on the offerings of a category,
+with the cheapest plan that covers it (request body)
+- `infosystem_templates_draft_apply` POST `/api/infosystem-templates/draft_apply/` — Start an environment from functions put together in the
+calculator, as apply starts one from a template: planned components
+on the offerings chosen (or the cheapest), in a new infosystem or the
+one named (request body)
+- `infosystem_templates_draft_cost_plan_pdf` POST `/api/infosystem-templates/draft_cost_plan_pdf/` — The cost plan as PDF of functions put together in the calculator, as cost_plan_pdf makes it of a template (request body)
+- `infosystem_templates_draft_quote` POST `/api/infosystem-templates/draft_quote/` — Price functions put together in the calculator, as quote prices a
+template's: each with the offerings that can provide it, the one
+chosen (or the cheapest), and the total (request body)
+- `infosystem_templates_platforms_list` GET `/api/infosystem-templates/platforms/` — The runtime platforms a template's compute functions can be
+priced on: Kubernetes, virtual machines, each with the category of
+this portal it is priced in (no params)
+- `infosystem_templates_platforms_count` HEAD `/api/infosystem-templates/platforms/` — Get number of items in the collection matching the request parameters (no params)
+- `infosystem_templates_service_offerings_list` GET `/api/infosystem-templates/service_offerings/` — The offerings of service categories, support, consulting, key
+management and data exchange, with the plans the organization may
+order and how each of their components is billed (2 query params)
+- `infosystem_templates_service_offerings_count` HEAD `/api/infosystem-templates/service_offerings/` — Get number of items in the collection matching the request parameters (2 query params)
+- `infosystem_templates_service_quote` POST `/api/infosystem-templates/service_quote/` — Price services ordered with an infosystem: each a month and once,
+at the quantities given, and their totals (request body)
+- `infosystem_templates_retrieve` GET `/api/infosystem-templates/{uuid}/` (path: uuid)
+- `infosystem_templates_update` PUT `/api/infosystem-templates/{uuid}/` (path: uuid | request body)
+- `infosystem_templates_partial_update` PATCH `/api/infosystem-templates/{uuid}/` (path: uuid | request body)
+- `infosystem_templates_destroy` DELETE `/api/infosystem-templates/{uuid}/` (path: uuid)
+- `infosystem_templates_apply` POST `/api/infosystem-templates/{uuid}/apply/` — Start an environment from the template: planned components on the
+offerings chosen (or the cheapest), with the template's
+dependencies, in a new infosystem or the one named (path: uuid | request body)
+- `infosystem_templates_cost_plan_pdf` POST `/api/infosystem-templates/{uuid}/cost_plan_pdf/` — The template's cost plan as PDF: each function on the offering chosen for it, priced a month in test, staging and production (path: uuid | request body)
+- `infosystem_templates_extend` POST `/api/infosystem-templates/{uuid}/extend/` — Add the template's functions to an environment that exists, as
+planned components sized for its kind, on the offerings chosen (or
+the cheapest), with the template's connections between them (path: uuid | request body)
+- `infosystem_templates_quote` POST `/api/infosystem-templates/{uuid}/quote/` — Price the template for an organization: every function with the
+offerings that can provide it at the template's sizing, the one
+chosen (or the cheapest), and the total (path: uuid | request body)
+
+## infosystems
+Module: `waldur_api_client.api.infosystems`
+
+- `infosystems_list` GET `/api/infosystems/` (2 query params)
+- `infosystems_count` HEAD `/api/infosystems/` — Get number of items in the collection matching the request parameters (2 query params)
+- `infosystems_create` POST `/api/infosystems/` (request body)
+- `infosystems_retrieve` GET `/api/infosystems/{uuid}/` (path: uuid)
+- `infosystems_update` PUT `/api/infosystems/{uuid}/` (path: uuid | request body)
+- `infosystems_partial_update` PATCH `/api/infosystems/{uuid}/` (path: uuid | request body)
+- `infosystems_destroy` DELETE `/api/infosystems/{uuid}/` (path: uuid)
+- `infosystems_capacity_retrieve` GET `/api/infosystems/{uuid}/capacity/` — What the infosystem runs on today, to start a capacity forecast
+from: each environment the caller may see, with the limits of the
+live resources bound to its components in a category, summed by the
+category's component types (path: uuid | 1 query param)
 
 ## invoice
 Module: `waldur_api_client.api.invoice`
@@ -3388,8 +3611,8 @@ Module: `waldur_api_client.api.openstack_volumes`
 ## organization-groups
 Module: `waldur_api_client.api.organization_groups`
 
-- `organization_groups_list` GET `/api/organization-groups/` (4 query params)
-- `organization_groups_count` HEAD `/api/organization-groups/` — Get number of items in the collection matching the request parameters (4 query params)
+- `organization_groups_list` GET `/api/organization-groups/` (5 query params)
+- `organization_groups_count` HEAD `/api/organization-groups/` — Get number of items in the collection matching the request parameters (5 query params)
 - `organization_groups_create` POST `/api/organization-groups/` (request body)
 - `organization_groups_retrieve` GET `/api/organization-groups/{uuid}/` (path: uuid)
 - `organization_groups_update` PUT `/api/organization-groups/{uuid}/` (path: uuid | request body)
@@ -4004,6 +4227,11 @@ Module: `waldur_api_client.api.provider_tickets`
 - `provider_tickets_comment` POST `/api/provider-tickets/{uuid}/comment/` (path: uuid | request body)
 - `provider_tickets_customer_context_retrieve` GET `/api/provider-tickets/{uuid}/customer_context/` — Get customer context for this ticket (path: uuid)
 - `provider_tickets_resolve` POST `/api/provider-tickets/{uuid}/resolve/` (path: uuid)
+
+## public
+Module: `waldur_api_client.api.public`
+
+- `public_dr_status_retrieve` GET `/api/public/dr-status/{token}/` (path: token)
 
 ## public-maintenance-announcements
 Module: `waldur_api_client.api.public_maintenance_announcements`

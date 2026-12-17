@@ -15,10 +15,12 @@ class PatchedOrganizationGroupRequest:
     Attributes:
         name (Union[Unset, str]):
         parent (Union[None, Unset, str]):
+        backend_id (Union[Unset, str]):
     """
 
     name: Union[Unset, str] = UNSET
     parent: Union[None, Unset, str] = UNSET
+    backend_id: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,6 +32,8 @@ class PatchedOrganizationGroupRequest:
         else:
             parent = self.parent
 
+        backend_id = self.backend_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -37,6 +41,8 @@ class PatchedOrganizationGroupRequest:
             field_dict["name"] = name
         if parent is not UNSET:
             field_dict["parent"] = parent
+        if backend_id is not UNSET:
+            field_dict["backend_id"] = backend_id
 
         return field_dict
 
@@ -54,9 +60,12 @@ class PatchedOrganizationGroupRequest:
 
         parent = _parse_parent(d.pop("parent", UNSET))
 
+        backend_id = d.pop("backend_id", UNSET)
+
         patched_organization_group_request = cls(
             name=name,
             parent=parent,
+            backend_id=backend_id,
         )
 
         patched_organization_group_request.additional_properties = d

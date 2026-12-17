@@ -34,6 +34,7 @@ from .active_queries_stats import ActiveQueriesStats
 from .active_query import ActiveQuery
 from .add_managed_project_note_request import AddManagedProjectNoteRequest
 from .add_note_request import AddNoteRequest
+from .address_mode_enum import AddressModeEnum
 from .adjust_resource_dates_request import AdjustResourceDatesRequest
 from .admin_announcement import AdminAnnouncement
 from .admin_announcement_field_enum import AdminAnnouncementFieldEnum
@@ -150,6 +151,13 @@ from .allowed_address_pair_entry_request import AllowedAddressPairEntryRequest
 from .allowed_scope_input_request import AllowedScopeInputRequest
 from .allowed_scope_output import AllowedScopeOutput
 from .amount_range_enum import AmountRangeEnum
+from .analysis import Analysis
+from .analysis_availability import AnalysisAvailability
+from .analysis_binding import AnalysisBinding
+from .analysis_component import AnalysisComponent
+from .analysis_component_declared_type_0 import AnalysisComponentDeclaredType0
+from .analysis_held_elsewhere import AnalysisHeldElsewhere
+from .analysis_referenced import AnalysisReferenced
 from .anchor_source_enum import AnchorSourceEnum
 from .announcement_type_enum import AnnouncementTypeEnum
 from .anonymous_chat_budget_snapshot import AnonymousChatBudgetSnapshot
@@ -268,6 +276,17 @@ from .authorized_via_enum import AuthorizedViaEnum
 from .auto_approved_by_rule_scope_enum import AutoApprovedByRuleScopeEnum
 from .autofill_source_enum import AutofillSourceEnum
 from .automatic_decision_guard_enum import AutomaticDecisionGuardEnum
+from .availability_component import AvailabilityComponent
+from .availability_downtime import AvailabilityDowntime
+from .availability_excluded import AvailabilityExcluded
+from .availability_exclusion_reason_enum import AvailabilityExclusionReasonEnum
+from .availability_method_enum import AvailabilityMethodEnum
+from .availability_missing_promise import AvailabilityMissingPromise
+from .availability_operator_access import AvailabilityOperatorAccess
+from .availability_resource import AvailabilityResource
+from .availability_site import AvailabilitySite
+from .availability_site_factor import AvailabilitySiteFactor
+from .availability_status_enum import AvailabilityStatusEnum
 from .availability_zone_response import AvailabilityZoneResponse
 from .available_arrow_customers_response import AvailableArrowCustomersResponse
 from .available_binding_target import AvailableBindingTarget
@@ -332,6 +351,7 @@ from .basic_customer import BasicCustomer
 from .basic_customer_request import BasicCustomerRequest
 from .basic_project import BasicProject
 from .basic_user import BasicUser
+from .basis_enum import BasisEnum
 from .bid_enum import BidEnum
 from .billing_changes_job import BillingChangesJob
 from .billing_changes_job_state_enum import BillingChangesJobStateEnum
@@ -347,8 +367,10 @@ from .billing_mode_enum import BillingModeEnum
 from .billing_source_enum import BillingSourceEnum
 from .billing_type_enum import BillingTypeEnum
 from .billing_unit import BillingUnit
+from .bind_request_request import BindRequestRequest
 from .bindable_entity import BindableEntity
 from .bindable_entity_type_enum import BindableEntityTypeEnum
+from .binding import Binding
 from .blank_enum import BlankEnum
 from .booking import Booking
 from .booking_order_uuid import BookingOrderUUID
@@ -370,6 +392,7 @@ from .booking_resource_spending_limits_additional_property_type_0 import (
     BookingResourceSpendingLimitsAdditionalPropertyType0,
 )
 from .booking_slot import BookingSlot
+from .broad_rule import BroadRule
 from .broadcast_message import BroadcastMessage
 from .broadcast_message_create_request import BroadcastMessageCreateRequest
 from .broadcast_message_emails import BroadcastMessageEmails
@@ -512,6 +535,15 @@ from .canned_response_render_request import CannedResponseRenderRequest
 from .canned_response_render_request_context import CannedResponseRenderRequestContext
 from .canned_response_render_response import CannedResponseRenderResponse
 from .canned_response_request import CannedResponseRequest
+from .capability_name_enum import CapabilityNameEnum
+from .capacity_quote import CapacityQuote
+from .capacity_quote_component import CapacityQuoteComponent
+from .capacity_quote_offering import CapacityQuoteOffering
+from .capacity_quote_request_request import CapacityQuoteRequestRequest
+from .capacity_quote_row import CapacityQuoteRow
+from .capacity_quote_row_limits import CapacityQuoteRowLimits
+from .capacity_sizing_request import CapacitySizingRequest
+from .capacity_sizing_request_sizing import CapacitySizingRequestSizing
 from .cascade_config import CascadeConfig
 from .cascade_config_request import CascadeConfigRequest
 from .cascade_step import CascadeStep
@@ -527,6 +559,7 @@ from .catalog_type_enum import CatalogTypeEnum
 from .category_column import CategoryColumn
 from .category_column_request import CategoryColumnRequest
 from .category_component import CategoryComponent
+from .category_component_ref import CategoryComponentRef
 from .category_component_request import CategoryComponentRequest
 from .category_component_usage import CategoryComponentUsage
 from .category_component_usage_field_enum import CategoryComponentUsageFieldEnum
@@ -581,6 +614,7 @@ from .changelog_release_list import ChangelogReleaseList
 from .changelog_release_summary import ChangelogReleaseSummary
 from .changelog_release_summary_status_enum import ChangelogReleaseSummaryStatusEnum
 from .changelog_upgrade_report import ChangelogUpgradeReport
+from .charge_enum import ChargeEnum
 from .chart_annotation import ChartAnnotation
 from .chart_annotation_type_enum import ChartAnnotationTypeEnum
 from .chart_axis import ChartAxis
@@ -628,6 +662,7 @@ from .cleanup_consumption_response import CleanupConsumptionResponse
 from .cleanup_request_request import CleanupRequestRequest
 from .cleanup_response import CleanupResponse
 from .cleanup_response_item import CleanupResponseItem
+from .clone_environment_request_request import CloneEnvironmentRequestRequest
 from .cluster_security_group import ClusterSecurityGroup
 from .cluster_security_group_request import ClusterSecurityGroupRequest
 from .codes_enum import CodesEnum
@@ -660,17 +695,29 @@ from .complete_round_workflow_step_response import CompleteRoundWorkflowStepResp
 from .complete_workflow_step_request import CompleteWorkflowStepRequest
 from .complete_workflow_step_response import CompleteWorkflowStepResponse
 from .compliance_overview import ComplianceOverview
+from .component import Component
 from .component_activity import ComponentActivity
 from .component_daily_usage_item_request import ComponentDailyUsageItemRequest
+from .component_declared_type_0 import ComponentDeclaredType0
 from .component_difference import ComponentDifference
 from .component_formula_config import ComponentFormulaConfig
 from .component_formula_config_request import ComponentFormulaConfigRequest
 from .component_formula_target import ComponentFormulaTarget
 from .component_formula_target_request import ComponentFormulaTargetRequest
+from .component_kind_enum import ComponentKindEnum
 from .component_multiplier_config import ComponentMultiplierConfig
 from .component_multiplier_config_request import ComponentMultiplierConfigRequest
+from .component_planned_limits import ComponentPlannedLimits
+from .component_request import ComponentRequest
+from .component_request_declared_type_0 import ComponentRequestDeclaredType0
+from .component_request_planned_limits import ComponentRequestPlannedLimits
+from .component_request_selector_type_0 import ComponentRequestSelectorType0
+from .component_role_enum import ComponentRoleEnum
+from .component_selector_type_0 import ComponentSelectorType0
 from .component_stats import ComponentStats
 from .component_stats_per_offering import ComponentStatsPerOffering
+from .component_suggestion import ComponentSuggestion
+from .component_suggestion_selector import ComponentSuggestionSelector
 from .component_sum_config import ComponentSumConfig
 from .component_sum_config_request import ComponentSumConfigRequest
 from .component_usage import ComponentUsage
@@ -715,6 +762,7 @@ from .consent_details import ConsentDetails
 from .consent_error import ConsentError
 from .consent_result import ConsentResult
 from .consent_scope import ConsentScope
+from .consistency_enum import ConsistencyEnum
 from .console_url import ConsoleUrl
 from .constance_settings import ConstanceSettings
 from .constance_settings_loginlogomultilingual import ConstanceSettingsLOGINLOGOMULTILINGUAL
@@ -729,9 +777,12 @@ from .constance_settings_request_multipart_loginlogomultilingual import (
 from .consumption_statistics_response import ConsumptionStatisticsResponse
 from .consumption_status_response import ConsumptionStatusResponse
 from .container_format_enum import ContainerFormatEnum
+from .container_resource import ContainerResource
 from .content_type_input_enum import ContentTypeInputEnum
 from .contribution_delegation_candidate import ContributionDelegationCandidate
 from .contribution_outcome_enum import ContributionOutcomeEnum
+from .copy_target import CopyTarget
+from .copy_target_plan import CopyTargetPlan
 from .core_auth_token import CoreAuthToken
 from .core_states import CoreStates
 from .corrective_action import CorrectiveAction
@@ -739,6 +790,10 @@ from .corrective_action_category_enum import CorrectiveActionCategoryEnum
 from .corrective_action_metadata import CorrectiveActionMetadata
 from .corrective_action_route_params import CorrectiveActionRouteParams
 from .corrective_action_severity_enum import CorrectiveActionSeverityEnum
+from .cost_plan_environment_request import CostPlanEnvironmentRequest
+from .cost_plan_request_request import CostPlanRequestRequest
+from .cost_plan_request_request_choices import CostPlanRequestRequestChoices
+from .cost_plan_request_request_excluded import CostPlanRequestRequestExcluded
 from .costs_for_period import CostsForPeriod
 from .count_projects_of_service_providers import CountProjectsOfServiceProviders
 from .count_projects_of_service_providers_grouped_by_oecd import CountProjectsOfServiceProvidersGroupedByOecd
@@ -914,7 +969,9 @@ from .demo_preset_preview_setting_change_source_enum import DemoPresetPreviewSet
 from .demo_preset_preview_user import DemoPresetPreviewUser
 from .demo_preset_status import DemoPresetStatus
 from .demo_preset_user import DemoPresetUser
+from .dependency import Dependency
 from .dependency_logic_operator_enum import DependencyLogicOperatorEnum
+from .dependency_request import DependencyRequest
 from .deployment_mode_enum import DeploymentModeEnum
 from .deprecated_network_rbac_policy import DeprecatedNetworkRBACPolicy
 from .deprecated_network_rbac_policy_request import DeprecatedNetworkRBACPolicyRequest
@@ -922,6 +979,14 @@ from .destination_type_enum import DestinationTypeEnum
 from .detail import Detail
 from .detail_response import DetailResponse
 from .detail_state import DetailState
+from .detect_proposed_result import DetectProposedResult
+from .detect_request_request import DetectRequestRequest
+from .detect_result import DetectResult
+from .detected_dependency import DetectedDependency
+from .detected_dependency_detail import DetectedDependencyDetail
+from .detection_hint import DetectionHint
+from .detection_hint_rule import DetectionHintRule
+from .detection_hint_via_type_0 import DetectionHintViaType0
 from .detection_method_enum import DetectionMethodEnum
 from .diagnose_check import DiagnoseCheck
 from .diagnose_check_status_enum import DiagnoseCheckStatusEnum
@@ -958,6 +1023,9 @@ from .discover_projects_request_request import DiscoverProjectsRequestRequest
 from .discover_request_types_request_request import DiscoverRequestTypesRequestRequest
 from .discover_volume_availability_zones_request_request import DiscoverVolumeAvailabilityZonesRequestRequest
 from .discover_volume_types_request_request import DiscoverVolumeTypesRequestRequest
+from .discovered_resource import DiscoveredResource
+from .discovery import Discovery
+from .discovery_request_request import DiscoveryRequestRequest
 from .disk_format_enum import DiskFormatEnum
 from .display_limit_config import DisplayLimitConfig
 from .display_limit_config_request import DisplayLimitConfigRequest
@@ -967,6 +1035,121 @@ from .docs_search_hit import DocsSearchHit
 from .docs_search_response import DocsSearchResponse
 from .docs_search_switched_off import DocsSearchSwitchedOff
 from .docs_search_unavailable import DocsSearchUnavailable
+from .dr_artifact_timing import DRArtifactTiming
+from .dr_check_verdict_enum import DRCheckVerdictEnum
+from .dr_command import DRCommand
+from .dr_command_gate import DRCommandGate
+from .dr_command_manifest import DRCommandManifest
+from .dr_command_parameters import DRCommandParameters
+from .dr_command_store import DRCommandStore
+from .dr_event import DREvent
+from .dr_event_request_request import DREventRequestRequest
+from .dr_event_request_request_capture import DREventRequestRequestCapture
+from .dr_event_request_request_checks_item import DREventRequestRequestChecksItem
+from .dr_event_request_request_consistency import DREventRequestRequestConsistency
+from .dr_event_request_request_detail import DREventRequestRequestDetail
+from .dr_event_request_request_index import DREventRequestRequestIndex
+from .dr_event_request_request_levels_item import DREventRequestRequestLevelsItem
+from .dr_event_request_request_report import DREventRequestRequestReport
+from .dr_event_result import DREventResult
+from .dr_event_source_enum import DREventSourceEnum
+from .dr_failure import DRFailure
+from .dr_failure_cause_enum import DRFailureCauseEnum
+from .dr_failure_limit_enum import DRFailureLimitEnum
+from .dr_failure_references import DRFailureReferences
+from .dr_failure_resource_enum import DRFailureResourceEnum
+from .dr_gate import DRGate
+from .dr_gate_approve_request import DRGateApproveRequest
+from .dr_gate_complete_request import DRGateCompleteRequest
+from .dr_gate_confirm_request import DRGateConfirmRequest
+from .dr_gate_confirmation import DRGateConfirmation
+from .dr_gate_kind_enum import DRGateKindEnum
+from .dr_gate_operation_enum import DRGateOperationEnum
+from .dr_gate_position_enum import DRGatePositionEnum
+from .dr_gate_reorder_request import DRGateReorderRequest
+from .dr_gate_request import DRGateRequest
+from .dr_gate_request_secret_names import DRGateRequestSecretNames
+from .dr_gate_run import DRGateRun
+from .dr_gate_run_state_enum import DRGateRunStateEnum
+from .dr_gate_secret_names import DRGateSecretNames
+from .dr_gate_viewer import DRGateViewer
+from .dr_last_validation import DRLastValidation
+from .dr_manifest import DRManifest
+from .dr_manifest_manifest_type_0 import DRManifestManifestType0
+from .dr_operation import DROperation
+from .dr_operation_parameters import DROperationParameters
+from .dr_operation_state_enum import DROperationStateEnum
+from .dr_package import DRPackage
+from .dr_package_capture import DRPackageCapture
+from .dr_package_detail import DRPackageDetail
+from .dr_package_detail_capture import DRPackageDetailCapture
+from .dr_package_detail_index import DRPackageDetailIndex
+from .dr_package_detail_manifest import DRPackageDetailManifest
+from .dr_package_detail_validation_summary import DRPackageDetailValidationSummary
+from .dr_package_validation_summary import DRPackageValidationSummary
+from .dr_plan import DRPlan
+from .dr_plan_finding import DRPlanFinding
+from .dr_plan_finding_code_enum import DRPlanFindingCodeEnum
+from .dr_plan_row import DRPlanRow
+from .dr_plan_row_stage_enum import DRPlanRowStageEnum
+from .dr_plan_row_type_enum import DRPlanRowTypeEnum
+from .dr_plan_slot import DRPlanSlot
+from .dr_policy import DRPolicy
+from .dr_policy_application_checks import DRPolicyApplicationChecks
+from .dr_policy_request import DRPolicyRequest
+from .dr_policy_request_application_checks import DRPolicyRequestApplicationChecks
+from .dr_policy_request_retention import DRPolicyRequestRetention
+from .dr_policy_request_secrets_required import DRPolicyRequestSecretsRequired
+from .dr_policy_retention import DRPolicyRetention
+from .dr_policy_secrets_required import DRPolicySecretsRequired
+from .dr_preflight import DRPreflight
+from .dr_preflight_row import DRPreflightRow
+from .dr_profile import DRProfile
+from .dr_profile_capability import DRProfileCapability
+from .dr_profile_externals import DRProfileExternals
+from .dr_profile_networks import DRProfileNetworks
+from .dr_profile_platform import DRProfilePlatform
+from .dr_profile_request import DRProfileRequest
+from .dr_profile_request_capability import DRProfileRequestCapability
+from .dr_profile_request_externals import DRProfileRequestExternals
+from .dr_profile_request_networks import DRProfileRequestNetworks
+from .dr_profile_request_platform import DRProfileRequestPlatform
+from .dr_progress_detail import DRProgressDetail
+from .dr_protection_status import DRProtectionStatus
+from .dr_protection_status_enum import DRProtectionStatusEnum
+from .dr_public_status import DRPublicStatus
+from .dr_public_validation import DRPublicValidation
+from .dr_recovery_gap import DRRecoveryGap
+from .dr_recovery_gap_kind_enum import DRRecoveryGapKindEnum
+from .dr_recovery_phase_enum import DRRecoveryPhaseEnum
+from .dr_recovery_plan import DRRecoveryPlan
+from .dr_recovery_plan_source_enum import DRRecoveryPlanSourceEnum
+from .dr_recovery_stage import DRRecoveryStage
+from .dr_request_request import DRRequestRequest
+from .dr_service import DRService
+from .dr_stage_timing import DRStageTiming
+from .dr_status_link import DRStatusLink
+from .dr_status_link_created import DRStatusLinkCreated
+from .dr_status_link_request import DRStatusLinkRequest
+from .dr_store import DRStore
+from .dr_store_encryption_enum import DRStoreEncryptionEnum
+from .dr_store_request import DRStoreRequest
+from .dr_timing import DRTiming
+from .dr_validation_check import DRValidationCheck
+from .dr_validation_level import DRValidationLevel
+from .dr_validation_level_enum import DRValidationLevelEnum
+from .dr_validation_run import DRValidationRun
+from .dr_validation_run_format_enum import DRValidationRunFormatEnum
+from .dr_validation_verdict_enum import DRValidationVerdictEnum
+from .draft_apply_request_request import DraftApplyRequestRequest
+from .draft_apply_request_request_choices import DraftApplyRequestRequestChoices
+from .draft_component_request import DraftComponentRequest
+from .draft_component_request_sizing import DraftComponentRequestSizing
+from .draft_cost_plan_request_request import DraftCostPlanRequestRequest
+from .draft_cost_plan_request_request_choices import DraftCostPlanRequestRequestChoices
+from .draft_cost_plan_request_request_excluded import DraftCostPlanRequestRequestExcluded
+from .draft_quote_request_request import DraftQuoteRequestRequest
+from .draft_quote_request_request_choices import DraftQuoteRequestRequestChoices
 from .dry_run import DryRun
 from .dry_run_action_request import DryRunActionRequest
 from .dry_run_audience import DryRunAudience
@@ -1029,7 +1212,27 @@ from .enabledreportingscreens_enum import ENABLEDREPORTINGSCREENSEnum
 from .endpoint_uuid import EndpointUUID
 from .endpoint_uuid_request import EndpointUUIDRequest
 from .entity_type_enum import EntityTypeEnum
+from .environment_capacity import EnvironmentCapacity
+from .environment_capacity_amounts import EnvironmentCapacityAmounts
+from .environment_kind_enum import EnvironmentKindEnum
 from .escalate_issue_request import EscalateIssueRequest
+from .estimate import Estimate
+from .estimate_change_action_enum import EstimateChangeActionEnum
+from .estimate_change_request import EstimateChangeRequest
+from .estimate_change_request_limits import EstimateChangeRequestLimits
+from .estimate_component_ref import EstimateComponentRef
+from .estimate_included import EstimateIncluded
+from .estimate_line import EstimateLine
+from .estimate_not_estimated import EstimateNotEstimated
+from .estimate_one_off_line import EstimateOneOffLine
+from .estimate_request_request import EstimateRequestRequest
+from .estimate_resource import EstimateResource
+from .estimate_resource_changed_limits import EstimateResourceChangedLimits
+from .estimate_resource_limits import EstimateResourceLimits
+from .estimate_resource_price import EstimateResourcePrice
+from .estimate_shared import EstimateShared
+from .estimate_total import EstimateTotal
+from .estimate_usage_component import EstimateUsageComponent
 from .ethertype_enum import EthertypeEnum
 from .evaluation_start_enum import EvaluationStartEnum
 from .event import Event
@@ -1046,6 +1249,7 @@ from .event_consumer_webhook_update_request import EventConsumerWebhookUpdateReq
 from .event_consumer_webhook_update_request_payload_filters import EventConsumerWebhookUpdateRequestPayloadFilters
 from .event_context import EventContext
 from .event_count import EventCount
+from .event_enum import EventEnum
 from .event_field_enum import EventFieldEnum
 from .event_groups_enum import EventGroupsEnum
 from .event_metadata_response import EventMetadataResponse
@@ -1235,6 +1439,7 @@ from .group_invitation_update_request import GroupInvitationUpdateRequest
 from .growth_period_enum import GrowthPeriodEnum
 from .guest_os_enum import GuestOsEnum
 from .guest_power_state_enum import GuestPowerStateEnum
+from .held_resource import HeldResource
 from .helpdesk_health import HelpdeskHealth
 from .helpdesk_stats import HelpdeskStats
 from .helpdesk_stats_by_priority import HelpdeskStatsByPriority
@@ -1322,6 +1527,19 @@ from .import_usage_response import ImportUsageResponse
 from .importable_resource import ImportableResource
 from .imported_offering_block import ImportedOfferingBlock
 from .imported_policy import ImportedPolicy
+from .infosystem import Infosystem
+from .infosystem_capacity import InfosystemCapacity
+from .infosystem_environment import InfosystemEnvironment
+from .infosystem_environment_o_enum import InfosystemEnvironmentOEnum
+from .infosystem_environment_ref import InfosystemEnvironmentRef
+from .infosystem_environment_request import InfosystemEnvironmentRequest
+from .infosystem_environment_summary import InfosystemEnvironmentSummary
+from .infosystem_request import InfosystemRequest
+from .infosystem_state_enum import InfosystemStateEnum
+from .infosystem_template import InfosystemTemplate
+from .infosystem_template_category_components import InfosystemTemplateCategoryComponents
+from .infosystem_template_request import InfosystemTemplateRequest
+from .infosystem_template_state_enum import InfosystemTemplateStateEnum
 from .infrastructure_mode_enum import InfrastructureModeEnum
 from .inherited_account_setting import InheritedAccountSetting
 from .injection_severity_enum import InjectionSeverityEnum
@@ -1954,6 +2172,7 @@ from .offering_merge_undo_report import OfferingMergeUndoReport
 from .offering_merge_unmatched_component import OfferingMergeUnmatchedComponent
 from .offering_merge_unmatched_plan import OfferingMergeUnmatchedPlan
 from .offering_merge_verification import OfferingMergeVerification
+from .offering_merge_verification_stage_enum import OfferingMergeVerificationStageEnum
 from .offering_metric import OfferingMetric
 from .offering_metric_request import OfferingMetricRequest
 from .offering_metric_state_enum import OfferingMetricStateEnum
@@ -1973,6 +2192,9 @@ from .offering_profile_bind_request import OfferingProfileBindRequest
 from .offering_profile_request import OfferingProfileRequest
 from .offering_profile_role import OfferingProfileRole
 from .offering_profile_role_assign_request import OfferingProfileRoleAssignRequest
+from .offering_promise import OfferingPromise
+from .offering_promise_request import OfferingPromiseRequest
+from .offering_promise_source_enum import OfferingPromiseSourceEnum
 from .offering_qo_s import OfferingQoS
 from .offering_qo_s_request import OfferingQoSRequest
 from .offering_reference import OfferingReference
@@ -2291,6 +2513,7 @@ from .openportal_unmanaged_projects_history_at_retrieve_response_404 import (
 from .openportalmembershipsyncmode_enum import OPENPORTALMEMBERSHIPSYNCMODEEnum
 from .openstack_flavors_usage_stats_retrieve_response_200 import OpenstackFlavorsUsageStatsRetrieveResponse200
 from .openstack_tenants_set_quotas_body import OpenstackTenantsSetQuotasBody
+from .operation_enum import OperationEnum
 from .operatorreportdayofweek_enum import OPERATORREPORTDAYOFWEEKEnum
 from .option_default_configs import OptionDefaultConfigs
 from .option_default_configs_fixed_openstack_offerings import OptionDefaultConfigsFixedOpenstackOfferings
@@ -2390,6 +2613,7 @@ from .organization_group_request import OrganizationGroupRequest
 from .organization_groups_request import OrganizationGroupsRequest
 from .organizational_access import OrganizationalAccess
 from .organizational_user import OrganizationalUser
+from .origin_enum import OriginEnum
 from .otlp_v1_metrics_json_body import OtlpV1MetricsJsonBody
 from .otlp_v1_metrics_response_200 import OtlpV1MetricsResponse200
 from .outcome_enum import OutcomeEnum
@@ -2469,6 +2693,10 @@ from .patched_category_help_articles_request import PatchedCategoryHelpArticlesR
 from .patched_checklist_request import PatchedChecklistRequest
 from .patched_cluster_security_group_request import PatchedClusterSecurityGroupRequest
 from .patched_comment_request import PatchedCommentRequest
+from .patched_component_request import PatchedComponentRequest
+from .patched_component_request_declared_type_0 import PatchedComponentRequestDeclaredType0
+from .patched_component_request_planned_limits import PatchedComponentRequestPlannedLimits
+from .patched_component_request_selector_type_0 import PatchedComponentRequestSelectorType0
 from .patched_component_user_usage_limit_request import PatchedComponentUserUsageLimitRequest
 from .patched_conflict_of_interest_request import PatchedConflictOfInterestRequest
 from .patched_create_customer_affiliate_request import PatchedCreateCustomerAffiliateRequest
@@ -2482,7 +2710,16 @@ from .patched_customer_request import PatchedCustomerRequest
 from .patched_customer_request_form import PatchedCustomerRequestForm
 from .patched_customer_request_multipart import PatchedCustomerRequestMultipart
 from .patched_customer_service_account_request import PatchedCustomerServiceAccountRequest
+from .patched_dependency_request import PatchedDependencyRequest
 from .patched_digital_ocean_droplet_request import PatchedDigitalOceanDropletRequest
+from .patched_dr_gate_request import PatchedDRGateRequest
+from .patched_dr_gate_request_secret_names import PatchedDRGateRequestSecretNames
+from .patched_dr_profile_request import PatchedDRProfileRequest
+from .patched_dr_profile_request_capability import PatchedDRProfileRequestCapability
+from .patched_dr_profile_request_externals import PatchedDRProfileRequestExternals
+from .patched_dr_profile_request_networks import PatchedDRProfileRequestNetworks
+from .patched_dr_profile_request_platform import PatchedDRProfileRequestPlatform
+from .patched_dr_store_request import PatchedDRStoreRequest
 from .patched_email_hook_request import PatchedEmailHookRequest
 from .patched_expert_contract_request import PatchedExpertContractRequest
 from .patched_external_link_request import PatchedExternalLinkRequest
@@ -2496,6 +2733,9 @@ from .patched_feedback_survey_detail_request import PatchedFeedbackSurveyDetailR
 from .patched_group_invitation_update_request import PatchedGroupInvitationUpdateRequest
 from .patched_identity_provider_request import PatchedIdentityProviderRequest
 from .patched_identity_provider_request_attribute_mapping import PatchedIdentityProviderRequestAttributeMapping
+from .patched_infosystem_environment_request import PatchedInfosystemEnvironmentRequest
+from .patched_infosystem_request import PatchedInfosystemRequest
+from .patched_infosystem_template_request import PatchedInfosystemTemplateRequest
 from .patched_invitation_update_request import PatchedInvitationUpdateRequest
 from .patched_invoice_item_update_request import PatchedInvoiceItemUpdateRequest
 from .patched_issue_link_request import PatchedIssueLinkRequest
@@ -2538,6 +2778,7 @@ from .patched_offering_merge_request_plan_mapping import PatchedOfferingMergeReq
 from .patched_offering_metric_request import PatchedOfferingMetricRequest
 from .patched_offering_partition_update_request import PatchedOfferingPartitionUpdateRequest
 from .patched_offering_profile_request import PatchedOfferingProfileRequest
+from .patched_offering_promise_request import PatchedOfferingPromiseRequest
 from .patched_offering_qo_s_update_request import PatchedOfferingQoSUpdateRequest
 from .patched_offering_release_request import PatchedOfferingReleaseRequest
 from .patched_offering_role_request import PatchedOfferingRoleRequest
@@ -2734,6 +2975,7 @@ from .plan_billing_mode import PlanBillingMode
 from .plan_component import PlanComponent
 from .plan_usage_response import PlanUsageResponse
 from .planned_outcome_enum import PlannedOutcomeEnum
+from .platform import Platform
 from .plugin_component import PluginComponent
 from .plugin_offering_type import PluginOfferingType
 from .polarity_enum import PolarityEnum
@@ -2768,10 +3010,13 @@ from .posix_identity_o_enum import PosixIdentityOEnum
 from .posix_sharing_offering import PosixSharingOffering
 from .post_award_status_enum import PostAwardStatusEnum
 from .preset_enum import PresetEnum
+from .preview_held_resource import PreviewHeldResource
 from .preview_period import PreviewPeriod
+from .preview_resource import PreviewResource
 from .preview_service_attributes_request_request import PreviewServiceAttributesRequestRequest
 from .preview_settings_request_request import PreviewSettingsRequestRequest
 from .preview_settings_response import PreviewSettingsResponse
+from .preview_unbound_resource import PreviewUnboundResource
 from .prices_update_request import PricesUpdateRequest
 from .prices_update_request_prices import PricesUpdateRequestPrices
 from .priority import Priority
@@ -2917,6 +3162,7 @@ from .proposal_request import ProposalRequest
 from .proposal_review import ProposalReview
 from .proposal_review_criteria_scores import ProposalReviewCriteriaScores
 from .proposal_review_field_enum import ProposalReviewFieldEnum
+from .proposal_review_o_enum import ProposalReviewOEnum
 from .proposal_review_request import ProposalReviewRequest
 from .proposal_review_request_criteria_scores import ProposalReviewRequestCriteriaScores
 from .proposal_review_state_enum import ProposalReviewStateEnum
@@ -2944,6 +3190,7 @@ from .proposal_withdraw_request import ProposalWithdrawRequest
 from .proposal_workflow_step_instance import ProposalWorkflowStepInstance
 from .proposal_workflow_step_instance_status_enum import ProposalWorkflowStepInstanceStatusEnum
 from .proposed_assignment import ProposedAssignment
+from .proposed_component_request import ProposedComponentRequest
 from .protected_call import ProtectedCall
 from .protected_call_field_enum import ProtectedCallFieldEnum
 from .protected_call_o_enum import ProtectedCallOEnum
@@ -3077,6 +3324,11 @@ from .quota import Quota
 from .quota_request import QuotaRequest
 from .quotas_update_request import QuotasUpdateRequest
 from .quotas_update_request_quotas import QuotasUpdateRequestQuotas
+from .quote import Quote
+from .quote_candidate import QuoteCandidate
+from .quote_candidate_limits import QuoteCandidateLimits
+from .quote_component import QuoteComponent
+from .quote_component_sizing import QuoteComponentSizing
 from .rancher_application import RancherApplication
 from .rancher_application_answers import RancherApplicationAnswers
 from .rancher_application_field_enum import RancherApplicationFieldEnum
@@ -3186,6 +3438,7 @@ from .recipients_enum import RecipientsEnum
 from .recommended_component import RecommendedComponent
 from .recommended_offering import RecommendedOffering
 from .reconcile_request_request import ReconcileRequestRequest
+from .reevaluate_result import ReevaluateResult
 from .reference_number_request import ReferenceNumberRequest
 from .registration_source_enum import RegistrationSourceEnum
 from .reject_requested_offering_request import RejectRequestedOfferingRequest
@@ -3248,6 +3501,7 @@ from .reopen_decision_request import ReopenDecisionRequest
 from .repeating_group_child import RepeatingGroupChild
 from .replication_stats import ReplicationStats
 from .report_conflict_request import ReportConflictRequest
+from .report_key_enum import ReportKeyEnum
 from .report_section import ReportSection
 from .report_section_request import ReportSectionRequest
 from .request_changes_request import RequestChangesRequest
@@ -3652,6 +3906,9 @@ from .section_enum import SectionEnum
 from .section_request import SectionRequest
 from .security_detail import SecurityDetail
 from .security_group_rule_direction_enum import SecurityGroupRuleDirectionEnum
+from .selector_preview import SelectorPreview
+from .selector_preview_request_request import SelectorPreviewRequestRequest
+from .selector_preview_request_request_selector_type_0 import SelectorPreviewRequestRequestSelectorType0
 from .self_declared_conflict_request import SelfDeclaredConflictRequest
 from .send_all_assignment_batches_request import SendAllAssignmentBatchesRequest
 from .send_all_assignment_batches_response import SendAllAssignmentBatchesResponse
@@ -3666,6 +3923,12 @@ from .service_account_token import ServiceAccountToken
 from .service_attributes_preview import ServiceAttributesPreview
 from .service_attributes_preview_plugin_options import ServiceAttributesPreviewPluginOptions
 from .service_attributes_preview_service_attributes import ServiceAttributesPreviewServiceAttributes
+from .service_component import ServiceComponent
+from .service_item_request import ServiceItemRequest
+from .service_item_request_quantities import ServiceItemRequestQuantities
+from .service_line import ServiceLine
+from .service_offering import ServiceOffering
+from .service_plan import ServicePlan
 from .service_provider import ServiceProvider
 from .service_provider_access import ServiceProviderAccess
 from .service_provider_account import ServiceProviderAccount
@@ -3688,6 +3951,9 @@ from .service_provider_request_multipart import ServiceProviderRequestMultipart
 from .service_provider_revenues import ServiceProviderRevenues
 from .service_provider_signature_request import ServiceProviderSignatureRequest
 from .service_provider_statistics import ServiceProviderStatistics
+from .service_quote import ServiceQuote
+from .service_quote_item import ServiceQuoteItem
+from .service_quote_request_request import ServiceQuoteRequestRequest
 from .service_settings import ServiceSettings
 from .service_settings_field_enum import ServiceSettingsFieldEnum
 from .service_settings_options import ServiceSettingsOptions
@@ -3732,6 +3998,8 @@ from .severity_by_day_series import SeverityByDaySeries
 from .sidebarstyle_enum import SIDEBARSTYLEEnum
 from .silence_action_request import SilenceActionRequest
 from .silence_action_response import SilenceActionResponse
+from .single_point_of_failure import SinglePointOfFailure
+from .single_point_of_failure_reason_enum import SinglePointOfFailureReasonEnum
 from .site_agent_config_generation_request import SiteAgentConfigGenerationRequest
 from .site_agent_config_secret import SiteAgentConfigSecret
 from .site_agent_log import SiteAgentLog
@@ -3823,7 +4091,6 @@ from .ssh_key_field_enum import SshKeyFieldEnum
 from .ssh_key_o_enum import SshKeyOEnum
 from .ssh_key_request import SshKeyRequest
 from .sshkeyallowedtypes_enum import SSHKEYALLOWEDTYPESEnum
-from .stage_enum import StageEnum
 from .start_application_form_request import StartApplicationFormRequest
 from .start_application_form_source_enum import StartApplicationFormSourceEnum
 from .start_step_form_request import StartStepFormRequest
@@ -3845,6 +4112,7 @@ from .step_discussion_participant import StepDiscussionParticipant
 from .step_discussion_state_enum import StepDiscussionStateEnum
 from .step_discussion_state_enum_1 import StepDiscussionStateEnum1
 from .step_discussion_viewer import StepDiscussionViewer
+from .step_enum import StepEnum
 from .step_input import StepInput
 from .step_kind import StepKind
 from .step_kind_notification_rule import StepKindNotificationRule
@@ -3874,8 +4142,12 @@ from .suggested_reviewer_conflict import SuggestedReviewerConflict
 from .suggested_reviewer_invitation import SuggestedReviewerInvitation
 from .suggested_reviewer_invitation_outcome_enum import SuggestedReviewerInvitationOutcomeEnum
 from .suggested_reviewers_action_request import SuggestedReviewersActionRequest
+from .suggestion import Suggestion
+from .suggestion_change import SuggestionChange
+from .suggestion_change_limits import SuggestionChangeLimits
 from .suggestion_reject_request import SuggestionRejectRequest
 from .supplier_details import SupplierDetails
+from .support_enum import SupportEnum
 from .support_feedback_report_retrieve_response_200 import SupportFeedbackReportRetrieveResponse200
 from .support_stats import SupportStats
 from .support_user import SupportUser
@@ -3930,8 +4202,22 @@ from .team_workload import TeamWorkload
 from .technical_assessment_answer import TechnicalAssessmentAnswer
 from .technical_assessment_answer_answer_data import TechnicalAssessmentAnswerAnswerData
 from .template import Template
+from .template_apply_request_request import TemplateApplyRequestRequest
+from .template_apply_request_request_choices import TemplateApplyRequestRequestChoices
 from .template_attachment import TemplateAttachment
 from .template_attachment_request import TemplateAttachmentRequest
+from .template_component import TemplateComponent
+from .template_component_request import TemplateComponentRequest
+from .template_component_request_sizing import TemplateComponentRequestSizing
+from .template_component_sizing import TemplateComponentSizing
+from .template_dependency import TemplateDependency
+from .template_dependency_request import TemplateDependencyRequest
+from .template_dependency_type_enum import TemplateDependencyTypeEnum
+from .template_extend_request_request import TemplateExtendRequestRequest
+from .template_extend_request_request_choices import TemplateExtendRequestRequestChoices
+from .template_extend_result import TemplateExtendResult
+from .template_quote_request_request import TemplateQuoteRequestRequest
+from .template_quote_request_request_choices import TemplateQuoteRequestRequestChoices
 from .template_request import TemplateRequest
 from .template_version import TemplateVersion
 from .tenant import Tenant
@@ -3945,6 +4231,7 @@ from .thread_session_request import ThreadSessionRequest
 from .thread_session_scope_enum import ThreadSessionScopeEnum
 from .throttled import Throttled
 from .ticket_description_format_enum import TicketDescriptionFormatEnum
+from .tier_enum import TierEnum
 from .time_series_to_s_data import TimeSeriesToSData
 from .timing_bucket_enum import TimingBucketEnum
 from .to_s_consent_dashboard import ToSConsentDashboard
@@ -3973,8 +4260,10 @@ from .trigger_consumption_sync_request_request import TriggerConsumptionSyncRequ
 from .trigger_enum import TriggerEnum
 from .trigger_sync_request_request import TriggerSyncRequestRequest
 from .unanswered_compliance_question import UnansweredComplianceQuestion
+from .unbind_request_request import UnbindRequestRequest
 from .uncontracted_grant import UncontractedGrant
 from .undecided_at_round_completion_enum import UndecidedAtRoundCompletionEnum
+from .unfiltered_port import UnfilteredPort
 from .unlockable_parts import UnlockableParts
 from .unresolved_setting import UnresolvedSetting
 from .update_actions_request import UpdateActionsRequest
@@ -4270,6 +4559,7 @@ __all__ = (
     "ActiveQuery",
     "AddManagedProjectNoteRequest",
     "AddNoteRequest",
+    "AddressModeEnum",
     "AdjustResourceDatesRequest",
     "AdminAnnouncement",
     "AdminAnnouncementFieldEnum",
@@ -4380,6 +4670,13 @@ __all__ = (
     "AllowedScopeInputRequest",
     "AllowedScopeOutput",
     "AmountRangeEnum",
+    "Analysis",
+    "AnalysisAvailability",
+    "AnalysisBinding",
+    "AnalysisComponent",
+    "AnalysisComponentDeclaredType0",
+    "AnalysisHeldElsewhere",
+    "AnalysisReferenced",
     "AnchorSourceEnum",
     "AnnouncementTypeEnum",
     "AnonymousChatBudgetSnapshot",
@@ -4498,6 +4795,17 @@ __all__ = (
     "AutoApprovedByRuleScopeEnum",
     "AutofillSourceEnum",
     "AutomaticDecisionGuardEnum",
+    "AvailabilityComponent",
+    "AvailabilityDowntime",
+    "AvailabilityExcluded",
+    "AvailabilityExclusionReasonEnum",
+    "AvailabilityMethodEnum",
+    "AvailabilityMissingPromise",
+    "AvailabilityOperatorAccess",
+    "AvailabilityResource",
+    "AvailabilitySite",
+    "AvailabilitySiteFactor",
+    "AvailabilityStatusEnum",
     "AvailabilityZoneResponse",
     "AvailableArrowCustomersResponse",
     "AvailableBindingTarget",
@@ -4562,6 +4870,7 @@ __all__ = (
     "BasicCustomerRequest",
     "BasicProject",
     "BasicUser",
+    "BasisEnum",
     "BidEnum",
     "BillingChangesJob",
     "BillingChangesJobStateEnum",
@@ -4579,6 +4888,8 @@ __all__ = (
     "BillingUnit",
     "BindableEntity",
     "BindableEntityTypeEnum",
+    "Binding",
+    "BindRequestRequest",
     "BlankEnum",
     "Booking",
     "BookingOrderUUID",
@@ -4605,6 +4916,7 @@ __all__ = (
     "BroadcastMessageOEnum",
     "BroadcastMessageQueryRequest",
     "BroadcastMessageStateEnum",
+    "BroadRule",
     "BudgetEnforcementEnum",
     "BudgetReport",
     "BudgetReportPool",
@@ -4738,6 +5050,15 @@ __all__ = (
     "CannedResponseRenderRequestContext",
     "CannedResponseRenderResponse",
     "CannedResponseRequest",
+    "CapabilityNameEnum",
+    "CapacityQuote",
+    "CapacityQuoteComponent",
+    "CapacityQuoteOffering",
+    "CapacityQuoteRequestRequest",
+    "CapacityQuoteRow",
+    "CapacityQuoteRowLimits",
+    "CapacitySizingRequest",
+    "CapacitySizingRequestSizing",
     "CascadeConfig",
     "CascadeConfigRequest",
     "CascadeStep",
@@ -4753,6 +5074,7 @@ __all__ = (
     "CategoryColumn",
     "CategoryColumnRequest",
     "CategoryComponent",
+    "CategoryComponentRef",
     "CategoryComponentRequest",
     "CategoryComponents",
     "CategoryComponentsRequest",
@@ -4807,6 +5129,7 @@ __all__ = (
     "ChangelogReleaseSummary",
     "ChangelogReleaseSummaryStatusEnum",
     "ChangelogUpgradeReport",
+    "ChargeEnum",
     "ChartAnnotation",
     "ChartAnnotationTypeEnum",
     "ChartAxis",
@@ -4854,6 +5177,7 @@ __all__ = (
     "CleanupRequestRequest",
     "CleanupResponse",
     "CleanupResponseItem",
+    "CloneEnvironmentRequestRequest",
     "ClusterSecurityGroup",
     "ClusterSecurityGroupRequest",
     "CodesEnum",
@@ -4886,17 +5210,29 @@ __all__ = (
     "CompleteWorkflowStepRequest",
     "CompleteWorkflowStepResponse",
     "ComplianceOverview",
+    "Component",
     "ComponentActivity",
     "ComponentDailyUsageItemRequest",
+    "ComponentDeclaredType0",
     "ComponentDifference",
     "ComponentFormulaConfig",
     "ComponentFormulaConfigRequest",
     "ComponentFormulaTarget",
     "ComponentFormulaTargetRequest",
+    "ComponentKindEnum",
     "ComponentMultiplierConfig",
     "ComponentMultiplierConfigRequest",
+    "ComponentPlannedLimits",
+    "ComponentRequest",
+    "ComponentRequestDeclaredType0",
+    "ComponentRequestPlannedLimits",
+    "ComponentRequestSelectorType0",
+    "ComponentRoleEnum",
+    "ComponentSelectorType0",
     "ComponentStats",
     "ComponentStatsPerOffering",
+    "ComponentSuggestion",
+    "ComponentSuggestionSelector",
     "ComponentSumConfig",
     "ComponentSumConfigRequest",
     "ComponentsUsageStats",
@@ -4941,6 +5277,7 @@ __all__ = (
     "ConsentError",
     "ConsentResult",
     "ConsentScope",
+    "ConsistencyEnum",
     "ConsoleUrl",
     "ConstanceSettings",
     "ConstanceSettingsLOGINLOGOMULTILINGUAL",
@@ -4953,9 +5290,12 @@ __all__ = (
     "ConsumptionStatisticsResponse",
     "ConsumptionStatusResponse",
     "ContainerFormatEnum",
+    "ContainerResource",
     "ContentTypeInputEnum",
     "ContributionDelegationCandidate",
     "ContributionOutcomeEnum",
+    "CopyTarget",
+    "CopyTargetPlan",
     "CoreAuthToken",
     "CoreStates",
     "CorrectiveAction",
@@ -4963,6 +5303,10 @@ __all__ = (
     "CorrectiveActionMetadata",
     "CorrectiveActionRouteParams",
     "CorrectiveActionSeverityEnum",
+    "CostPlanEnvironmentRequest",
+    "CostPlanRequestRequest",
+    "CostPlanRequestRequestChoices",
+    "CostPlanRequestRequestExcluded",
     "CostsForPeriod",
     "CountProjectsOfServiceProviders",
     "CountProjectsOfServiceProvidersGroupedByOecd",
@@ -5134,7 +5478,9 @@ __all__ = (
     "DemoPresetPreviewUser",
     "DemoPresetStatus",
     "DemoPresetUser",
+    "Dependency",
     "DependencyLogicOperatorEnum",
+    "DependencyRequest",
     "DeploymentModeEnum",
     "DeprecatedNetworkRBACPolicy",
     "DeprecatedNetworkRBACPolicyRequest",
@@ -5142,7 +5488,15 @@ __all__ = (
     "Detail",
     "DetailResponse",
     "DetailState",
+    "DetectedDependency",
+    "DetectedDependencyDetail",
+    "DetectionHint",
+    "DetectionHintRule",
+    "DetectionHintViaType0",
     "DetectionMethodEnum",
+    "DetectProposedResult",
+    "DetectRequestRequest",
+    "DetectResult",
     "DiagnoseCheck",
     "DiagnoseCheckStatusEnum",
     "DiagnoseConnectivityRequestRequest",
@@ -5165,6 +5519,7 @@ __all__ = (
     "DiscoverCustomersRequestRequest",
     "DiscoverCustomersResponse",
     "DiscoverCustomFieldsRequestRequest",
+    "DiscoveredResource",
     "DiscoverExternalNetworksRequestRequest",
     "DiscoverFlavorsRequestRequest",
     "DiscoverInstanceAvailabilityZonesRequestRequest",
@@ -5176,6 +5531,8 @@ __all__ = (
     "DiscoverRequestTypesRequestRequest",
     "DiscoverVolumeAvailabilityZonesRequestRequest",
     "DiscoverVolumeTypesRequestRequest",
+    "Discovery",
+    "DiscoveryRequestRequest",
     "DiskFormatEnum",
     "DisplayLimitConfig",
     "DisplayLimitConfigRequest",
@@ -5185,6 +5542,121 @@ __all__ = (
     "DocsSearchResponse",
     "DocsSearchSwitchedOff",
     "DocsSearchUnavailable",
+    "DraftApplyRequestRequest",
+    "DraftApplyRequestRequestChoices",
+    "DraftComponentRequest",
+    "DraftComponentRequestSizing",
+    "DraftCostPlanRequestRequest",
+    "DraftCostPlanRequestRequestChoices",
+    "DraftCostPlanRequestRequestExcluded",
+    "DraftQuoteRequestRequest",
+    "DraftQuoteRequestRequestChoices",
+    "DRArtifactTiming",
+    "DRCheckVerdictEnum",
+    "DRCommand",
+    "DRCommandGate",
+    "DRCommandManifest",
+    "DRCommandParameters",
+    "DRCommandStore",
+    "DREvent",
+    "DREventRequestRequest",
+    "DREventRequestRequestCapture",
+    "DREventRequestRequestChecksItem",
+    "DREventRequestRequestConsistency",
+    "DREventRequestRequestDetail",
+    "DREventRequestRequestIndex",
+    "DREventRequestRequestLevelsItem",
+    "DREventRequestRequestReport",
+    "DREventResult",
+    "DREventSourceEnum",
+    "DRFailure",
+    "DRFailureCauseEnum",
+    "DRFailureLimitEnum",
+    "DRFailureReferences",
+    "DRFailureResourceEnum",
+    "DRGate",
+    "DRGateApproveRequest",
+    "DRGateCompleteRequest",
+    "DRGateConfirmation",
+    "DRGateConfirmRequest",
+    "DRGateKindEnum",
+    "DRGateOperationEnum",
+    "DRGatePositionEnum",
+    "DRGateReorderRequest",
+    "DRGateRequest",
+    "DRGateRequestSecretNames",
+    "DRGateRun",
+    "DRGateRunStateEnum",
+    "DRGateSecretNames",
+    "DRGateViewer",
+    "DRLastValidation",
+    "DRManifest",
+    "DRManifestManifestType0",
+    "DROperation",
+    "DROperationParameters",
+    "DROperationStateEnum",
+    "DRPackage",
+    "DRPackageCapture",
+    "DRPackageDetail",
+    "DRPackageDetailCapture",
+    "DRPackageDetailIndex",
+    "DRPackageDetailManifest",
+    "DRPackageDetailValidationSummary",
+    "DRPackageValidationSummary",
+    "DRPlan",
+    "DRPlanFinding",
+    "DRPlanFindingCodeEnum",
+    "DRPlanRow",
+    "DRPlanRowStageEnum",
+    "DRPlanRowTypeEnum",
+    "DRPlanSlot",
+    "DRPolicy",
+    "DRPolicyApplicationChecks",
+    "DRPolicyRequest",
+    "DRPolicyRequestApplicationChecks",
+    "DRPolicyRequestRetention",
+    "DRPolicyRequestSecretsRequired",
+    "DRPolicyRetention",
+    "DRPolicySecretsRequired",
+    "DRPreflight",
+    "DRPreflightRow",
+    "DRProfile",
+    "DRProfileCapability",
+    "DRProfileExternals",
+    "DRProfileNetworks",
+    "DRProfilePlatform",
+    "DRProfileRequest",
+    "DRProfileRequestCapability",
+    "DRProfileRequestExternals",
+    "DRProfileRequestNetworks",
+    "DRProfileRequestPlatform",
+    "DRProgressDetail",
+    "DRProtectionStatus",
+    "DRProtectionStatusEnum",
+    "DRPublicStatus",
+    "DRPublicValidation",
+    "DRRecoveryGap",
+    "DRRecoveryGapKindEnum",
+    "DRRecoveryPhaseEnum",
+    "DRRecoveryPlan",
+    "DRRecoveryPlanSourceEnum",
+    "DRRecoveryStage",
+    "DRRequestRequest",
+    "DRService",
+    "DRStageTiming",
+    "DRStatusLink",
+    "DRStatusLinkCreated",
+    "DRStatusLinkRequest",
+    "DRStore",
+    "DRStoreEncryptionEnum",
+    "DRStoreRequest",
+    "DRTiming",
+    "DRValidationCheck",
+    "DRValidationLevel",
+    "DRValidationLevelEnum",
+    "DRValidationRun",
+    "DRValidationRunFormatEnum",
+    "DRValidationVerdictEnum",
     "DryRun",
     "DryRunActionRequest",
     "DryRunAudience",
@@ -5247,7 +5719,27 @@ __all__ = (
     "EndpointUUID",
     "EndpointUUIDRequest",
     "EntityTypeEnum",
+    "EnvironmentCapacity",
+    "EnvironmentCapacityAmounts",
+    "EnvironmentKindEnum",
     "EscalateIssueRequest",
+    "Estimate",
+    "EstimateChangeActionEnum",
+    "EstimateChangeRequest",
+    "EstimateChangeRequestLimits",
+    "EstimateComponentRef",
+    "EstimateIncluded",
+    "EstimateLine",
+    "EstimateNotEstimated",
+    "EstimateOneOffLine",
+    "EstimateRequestRequest",
+    "EstimateResource",
+    "EstimateResourceChangedLimits",
+    "EstimateResourceLimits",
+    "EstimateResourcePrice",
+    "EstimateShared",
+    "EstimateTotal",
+    "EstimateUsageComponent",
     "EthertypeEnum",
     "EvaluationStartEnum",
     "Event",
@@ -5264,6 +5756,7 @@ __all__ = (
     "EventConsumerWebhookUpdateRequestPayloadFilters",
     "EventContext",
     "EventCount",
+    "EventEnum",
     "EventFieldEnum",
     "EventGroupsEnum",
     "EventMetadataResponse",
@@ -5449,6 +5942,7 @@ __all__ = (
     "GrowthPeriodEnum",
     "GuestOsEnum",
     "GuestPowerStateEnum",
+    "HeldResource",
     "HelpdeskHealth",
     "HelpdeskStats",
     "HelpdeskStatsByPriority",
@@ -5534,6 +6028,19 @@ __all__ = (
     "ImportUsageItemRequest",
     "ImportUsageRequest",
     "ImportUsageResponse",
+    "Infosystem",
+    "InfosystemCapacity",
+    "InfosystemEnvironment",
+    "InfosystemEnvironmentOEnum",
+    "InfosystemEnvironmentRef",
+    "InfosystemEnvironmentRequest",
+    "InfosystemEnvironmentSummary",
+    "InfosystemRequest",
+    "InfosystemStateEnum",
+    "InfosystemTemplate",
+    "InfosystemTemplateCategoryComponents",
+    "InfosystemTemplateRequest",
+    "InfosystemTemplateStateEnum",
     "InfrastructureModeEnum",
     "InheritedAccountSetting",
     "InjectionSeverityEnum",
@@ -6132,6 +6639,7 @@ __all__ = (
     "OfferingMergeUnmatchedComponent",
     "OfferingMergeUnmatchedPlan",
     "OfferingMergeVerification",
+    "OfferingMergeVerificationStageEnum",
     "OfferingMetric",
     "OfferingMetricRequest",
     "OfferingMetricStateEnum",
@@ -6151,6 +6659,9 @@ __all__ = (
     "OfferingProfileRequest",
     "OfferingProfileRole",
     "OfferingProfileRoleAssignRequest",
+    "OfferingPromise",
+    "OfferingPromiseRequest",
+    "OfferingPromiseSourceEnum",
     "OfferingQoS",
     "OfferingQoSRequest",
     "OfferingReference",
@@ -6425,6 +6936,7 @@ __all__ = (
     "OpenStackVolumeRetypeRequest",
     "OpenStackVolumeType",
     "OpenStepDiscussionRequest",
+    "OperationEnum",
     "OPERATORREPORTDAYOFWEEKEnum",
     "OptionDefaultConfigs",
     "OptionDefaultConfigsFixedOpenstackOfferings",
@@ -6522,6 +7034,7 @@ __all__ = (
     "OrganizationGroup",
     "OrganizationGroupRequest",
     "OrganizationGroupsRequest",
+    "OriginEnum",
     "OtlpV1MetricsJsonBody",
     "OtlpV1MetricsResponse200",
     "OutcomeEnum",
@@ -6597,6 +7110,10 @@ __all__ = (
     "PatchedChecklistRequest",
     "PatchedClusterSecurityGroupRequest",
     "PatchedCommentRequest",
+    "PatchedComponentRequest",
+    "PatchedComponentRequestDeclaredType0",
+    "PatchedComponentRequestPlannedLimits",
+    "PatchedComponentRequestSelectorType0",
     "PatchedComponentUserUsageLimitRequest",
     "PatchedConflictOfInterestRequest",
     "PatchedCreateCustomerAffiliateRequest",
@@ -6610,7 +7127,16 @@ __all__ = (
     "PatchedCustomerRequestForm",
     "PatchedCustomerRequestMultipart",
     "PatchedCustomerServiceAccountRequest",
+    "PatchedDependencyRequest",
     "PatchedDigitalOceanDropletRequest",
+    "PatchedDRGateRequest",
+    "PatchedDRGateRequestSecretNames",
+    "PatchedDRProfileRequest",
+    "PatchedDRProfileRequestCapability",
+    "PatchedDRProfileRequestExternals",
+    "PatchedDRProfileRequestNetworks",
+    "PatchedDRProfileRequestPlatform",
+    "PatchedDRStoreRequest",
     "PatchedEmailHookRequest",
     "PatchedExpertContractRequest",
     "PatchedExternalLinkRequest",
@@ -6624,6 +7150,9 @@ __all__ = (
     "PatchedGroupInvitationUpdateRequest",
     "PatchedIdentityProviderRequest",
     "PatchedIdentityProviderRequestAttributeMapping",
+    "PatchedInfosystemEnvironmentRequest",
+    "PatchedInfosystemRequest",
+    "PatchedInfosystemTemplateRequest",
     "PatchedInvitationUpdateRequest",
     "PatchedInvoiceItemUpdateRequest",
     "PatchedIssueLinkRequest",
@@ -6660,6 +7189,7 @@ __all__ = (
     "PatchedOfferingMetricRequest",
     "PatchedOfferingPartitionUpdateRequest",
     "PatchedOfferingProfileRequest",
+    "PatchedOfferingPromiseRequest",
     "PatchedOfferingQoSUpdateRequest",
     "PatchedOfferingReleaseRequest",
     "PatchedOfferingRoleRequest",
@@ -6844,6 +7374,7 @@ __all__ = (
     "PlanComponent",
     "PlannedOutcomeEnum",
     "PlanUsageResponse",
+    "Platform",
     "PluginComponent",
     "PluginOfferingType",
     "PolarityEnum",
@@ -6878,10 +7409,13 @@ __all__ = (
     "PosixSharingOffering",
     "PostAwardStatusEnum",
     "PresetEnum",
+    "PreviewHeldResource",
     "PreviewPeriod",
+    "PreviewResource",
     "PreviewServiceAttributesRequestRequest",
     "PreviewSettingsRequestRequest",
     "PreviewSettingsResponse",
+    "PreviewUnboundResource",
     "PricesUpdateRequest",
     "PricesUpdateRequestPrices",
     "Priority",
@@ -7021,6 +7555,7 @@ __all__ = (
     "ProposalReviewerSuggestionStatus",
     "ProposalReviewerSuggestionWithdrawRequest",
     "ProposalReviewFieldEnum",
+    "ProposalReviewOEnum",
     "ProposalReviewRequest",
     "ProposalReviewRequestCriteriaScores",
     "ProposalReviewStateEnum",
@@ -7044,6 +7579,7 @@ __all__ = (
     "ProposalWorkflowStepInstance",
     "ProposalWorkflowStepInstanceStatusEnum",
     "ProposedAssignment",
+    "ProposedComponentRequest",
     "ProtectedCall",
     "ProtectedCallFieldEnum",
     "ProtectedCallOEnum",
@@ -7177,6 +7713,11 @@ __all__ = (
     "QuotaRequest",
     "QuotasUpdateRequest",
     "QuotasUpdateRequestQuotas",
+    "Quote",
+    "QuoteCandidate",
+    "QuoteCandidateLimits",
+    "QuoteComponent",
+    "QuoteComponentSizing",
     "RancherApplication",
     "RancherApplicationAnswers",
     "RancherApplicationFieldEnum",
@@ -7276,6 +7817,7 @@ __all__ = (
     "RecommendedComponent",
     "RecommendedOffering",
     "ReconcileRequestRequest",
+    "ReevaluateResult",
     "ReferenceNumberRequest",
     "RegistrationSourceEnum",
     "RejectedPoint",
@@ -7336,6 +7878,7 @@ __all__ = (
     "RepeatingGroupChild",
     "ReplicationStats",
     "ReportConflictRequest",
+    "ReportKeyEnum",
     "ReportSection",
     "ReportSectionRequest",
     "RequestableComponent",
@@ -7728,6 +8271,9 @@ __all__ = (
     "SectionRequest",
     "SecurityDetail",
     "SecurityGroupRuleDirectionEnum",
+    "SelectorPreview",
+    "SelectorPreviewRequestRequest",
+    "SelectorPreviewRequestRequestSelectorType0",
     "SelfDeclaredConflictRequest",
     "SendAllAssignmentBatchesRequest",
     "SendAllAssignmentBatchesResponse",
@@ -7743,6 +8289,12 @@ __all__ = (
     "ServiceAttributesPreview",
     "ServiceAttributesPreviewPluginOptions",
     "ServiceAttributesPreviewServiceAttributes",
+    "ServiceComponent",
+    "ServiceItemRequest",
+    "ServiceItemRequestQuantities",
+    "ServiceLine",
+    "ServiceOffering",
+    "ServicePlan",
     "ServiceProvider",
     "ServiceProviderAccess",
     "ServiceProviderAccount",
@@ -7765,6 +8317,9 @@ __all__ = (
     "ServiceProviderRevenues",
     "ServiceProviderSignatureRequest",
     "ServiceProviderStatistics",
+    "ServiceQuote",
+    "ServiceQuoteItem",
+    "ServiceQuoteRequestRequest",
     "ServiceSettings",
     "ServiceSettingsFieldEnum",
     "ServiceSettingsOptions",
@@ -7804,6 +8359,8 @@ __all__ = (
     "SIDEBARSTYLEEnum",
     "SilenceActionRequest",
     "SilenceActionResponse",
+    "SinglePointOfFailure",
+    "SinglePointOfFailureReasonEnum",
     "SiteAgentConfigGenerationRequest",
     "SiteAgentConfigSecret",
     "SiteAgentLog",
@@ -7893,7 +8450,6 @@ __all__ = (
     "SshKeyFieldEnum",
     "SshKeyOEnum",
     "SshKeyRequest",
-    "StageEnum",
     "StartableStepDiscussion",
     "StartApplicationFormRequest",
     "StartApplicationFormSourceEnum",
@@ -7915,6 +8471,7 @@ __all__ = (
     "StepDiscussionStateEnum",
     "StepDiscussionStateEnum1",
     "StepDiscussionViewer",
+    "StepEnum",
     "StepInput",
     "StepKind",
     "StepKindNotificationRule",
@@ -7944,9 +8501,13 @@ __all__ = (
     "SuggestedReviewerInvitation",
     "SuggestedReviewerInvitationOutcomeEnum",
     "SuggestedReviewersActionRequest",
+    "Suggestion",
+    "SuggestionChange",
+    "SuggestionChangeLimits",
     "SuggestionRejectRequest",
     "SupplierDetails",
     "SupportedCountriesResponse",
+    "SupportEnum",
     "SupportFeedbackReportRetrieveResponse200",
     "SupportingDocumentationTypesEnum",
     "SupportStats",
@@ -8000,8 +8561,22 @@ __all__ = (
     "TechnicalAssessmentAnswer",
     "TechnicalAssessmentAnswerAnswerData",
     "Template",
+    "TemplateApplyRequestRequest",
+    "TemplateApplyRequestRequestChoices",
     "TemplateAttachment",
     "TemplateAttachmentRequest",
+    "TemplateComponent",
+    "TemplateComponentRequest",
+    "TemplateComponentRequestSizing",
+    "TemplateComponentSizing",
+    "TemplateDependency",
+    "TemplateDependencyRequest",
+    "TemplateDependencyTypeEnum",
+    "TemplateExtendRequestRequest",
+    "TemplateExtendRequestRequestChoices",
+    "TemplateExtendResult",
+    "TemplateQuoteRequestRequest",
+    "TemplateQuoteRequestRequestChoices",
     "TemplateRequest",
     "TemplateVersion",
     "Tenant",
@@ -8015,6 +8590,7 @@ __all__ = (
     "ThreadSessionScopeEnum",
     "Throttled",
     "TicketDescriptionFormatEnum",
+    "TierEnum",
     "TimeSeriesToSData",
     "TimingBucketEnum",
     "TokenExchangeRequest",
@@ -8043,8 +8619,10 @@ __all__ = (
     "TriggerEnum",
     "TriggerSyncRequestRequest",
     "UnansweredComplianceQuestion",
+    "UnbindRequestRequest",
     "UncontractedGrant",
     "UndecidedAtRoundCompletionEnum",
+    "UnfilteredPort",
     "UnlockableParts",
     "UnresolvedSetting",
     "UpdateActionsRequest",

@@ -18,18 +18,20 @@ from ...utils import parse_link_header
 def _get_kwargs(
     *,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -41,6 +43,12 @@ def _get_kwargs(
     if not isinstance(assignee_uuid, Unset):
         json_assignee_uuid = str(assignee_uuid)
     params["assignee_uuid"] = json_assignee_uuid
+
+    json_backend_version: Union[Unset, list[str]] = UNSET
+    if not isinstance(backend_version, Unset):
+        json_backend_version = backend_version
+
+    params["backend_version"] = json_backend_version
 
     json_collector_uuid: Union[Unset, str] = UNSET
     if not isinstance(collector_uuid, Unset):
@@ -71,6 +79,12 @@ def _get_kwargs(
 
     params["duplicate_of_uuid"] = json_duplicate_of_uuid
 
+    json_frontend_version: Union[Unset, list[str]] = UNSET
+    if not isinstance(frontend_version, Unset):
+        json_frontend_version = frontend_version
+
+    params["frontend_version"] = json_frontend_version
+
     params["has_screenshot"] = has_screenshot
 
     params["micro_app"] = micro_app
@@ -90,7 +104,11 @@ def _get_kwargs(
 
     params["query"] = query
 
-    params["route_name"] = route_name
+    json_route_name: Union[Unset, list[str]] = UNSET
+    if not isinstance(route_name, Unset):
+        json_route_name = route_name
+
+    params["route_name"] = json_route_name
 
     json_sentiment: Union[Unset, list[str]] = UNSET
     if not isinstance(sentiment, Unset):
@@ -160,18 +178,20 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -180,18 +200,20 @@ def sync_detailed(
     """
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
-        route_name (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -207,11 +229,13 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -236,18 +260,20 @@ def sync(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -256,18 +282,20 @@ def sync(
     """
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
-        route_name (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -284,11 +312,13 @@ def sync(
     return sync_detailed(
         client=client,
         assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -307,18 +337,20 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -327,18 +359,20 @@ async def asyncio_detailed(
     """
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
-        route_name (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -354,11 +388,13 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -381,18 +417,20 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -401,18 +439,20 @@ async def asyncio(
     """
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
-        route_name (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -430,11 +470,13 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             assignee_uuid=assignee_uuid,
+            backend_version=backend_version,
             collector_uuid=collector_uuid,
             created_after=created_after,
             created_before=created_before,
             customer_uuid=customer_uuid,
             duplicate_of_uuid=duplicate_of_uuid,
+            frontend_version=frontend_version,
             has_screenshot=has_screenshot,
             micro_app=micro_app,
             o=o,
@@ -454,16 +496,18 @@ def sync_all(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -478,16 +522,18 @@ def sync_all(
 
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         query (Union[Unset, str]):
-        route_name (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -507,11 +553,13 @@ def sync_all(
     # Get initial request kwargs
     kwargs = _get_kwargs(
         assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -569,16 +617,18 @@ async def asyncio_all(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
     created_before: Union[Unset, datetime.date] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
     query: Union[Unset, str] = UNSET,
-    route_name: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -593,16 +643,18 @@ async def asyncio_all(
 
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
         created_before (Union[Unset, datetime.date]):
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
         query (Union[Unset, str]):
-        route_name (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -622,11 +674,13 @@ async def asyncio_all(
     # Get initial request kwargs
     kwargs = _get_kwargs(
         assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
         created_before=created_before,
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,

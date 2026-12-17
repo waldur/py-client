@@ -6,6 +6,7 @@ class RoleType(str, Enum):
     CALL_ORGANIZER = "call_organizer"
     CUSTOMER = "customer"
     GLOBAL = "global"
+    INFOSYSTEM = "infosystem"
     OFFERING = "offering"
     PROJECT = "project"
     PROPOSAL = "proposal"

@@ -1,9 +1,9 @@
 from enum import Enum
 
 
-class StageEnum(str, Enum):
-    EXECUTE = "execute"
-    UNDO = "undo"
+class DRValidationRunFormatEnum(str, Enum):
+    CSV = "csv"
+    JSON = "json"
 
     def __str__(self) -> str:
         return str(self.value)

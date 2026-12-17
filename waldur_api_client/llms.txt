@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.13.dev.20261216122550).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.13.dev.20261217115026).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -116,7 +116,7 @@ waldur_api_client/
 - **feature-rules** (9 endpoints)
 - **feature-values** (1 endpoint)
 - **feedback-collectors** (12 endpoints)
-- **feedback-reports** (8 endpoints)
+- **feedback-reports** (9 endpoints)
 - **feedback-requests** (9 endpoints)
 - **feedback-surveys** (11 endpoints)
 - **financial-reports** (3 endpoints)
@@ -130,6 +130,20 @@ waldur_api_client/
 - **hpc-workspaces** (19 endpoints)
 - **identity-bridge** (4 endpoints)
 - **identity-providers** (9 endpoints)
+- **infosystem-bindings** (3 endpoints)
+- **infosystem-components** (9 endpoints)
+- **infosystem-dependencies** (7 endpoints)
+- **infosystem-dr-gates** (8 endpoints)
+- **infosystem-dr-operations** (10 endpoints)
+- **infosystem-dr-packages** (3 endpoints)
+- **infosystem-dr-profiles** (7 endpoints)
+- **infosystem-dr-status-links** (5 endpoints)
+- **infosystem-dr-stores** (7 endpoints)
+- **infosystem-dr-validations** (3 endpoints)
+- **infosystem-environments** (31 endpoints)
+- **infosystem-offering-promises** (7 endpoints)
+- **infosystem-templates** (20 endpoints)
+- **infosystems** (8 endpoints)
 - **invoice** (1 endpoint)
 - **invoice-items** (16 endpoints)
 - **invoices** (15 endpoints)
@@ -339,6 +353,7 @@ waldur_api_client/
 - **provider-invoice-items** (3 endpoints)
 - **provider-support-users** (9 endpoints)
 - **provider-tickets** (13 endpoints)
+- **public** (1 endpoint)
 - **public-maintenance-announcements** (3 endpoints)
 - **query** (1 endpoint)
 - **rabbitmq-overview** (1 endpoint)

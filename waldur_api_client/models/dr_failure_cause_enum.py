@@ -1,0 +1,42 @@
+from enum import Enum
+
+
+class DRFailureCauseEnum(str, Enum):
+    ABORT_REQUESTED = "abort-requested"
+    ARTIFACT_MISMATCH = "artifact-mismatch"
+    ARTIFACT_MISSING = "artifact-missing"
+    BOOT_FAILED = "boot-failed"
+    BOOT_TIMEOUT = "boot-timeout"
+    CLOUD_API_ERROR = "cloud-api-error"
+    DEPENDENCY_CYCLE = "dependency-cycle"
+    FLAVOR_UNAVAILABLE = "flavor-unavailable"
+    GATE_TIMED_OUT = "gate-timed-out"
+    GUEST_UNREACHABLE = "guest-unreachable"
+    IMAGE_UPLOAD_FAILED = "image-upload-failed"
+    INDEX_IDENTITY_MISMATCH = "index-identity-mismatch"
+    INDEX_MISMATCH = "index-mismatch"
+    INTERRUPTED = "interrupted"
+    MANIFEST_INVALID = "manifest-invalid"
+    OBJECT_MISSING = "object-missing"
+    OPERATOR_ABORT = "operator-abort"
+    PACKAGE_MISSING = "package-missing"
+    PROBE_IMAGE_UNUSABLE = "probe-image-unusable"
+    PROFILE_MISSING = "profile-missing"
+    PROJECT_NOT_ALLOWED = "project-not-allowed"
+    QUOTA_EXCEEDED = "quota-exceeded"
+    SCHEMA_INVALID = "schema-invalid"
+    SERVICE_SILENT = "service-silent"
+    SIGNING_KEY_MISSING = "signing-key-missing"
+    STARTUP_GATE_FAILED = "startup-gate-failed"
+    STARTUP_GATE_REFUSED = "startup-gate-refused"
+    STORE_DENIED = "store-denied"
+    STORE_MISMATCH = "store-mismatch"
+    STORE_NOT_CONFIGURED = "store-not-configured"
+    STORE_UNREACHABLE = "store-unreachable"
+    TARGET_NOT_CONFIGURED = "target-not-configured"
+    UNEXPECTED = "unexpected"
+    UNSUPPORTED_OPERATION = "unsupported-operation"
+    UPLOAD_FAILED = "upload-failed"
+
+    def __str__(self) -> str:
+        return str(self.value)
