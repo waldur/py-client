@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.13.dev.20261217183446
+# Version: 8.1.5-rc.13.dev.20261218080441
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24592,6 +24592,36 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_proposals_administrative_checks_list
+GET /api/proposal-proposals/{uuid}/administrative_checks/
+Summary: Results of the proposal's automatic administrative checks
+Description: The latest result of each automatic administrative check the call runs (Call.administrative_checks): pass, warning or fail, with a detail and what it was worked out from. They inform the administrative check and decide nothing. For those who configure the proposal's call, staff and support; not f...
+Path parameters:
+  - uuid
+Query parameters (22):
+  - as_role — Only proposals the current user holds this role on
+  - call_uuid
+  - changes_requested — Only proposals waiting on changes asked of their applicant
+  - created_by_uuid
+  - final_report_overdue — Only proposals whose final report is past its due date
+  - involved — Only proposals the current user takes part in, leaving out those read only through staff or support access
+  - my_proposals
+  - name
+  - o — Ordering
+  - organization_uuid
+  - panel_uuid — Panel UUID
+  - post_award_status — Where an accepted proposal's extension or final report stands
+  - query — Part of the proposal's name or of its ID
+  - round
+  - round_uuid
+  - run_phase — Only proposals with a run of this phase
+  - run_state — Only proposals with a run in this state
+  - science_domain_uuid — Only proposals naming a science field in this domain
+  - science_sub_domain_uuid — Only proposals naming this science sub-domain as one of their fields
+  - slug — Slug
+  - state
+  - workflow_step — Multiple values may be separated by commas.
+
 ### proposal_proposals_advance_workflow_step
 POST /api/proposal-proposals/{uuid}/advance_workflow_step/
 Summary: Manually advance a workflow that is awaiting call-manager confirmation
@@ -25177,6 +25207,13 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_proposals_run_administrative_checks
+POST /api/proposal-proposals/{uuid}/run_administrative_checks/
+Summary: Run the proposal's automatic administrative checks again
+Description: Run the automatic administrative checks the call configures on a submitted proposal now, replacing their stored results, e.g. after a team member updated their profile. Returns the results to whoever reads them (as administrative-checks does), null to anyone else. For the call's managers; they ne...
+Path parameters:
+  - uuid
+
 ### proposal_proposals_runs_list
 GET /api/proposal-proposals/{uuid}/runs/
 Summary: The accepted proposal's extension requests and final report, oldest first
@@ -25529,6 +25566,42 @@ Query parameters (12):
 ### proposal_protected_calls_create
 POST /api/proposal-protected-calls/
 Request body: yes
+
+### proposal_protected_calls_administrative_check_catalog_list
+GET /api/proposal-protected-calls/administrative_check_catalog/
+Summary: List the automatic administrative checks a call may run (administrative_checks): their keys, what each checks and the parameters it takes
+Description: List the automatic administrative checks a call may run (administrative_checks): their keys, what each checks and the parameters it takes. They inform the administrative check and never refuse a submission. For the call configuration UI.
+Query parameters (12):
+  - customer
+  - customer_keyword
+  - customer_uuid
+  - has_active_round
+  - name
+  - o — Ordering
+  - offering_uuid
+  - offerings_provider_uuid
+  - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
+  - slug — Slug
+  - state
+
+### proposal_protected_calls_administrative_check_catalog_count
+HEAD /api/proposal-protected-calls/administrative_check_catalog/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (12):
+  - customer
+  - customer_keyword
+  - customer_uuid
+  - has_active_round
+  - name
+  - o — Ordering
+  - offering_uuid
+  - offerings_provider_uuid
+  - open_for_offering_uuid — Calls the offering can be requested through right now
+  - query — Part of the call's name, its slug or one of its rounds' slugs
+  - slug — Slug
+  - state
 
 ### proposal_protected_calls_available_compliance_checklists_list
 GET /api/proposal-protected-calls/available_compliance_checklists/

@@ -6,6 +6,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.autofill_source_enum import AutofillSourceEnum
+from ..models.checklist_operators import ChecklistOperators
 from ..models.likert_scale_length_enum import LikertScaleLengthEnum
 from ..models.question_type_enum import QuestionTypeEnum
 from ..models.rich_text_toolbar_level_enum import RichTextToolbarLevelEnum
@@ -31,6 +32,10 @@ class QuestionWithAnswer:
         user_guidance (Union[None, str]):
         question_type (QuestionTypeEnum):
         required (bool):
+        required_when_question (Union[None, UUID]): Question whose answer makes this one required, while it meets
+            required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+        required_when_operator (ChecklistOperators):
+        required_when_value (Any):
         order (int):
         existing_answer (Union['Answer', None]):
         question_options (Union[None, list[Any]]):
@@ -44,6 +49,10 @@ class QuestionWithAnswer:
         section (Union[None, UUID]): SECTION type question the question is shown under.
         min_value (Union[None, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
+        integer_only (bool): Accept only whole numbers as answers to a NUMBER question.
+        min_length (Union[None, int]): Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A
+            blank answer is no answer, so it is not held to it.
+        max_length (Union[None, int]): Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
         allowed_file_types (QuestionWithAnswerAllowedFileTypes): List of allowed file extensions (e.g., ['.pdf', '.doc',
             '.docx']). If empty, all file types are allowed.
         allowed_mime_types (QuestionWithAnswerAllowedMimeTypes): List of allowed MIME types (e.g., ['application/pdf',
@@ -82,6 +91,9 @@ class QuestionWithAnswer:
     user_guidance: Union[None, str]
     question_type: QuestionTypeEnum
     required: bool
+    required_when_question: Union[None, UUID]
+    required_when_operator: ChecklistOperators
+    required_when_value: Any
     order: int
     existing_answer: Union["Answer", None]
     question_options: Union[None, list[Any]]
@@ -93,6 +105,9 @@ class QuestionWithAnswer:
     section: Union[None, UUID]
     min_value: Union[None, str]
     max_value: Union[None, str]
+    integer_only: bool
+    min_length: Union[None, int]
+    max_length: Union[None, int]
     allowed_file_types: "QuestionWithAnswerAllowedFileTypes"
     allowed_mime_types: "QuestionWithAnswerAllowedMimeTypes"
     max_file_size_mb: Union[None, int]
@@ -128,6 +143,16 @@ class QuestionWithAnswer:
         question_type = self.question_type.value
 
         required = self.required
+
+        required_when_question: Union[None, str]
+        if isinstance(self.required_when_question, UUID):
+            required_when_question = str(self.required_when_question)
+        else:
+            required_when_question = self.required_when_question
+
+        required_when_operator = self.required_when_operator.value
+
+        required_when_value = self.required_when_value
 
         order = self.order
 
@@ -173,6 +198,14 @@ class QuestionWithAnswer:
 
         max_value: Union[None, str]
         max_value = self.max_value
+
+        integer_only = self.integer_only
+
+        min_length: Union[None, int]
+        min_length = self.min_length
+
+        max_length: Union[None, int]
+        max_length = self.max_length
 
         allowed_file_types = self.allowed_file_types.to_dict()
 
@@ -237,6 +270,9 @@ class QuestionWithAnswer:
                 "user_guidance": user_guidance,
                 "question_type": question_type,
                 "required": required,
+                "required_when_question": required_when_question,
+                "required_when_operator": required_when_operator,
+                "required_when_value": required_when_value,
                 "order": order,
                 "existing_answer": existing_answer,
                 "question_options": question_options,
@@ -248,6 +284,9 @@ class QuestionWithAnswer:
                 "section": section,
                 "min_value": min_value,
                 "max_value": max_value,
+                "integer_only": integer_only,
+                "min_length": min_length,
+                "max_length": max_length,
                 "allowed_file_types": allowed_file_types,
                 "allowed_mime_types": allowed_mime_types,
                 "max_file_size_mb": max_file_size_mb,
@@ -296,6 +335,25 @@ class QuestionWithAnswer:
         question_type = QuestionTypeEnum(d.pop("question_type"))
 
         required = d.pop("required")
+
+        def _parse_required_when_question(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                required_when_question_type_0 = UUID(data)
+
+                return required_when_question_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        required_when_question = _parse_required_when_question(d.pop("required_when_question"))
+
+        required_when_operator = ChecklistOperators(d.pop("required_when_operator"))
+
+        required_when_value = d.pop("required_when_value")
 
         order = d.pop("order")
 
@@ -387,6 +445,22 @@ class QuestionWithAnswer:
             return cast(Union[None, str], data)
 
         max_value = _parse_max_value(d.pop("max_value"))
+
+        integer_only = d.pop("integer_only")
+
+        def _parse_min_length(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        min_length = _parse_min_length(d.pop("min_length"))
+
+        def _parse_max_length(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        max_length = _parse_max_length(d.pop("max_length"))
 
         allowed_file_types = QuestionWithAnswerAllowedFileTypes.from_dict(d.pop("allowed_file_types"))
 
@@ -498,6 +572,9 @@ class QuestionWithAnswer:
             user_guidance=user_guidance,
             question_type=question_type,
             required=required,
+            required_when_question=required_when_question,
+            required_when_operator=required_when_operator,
+            required_when_value=required_when_value,
             order=order,
             existing_answer=existing_answer,
             question_options=question_options,
@@ -509,6 +586,9 @@ class QuestionWithAnswer:
             section=section,
             min_value=min_value,
             max_value=max_value,
+            integer_only=integer_only,
+            min_length=min_length,
+            max_length=max_length,
             allowed_file_types=allowed_file_types,
             allowed_mime_types=allowed_mime_types,
             max_file_size_mb=max_file_size_mb,

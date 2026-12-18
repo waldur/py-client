@@ -19,6 +19,7 @@ from ..models.undecided_at_round_completion_enum import UndecidedAtRoundCompleti
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.administrative_check_config import AdministrativeCheckConfig
     from ..models.call_applicant_visibility_config import CallApplicantVisibilityConfig
     from ..models.call_document import CallDocument
     from ..models.call_offering_component_bounds import CallOfferingComponentBounds
@@ -119,6 +120,9 @@ class ProtectedCall:
         reviewer_eligibility (Union['CallReviewerEligibility', None, Unset]): Who may review for the call: checked when
             a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the
             restrictions on applicants.
+        administrative_checks (Union[Unset, list['AdministrativeCheckConfig']]): The automatic administrative checks run
+            on the call's proposals once submitted, in order. They inform the administrative check and never refuse a
+            submission.
         proposal_field_metadata (Union[Unset, list['ProposalFieldMetadata']]): Per-field state, permitted transitions
             and downstream consumers for the Project details step.
         has_proposals (Union[Unset, bool]): Whether any proposal has been submitted to this call. Used by the frontend
@@ -216,6 +220,7 @@ class ProtectedCall:
     user_assurance_levels: Union[Unset, list[str]] = UNSET
     applicant_visibility_config: Union["CallApplicantVisibilityConfig", None, Unset] = UNSET
     reviewer_eligibility: Union["CallReviewerEligibility", None, Unset] = UNSET
+    administrative_checks: Union[Unset, list["AdministrativeCheckConfig"]] = UNSET
     proposal_field_metadata: Union[Unset, list["ProposalFieldMetadata"]] = UNSET
     has_proposals: Union[Unset, bool] = UNSET
     order_author: Union[Unset, OrderAuthorEnum] = UNSET
@@ -496,6 +501,13 @@ class ProtectedCall:
         else:
             reviewer_eligibility = self.reviewer_eligibility
 
+        administrative_checks: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.administrative_checks, Unset):
+            administrative_checks = []
+            for administrative_checks_item_data in self.administrative_checks:
+                administrative_checks_item = administrative_checks_item_data.to_dict()
+                administrative_checks.append(administrative_checks_item)
+
         proposal_field_metadata: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.proposal_field_metadata, Unset):
             proposal_field_metadata = []
@@ -713,6 +725,8 @@ class ProtectedCall:
             field_dict["applicant_visibility_config"] = applicant_visibility_config
         if reviewer_eligibility is not UNSET:
             field_dict["reviewer_eligibility"] = reviewer_eligibility
+        if administrative_checks is not UNSET:
+            field_dict["administrative_checks"] = administrative_checks
         if proposal_field_metadata is not UNSET:
             field_dict["proposal_field_metadata"] = proposal_field_metadata
         if has_proposals is not UNSET:
@@ -764,6 +778,7 @@ class ProtectedCall:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.administrative_check_config import AdministrativeCheckConfig
         from ..models.call_applicant_visibility_config import CallApplicantVisibilityConfig
         from ..models.call_document import CallDocument
         from ..models.call_offering_component_bounds import CallOfferingComponentBounds
@@ -1136,6 +1151,13 @@ class ProtectedCall:
 
         reviewer_eligibility = _parse_reviewer_eligibility(d.pop("reviewer_eligibility", UNSET))
 
+        administrative_checks = []
+        _administrative_checks = d.pop("administrative_checks", UNSET)
+        for administrative_checks_item_data in _administrative_checks or []:
+            administrative_checks_item = AdministrativeCheckConfig.from_dict(administrative_checks_item_data)
+
+            administrative_checks.append(administrative_checks_item)
+
         proposal_field_metadata = []
         _proposal_field_metadata = d.pop("proposal_field_metadata", UNSET)
         for proposal_field_metadata_item_data in _proposal_field_metadata or []:
@@ -1344,6 +1366,7 @@ class ProtectedCall:
             user_assurance_levels=user_assurance_levels,
             applicant_visibility_config=applicant_visibility_config,
             reviewer_eligibility=reviewer_eligibility,
+            administrative_checks=administrative_checks,
             proposal_field_metadata=proposal_field_metadata,
             has_proposals=has_proposals,
             order_author=order_author,

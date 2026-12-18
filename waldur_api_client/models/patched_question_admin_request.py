@@ -29,6 +29,12 @@ class PatchedQuestionAdminRequest:
     """
     Attributes:
         required (Union[Unset, bool]):
+        required_when_question (Union[None, UUID, Unset]): Question whose answer makes this one required, while it meets
+            required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+        required_when_operator (Union[BlankEnum, ChecklistOperators, Unset]): Operator comparing the answer to
+            required_when_question with required_when_value.
+        required_when_value (Union[Unset, Any]): Answer value(s) to required_when_question that make this question
+            required. Not used by the not_empty operator.
         description (Union[Unset, str]):
         user_guidance (Union[Unset, str]): Additional guidance text visible to users when answering and reviewing
         question_type (Union[Unset, QuestionTypeEnum]):
@@ -46,6 +52,10 @@ class PatchedQuestionAdminRequest:
             row to row.
         min_value (Union[None, Unset, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, Unset, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
+        integer_only (Union[Unset, bool]): Accept only whole numbers as answers to a NUMBER question.
+        min_length (Union[None, Unset, int]): Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may
+            have. A blank answer is no answer, so it is not held to it.
+        max_length (Union[None, Unset, int]): Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
         allowed_file_types (Union[Unset, list[str]]):
         allowed_mime_types (Union[Unset, list[str]]):
         max_file_size_mb (Union[None, Unset, int]): Maximum file size in megabytes. If not set, no size limit is
@@ -90,6 +100,9 @@ class PatchedQuestionAdminRequest:
     """
 
     required: Union[Unset, bool] = UNSET
+    required_when_question: Union[None, UUID, Unset] = UNSET
+    required_when_operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
+    required_when_value: Union[Unset, Any] = UNSET
     description: Union[Unset, str] = UNSET
     user_guidance: Union[Unset, str] = UNSET
     question_type: Union[Unset, QuestionTypeEnum] = UNSET
@@ -102,6 +115,9 @@ class PatchedQuestionAdminRequest:
     unique_columns: Union[Unset, list[str]] = UNSET
     min_value: Union[None, Unset, str] = UNSET
     max_value: Union[None, Unset, str] = UNSET
+    integer_only: Union[Unset, bool] = UNSET
+    min_length: Union[None, Unset, int] = UNSET
+    max_length: Union[None, Unset, int] = UNSET
     allowed_file_types: Union[Unset, list[str]] = UNSET
     allowed_mime_types: Union[Unset, list[str]] = UNSET
     max_file_size_mb: Union[None, Unset, int] = UNSET
@@ -135,6 +151,24 @@ class PatchedQuestionAdminRequest:
         )
 
         required = self.required
+
+        required_when_question: Union[None, Unset, str]
+        if isinstance(self.required_when_question, Unset):
+            required_when_question = UNSET
+        elif isinstance(self.required_when_question, UUID):
+            required_when_question = str(self.required_when_question)
+        else:
+            required_when_question = self.required_when_question
+
+        required_when_operator: Union[Unset, str]
+        if isinstance(self.required_when_operator, Unset):
+            required_when_operator = UNSET
+        elif isinstance(self.required_when_operator, ChecklistOperators):
+            required_when_operator = self.required_when_operator.value
+        else:
+            required_when_operator = self.required_when_operator.value
+
+        required_when_value = self.required_when_value
 
         description = self.description
 
@@ -196,6 +230,20 @@ class PatchedQuestionAdminRequest:
             max_value = UNSET
         else:
             max_value = self.max_value
+
+        integer_only = self.integer_only
+
+        min_length: Union[None, Unset, int]
+        if isinstance(self.min_length, Unset):
+            min_length = UNSET
+        else:
+            min_length = self.min_length
+
+        max_length: Union[None, Unset, int]
+        if isinstance(self.max_length, Unset):
+            max_length = UNSET
+        else:
+            max_length = self.max_length
 
         allowed_file_types: Union[Unset, list[str]] = UNSET
         if not isinstance(self.allowed_file_types, Unset):
@@ -322,6 +370,12 @@ class PatchedQuestionAdminRequest:
         field_dict.update({})
         if required is not UNSET:
             field_dict["required"] = required
+        if required_when_question is not UNSET:
+            field_dict["required_when_question"] = required_when_question
+        if required_when_operator is not UNSET:
+            field_dict["required_when_operator"] = required_when_operator
+        if required_when_value is not UNSET:
+            field_dict["required_when_value"] = required_when_value
         if description is not UNSET:
             field_dict["description"] = description
         if user_guidance is not UNSET:
@@ -346,6 +400,12 @@ class PatchedQuestionAdminRequest:
             field_dict["min_value"] = min_value
         if max_value is not UNSET:
             field_dict["max_value"] = max_value
+        if integer_only is not UNSET:
+            field_dict["integer_only"] = integer_only
+        if min_length is not UNSET:
+            field_dict["min_length"] = min_length
+        if max_length is not UNSET:
+            field_dict["max_length"] = max_length
         if allowed_file_types is not UNSET:
             field_dict["allowed_file_types"] = allowed_file_types
         if allowed_mime_types is not UNSET:
@@ -408,6 +468,44 @@ class PatchedQuestionAdminRequest:
 
         d = dict(src_dict)
         required = d.pop("required", UNSET)
+
+        def _parse_required_when_question(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                required_when_question_type_0 = UUID(data)
+
+                return required_when_question_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        required_when_question = _parse_required_when_question(d.pop("required_when_question", UNSET))
+
+        def _parse_required_when_operator(data: object) -> Union[BlankEnum, ChecklistOperators, Unset]:
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                required_when_operator_type_0 = ChecklistOperators(data)
+
+                return required_when_operator_type_0
+            except:  # noqa: E722
+                pass
+            if not isinstance(data, str):
+                raise TypeError()
+            required_when_operator_type_1 = BlankEnum(data)
+
+            return required_when_operator_type_1
+
+        required_when_operator = _parse_required_when_operator(d.pop("required_when_operator", UNSET))
+
+        required_when_value = d.pop("required_when_value", UNSET)
 
         description = d.pop("description", UNSET)
 
@@ -500,6 +598,26 @@ class PatchedQuestionAdminRequest:
             return cast(Union[None, Unset, str], data)
 
         max_value = _parse_max_value(d.pop("max_value", UNSET))
+
+        integer_only = d.pop("integer_only", UNSET)
+
+        def _parse_min_length(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        min_length = _parse_min_length(d.pop("min_length", UNSET))
+
+        def _parse_max_length(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        max_length = _parse_max_length(d.pop("max_length", UNSET))
 
         allowed_file_types = cast(list[str], d.pop("allowed_file_types", UNSET))
 
@@ -707,6 +825,9 @@ class PatchedQuestionAdminRequest:
 
         patched_question_admin_request = cls(
             required=required,
+            required_when_question=required_when_question,
+            required_when_operator=required_when_operator,
+            required_when_value=required_when_value,
             description=description,
             user_guidance=user_guidance,
             question_type=question_type,
@@ -719,6 +840,9 @@ class PatchedQuestionAdminRequest:
             unique_columns=unique_columns,
             min_value=min_value,
             max_value=max_value,
+            integer_only=integer_only,
+            min_length=min_length,
+            max_length=max_length,
             allowed_file_types=allowed_file_types,
             allowed_mime_types=allowed_mime_types,
             max_file_size_mb=max_file_size_mb,

@@ -16,6 +16,7 @@ from ..models.skipped_reason_enum import SkippedReasonEnum
 from ..models.workflow_phase_enum import WorkflowPhaseEnum
 
 if TYPE_CHECKING:
+    from ..models.proposal_administrative_check_result import ProposalAdministrativeCheckResult
     from ..models.step_checklist_status import StepChecklistStatus
     from ..models.step_discussion_viewer import StepDiscussionViewer
     from ..models.step_run_condition import StepRunCondition
@@ -111,6 +112,10 @@ class ProposalWorkflowStepInstance:
         discussion (Union['StepDiscussionViewer', None]): The step's discussion, for a step that has one, as the viewer
             sees it: on a step run once per round the round's discussion of the proposal's panel. Null when the step has
             none, or the viewer neither takes part in it nor oversees the call.
+        administrative_checks (Union[None, list['ProposalAdministrativeCheckResult']]): On an eligibility
+            (administrative check) step of the evaluation: the latest results of the automatic administrative checks the
+            call runs, for whoever does the check to weigh. They decide nothing. Null on other steps, and for readers
+            outside the call team -- never the applicant team.
     """
 
     uuid: UUID
@@ -170,6 +175,7 @@ class ProposalWorkflowStepInstance:
     score_gate: Union["StepScoreGate", None]
     decided_automatically: bool
     discussion: Union["StepDiscussionViewer", None]
+    administrative_checks: Union[None, list["ProposalAdministrativeCheckResult"]]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -353,6 +359,16 @@ class ProposalWorkflowStepInstance:
         else:
             discussion = self.discussion
 
+        administrative_checks: Union[None, list[dict[str, Any]]]
+        if isinstance(self.administrative_checks, list):
+            administrative_checks = []
+            for administrative_checks_type_0_item_data in self.administrative_checks:
+                administrative_checks_type_0_item = administrative_checks_type_0_item_data.to_dict()
+                administrative_checks.append(administrative_checks_type_0_item)
+
+        else:
+            administrative_checks = self.administrative_checks
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -414,6 +430,7 @@ class ProposalWorkflowStepInstance:
                 "score_gate": score_gate,
                 "decided_automatically": decided_automatically,
                 "discussion": discussion,
+                "administrative_checks": administrative_checks,
             }
         )
 
@@ -421,6 +438,7 @@ class ProposalWorkflowStepInstance:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.proposal_administrative_check_result import ProposalAdministrativeCheckResult
         from ..models.step_checklist_status import StepChecklistStatus
         from ..models.step_discussion_viewer import StepDiscussionViewer
         from ..models.step_run_condition import StepRunCondition
@@ -757,6 +775,28 @@ class ProposalWorkflowStepInstance:
 
         discussion = _parse_discussion(d.pop("discussion"))
 
+        def _parse_administrative_checks(data: object) -> Union[None, list["ProposalAdministrativeCheckResult"]]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                administrative_checks_type_0 = []
+                _administrative_checks_type_0 = data
+                for administrative_checks_type_0_item_data in _administrative_checks_type_0:
+                    administrative_checks_type_0_item = ProposalAdministrativeCheckResult.from_dict(
+                        administrative_checks_type_0_item_data
+                    )
+
+                    administrative_checks_type_0.append(administrative_checks_type_0_item)
+
+                return administrative_checks_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, list["ProposalAdministrativeCheckResult"]], data)
+
+        administrative_checks = _parse_administrative_checks(d.pop("administrative_checks"))
+
         proposal_workflow_step_instance = cls(
             uuid=uuid,
             step=step,
@@ -815,6 +855,7 @@ class ProposalWorkflowStepInstance:
             score_gate=score_gate,
             decided_automatically=decided_automatically,
             discussion=discussion,
+            administrative_checks=administrative_checks,
         )
 
         proposal_workflow_step_instance.additional_properties = d

@@ -26,7 +26,7 @@ class ExportComponentDataRequest:
         measured_unit (str):
         unit_factor (Union[None, float]):
         limit_period (Union[None, str]):
-        limit_amount (Union[None, int]):
+        limit_amount (Union[None, float]):
         limit_increase_only (bool):
         article_code (str):
         backend_id (str):
@@ -45,7 +45,7 @@ class ExportComponentDataRequest:
     measured_unit: str
     unit_factor: Union[None, float]
     limit_period: Union[None, str]
-    limit_amount: Union[None, int]
+    limit_amount: Union[None, float]
     limit_increase_only: bool
     article_code: str
     backend_id: str
@@ -73,7 +73,7 @@ class ExportComponentDataRequest:
         limit_period: Union[None, str]
         limit_period = self.limit_period
 
-        limit_amount: Union[None, int]
+        limit_amount: Union[None, float]
         limit_amount = self.limit_amount
 
         limit_increase_only = self.limit_increase_only
@@ -171,10 +171,10 @@ class ExportComponentDataRequest:
 
         limit_period = _parse_limit_period(d.pop("limit_period"))
 
-        def _parse_limit_amount(data: object) -> Union[None, int]:
+        def _parse_limit_amount(data: object) -> Union[None, float]:
             if data is None:
                 return data
-            return cast(Union[None, int], data)
+            return cast(Union[None, float], data)
 
         limit_amount = _parse_limit_amount(d.pop("limit_amount"))
 

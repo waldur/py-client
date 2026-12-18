@@ -29,6 +29,9 @@ class SurveyQuestionRequest:
         user_guidance (Union[Unset, str]):  Default: ''.
         min_value (Union[None, Unset, str]):
         max_value (Union[None, Unset, str]):
+        integer_only (Union[Unset, bool]):
+        min_length (Union[None, Unset, int]):
+        max_length (Union[None, Unset, int]):
         likert_scale_length (Union[LikertScaleLengthEnum, None, Unset]):
         likert_low_label (Union[Unset, str]):
         likert_high_label (Union[Unset, str]):
@@ -47,6 +50,9 @@ class SurveyQuestionRequest:
     user_guidance: Union[Unset, str] = ""
     min_value: Union[None, Unset, str] = UNSET
     max_value: Union[None, Unset, str] = UNSET
+    integer_only: Union[Unset, bool] = UNSET
+    min_length: Union[None, Unset, int] = UNSET
+    max_length: Union[None, Unset, int] = UNSET
     likert_scale_length: Union[LikertScaleLengthEnum, None, Unset] = UNSET
     likert_low_label: Union[Unset, str] = UNSET
     likert_high_label: Union[Unset, str] = UNSET
@@ -80,6 +86,20 @@ class SurveyQuestionRequest:
             max_value = UNSET
         else:
             max_value = self.max_value
+
+        integer_only = self.integer_only
+
+        min_length: Union[None, Unset, int]
+        if isinstance(self.min_length, Unset):
+            min_length = UNSET
+        else:
+            min_length = self.min_length
+
+        max_length: Union[None, Unset, int]
+        if isinstance(self.max_length, Unset):
+            max_length = UNSET
+        else:
+            max_length = self.max_length
 
         likert_scale_length: Union[None, Unset, int]
         if isinstance(self.likert_scale_length, Unset):
@@ -140,6 +160,12 @@ class SurveyQuestionRequest:
             field_dict["min_value"] = min_value
         if max_value is not UNSET:
             field_dict["max_value"] = max_value
+        if integer_only is not UNSET:
+            field_dict["integer_only"] = integer_only
+        if min_length is not UNSET:
+            field_dict["min_length"] = min_length
+        if max_length is not UNSET:
+            field_dict["max_length"] = max_length
         if likert_scale_length is not UNSET:
             field_dict["likert_scale_length"] = likert_scale_length
         if likert_low_label is not UNSET:
@@ -194,6 +220,26 @@ class SurveyQuestionRequest:
             return cast(Union[None, Unset, str], data)
 
         max_value = _parse_max_value(d.pop("max_value", UNSET))
+
+        integer_only = d.pop("integer_only", UNSET)
+
+        def _parse_min_length(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        min_length = _parse_min_length(d.pop("min_length", UNSET))
+
+        def _parse_max_length(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        max_length = _parse_max_length(d.pop("max_length", UNSET))
 
         def _parse_likert_scale_length(data: object) -> Union[LikertScaleLengthEnum, None, Unset]:
             if data is None:
@@ -263,6 +309,9 @@ class SurveyQuestionRequest:
             user_guidance=user_guidance,
             min_value=min_value,
             max_value=max_value,
+            integer_only=integer_only,
+            min_length=min_length,
+            max_length=max_length,
             likert_scale_length=likert_scale_length,
             likert_low_label=likert_low_label,
             likert_high_label=likert_high_label,

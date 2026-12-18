@@ -44,6 +44,12 @@ from .admin_announcement_request import AdminAnnouncementRequest
 from .admin_announcement_type_enum import AdminAnnouncementTypeEnum
 from .admin_user import AdminUser
 from .administrative_access import AdministrativeAccess
+from .administrative_check_catalog import AdministrativeCheckCatalog
+from .administrative_check_catalog_params_item import AdministrativeCheckCatalogParamsItem
+from .administrative_check_config import AdministrativeCheckConfig
+from .administrative_check_config_params import AdministrativeCheckConfigParams
+from .administrative_check_config_request import AdministrativeCheckConfigRequest
+from .administrative_check_config_request_params import AdministrativeCheckConfigRequestParams
 from .adopt_provider_accounts_request import AdoptProviderAccountsRequest
 from .adopt_provider_accounts_request_resolutions import AdoptProviderAccountsRequestResolutions
 from .adopt_provider_accounts_response import AdoptProviderAccountsResponse
@@ -3128,6 +3134,9 @@ from .projects_usages_grouped_by_oecd_usages_additional_property import (
     ProjectsUsagesGroupedByOecdUsagesAdditionalProperty,
 )
 from .proposal import Proposal
+from .proposal_administrative_check_result import ProposalAdministrativeCheckResult
+from .proposal_administrative_check_result_data import ProposalAdministrativeCheckResultData
+from .proposal_administrative_check_result_status_enum import ProposalAdministrativeCheckResultStatusEnum
 from .proposal_awarded_duration import ProposalAwardedDuration
 from .proposal_awarded_duration_request import ProposalAwardedDurationRequest
 from .proposal_budget import ProposalBudget
@@ -3827,6 +3836,7 @@ from .rule_test_match_request_request import RuleTestMatchRequestRequest
 from .rule_test_match_response import RuleTestMatchResponse
 from .rule_test_match_response_user_claims import RuleTestMatchResponseUserClaims
 from .rule_user_claims import RuleUserClaims
+from .run_administrative_checks_response import RunAdministrativeChecksResponse
 from .runtime_state_enum import RuntimeStateEnum
 from .runtime_states import RuntimeStates
 from .s3_acl import S3Acl
@@ -4583,6 +4593,12 @@ __all__ = (
     "AdminAnnouncementRequest",
     "AdminAnnouncementTypeEnum",
     "AdministrativeAccess",
+    "AdministrativeCheckCatalog",
+    "AdministrativeCheckCatalogParamsItem",
+    "AdministrativeCheckConfig",
+    "AdministrativeCheckConfigParams",
+    "AdministrativeCheckConfigRequest",
+    "AdministrativeCheckConfigRequestParams",
     "AdminUser",
     "AdoptableProject",
     "AdoptProviderAccountsRequest",
@@ -7534,6 +7550,9 @@ __all__ = (
     "ProjectUsageReportUsers",
     "ProjectUser",
     "Proposal",
+    "ProposalAdministrativeCheckResult",
+    "ProposalAdministrativeCheckResultData",
+    "ProposalAdministrativeCheckResultStatusEnum",
     "ProposalAwardedDuration",
     "ProposalAwardedDurationRequest",
     "ProposalBudget",
@@ -8207,6 +8226,7 @@ __all__ = (
     "RuleTestMatchResponse",
     "RuleTestMatchResponseUserClaims",
     "RuleUserClaims",
+    "RunAdministrativeChecksResponse",
     "RuntimeStateEnum",
     "RuntimeStates",
     "S3Acl",

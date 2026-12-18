@@ -18,6 +18,7 @@ from ..models.undecided_at_round_completion_enum import UndecidedAtRoundCompleti
 from ..types import UNSET, File, Unset
 
 if TYPE_CHECKING:
+    from ..models.administrative_check_config_request import AdministrativeCheckConfigRequest
     from ..models.call_applicant_visibility_config_request import CallApplicantVisibilityConfigRequest
     from ..models.call_proposal_field_config_request import CallProposalFieldConfigRequest
     from ..models.call_reviewer_eligibility_request import CallReviewerEligibilityRequest
@@ -89,6 +90,9 @@ class PatchedProtectedCallRequestForm:
         reviewer_eligibility (Union['CallReviewerEligibilityRequest', None, Unset]): Who may review for the call:
             checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from
             the restrictions on applicants.
+        administrative_checks (Union[Unset, list['AdministrativeCheckConfigRequest']]): The automatic administrative
+            checks run on the call's proposals once submitted, in order. They inform the administrative check and never
+            refuse a submission.
         order_author (Union[Unset, OrderAuthorEnum]):
         order_author_user (Union[None, UUID, Unset]): The person orders are attributed to when the author is a named
             contact. Must hold a role on this call or on the organization managing it.
@@ -150,6 +154,7 @@ class PatchedProtectedCallRequestForm:
     user_assurance_levels: Union[Unset, list[str]] = UNSET
     applicant_visibility_config: Union["CallApplicantVisibilityConfigRequest", None, Unset] = UNSET
     reviewer_eligibility: Union["CallReviewerEligibilityRequest", None, Unset] = UNSET
+    administrative_checks: Union[Unset, list["AdministrativeCheckConfigRequest"]] = UNSET
     order_author: Union[Unset, OrderAuthorEnum] = UNSET
     order_author_user: Union[None, UUID, Unset] = UNSET
     carry_over_drafts: Union[Unset, bool] = UNSET
@@ -329,6 +334,13 @@ class PatchedProtectedCallRequestForm:
         else:
             reviewer_eligibility = self.reviewer_eligibility
 
+        administrative_checks: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.administrative_checks, Unset):
+            administrative_checks = []
+            for administrative_checks_item_data in self.administrative_checks:
+                administrative_checks_item = administrative_checks_item_data.to_dict()
+                administrative_checks.append(administrative_checks_item)
+
         order_author: Union[Unset, str] = UNSET
         if not isinstance(self.order_author, Unset):
             order_author = self.order_author.value
@@ -449,6 +461,8 @@ class PatchedProtectedCallRequestForm:
             field_dict["applicant_visibility_config"] = applicant_visibility_config
         if reviewer_eligibility is not UNSET:
             field_dict["reviewer_eligibility"] = reviewer_eligibility
+        if administrative_checks is not UNSET:
+            field_dict["administrative_checks"] = administrative_checks
         if order_author is not UNSET:
             field_dict["order_author"] = order_author
         if order_author_user is not UNSET:
@@ -480,6 +494,7 @@ class PatchedProtectedCallRequestForm:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.administrative_check_config_request import AdministrativeCheckConfigRequest
         from ..models.call_applicant_visibility_config_request import CallApplicantVisibilityConfigRequest
         from ..models.call_proposal_field_config_request import CallProposalFieldConfigRequest
         from ..models.call_reviewer_eligibility_request import CallReviewerEligibilityRequest
@@ -723,6 +738,13 @@ class PatchedProtectedCallRequestForm:
 
         reviewer_eligibility = _parse_reviewer_eligibility(d.pop("reviewer_eligibility", UNSET))
 
+        administrative_checks = []
+        _administrative_checks = d.pop("administrative_checks", UNSET)
+        for administrative_checks_item_data in _administrative_checks or []:
+            administrative_checks_item = AdministrativeCheckConfigRequest.from_dict(administrative_checks_item_data)
+
+            administrative_checks.append(administrative_checks_item)
+
         _order_author = d.pop("order_author", UNSET)
         order_author: Union[Unset, OrderAuthorEnum]
         if isinstance(_order_author, Unset):
@@ -826,6 +848,7 @@ class PatchedProtectedCallRequestForm:
             user_assurance_levels=user_assurance_levels,
             applicant_visibility_config=applicant_visibility_config,
             reviewer_eligibility=reviewer_eligibility,
+            administrative_checks=administrative_checks,
             order_author=order_author,
             order_author_user=order_author_user,
             carry_over_drafts=carry_over_drafts,

@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class ProtectedCallFieldEnum(str, Enum):
+    ADMINISTRATIVE_CHECKS = "administrative_checks"
     ADOPTION_REQUIRED = "adoption_required"
     ALLOWED_DURATION_MONTHS = "allowed_duration_months"
     APPLICANT_CC_ROLES = "applicant_cc_roles"
