@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261219173204
+# Version: 8.1.5-rc.14.dev.20261219204919
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -17172,7 +17172,7 @@ Query parameters (26):
   - name — Filter packages by name (case-insensitive partial match)
   - name_exact — Filter packages by exact name (case-insensitive)
   - o — Ordering
-  - offering_uuid — Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
+  - offering_uuid — Filter packages available for a specific offering. A link to a catalog without CPU target restrictions, or with none set, lists every package of the catalog; a restricted link lists those with a version it allows by CPU family and microarchitecture, and narrows the versions listed. Each link's restriction applies to its own catalog only. An offering the caller can neither order nor manage matches no packages.
   - parent_software_uuid — Filter extension packages belonging to a specific parent package
   - query — Query packages by name, description, or version (case-insensitive partial match)
   - toolchain_families_compatibility — Filter packages compatible with a specific toolchain family (e.g., foss_2022b)
@@ -17204,7 +17204,7 @@ Query parameters (26):
   - name — Filter packages by name (case-insensitive partial match)
   - name_exact — Filter packages by exact name (case-insensitive)
   - o — Ordering
-  - offering_uuid — Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
+  - offering_uuid — Filter packages available for a specific offering. A link to a catalog without CPU target restrictions, or with none set, lists every package of the catalog; a restricted link lists those with a version it allows by CPU family and microarchitecture, and narrows the versions listed. Each link's restriction applies to its own catalog only. An offering the caller can neither order nor manage matches no packages.
   - parent_software_uuid — Filter extension packages belonging to a specific parent package
   - query — Query packages by name, description, or version (case-insensitive partial match)
   - toolchain_families_compatibility — Filter packages compatible with a specific toolchain family (e.g., foss_2022b)
@@ -17245,7 +17245,7 @@ Query parameters (29):
   - name — Filter packages by name (case-insensitive partial match)
   - name_exact — Filter packages by exact name (case-insensitive)
   - o — Ordering
-  - offering_uuid — Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
+  - offering_uuid — Filter packages available for a specific offering. A link to a catalog without CPU target restrictions, or with none set, lists every package of the catalog; a restricted link lists those with a version it allows by CPU family and microarchitecture, and narrows the versions listed. Each link's restriction applies to its own catalog only. An offering the caller can neither order nor manage matches no packages.
   - parent_software_uuid — Filter extension packages belonging to a specific parent package
   - query — Query packages by name, description, or version (case-insensitive partial match)
   - toolchain_families_compatibility — Filter packages compatible with a specific toolchain family (e.g., foss_2022b)
@@ -17373,7 +17373,7 @@ Query parameters (18):
   - has_gpu — Filter versions that have GPU-enabled builds
   - installed — Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - o — Ordering
-  - offering_uuid
+  - offering_uuid — Filter versions available for a specific offering: those the offering's link to their catalog allows by CPU family and microarchitecture. A link to a catalog without CPU target restrictions, or with none set, allows every version. An offering the caller can neither order nor manage matches no versions.
   - package_name
   - package_uuid
   - release_date_after — Filter versions by release date range (release_date_after, release_date_before)
@@ -17397,7 +17397,7 @@ Query parameters (18):
   - has_gpu — Filter versions that have GPU-enabled builds
   - installed — Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
   - o — Ordering
-  - offering_uuid
+  - offering_uuid — Filter versions available for a specific offering: those the offering's link to their catalog allows by CPU family and microarchitecture. A link to a catalog without CPU target restrictions, or with none set, allows every version. An offering the caller can neither order nor manage matches no versions.
   - package_name
   - package_uuid
   - release_date_after — Filter versions by release date range (release_date_after, release_date_before)
