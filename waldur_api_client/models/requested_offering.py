@@ -59,6 +59,8 @@ class RequestedOffering:
         request_checklist (Union[None, UUID, Unset]): The form asked on each resource request for this offering, a
             resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the
             offering.
+        rounds (Union[Unset, list[UUID]]): The rounds whose proposals may request the offering, by UUID. Empty: every
+            round of the call, as for an offering added before rounds could be chosen.
         description (Union[Unset, str]):
     """
 
@@ -89,6 +91,7 @@ class RequestedOffering:
     attributes: Union[Unset, "RequestedOfferingAttributes"] = UNSET
     plan: Union[None, Unset, str] = UNSET
     request_checklist: Union[None, UUID, Unset] = UNSET
+    rounds: Union[Unset, list[UUID]] = UNSET
     description: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -171,6 +174,13 @@ class RequestedOffering:
         else:
             request_checklist = self.request_checklist
 
+        rounds: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.rounds, Unset):
+            rounds = []
+            for rounds_item_data in self.rounds:
+                rounds_item = str(rounds_item_data)
+                rounds.append(rounds_item)
+
         description = self.description
 
         field_dict: dict[str, Any] = {}
@@ -209,6 +219,8 @@ class RequestedOffering:
             field_dict["plan"] = plan
         if request_checklist is not UNSET:
             field_dict["request_checklist"] = request_checklist
+        if rounds is not UNSET:
+            field_dict["rounds"] = rounds
         if description is not UNSET:
             field_dict["description"] = description
 
@@ -335,6 +347,13 @@ class RequestedOffering:
 
         request_checklist = _parse_request_checklist(d.pop("request_checklist", UNSET))
 
+        rounds = []
+        _rounds = d.pop("rounds", UNSET)
+        for rounds_item_data in _rounds or []:
+            rounds_item = UUID(rounds_item_data)
+
+            rounds.append(rounds_item)
+
         description = d.pop("description", UNSET)
 
         requested_offering = cls(
@@ -365,6 +384,7 @@ class RequestedOffering:
             attributes=attributes,
             plan=plan,
             request_checklist=request_checklist,
+            rounds=rounds,
             description=description,
         )
 

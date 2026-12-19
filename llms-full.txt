@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261219204919
+# Version: 8.1.5-rc.14.dev.20261219232430
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2402,9 +2402,10 @@ Summary: Export the workflow mail sent for the round's proposals
 Description: The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.
 Path parameters:
   - uuid
-Query parameters (5):
+Query parameters (6):
   - file_format — csv (the default) or xlsx, an Excel workbook of the same header and rows. Named file_format because a bare `format` is read by the API itself.
   - proposal_uuid — Only the mail of this proposal of the round.
+  - seen — Only copies read in the portal (true), or not (false).
   - status — Only copies in these states.
   - template — Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
   - trigger — Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
@@ -2447,6 +2448,13 @@ Query parameters (11):
   - user_url — User URL
   - username — User username
 
+### call_rounds_missing_result_notices_list
+GET /api/call-rounds/{uuid}/missing-result-notices/
+Summary: The round's proposals with no result notice sent
+Description: The proposals of the round due a result notice that no copy of was sent to the applicant, by name: those whose decision was released -- accepted, rejected, or awarded and asked to accept or decline it -- and those whose decision could not be released when the round published its results. Each wit...
+Path parameters:
+  - uuid
+
 ### call_rounds_reviewers_list
 GET /api/call-rounds/{uuid}/reviewers/
 Summary: Return list of reviewers for round
@@ -2460,8 +2468,9 @@ Summary: Workflow mail sent for the round's proposals
 Description: One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover...
 Path parameters:
   - uuid
-Query parameters (4):
+Query parameters (5):
   - proposal_uuid — Only the mail of this proposal of the round.
+  - seen — Only copies read in the portal (true), or not (false).
   - status — Only copies in these states.
   - template — Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
   - trigger — Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
@@ -16662,6 +16671,25 @@ For each agent identity, provides:
 The RMQ connection data inc...
 
 ============================================================
+## marketplace-site-agent-delivery-health  (module: waldur_api_client.api.marketplace_site_agent_delivery_health)
+============================================================
+
+### marketplace_site_agent_delivery_health_list
+GET /api/marketplace-site-agent-delivery-health/
+Summary: Site agent delivery health per offering
+Description: For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is...
+Query parameters (1):
+  - offering_uuid — Only this offering.
+
+### marketplace_site_agent_delivery_health_resources_list
+GET /api/marketplace-site-agent-delivery-health/resources/
+Summary: Resources a site agent did not carry out a request for
+Description: Resources with a delivery problem, oldest sync first, each with the reason and its dates. Staff and support only.
+Query parameters (2):
+  - offering_uuid — Only this offering.
+  - problem — Only this problem.
+
+============================================================
 ## marketplace-site-agent-identities  (module: waldur_api_client.api.marketplace_site_agent_identities)
 ============================================================
 
@@ -26301,6 +26329,15 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_protected_calls_offering_rounds
+POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/
+Summary: Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round
+Description: Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
+
 ### proposal_protected_calls_panels_list
 GET /api/proposal-protected-calls/{uuid}/panels/
 Summary: List the call's panels: the science domains each covers, its chair and members
@@ -27074,8 +27111,9 @@ Query parameters (12):
 GET /api/proposal-public-calls/{uuid}/
 Path parameters:
   - uuid
-Query parameters (1):
+Query parameters (2):
   - field
+  - round_uuid — Only the offerings and resource templates a proposal of this round may request: those the call limits to no round, and those it offers in this one.
 
 ### proposal_public_calls_check_eligibility_retrieve
 GET /api/proposal-public-calls/{uuid}/check_eligibility/

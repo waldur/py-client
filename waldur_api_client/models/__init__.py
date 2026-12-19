@@ -103,6 +103,8 @@ from .agent_event_subscription_with_connection import AgentEventSubscriptionWith
 from .agent_event_subscription_with_connection_observable_objects import (
     AgentEventSubscriptionWithConnectionObservableObjects,
 )
+from .agent_health import AgentHealth
+from .agent_health_problem_enum import AgentHealthProblemEnum
 from .agent_identity import AgentIdentity
 from .agent_identity_request import AgentIdentityRequest
 from .agent_mode_enum import AgentModeEnum
@@ -953,7 +955,10 @@ from .delegate_team_slots_request import DelegateTeamSlotsRequest
 from .delegate_team_slots_result import DelegateTeamSlotsResult
 from .delegate_team_slots_result_skipped import DelegateTeamSlotsResultSkipped
 from .delete_attachments_request import DeleteAttachmentsRequest
+from .delivery_affected_resource import DeliveryAffectedResource
 from .delivery_enum import DeliveryEnum
+from .delivery_problem import DeliveryProblem
+from .delivery_problem_enum import DeliveryProblemEnum
 from .demo_preset import DemoPreset
 from .demo_preset_entity_counts import DemoPresetEntityCounts
 from .demo_preset_load_job import DemoPresetLoadJob
@@ -2088,6 +2093,7 @@ from .offering_create_request_multipart_backend_id_rules import OfferingCreateRe
 from .offering_create_request_multipart_backend_metadata import OfferingCreateRequestMultipartBackendMetadata
 from .offering_create_request_multipart_limits import OfferingCreateRequestMultipartLimits
 from .offering_default_access_subnet_row import OfferingDefaultAccessSubnetRow
+from .offering_delivery_health import OfferingDeliveryHealth
 from .offering_demand import OfferingDemand
 from .offering_demand_component import OfferingDemandComponent
 from .offering_demand_pool import OfferingDemandPool
@@ -3537,6 +3543,7 @@ from .requested_offering import RequestedOffering
 from .requested_offering_attributes import RequestedOfferingAttributes
 from .requested_offering_request import RequestedOfferingRequest
 from .requested_offering_request_attributes import RequestedOfferingRequestAttributes
+from .requested_offering_rounds_request import RequestedOfferingRoundsRequest
 from .requested_offering_states import RequestedOfferingStates
 from .requested_resource import RequestedResource
 from .requested_resource_attributes import RequestedResourceAttributes
@@ -3711,6 +3718,7 @@ from .resources_geography_summary import ResourcesGeographySummary
 from .resources_limits import ResourcesLimits
 from .responsible_role_enum import ResponsibleRoleEnum
 from .restrictedofferingvisibilitymode_enum import RESTRICTEDOFFERINGVISIBILITYMODEEnum
+from .result_notice_enum import ResultNoticeEnum
 from .retention_policy import RetentionPolicy
 from .retention_policy_request import RetentionPolicyRequest
 from .review_comment_request import ReviewCommentRequest
@@ -3808,6 +3816,8 @@ from .round_adoption_request import RoundAdoptionRequest
 from .round_meeting_note import RoundMeetingNote
 from .round_meeting_note_document import RoundMeetingNoteDocument
 from .round_meeting_note_request import RoundMeetingNoteRequest
+from .round_missing_result_notice import RoundMissingResultNotice
+from .round_missing_result_notice_reason_enum import RoundMissingResultNoticeReasonEnum
 from .round_panel_chairs_request import RoundPanelChairsRequest
 from .round_report import RoundReport
 from .round_report_proposal import RoundReportProposal
@@ -4654,6 +4664,8 @@ __all__ = (
     "AgentEventSubscriptionCreateRequest",
     "AgentEventSubscriptionWithConnection",
     "AgentEventSubscriptionWithConnectionObservableObjects",
+    "AgentHealth",
+    "AgentHealthProblemEnum",
     "AgentIdentity",
     "AgentIdentityRequest",
     "AgentModeEnum",
@@ -5494,7 +5506,10 @@ __all__ = (
     "DelegateTeamSlotsResult",
     "DelegateTeamSlotsResultSkipped",
     "DeleteAttachmentsRequest",
+    "DeliveryAffectedResource",
     "DeliveryEnum",
+    "DeliveryProblem",
+    "DeliveryProblemEnum",
     "DemoPreset",
     "DemoPresetEntityCounts",
     "DemoPresetLoadJob",
@@ -6593,6 +6608,7 @@ __all__ = (
     "OfferingCreateRequestMultipartBackendMetadata",
     "OfferingCreateRequestMultipartLimits",
     "OfferingDefaultAccessSubnetRow",
+    "OfferingDeliveryHealth",
     "OfferingDemand",
     "OfferingDemandComponent",
     "OfferingDemandPool",
@@ -7938,6 +7954,7 @@ __all__ = (
     "RequestedOfferingAttributes",
     "RequestedOfferingRequest",
     "RequestedOfferingRequestAttributes",
+    "RequestedOfferingRoundsRequest",
     "RequestedOfferingStates",
     "RequestedResource",
     "RequestedResourceAttributes",
@@ -8108,6 +8125,7 @@ __all__ = (
     "ResourceWarning_",
     "ResponsibleRoleEnum",
     "RESTRICTEDOFFERINGVISIBILITYMODEEnum",
+    "ResultNoticeEnum",
     "RetentionPolicy",
     "RetentionPolicyRequest",
     "ReviewCommentRequest",
@@ -8205,6 +8223,8 @@ __all__ = (
     "RoundMeetingNote",
     "RoundMeetingNoteDocument",
     "RoundMeetingNoteRequest",
+    "RoundMissingResultNotice",
+    "RoundMissingResultNoticeReasonEnum",
     "RoundPanelChairsRequest",
     "RoundReport",
     "RoundReportProposal",

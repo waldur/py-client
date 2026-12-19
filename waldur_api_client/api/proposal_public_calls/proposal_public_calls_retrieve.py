@@ -15,6 +15,7 @@ def _get_kwargs(
     uuid: UUID,
     *,
     field: Union[Unset, list[PublicCallFieldEnum]] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -26,6 +27,11 @@ def _get_kwargs(
             json_field.append(field_item)
 
     params["field"] = json_field
+
+    json_round_uuid: Union[Unset, str] = UNSET
+    if not isinstance(round_uuid, Unset):
+        json_round_uuid = str(round_uuid)
+    params["round_uuid"] = json_round_uuid
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -62,11 +68,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     field: Union[Unset, list[PublicCallFieldEnum]] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[PublicCall]:
     """
     Args:
         uuid (UUID):
         field (Union[Unset, list[PublicCallFieldEnum]]):
+        round_uuid (Union[Unset, UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -79,6 +87,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         uuid=uuid,
         field=field,
+        round_uuid=round_uuid,
     )
 
     response = client.get_httpx_client().request(
@@ -93,11 +102,13 @@ def sync(
     *,
     client: AuthenticatedClient,
     field: Union[Unset, list[PublicCallFieldEnum]] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
 ) -> PublicCall:
     """
     Args:
         uuid (UUID):
         field (Union[Unset, list[PublicCallFieldEnum]]):
+        round_uuid (Union[Unset, UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -111,6 +122,7 @@ def sync(
         uuid=uuid,
         client=client,
         field=field,
+        round_uuid=round_uuid,
     ).parsed
 
 
@@ -119,11 +131,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     field: Union[Unset, list[PublicCallFieldEnum]] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[PublicCall]:
     """
     Args:
         uuid (UUID):
         field (Union[Unset, list[PublicCallFieldEnum]]):
+        round_uuid (Union[Unset, UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -136,6 +150,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         uuid=uuid,
         field=field,
+        round_uuid=round_uuid,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -148,11 +163,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     field: Union[Unset, list[PublicCallFieldEnum]] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
 ) -> PublicCall:
     """
     Args:
         uuid (UUID):
         field (Union[Unset, list[PublicCallFieldEnum]]):
+        round_uuid (Union[Unset, UUID]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -167,5 +184,6 @@ async def asyncio(
             uuid=uuid,
             client=client,
             field=field,
+            round_uuid=round_uuid,
         )
     ).parsed

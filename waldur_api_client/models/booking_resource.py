@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from ..models.booking_resource_renewal_date_type_0 import BookingResourceRenewalDateType0
     from ..models.booking_resource_spending_limits import BookingResourceSpendingLimits
     from ..models.booking_slot import BookingSlot
+    from ..models.delivery_problem import DeliveryProblem
     from ..models.nested_endpoint import NestedEndpoint
     from ..models.offering_account_settings import OfferingAccountSettings
     from ..models.offering_component import OfferingComponent
@@ -187,6 +188,7 @@ class BookingResource:
             and @/./+/-/_ characters
         consumer_reviewed_by_full_name (Union[Unset, str]):
         slots (Union[Unset, list['BookingSlot']]):
+        delivery_problems (Union[None, Unset, list['DeliveryProblem']]):
     """
 
     offering: Union[Unset, str] = UNSET
@@ -296,6 +298,7 @@ class BookingResource:
     consumer_reviewed_by_username: Union[Unset, str] = UNSET
     consumer_reviewed_by_full_name: Union[Unset, str] = UNSET
     slots: Union[Unset, list["BookingSlot"]] = UNSET
+    delivery_problems: Union[None, Unset, list["DeliveryProblem"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -724,6 +727,18 @@ class BookingResource:
                 slots_item = slots_item_data.to_dict()
                 slots.append(slots_item)
 
+        delivery_problems: Union[None, Unset, list[dict[str, Any]]]
+        if isinstance(self.delivery_problems, Unset):
+            delivery_problems = UNSET
+        elif isinstance(self.delivery_problems, list):
+            delivery_problems = []
+            for delivery_problems_type_0_item_data in self.delivery_problems:
+                delivery_problems_type_0_item = delivery_problems_type_0_item_data.to_dict()
+                delivery_problems.append(delivery_problems_type_0_item)
+
+        else:
+            delivery_problems = self.delivery_problems
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -941,6 +956,8 @@ class BookingResource:
             field_dict["consumer_reviewed_by_full_name"] = consumer_reviewed_by_full_name
         if slots is not UNSET:
             field_dict["slots"] = slots
+        if delivery_problems is not UNSET:
+            field_dict["delivery_problems"] = delivery_problems
 
         return field_dict
 
@@ -959,6 +976,7 @@ class BookingResource:
         from ..models.booking_resource_renewal_date_type_0 import BookingResourceRenewalDateType0
         from ..models.booking_resource_spending_limits import BookingResourceSpendingLimits
         from ..models.booking_slot import BookingSlot
+        from ..models.delivery_problem import DeliveryProblem
         from ..models.nested_endpoint import NestedEndpoint
         from ..models.offering_account_settings import OfferingAccountSettings
         from ..models.offering_component import OfferingComponent
@@ -1638,6 +1656,28 @@ class BookingResource:
 
             slots.append(slots_item)
 
+        def _parse_delivery_problems(data: object) -> Union[None, Unset, list["DeliveryProblem"]]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                delivery_problems_type_0 = []
+                _delivery_problems_type_0 = data
+                for delivery_problems_type_0_item_data in _delivery_problems_type_0:
+                    delivery_problems_type_0_item = DeliveryProblem.from_dict(delivery_problems_type_0_item_data)
+
+                    delivery_problems_type_0.append(delivery_problems_type_0_item)
+
+                return delivery_problems_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, list["DeliveryProblem"]], data)
+
+        delivery_problems = _parse_delivery_problems(d.pop("delivery_problems", UNSET))
+
         booking_resource = cls(
             offering=offering,
             offering_name=offering_name,
@@ -1746,6 +1786,7 @@ class BookingResource:
             consumer_reviewed_by_username=consumer_reviewed_by_username,
             consumer_reviewed_by_full_name=consumer_reviewed_by_full_name,
             slots=slots,
+            delivery_problems=delivery_problems,
         )
 
         booking_resource.additional_properties = d

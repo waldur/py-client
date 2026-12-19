@@ -414,11 +414,12 @@ Module: `waldur_api_client.api.call_rounds`
 - `call_rounds_add_user` POST `/api/call-rounds/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
 - `call_rounds_copy_team` POST `/api/call-rounds/{uuid}/copy_team/` — Copy another round's team to the round (path: uuid | request body)
 - `call_rounds_delete_user` POST `/api/call-rounds/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
-- `call_rounds_export_sent_emails` GET `/api/call-rounds/{uuid}/export-sent-emails/` — Export the workflow mail sent for the round's proposals (path: uuid | 5 query params)
+- `call_rounds_export_sent_emails` GET `/api/call-rounds/{uuid}/export-sent-emails/` — Export the workflow mail sent for the round's proposals (path: uuid | 6 query params)
 - `call_rounds_list_users_list` GET `/api/call-rounds/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `call_rounds_list_users_count` HEAD `/api/call-rounds/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
+- `call_rounds_missing_result_notices_list` GET `/api/call-rounds/{uuid}/missing-result-notices/` — The round's proposals with no result notice sent (path: uuid)
 - `call_rounds_reviewers_list` GET `/api/call-rounds/{uuid}/reviewers/` — Return list of reviewers for round (path: uuid)
-- `call_rounds_sent_emails_list` GET `/api/call-rounds/{uuid}/sent-emails/` — Workflow mail sent for the round's proposals (path: uuid | 4 query params)
+- `call_rounds_sent_emails_list` GET `/api/call-rounds/{uuid}/sent-emails/` — Workflow mail sent for the round's proposals (path: uuid | 5 query params)
 - `call_rounds_set_panel_chairs` POST `/api/call-rounds/{uuid}/set_panel_chairs/` — Set the round's panel chair and vice-chair (path: uuid | request body)
 - `call_rounds_update_user` POST `/api/call-rounds/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
 
@@ -2584,6 +2585,12 @@ Module: `waldur_api_client.api.marketplace_site_agent_connection_stats`
 
 - `marketplace_site_agent_connection_stats_retrieve` GET `/api/marketplace-site-agent-connection-stats/` — Get agent connection statistics (no params)
 
+## marketplace-site-agent-delivery-health
+Module: `waldur_api_client.api.marketplace_site_agent_delivery_health`
+
+- `marketplace_site_agent_delivery_health_list` GET `/api/marketplace-site-agent-delivery-health/` — Site agent delivery health per offering (1 query param)
+- `marketplace_site_agent_delivery_health_resources_list` GET `/api/marketplace-site-agent-delivery-health/resources/` — Resources a site agent did not carry out a request for (2 query params)
+
 ## marketplace-site-agent-identities
 Module: `waldur_api_client.api.marketplace_site_agent_identities`
 
@@ -4014,6 +4021,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_offerings_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_offerings_destroy` DELETE `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/` (path: obj_uuid, uuid)
 - `proposal_protected_calls_offering_request_checklist` POST `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/` — Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing (path: obj_uuid, uuid | request body)
+- `proposal_protected_calls_offering_rounds` POST `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/` — Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_panels_list` GET `/api/proposal-protected-calls/{uuid}/panels/` — List the call's panels: the science domains each covers, its chair and members (path: uuid)
 - `proposal_protected_calls_panels_set` POST `/api/proposal-protected-calls/{uuid}/panels/` — Add a panel to the call (path: uuid | request body)
 - `proposal_protected_calls_panels_retrieve` GET `/api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/` (path: obj_uuid, uuid)
@@ -4102,7 +4110,7 @@ Module: `waldur_api_client.api.proposal_public_calls`
 
 - `proposal_public_calls_list` GET `/api/proposal-public-calls/` (13 query params)
 - `proposal_public_calls_count` HEAD `/api/proposal-public-calls/` — Get number of items in the collection matching the request parameters (12 query params)
-- `proposal_public_calls_retrieve` GET `/api/proposal-public-calls/{uuid}/` (path: uuid | 1 query param)
+- `proposal_public_calls_retrieve` GET `/api/proposal-public-calls/{uuid}/` (path: uuid | 2 query params)
 - `proposal_public_calls_check_eligibility_retrieve` GET `/api/proposal-public-calls/{uuid}/check_eligibility/` — Check if the current user is eligible to submit proposals to this call (path: uuid)
 - `proposal_public_calls_offering_request_checklist_retrieve` GET `/api/proposal-public-calls/{uuid}/offerings/{obj_uuid}/request_checklist/` — The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers (path: obj_uuid, uuid | 1 query param)
 

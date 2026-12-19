@@ -16,6 +16,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.backend_metadata import BackendMetadata
+    from ..models.delivery_problem import DeliveryProblem
     from ..models.nested_endpoint import NestedEndpoint
     from ..models.offering_account_settings import OfferingAccountSettings
     from ..models.offering_component import OfferingComponent
@@ -177,6 +178,7 @@ class Resource:
         option_secrets (Union[Unset, ResourceOptionSecrets]): Whether each secret option of the offering is set, by
             option name. Never the value; the reveal_option_secret action returns it to whom may read it.
         offering_release_settings (Union[Unset, ResourceReleaseSettings]):
+        delivery_problems (Union[None, Unset, list['DeliveryProblem']]):
     """
 
     offering: Union[Unset, str] = UNSET
@@ -279,6 +281,7 @@ class Resource:
     display_limits: Union[Unset, "ResourceDisplayLimits"] = UNSET
     option_secrets: Union[Unset, "ResourceOptionSecrets"] = UNSET
     offering_release_settings: Union[Unset, "ResourceReleaseSettings"] = UNSET
+    delivery_problems: Union[None, Unset, list["DeliveryProblem"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -688,6 +691,18 @@ class Resource:
         if not isinstance(self.offering_release_settings, Unset):
             offering_release_settings = self.offering_release_settings.to_dict()
 
+        delivery_problems: Union[None, Unset, list[dict[str, Any]]]
+        if isinstance(self.delivery_problems, Unset):
+            delivery_problems = UNSET
+        elif isinstance(self.delivery_problems, list):
+            delivery_problems = []
+            for delivery_problems_type_0_item_data in self.delivery_problems:
+                delivery_problems_type_0_item = delivery_problems_type_0_item_data.to_dict()
+                delivery_problems.append(delivery_problems_type_0_item)
+
+        else:
+            delivery_problems = self.delivery_problems
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -891,12 +906,15 @@ class Resource:
             field_dict["option_secrets"] = option_secrets
         if offering_release_settings is not UNSET:
             field_dict["offering_release_settings"] = offering_release_settings
+        if delivery_problems is not UNSET:
+            field_dict["delivery_problems"] = delivery_problems
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.backend_metadata import BackendMetadata
+        from ..models.delivery_problem import DeliveryProblem
         from ..models.nested_endpoint import NestedEndpoint
         from ..models.offering_account_settings import OfferingAccountSettings
         from ..models.offering_component import OfferingComponent
@@ -1568,6 +1586,28 @@ class Resource:
         else:
             offering_release_settings = ResourceReleaseSettings.from_dict(_offering_release_settings)
 
+        def _parse_delivery_problems(data: object) -> Union[None, Unset, list["DeliveryProblem"]]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                delivery_problems_type_0 = []
+                _delivery_problems_type_0 = data
+                for delivery_problems_type_0_item_data in _delivery_problems_type_0:
+                    delivery_problems_type_0_item = DeliveryProblem.from_dict(delivery_problems_type_0_item_data)
+
+                    delivery_problems_type_0.append(delivery_problems_type_0_item)
+
+                return delivery_problems_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, list["DeliveryProblem"]], data)
+
+        delivery_problems = _parse_delivery_problems(d.pop("delivery_problems", UNSET))
+
         resource = cls(
             offering=offering,
             offering_name=offering_name,
@@ -1669,6 +1709,7 @@ class Resource:
             display_limits=display_limits,
             option_secrets=option_secrets,
             offering_release_settings=offering_release_settings,
+            delivery_problems=delivery_problems,
         )
 
         resource.additional_properties = d

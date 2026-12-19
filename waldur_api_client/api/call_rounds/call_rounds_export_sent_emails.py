@@ -17,6 +17,7 @@ def _get_kwargs(
     *,
     file_format: Union[Unset, QueryFileFormatEnum] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -33,6 +34,8 @@ def _get_kwargs(
     if not isinstance(proposal_uuid, Unset):
         json_proposal_uuid = str(proposal_uuid)
     params["proposal_uuid"] = json_proposal_uuid
+
+    params["seen"] = seen
 
     json_status: Union[Unset, list[str]] = UNSET
     if not isinstance(status, Unset):
@@ -91,6 +94,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     file_format: Union[Unset, QueryFileFormatEnum] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -103,6 +107,7 @@ def sync_detailed(
         uuid (UUID):
         file_format (Union[Unset, QueryFileFormatEnum]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -119,6 +124,7 @@ def sync_detailed(
         uuid=uuid,
         file_format=file_format,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -137,6 +143,7 @@ def sync(
     client: AuthenticatedClient,
     file_format: Union[Unset, QueryFileFormatEnum] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -149,6 +156,7 @@ def sync(
         uuid (UUID):
         file_format (Union[Unset, QueryFileFormatEnum]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -166,6 +174,7 @@ def sync(
         client=client,
         file_format=file_format,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -178,6 +187,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     file_format: Union[Unset, QueryFileFormatEnum] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -190,6 +200,7 @@ async def asyncio_detailed(
         uuid (UUID):
         file_format (Union[Unset, QueryFileFormatEnum]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -206,6 +217,7 @@ async def asyncio_detailed(
         uuid=uuid,
         file_format=file_format,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -222,6 +234,7 @@ async def asyncio(
     client: AuthenticatedClient,
     file_format: Union[Unset, QueryFileFormatEnum] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -234,6 +247,7 @@ async def asyncio(
         uuid (UUID):
         file_format (Union[Unset, QueryFileFormatEnum]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -252,6 +266,7 @@ async def asyncio(
             client=client,
             file_format=file_format,
             proposal_uuid=proposal_uuid,
+            seen=seen,
             status=status,
             template=template,
             trigger=trigger,

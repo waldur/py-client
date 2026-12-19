@@ -18,6 +18,7 @@ def _get_kwargs(
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -32,6 +33,8 @@ def _get_kwargs(
     if not isinstance(proposal_uuid, Unset):
         json_proposal_uuid = str(proposal_uuid)
     params["proposal_uuid"] = json_proposal_uuid
+
+    params["seen"] = seen
 
     json_status: Union[Unset, list[str]] = UNSET
     if not isinstance(status, Unset):
@@ -98,6 +101,7 @@ def sync_detailed(
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -116,6 +120,7 @@ def sync_detailed(
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -133,6 +138,7 @@ def sync_detailed(
         page=page,
         page_size=page_size,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -152,6 +158,7 @@ def sync(
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -170,6 +177,7 @@ def sync(
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -188,6 +196,7 @@ def sync(
         page=page,
         page_size=page_size,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -201,6 +210,7 @@ async def asyncio_detailed(
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -219,6 +229,7 @@ async def asyncio_detailed(
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -236,6 +247,7 @@ async def asyncio_detailed(
         page=page,
         page_size=page_size,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -253,6 +265,7 @@ async def asyncio(
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -271,6 +284,7 @@ async def asyncio(
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -290,6 +304,7 @@ async def asyncio(
             page=page,
             page_size=page_size,
             proposal_uuid=proposal_uuid,
+            seen=seen,
             status=status,
             template=template,
             trigger=trigger,
@@ -302,6 +317,7 @@ def sync_all(
     *,
     client: AuthenticatedClient,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -316,6 +332,7 @@ def sync_all(
     Args:
         uuid (UUID):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -335,6 +352,7 @@ def sync_all(
     kwargs = _get_kwargs(
         uuid=uuid,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,
@@ -387,6 +405,7 @@ async def asyncio_all(
     *,
     client: AuthenticatedClient,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    seen: Union[Unset, bool] = UNSET,
     status: Union[Unset, list[NotificationDeliveryStatusEnum]] = UNSET,
     template: Union[Unset, list[str]] = UNSET,
     trigger: Union[Unset, list[str]] = UNSET,
@@ -401,6 +420,7 @@ async def asyncio_all(
     Args:
         uuid (UUID):
         proposal_uuid (Union[Unset, UUID]):
+        seen (Union[Unset, bool]):
         status (Union[Unset, list[NotificationDeliveryStatusEnum]]):
         template (Union[Unset, list[str]]):
         trigger (Union[Unset, list[str]]):
@@ -420,6 +440,7 @@ async def asyncio_all(
     kwargs = _get_kwargs(
         uuid=uuid,
         proposal_uuid=proposal_uuid,
+        seen=seen,
         status=status,
         template=template,
         trigger=trigger,

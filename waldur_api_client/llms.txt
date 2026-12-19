@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.14.dev.20261219204919).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.14.dev.20261219232430).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -64,7 +64,7 @@ waldur_api_client/
 - **call-managing-organisations** (24 endpoints)
 - **call-proposal-project-role-mappings** (7 endpoints)
 - **call-reviewer-pools** (8 endpoints)
-- **call-rounds** (15 endpoints)
+- **call-rounds** (16 endpoints)
 - **call-templates** (15 endpoints)
 - **call-workflow-step-notification-rules** (7 endpoints)
 - **celery-stats** (1 endpoint)
@@ -242,6 +242,7 @@ waldur_api_client/
 - **marketplace-service-provider-project-groups** (8 endpoints)
 - **marketplace-service-providers** (56 endpoints)
 - **marketplace-site-agent-connection-stats** (1 endpoint)
+- **marketplace-site-agent-delivery-health** (2 endpoints)
 - **marketplace-site-agent-identities** (12 endpoints)
 - **marketplace-site-agent-logs** (3 endpoints)
 - **marketplace-site-agent-plugins** (1 endpoint)
@@ -340,7 +341,7 @@ waldur_api_client/
 - **proposal-my-tasks** (3 endpoints)
 - **proposal-offering-demand** (2 endpoints)
 - **proposal-proposals** (94 endpoints)
-- **proposal-protected-calls** (157 endpoints)
+- **proposal-protected-calls** (158 endpoints)
 - **proposal-public-calls** (5 endpoints)
 - **proposal-rankings** (8 endpoints)
 - **proposal-requested-offerings** (13 endpoints)

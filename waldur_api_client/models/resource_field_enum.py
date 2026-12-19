@@ -18,6 +18,7 @@ class ResourceFieldEnum(str, Enum):
     CUSTOMER_NAME = "customer_name"
     CUSTOMER_SLUG = "customer_slug"
     CUSTOMER_UUID = "customer_uuid"
+    DELIVERY_PROBLEMS = "delivery_problems"
     DESCRIPTION = "description"
     DISPLAY_LIMITS = "display_limits"
     DOWNSCALED = "downscaled"

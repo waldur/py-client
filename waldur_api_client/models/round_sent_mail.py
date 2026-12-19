@@ -30,6 +30,8 @@ class RoundSentMail:
         email (str):
         subject (str):
         status (NotificationDeliveryStatusEnum):
+        seen_at (Union[None, datetime.datetime]): When the recipient read it in the portal: opened it, or marked every
+            notification as read. Null while unread, and for a copy no portal user is shown.
         step_key (Union[None, Unset, str]):
         user_uuid (Union[None, UUID, Unset]):
         user_full_name (Union[None, Unset, str]):
@@ -50,6 +52,7 @@ class RoundSentMail:
     email: str
     subject: str
     status: NotificationDeliveryStatusEnum
+    seen_at: Union[None, datetime.datetime]
     step_key: Union[None, Unset, str] = UNSET
     user_uuid: Union[None, UUID, Unset] = UNSET
     user_full_name: Union[None, Unset, str] = UNSET
@@ -83,6 +86,12 @@ class RoundSentMail:
         subject = self.subject
 
         status = self.status.value
+
+        seen_at: Union[None, str]
+        if isinstance(self.seen_at, datetime.datetime):
+            seen_at = self.seen_at.isoformat()
+        else:
+            seen_at = self.seen_at
 
         step_key: Union[None, Unset, str]
         if isinstance(self.step_key, Unset):
@@ -129,6 +138,7 @@ class RoundSentMail:
                 "email": email,
                 "subject": subject,
                 "status": status,
+                "seen_at": seen_at,
             }
         )
         if step_key is not UNSET:
@@ -175,6 +185,21 @@ class RoundSentMail:
         subject = d.pop("subject")
 
         status = NotificationDeliveryStatusEnum(d.pop("status"))
+
+        def _parse_seen_at(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                seen_at_type_0 = isoparse(data)
+
+                return seen_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        seen_at = _parse_seen_at(d.pop("seen_at"))
 
         def _parse_step_key(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -242,6 +267,7 @@ class RoundSentMail:
             email=email,
             subject=subject,
             status=status,
+            seen_at=seen_at,
             step_key=step_key,
             user_uuid=user_uuid,
             user_full_name=user_full_name,
