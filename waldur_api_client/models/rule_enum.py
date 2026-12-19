@@ -9,6 +9,7 @@ class RuleEnum(str, Enum):
     SLURM_CLUSTER_NAME = "slurm_cluster_name"
     SLURM_COMPONENT_BILLING_TYPE = "slurm_component_billing_type"
     SLURM_COMPONENT_TRES = "slurm_component_tres"
+    SLURM_QOS_SWAP = "slurm_qos_swap"
 
     def __str__(self) -> str:
         return str(self.value)

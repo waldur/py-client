@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261218203129
+# Version: 8.1.5-rc.14.dev.20261219173204
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -5132,7 +5132,7 @@ Query parameters (1):
 
 ### feedback_reports_list
 GET /api/feedback-reports/
-Query parameters (17):
+Query parameters (18):
   - assignee_uuid
   - backend_version
   - collector_uuid
@@ -5146,6 +5146,7 @@ Query parameters (17):
   - o — Ordering
   - query
   - route_name
+  - screenshot_shareable
   - sentiment
   - state
   - tag
@@ -5155,7 +5156,7 @@ Query parameters (17):
 HEAD /api/feedback-reports/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (17):
+Query parameters (18):
   - assignee_uuid
   - backend_version
   - collector_uuid
@@ -5169,6 +5170,7 @@ Query parameters (17):
   - o — Ordering
   - query
   - route_name
+  - screenshot_shareable
   - sentiment
   - state
   - tag
@@ -5184,11 +5186,36 @@ Summary: Delete every listed report, or none of them if any is unknown
 Description: Delete every listed report, or none of them if any is unknown.
 Request body: yes
 
+### feedback_reports_export
+POST /api/feedback-reports/export/
+Summary: Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors
+Description: Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+Query parameters (18):
+  - assignee_uuid
+  - backend_version
+  - collector_uuid
+  - created_after
+  - created_before
+  - customer_uuid
+  - duplicate_of_uuid — Multiple values may be separated by commas.
+  - frontend_version
+  - has_screenshot
+  - micro_app
+  - o — Ordering
+  - query
+  - route_name
+  - screenshot_shareable
+  - sentiment
+  - state
+  - tag
+  - user_uuid
+Request body: yes
+
 ### feedback_reports_facets_list
 GET /api/feedback-reports/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (20):
+Query parameters (21):
   - assignee_uuid
   - backend_version
   - collector_uuid
@@ -5205,6 +5232,7 @@ Query parameters (20):
   - o — Ordering
   - query
   - route_name
+  - screenshot_shareable
   - sentiment
   - state
   - tag
@@ -27447,7 +27475,7 @@ Path parameters:
 ### proposal_role_assignments_confirm_no_conflict
 POST /api/proposal-role-assignments/{uuid}/confirm_no_conflict/
 Summary: Confirm having no conflict of interest with the proposal, as the holder of the role
-Description: Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+Description: Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record, and while the holder waits for the expert contract the call requires.
 Path parameters:
   - uuid
 

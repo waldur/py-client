@@ -1,0 +1,331 @@
+import datetime
+from http import HTTPStatus
+from typing import Any, Union
+from uuid import UUID
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.feedback_report_export_request import FeedbackReportExportRequest
+from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
+from ...models.feedback_report_state_enum import FeedbackReportStateEnum
+from ...models.sentiment_enum import SentimentEnum
+from ...types import UNSET, Response, Unset
+
+
+def _get_kwargs(
+    *,
+    body: FeedbackReportExportRequest,
+    assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
+    collector_uuid: Union[Unset, UUID] = UNSET,
+    created_after: Union[Unset, datetime.date] = UNSET,
+    created_before: Union[Unset, datetime.date] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
+    has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
+    sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
+    state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
+    tag: Union[Unset, str] = UNSET,
+    user_uuid: Union[Unset, UUID] = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    json_assignee_uuid: Union[Unset, str] = UNSET
+    if not isinstance(assignee_uuid, Unset):
+        json_assignee_uuid = str(assignee_uuid)
+    params["assignee_uuid"] = json_assignee_uuid
+
+    json_backend_version: Union[Unset, list[str]] = UNSET
+    if not isinstance(backend_version, Unset):
+        json_backend_version = backend_version
+
+    params["backend_version"] = json_backend_version
+
+    json_collector_uuid: Union[Unset, str] = UNSET
+    if not isinstance(collector_uuid, Unset):
+        json_collector_uuid = str(collector_uuid)
+    params["collector_uuid"] = json_collector_uuid
+
+    json_created_after: Union[Unset, str] = UNSET
+    if not isinstance(created_after, Unset):
+        json_created_after = created_after.isoformat()
+    params["created_after"] = json_created_after
+
+    json_created_before: Union[Unset, str] = UNSET
+    if not isinstance(created_before, Unset):
+        json_created_before = created_before.isoformat()
+    params["created_before"] = json_created_before
+
+    json_customer_uuid: Union[Unset, str] = UNSET
+    if not isinstance(customer_uuid, Unset):
+        json_customer_uuid = str(customer_uuid)
+    params["customer_uuid"] = json_customer_uuid
+
+    json_duplicate_of_uuid: Union[Unset, list[str]] = UNSET
+    if not isinstance(duplicate_of_uuid, Unset):
+        json_duplicate_of_uuid = []
+        for duplicate_of_uuid_item_data in duplicate_of_uuid:
+            duplicate_of_uuid_item = str(duplicate_of_uuid_item_data)
+            json_duplicate_of_uuid.append(duplicate_of_uuid_item)
+
+    params["duplicate_of_uuid"] = json_duplicate_of_uuid
+
+    json_frontend_version: Union[Unset, list[str]] = UNSET
+    if not isinstance(frontend_version, Unset):
+        json_frontend_version = frontend_version
+
+    params["frontend_version"] = json_frontend_version
+
+    params["has_screenshot"] = has_screenshot
+
+    params["micro_app"] = micro_app
+
+    json_o: Union[Unset, list[str]] = UNSET
+    if not isinstance(o, Unset):
+        json_o = []
+        for o_item_data in o:
+            o_item = o_item_data.value
+            json_o.append(o_item)
+
+    params["o"] = json_o
+
+    params["query"] = query
+
+    json_route_name: Union[Unset, list[str]] = UNSET
+    if not isinstance(route_name, Unset):
+        json_route_name = route_name
+
+    params["route_name"] = json_route_name
+
+    params["screenshot_shareable"] = screenshot_shareable
+
+    json_sentiment: Union[Unset, list[str]] = UNSET
+    if not isinstance(sentiment, Unset):
+        json_sentiment = []
+        for sentiment_item_data in sentiment:
+            sentiment_item = sentiment_item_data.value
+            json_sentiment.append(sentiment_item)
+
+    params["sentiment"] = json_sentiment
+
+    json_state: Union[Unset, list[str]] = UNSET
+    if not isinstance(state, Unset):
+        json_state = []
+        for state_item_data in state:
+            state_item = state_item_data.value
+            json_state.append(state_item)
+
+    params["state"] = json_state
+
+    params["tag"] = tag
+
+    json_user_uuid: Union[Unset, str] = UNSET
+    if not isinstance(user_uuid, Unset):
+        json_user_uuid = str(user_uuid)
+    params["user_uuid"] = json_user_uuid
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+    _kwargs: dict[str, Any] = {
+        "method": "post",
+        "url": "/api/feedback-reports/export/",
+        "params": params,
+    }
+
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Any:
+    if response.status_code == 404:
+        raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+    raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+
+
+def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+    body: FeedbackReportExportRequest,
+    assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
+    collector_uuid: Union[Unset, UUID] = UNSET,
+    created_after: Union[Unset, datetime.date] = UNSET,
+    created_before: Union[Unset, datetime.date] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
+    has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
+    sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
+    state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
+    tag: Union[Unset, str] = UNSET,
+    user_uuid: Union[Unset, UUID] = UNSET,
+) -> Response[Any]:
+    """Download an anonymised zip of the reports the list filters match, or of the listed ones, to share
+    with vendors. Only screenshots flagged as shareable go into it.
+
+    Args:
+        assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
+        collector_uuid (Union[Unset, UUID]):
+        created_after (Union[Unset, datetime.date]):
+        created_before (Union[Unset, datetime.date]):
+        customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
+        has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        query (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
+        sentiment (Union[Unset, list[SentimentEnum]]):
+        state (Union[Unset, list[FeedbackReportStateEnum]]):
+        tag (Union[Unset, str]):
+        user_uuid (Union[Unset, UUID]):
+        body (FeedbackReportExportRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+    """
+
+    kwargs = _get_kwargs(
+        body=body,
+        assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
+        collector_uuid=collector_uuid,
+        created_after=created_after,
+        created_before=created_before,
+        customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
+        has_screenshot=has_screenshot,
+        micro_app=micro_app,
+        o=o,
+        query=query,
+        route_name=route_name,
+        screenshot_shareable=screenshot_shareable,
+        sentiment=sentiment,
+        state=state,
+        tag=tag,
+        user_uuid=user_uuid,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    body: FeedbackReportExportRequest,
+    assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
+    collector_uuid: Union[Unset, UUID] = UNSET,
+    created_after: Union[Unset, datetime.date] = UNSET,
+    created_before: Union[Unset, datetime.date] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
+    has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
+    sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
+    state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
+    tag: Union[Unset, str] = UNSET,
+    user_uuid: Union[Unset, UUID] = UNSET,
+) -> Response[Any]:
+    """Download an anonymised zip of the reports the list filters match, or of the listed ones, to share
+    with vendors. Only screenshots flagged as shareable go into it.
+
+    Args:
+        assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
+        collector_uuid (Union[Unset, UUID]):
+        created_after (Union[Unset, datetime.date]):
+        created_before (Union[Unset, datetime.date]):
+        customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
+        has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        query (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
+        sentiment (Union[Unset, list[SentimentEnum]]):
+        state (Union[Unset, list[FeedbackReportStateEnum]]):
+        tag (Union[Unset, str]):
+        user_uuid (Union[Unset, UUID]):
+        body (FeedbackReportExportRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+    """
+
+    kwargs = _get_kwargs(
+        body=body,
+        assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
+        collector_uuid=collector_uuid,
+        created_after=created_after,
+        created_before=created_before,
+        customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
+        has_screenshot=has_screenshot,
+        micro_app=micro_app,
+        o=o,
+        query=query,
+        route_name=route_name,
+        screenshot_shareable=screenshot_shareable,
+        sentiment=sentiment,
+        state=state,
+        tag=tag,
+        user_uuid=user_uuid,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)

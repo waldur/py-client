@@ -49,6 +49,9 @@ class ProposalRoleAssignment:
             once they did, else as worded now. Empty for the platform's standard declaration, or when none is asked for.
         is_active (bool):
         awaits_coi_confirmation (Union[None, bool]):
+        awaits_expert_contract (Union[None, bool]): The call requires a signed expert contract and none of the holder's
+            covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of
+            interest, until the call's managers record one as signed.
         has_standing_conflict (Union[None, bool]): A conflict of interest is recorded between the holder and the
             proposal and not dismissed or waived: the role gives no access meanwhile.
         conflict_check (Union['ConflictCheck', None]): While the holder is yet to confirm having no conflict of
@@ -82,6 +85,7 @@ class ProposalRoleAssignment:
     coi_declaration_text: Union[None, str]
     is_active: bool
     awaits_coi_confirmation: Union[None, bool]
+    awaits_expert_contract: Union[None, bool]
     has_standing_conflict: Union[None, bool]
     conflict_check: Union["ConflictCheck", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -159,6 +163,9 @@ class ProposalRoleAssignment:
         awaits_coi_confirmation: Union[None, bool]
         awaits_coi_confirmation = self.awaits_coi_confirmation
 
+        awaits_expert_contract: Union[None, bool]
+        awaits_expert_contract = self.awaits_expert_contract
+
         has_standing_conflict: Union[None, bool]
         has_standing_conflict = self.has_standing_conflict
 
@@ -199,6 +206,7 @@ class ProposalRoleAssignment:
                 "coi_declaration_text": coi_declaration_text,
                 "is_active": is_active,
                 "awaits_coi_confirmation": awaits_coi_confirmation,
+                "awaits_expert_contract": awaits_expert_contract,
                 "has_standing_conflict": has_standing_conflict,
                 "conflict_check": conflict_check,
             }
@@ -331,6 +339,13 @@ class ProposalRoleAssignment:
 
         awaits_coi_confirmation = _parse_awaits_coi_confirmation(d.pop("awaits_coi_confirmation"))
 
+        def _parse_awaits_expert_contract(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        awaits_expert_contract = _parse_awaits_expert_contract(d.pop("awaits_expert_contract"))
+
         def _parse_has_standing_conflict(data: object) -> Union[None, bool]:
             if data is None:
                 return data
@@ -381,6 +396,7 @@ class ProposalRoleAssignment:
             coi_declaration_text=coi_declaration_text,
             is_active=is_active,
             awaits_coi_confirmation=awaits_coi_confirmation,
+            awaits_expert_contract=awaits_expert_contract,
             has_standing_conflict=has_standing_conflict,
             conflict_check=conflict_check,
         )

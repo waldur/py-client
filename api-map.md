@@ -925,11 +925,12 @@ Module: `waldur_api_client.api.feedback_collectors`
 ## feedback-reports
 Module: `waldur_api_client.api.feedback_reports`
 
-- `feedback_reports_list` GET `/api/feedback-reports/` (17 query params)
-- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (17 query params)
+- `feedback_reports_list` GET `/api/feedback-reports/` (18 query params)
+- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (18 query params)
 - `feedback_reports_create` POST `/api/feedback-reports/` (request body)
 - `feedback_reports_bulk_delete` POST `/api/feedback-reports/bulk_delete/` — Delete every listed report, or none of them if any is unknown (request body)
-- `feedback_reports_facets_list` GET `/api/feedback-reports/facets/` — Count the values each filter can still take (20 query params)
+- `feedback_reports_export` POST `/api/feedback-reports/export/` — Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors (18 query params | request body)
+- `feedback_reports_facets_list` GET `/api/feedback-reports/facets/` — Count the values each filter can still take (21 query params)
 - `feedback_reports_retrieve` GET `/api/feedback-reports/{uuid}/` (path: uuid)
 - `feedback_reports_partial_update` PATCH `/api/feedback-reports/{uuid}/` (path: uuid | request body)
 - `feedback_reports_destroy` DELETE `/api/feedback-reports/{uuid}/` (path: uuid)

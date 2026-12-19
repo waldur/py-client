@@ -48,7 +48,8 @@ def sync_detailed(
     client: AuthenticatedClient,
 ) -> Response[ProposalRoleAssignment]:
     """Confirm having no conflict of interest with the proposal, as the holder of the role. Required by
-    some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+    some calls before the proposal opens to its evaluators; refused while a conflict is on record, and
+    while the holder waits for the expert contract the call requires.
 
     Args:
         uuid (UUID):
@@ -78,7 +79,8 @@ def sync(
     client: AuthenticatedClient,
 ) -> ProposalRoleAssignment:
     """Confirm having no conflict of interest with the proposal, as the holder of the role. Required by
-    some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+    some calls before the proposal opens to its evaluators; refused while a conflict is on record, and
+    while the holder waits for the expert contract the call requires.
 
     Args:
         uuid (UUID):
@@ -103,7 +105,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[ProposalRoleAssignment]:
     """Confirm having no conflict of interest with the proposal, as the holder of the role. Required by
-    some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+    some calls before the proposal opens to its evaluators; refused while a conflict is on record, and
+    while the holder waits for the expert contract the call requires.
 
     Args:
         uuid (UUID):
@@ -131,7 +134,8 @@ async def asyncio(
     client: AuthenticatedClient,
 ) -> ProposalRoleAssignment:
     """Confirm having no conflict of interest with the proposal, as the holder of the role. Required by
-    some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+    some calls before the proposal opens to its evaluators; refused while a conflict is on record, and
+    while the holder waits for the expert contract the call requires.
 
     Args:
         uuid (UUID):

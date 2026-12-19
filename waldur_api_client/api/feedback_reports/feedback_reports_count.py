@@ -30,6 +30,7 @@ def _get_kwargs(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -107,6 +108,8 @@ def _get_kwargs(
         json_route_name = route_name
 
     params["route_name"] = json_route_name
+
+    params["screenshot_shareable"] = screenshot_shareable
 
     json_sentiment: Union[Unset, list[str]] = UNSET
     if not isinstance(sentiment, Unset):
@@ -188,6 +191,7 @@ def sync_detailed(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -211,6 +215,7 @@ def sync_detailed(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -240,6 +245,7 @@ def sync_detailed(
         page_size=page_size,
         query=query,
         route_name=route_name,
+        screenshot_shareable=screenshot_shareable,
         sentiment=sentiment,
         state=state,
         tag=tag,
@@ -271,6 +277,7 @@ def sync(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -294,6 +301,7 @@ def sync(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -324,6 +332,7 @@ def sync(
         page_size=page_size,
         query=query,
         route_name=route_name,
+        screenshot_shareable=screenshot_shareable,
         sentiment=sentiment,
         state=state,
         tag=tag,
@@ -349,6 +358,7 @@ async def asyncio_detailed(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -372,6 +382,7 @@ async def asyncio_detailed(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -401,6 +412,7 @@ async def asyncio_detailed(
         page_size=page_size,
         query=query,
         route_name=route_name,
+        screenshot_shareable=screenshot_shareable,
         sentiment=sentiment,
         state=state,
         tag=tag,
@@ -430,6 +442,7 @@ async def asyncio(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
     sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
@@ -453,6 +466,7 @@ async def asyncio(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
         sentiment (Union[Unset, list[SentimentEnum]]):
         state (Union[Unset, list[FeedbackReportStateEnum]]):
         tag (Union[Unset, str]):
@@ -484,6 +498,7 @@ async def asyncio(
             page_size=page_size,
             query=query,
             route_name=route_name,
+            screenshot_shareable=screenshot_shareable,
             sentiment=sentiment,
             state=state,
             tag=tag,

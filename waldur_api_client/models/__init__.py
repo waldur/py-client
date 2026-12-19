@@ -1365,12 +1365,19 @@ from .feedback_collector_public import FeedbackCollectorPublic
 from .feedback_collector_request import FeedbackCollectorRequest
 from .feedback_condition_check import FeedbackConditionCheck
 from .feedback_distribution_item import FeedbackDistributionItem
+from .feedback_export_author_enum import FeedbackExportAuthorEnum
+from .feedback_export_comment_enum import FeedbackExportCommentEnum
+from .feedback_export_organizations_enum import FeedbackExportOrganizationsEnum
+from .feedback_export_screenshots_enum import FeedbackExportScreenshotsEnum
+from .feedback_export_timestamps_enum import FeedbackExportTimestampsEnum
+from .feedback_export_triage_field_enum import FeedbackExportTriageFieldEnum
 from .feedback_prompt import FeedbackPrompt
 from .feedback_question_summary import FeedbackQuestionSummary
 from .feedback_report import FeedbackReport
 from .feedback_report_bulk_delete_request import FeedbackReportBulkDeleteRequest
 from .feedback_report_bulk_delete_result import FeedbackReportBulkDeleteResult
 from .feedback_report_context import FeedbackReportContext
+from .feedback_report_export_request import FeedbackReportExportRequest
 from .feedback_report_request import FeedbackReportRequest
 from .feedback_report_request_context import FeedbackReportRequestContext
 from .feedback_report_request_form import FeedbackReportRequestForm
@@ -5893,12 +5900,19 @@ __all__ = (
     "FeedbackCollectorRequest",
     "FeedbackConditionCheck",
     "FeedbackDistributionItem",
+    "FeedbackExportAuthorEnum",
+    "FeedbackExportCommentEnum",
+    "FeedbackExportOrganizationsEnum",
+    "FeedbackExportScreenshotsEnum",
+    "FeedbackExportTimestampsEnum",
+    "FeedbackExportTriageFieldEnum",
     "FeedbackPrompt",
     "FeedbackQuestionSummary",
     "FeedbackReport",
     "FeedbackReportBulkDeleteRequest",
     "FeedbackReportBulkDeleteResult",
     "FeedbackReportContext",
+    "FeedbackReportExportRequest",
     "FeedbackReportRequest",
     "FeedbackReportRequestContext",
     "FeedbackReportRequestForm",

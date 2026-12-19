@@ -17,6 +17,8 @@ class PatchedFeedbackReportTriageRequest:
     Attributes:
         state (Union[Unset, FeedbackReportStateEnum]):
         resolution_message (Union[Unset, str]): Shown to the author.
+        screenshot_shareable (Union[Unset, bool]): Staff looked at the screenshot and found nothing in it that may not
+            leave the deployment.
         assignee (Union[None, UUID, Unset]):
         tags (Union[Unset, list[str]]):
         internal_note (Union[Unset, str]):
@@ -25,6 +27,7 @@ class PatchedFeedbackReportTriageRequest:
 
     state: Union[Unset, FeedbackReportStateEnum] = UNSET
     resolution_message: Union[Unset, str] = UNSET
+    screenshot_shareable: Union[Unset, bool] = UNSET
     assignee: Union[None, UUID, Unset] = UNSET
     tags: Union[Unset, list[str]] = UNSET
     internal_note: Union[Unset, str] = UNSET
@@ -37,6 +40,8 @@ class PatchedFeedbackReportTriageRequest:
             state = self.state.value
 
         resolution_message = self.resolution_message
+
+        screenshot_shareable = self.screenshot_shareable
 
         assignee: Union[None, Unset, str]
         if isinstance(self.assignee, Unset):
@@ -67,6 +72,8 @@ class PatchedFeedbackReportTriageRequest:
             field_dict["state"] = state
         if resolution_message is not UNSET:
             field_dict["resolution_message"] = resolution_message
+        if screenshot_shareable is not UNSET:
+            field_dict["screenshot_shareable"] = screenshot_shareable
         if assignee is not UNSET:
             field_dict["assignee"] = assignee
         if tags is not UNSET:
@@ -89,6 +96,8 @@ class PatchedFeedbackReportTriageRequest:
             state = FeedbackReportStateEnum(_state)
 
         resolution_message = d.pop("resolution_message", UNSET)
+
+        screenshot_shareable = d.pop("screenshot_shareable", UNSET)
 
         def _parse_assignee(data: object) -> Union[None, UUID, Unset]:
             if data is None:
@@ -131,6 +140,7 @@ class PatchedFeedbackReportTriageRequest:
         patched_feedback_report_triage_request = cls(
             state=state,
             resolution_message=resolution_message,
+            screenshot_shareable=screenshot_shareable,
             assignee=assignee,
             tags=tags,
             internal_note=internal_note,
