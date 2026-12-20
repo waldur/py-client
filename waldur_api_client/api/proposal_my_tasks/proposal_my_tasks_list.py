@@ -15,6 +15,7 @@ from ...utils import parse_link_header
 def _get_kwargs(
     *,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -27,6 +28,8 @@ def _get_kwargs(
         json_due = due.value
 
     params["due"] = json_due
+
+    params["include_upcoming"] = include_upcoming
 
     json_offering_uuid: Union[Unset, str] = UNSET
     if not isinstance(offering_uuid, Unset):
@@ -83,6 +86,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -91,6 +95,7 @@ def sync_detailed(
     """
     Args:
         due (Union[Unset, MyTaskDueEnum]):
+        include_upcoming (Union[Unset, bool]):
         offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -106,6 +111,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         due=due,
+        include_upcoming=include_upcoming,
         offering_uuid=offering_uuid,
         page=page,
         page_size=page_size,
@@ -123,6 +129,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -131,6 +138,7 @@ def sync(
     """
     Args:
         due (Union[Unset, MyTaskDueEnum]):
+        include_upcoming (Union[Unset, bool]):
         offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -147,6 +155,7 @@ def sync(
     return sync_detailed(
         client=client,
         due=due,
+        include_upcoming=include_upcoming,
         offering_uuid=offering_uuid,
         page=page,
         page_size=page_size,
@@ -158,6 +167,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -166,6 +176,7 @@ async def asyncio_detailed(
     """
     Args:
         due (Union[Unset, MyTaskDueEnum]):
+        include_upcoming (Union[Unset, bool]):
         offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -181,6 +192,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         due=due,
+        include_upcoming=include_upcoming,
         offering_uuid=offering_uuid,
         page=page,
         page_size=page_size,
@@ -196,6 +208,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
@@ -204,6 +217,7 @@ async def asyncio(
     """
     Args:
         due (Union[Unset, MyTaskDueEnum]):
+        include_upcoming (Union[Unset, bool]):
         offering_uuid (Union[Unset, UUID]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
@@ -221,6 +235,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             due=due,
+            include_upcoming=include_upcoming,
             offering_uuid=offering_uuid,
             page=page,
             page_size=page_size,
@@ -233,6 +248,7 @@ def sync_all(
     *,
     client: AuthenticatedClient,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     provider_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["MyTask"]:
@@ -245,6 +261,7 @@ def sync_all(
 
     Args:
         due (Union[Unset, MyTaskDueEnum]):
+        include_upcoming (Union[Unset, bool]):
         offering_uuid (Union[Unset, UUID]):
         provider_uuid (Union[Unset, UUID]):
 
@@ -262,6 +279,7 @@ def sync_all(
     # Get initial request kwargs
     kwargs = _get_kwargs(
         due=due,
+        include_upcoming=include_upcoming,
         offering_uuid=offering_uuid,
         provider_uuid=provider_uuid,
     )
@@ -312,6 +330,7 @@ async def asyncio_all(
     *,
     client: AuthenticatedClient,
     due: Union[Unset, MyTaskDueEnum] = UNSET,
+    include_upcoming: Union[Unset, bool] = UNSET,
     offering_uuid: Union[Unset, UUID] = UNSET,
     provider_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["MyTask"]:
@@ -324,6 +343,7 @@ async def asyncio_all(
 
     Args:
         due (Union[Unset, MyTaskDueEnum]):
+        include_upcoming (Union[Unset, bool]):
         offering_uuid (Union[Unset, UUID]):
         provider_uuid (Union[Unset, UUID]):
 
@@ -341,6 +361,7 @@ async def asyncio_all(
     # Get initial request kwargs
     kwargs = _get_kwargs(
         due=due,
+        include_upcoming=include_upcoming,
         offering_uuid=offering_uuid,
         provider_uuid=provider_uuid,
     )

@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,6 +13,10 @@ from ..models.target_enum import TargetEnum
 from ..models.view_enum import ViewEnum
 from ..models.workflow_phase_enum import WorkflowPhaseEnum
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.my_task_progress import MyTaskProgress
+
 
 T = TypeVar("T", bound="MyTask")
 
@@ -38,6 +42,15 @@ class MyTask:
             none.
         view (Union[None, ViewEnum]): Whose view of the proposal page opens a task on a proposal, by the role that gave
             the user the task; null for other targets.
+        is_lead (Union[None, bool]): Whether the user leads that evaluator role on the proposal; null when the task
+            comes from no evaluator role.
+        progress (Union['MyTaskProgress', None]): How far the form of the contribution is, for a contribute task on a
+            step with a form; null for other tasks, for a step without a form and for an upcoming step.
+        is_upcoming (bool): A step not started yet that the user's evaluator role will contribute to or complete: listed
+            with include_upcoming only, as needed=contribute even where the role only completes it, with no due date, and
+            never counted in the summary.
+        waits_for (list[str]): For an upcoming step, the names of the steps it reads that have not ended yet; empty
+            otherwise.
         proposal_uuid (Union[None, UUID, Unset]):
         proposal_name (Union[None, Unset, str]):
         proposal_slug (Union[None, Unset, str]):
@@ -58,6 +71,9 @@ class MyTask:
             an extension or closing after it; null for a task on no step.
         view_customer_uuid (Union[None, UUID, Unset]): The organization the view is under: the one managing the call for
             the call team's view, the provider for the offering team's.
+        role_name (Union[None, Unset, str]): The evaluator role the task comes from, such as Rapporteur: a contribution
+            to a step the role contributes to, completing or releasing a step the role completes, confirming no conflict of
+            interest for the role. Null for a task given otherwise.
     """
 
     key: str
@@ -71,6 +87,10 @@ class MyTask:
     target_uuid: Union[None, str]
     coi_declaration_text: str
     view: Union[None, ViewEnum]
+    is_lead: Union[None, bool]
+    progress: Union["MyTaskProgress", None]
+    is_upcoming: bool
+    waits_for: list[str]
     proposal_uuid: Union[None, UUID, Unset] = UNSET
     proposal_name: Union[None, Unset, str] = UNSET
     proposal_slug: Union[None, Unset, str] = UNSET
@@ -88,9 +108,12 @@ class MyTask:
     step_kind: Union[CallStepKindEnum, None, Unset] = UNSET
     phase: Union[None, Unset, WorkflowPhaseEnum] = UNSET
     view_customer_uuid: Union[None, UUID, Unset] = UNSET
+    role_name: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.my_task_progress import MyTaskProgress
+
         key = self.key
 
         needed = self.needed.value
@@ -122,6 +145,19 @@ class MyTask:
             view = self.view.value
         else:
             view = self.view
+
+        is_lead: Union[None, bool]
+        is_lead = self.is_lead
+
+        progress: Union[None, dict[str, Any]]
+        if isinstance(self.progress, MyTaskProgress):
+            progress = self.progress.to_dict()
+        else:
+            progress = self.progress
+
+        is_upcoming = self.is_upcoming
+
+        waits_for = self.waits_for
 
         proposal_uuid: Union[None, Unset, str]
         if isinstance(self.proposal_uuid, Unset):
@@ -245,6 +281,12 @@ class MyTask:
         else:
             view_customer_uuid = self.view_customer_uuid
 
+        role_name: Union[None, Unset, str]
+        if isinstance(self.role_name, Unset):
+            role_name = UNSET
+        else:
+            role_name = self.role_name
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -260,6 +302,10 @@ class MyTask:
                 "target_uuid": target_uuid,
                 "coi_declaration_text": coi_declaration_text,
                 "view": view,
+                "is_lead": is_lead,
+                "progress": progress,
+                "is_upcoming": is_upcoming,
+                "waits_for": waits_for,
             }
         )
         if proposal_uuid is not UNSET:
@@ -296,11 +342,15 @@ class MyTask:
             field_dict["phase"] = phase
         if view_customer_uuid is not UNSET:
             field_dict["view_customer_uuid"] = view_customer_uuid
+        if role_name is not UNSET:
+            field_dict["role_name"] = role_name
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.my_task_progress import MyTaskProgress
+
         d = dict(src_dict)
         key = d.pop("key")
 
@@ -359,6 +409,32 @@ class MyTask:
             return cast(Union[None, ViewEnum], data)
 
         view = _parse_view(d.pop("view"))
+
+        def _parse_is_lead(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        is_lead = _parse_is_lead(d.pop("is_lead"))
+
+        def _parse_progress(data: object) -> Union["MyTaskProgress", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                progress_type_1 = MyTaskProgress.from_dict(data)
+
+                return progress_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["MyTaskProgress", None], data)
+
+        progress = _parse_progress(d.pop("progress"))
+
+        is_upcoming = d.pop("is_upcoming")
+
+        waits_for = cast(list[str], d.pop("waits_for"))
 
         def _parse_proposal_uuid(data: object) -> Union[None, UUID, Unset]:
             if data is None:
@@ -593,6 +669,15 @@ class MyTask:
 
         view_customer_uuid = _parse_view_customer_uuid(d.pop("view_customer_uuid", UNSET))
 
+        def _parse_role_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        role_name = _parse_role_name(d.pop("role_name", UNSET))
+
         my_task = cls(
             key=key,
             needed=needed,
@@ -605,6 +690,10 @@ class MyTask:
             target_uuid=target_uuid,
             coi_declaration_text=coi_declaration_text,
             view=view,
+            is_lead=is_lead,
+            progress=progress,
+            is_upcoming=is_upcoming,
+            waits_for=waits_for,
             proposal_uuid=proposal_uuid,
             proposal_name=proposal_name,
             proposal_slug=proposal_slug,
@@ -622,6 +711,7 @@ class MyTask:
             step_kind=step_kind,
             phase=phase,
             view_customer_uuid=view_customer_uuid,
+            role_name=role_name,
         )
 
         my_task.additional_properties = d

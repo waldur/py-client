@@ -3842,8 +3842,8 @@ Module: `waldur_api_client.api.proposal_my_requested_resources`
 ## proposal-my-tasks
 Module: `waldur_api_client.api.proposal_my_tasks`
 
-- `proposal_my_tasks_list` GET `/api/proposal-my-tasks/` (3 query params)
-- `proposal_my_tasks_count` HEAD `/api/proposal-my-tasks/` — Get number of items in the collection matching the request parameters (3 query params)
+- `proposal_my_tasks_list` GET `/api/proposal-my-tasks/` (4 query params)
+- `proposal_my_tasks_count` HEAD `/api/proposal-my-tasks/` — Get number of items in the collection matching the request parameters (4 query params)
 - `proposal_my_tasks_summary_retrieve` GET `/api/proposal-my-tasks/summary/` — Summarise the current user's open tasks (2 query params)
 
 ## proposal-offering-demand

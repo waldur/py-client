@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261220152316
+# Version: 8.1.5-rc.14.dev.20261220153648
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24495,8 +24495,9 @@ Path parameters:
 
 ### proposal_my_tasks_list
 GET /api/proposal-my-tasks/
-Query parameters (3):
+Query parameters (4):
   - due — Only the tasks past their deadline (overdue), or due within PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS days and not yet past it (due_soon).
+  - include_upcoming — Also list, after the open tasks, the steps not started yet that the user's evaluator roles will contribute to or complete (is_upcoming). Not counted in the summary.
   - offering_uuid — Only the tasks about this offering.
   - provider_uuid — Only the tasks about an offering of this provider organization.
 
@@ -24504,8 +24505,9 @@ Query parameters (3):
 HEAD /api/proposal-my-tasks/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (3):
+Query parameters (4):
   - due — Only the tasks past their deadline (overdue), or due within PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS days and not yet past it (due_soon).
+  - include_upcoming — Also list, after the open tasks, the steps not started yet that the user's evaluator roles will contribute to or complete (is_upcoming). Not counted in the summary.
   - offering_uuid — Only the tasks about this offering.
   - provider_uuid — Only the tasks about an offering of this provider organization.
 

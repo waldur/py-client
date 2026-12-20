@@ -1941,6 +1941,8 @@ from .my_notification import MyNotification
 from .my_notification_section_enum import MyNotificationSectionEnum
 from .my_task import MyTask
 from .my_task_due_enum import MyTaskDueEnum
+from .my_task_progress import MyTaskProgress
+from .my_task_progress_status_enum import MyTaskProgressStatusEnum
 from .my_task_summary import MyTaskSummary
 from .name_enum import NameEnum
 from .name_uuid import NameUUID
@@ -6469,6 +6471,8 @@ __all__ = (
     "MyNotificationSectionEnum",
     "MyTask",
     "MyTaskDueEnum",
+    "MyTaskProgress",
+    "MyTaskProgressStatusEnum",
     "MyTaskSummary",
     "NamedSummary",
     "NamedUuid",
