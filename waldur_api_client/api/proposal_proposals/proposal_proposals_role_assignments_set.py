@@ -62,9 +62,11 @@ def sync_detailed(
     step for the role while it runs -- who may make someone the lead only while the role has none, or
     when they are its lead handing it over. Refused for an ineligible user, an expert not available for
     the round where the call asks for it, a recorded conflict of interest, a member of the applicant
-    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
-    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
-    manager approves it.
+    team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs
+    first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and
+    evidence for those overseeing the call -- until the call team dismisses or waives it. On a call
+    whose picks wait for approval, a pick by anyone but the call's managers is made proposed
+    (approval_state): it gives no access and tells nobody until a call manager approves it.
 
     Args:
         uuid (UUID):
@@ -100,9 +102,11 @@ def sync(
     step for the role while it runs -- who may make someone the lead only while the role has none, or
     when they are its lead handing it over. Refused for an ineligible user, an expert not available for
     the round where the call asks for it, a recorded conflict of interest, a member of the applicant
-    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
-    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
-    manager approves it.
+    team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs
+    first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and
+    evidence for those overseeing the call -- until the call team dismisses or waives it. On a call
+    whose picks wait for approval, a pick by anyone but the call's managers is made proposed
+    (approval_state): it gives no access and tells nobody until a call manager approves it.
 
     Args:
         uuid (UUID):
@@ -133,9 +137,11 @@ async def asyncio_detailed(
     step for the role while it runs -- who may make someone the lead only while the role has none, or
     when they are its lead handing it over. Refused for an ineligible user, an expert not available for
     the round where the call asks for it, a recorded conflict of interest, a member of the applicant
-    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
-    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
-    manager approves it.
+    team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs
+    first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and
+    evidence for those overseeing the call -- until the call team dismisses or waives it. On a call
+    whose picks wait for approval, a pick by anyone but the call's managers is made proposed
+    (approval_state): it gives no access and tells nobody until a call manager approves it.
 
     Args:
         uuid (UUID):
@@ -169,9 +175,11 @@ async def asyncio(
     step for the role while it runs -- who may make someone the lead only while the role has none, or
     when they are its lead handing it over. Refused for an ineligible user, an expert not available for
     the round where the call asks for it, a recorded conflict of interest, a member of the applicant
-    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
-    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
-    manager approves it.
+    team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs
+    first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and
+    evidence for those overseeing the call -- until the call team dismisses or waives it. On a call
+    whose picks wait for approval, a pick by anyone but the call's managers is made proposed
+    (approval_state): it gives no access and tells nobody until a call manager approves it.
 
     Args:
         uuid (UUID):

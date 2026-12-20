@@ -80,13 +80,14 @@ def sync_detailed(
 ) -> Response[list["ProposalRoleCandidate"]]:
     """Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user
     may hold), with whether they can be assigned: a conflict of interest on record or another evaluator
-    role on the proposal rules them out. On a call asking for available experts, a role held through the
-    panel's members lists only the members available for the proposal's round. Each candidate comes with
-    their availability for the round and how many proposals of the round they hold the role on, lead and
-    second apart, against the call's workload limit. The applicant team is left out. Email, and whether
-    a conflict is on record, are shown to staff and those overseeing the call only -- email for a role
-    any user may hold to staff only; anyone else finds a user by email only by their whole address. For
-    whoever may assign the role.
+    role on the proposal rules them out, and to staff and those overseeing the call the conflict's type
+    and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
+    a role held through the panel's members lists only the members available for the proposal's round.
+    Each candidate comes with their availability for the round and how many proposals of the round they
+    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
+    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
+    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
+    only by their whole address. For whoever may assign the role.
 
     Args:
         uuid (UUID):
@@ -129,13 +130,14 @@ def sync(
 ) -> list["ProposalRoleCandidate"]:
     """Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user
     may hold), with whether they can be assigned: a conflict of interest on record or another evaluator
-    role on the proposal rules them out. On a call asking for available experts, a role held through the
-    panel's members lists only the members available for the proposal's round. Each candidate comes with
-    their availability for the round and how many proposals of the round they hold the role on, lead and
-    second apart, against the call's workload limit. The applicant team is left out. Email, and whether
-    a conflict is on record, are shown to staff and those overseeing the call only -- email for a role
-    any user may hold to staff only; anyone else finds a user by email only by their whole address. For
-    whoever may assign the role.
+    role on the proposal rules them out, and to staff and those overseeing the call the conflict's type
+    and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
+    a role held through the panel's members lists only the members available for the proposal's round.
+    Each candidate comes with their availability for the round and how many proposals of the round they
+    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
+    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
+    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
+    only by their whole address. For whoever may assign the role.
 
     Args:
         uuid (UUID):
@@ -173,13 +175,14 @@ async def asyncio_detailed(
 ) -> Response[list["ProposalRoleCandidate"]]:
     """Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user
     may hold), with whether they can be assigned: a conflict of interest on record or another evaluator
-    role on the proposal rules them out. On a call asking for available experts, a role held through the
-    panel's members lists only the members available for the proposal's round. Each candidate comes with
-    their availability for the round and how many proposals of the round they hold the role on, lead and
-    second apart, against the call's workload limit. The applicant team is left out. Email, and whether
-    a conflict is on record, are shown to staff and those overseeing the call only -- email for a role
-    any user may hold to staff only; anyone else finds a user by email only by their whole address. For
-    whoever may assign the role.
+    role on the proposal rules them out, and to staff and those overseeing the call the conflict's type
+    and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
+    a role held through the panel's members lists only the members available for the proposal's round.
+    Each candidate comes with their availability for the round and how many proposals of the round they
+    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
+    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
+    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
+    only by their whole address. For whoever may assign the role.
 
     Args:
         uuid (UUID):
@@ -220,13 +223,14 @@ async def asyncio(
 ) -> list["ProposalRoleCandidate"]:
     """Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user
     may hold), with whether they can be assigned: a conflict of interest on record or another evaluator
-    role on the proposal rules them out. On a call asking for available experts, a role held through the
-    panel's members lists only the members available for the proposal's round. Each candidate comes with
-    their availability for the round and how many proposals of the round they hold the role on, lead and
-    second apart, against the call's workload limit. The applicant team is left out. Email, and whether
-    a conflict is on record, are shown to staff and those overseeing the call only -- email for a role
-    any user may hold to staff only; anyone else finds a user by email only by their whole address. For
-    whoever may assign the role.
+    role on the proposal rules them out, and to staff and those overseeing the call the conflict's type
+    and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
+    a role held through the panel's members lists only the members available for the proposal's round.
+    Each candidate comes with their availability for the round and how many proposals of the round they
+    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
+    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
+    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
+    only by their whole address. For whoever may assign the role.
 
     Args:
         uuid (UUID):

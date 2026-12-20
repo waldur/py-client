@@ -5,6 +5,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.coi_type_enum import CoiTypeEnum
 from ..models.expert_availability_enum import ExpertAvailabilityEnum
 
 T = TypeVar("T", bound="ProposalRoleCandidate")
@@ -24,6 +25,11 @@ class ProposalRoleCandidate:
         held_role_name (Union[None, str]): The evaluator role the user holds on the proposal, if any.
         has_recorded_conflict (Union[None, bool]): A conflict of interest is recorded for the user and the proposal;
             they cannot be assigned. Shown to staff and those overseeing the call only, null for anyone else.
+        conflict_type (Union[CoiTypeEnum, None]): The type of the conflict of interest recorded for the user and the
+            proposal, the latest when several stand. Null without one, and for anyone but staff and those overseeing the
+            call.
+        conflict_reason (Union[None, str]): The recorded conflict's evidence, as the call's conflict-of-interest list
+            shows it (evidence_description): why the user cannot be assigned. Null as conflict_type is.
         has_reviewer_profile (bool): Without a reviewer profile no conflict can be on record: the user is checked by
             their own declaration only.
         availability (Union[ExpertAvailabilityEnum, None]): Whether the expert is available for the proposal's round: as
@@ -46,6 +52,8 @@ class ProposalRoleCandidate:
     holds_other_role: bool
     held_role_name: Union[None, str]
     has_recorded_conflict: Union[None, bool]
+    conflict_type: Union[CoiTypeEnum, None]
+    conflict_reason: Union[None, str]
     has_reviewer_profile: bool
     availability: Union[ExpertAvailabilityEnum, None]
     availability_set_by_office: bool
@@ -75,6 +83,15 @@ class ProposalRoleCandidate:
 
         has_recorded_conflict: Union[None, bool]
         has_recorded_conflict = self.has_recorded_conflict
+
+        conflict_type: Union[None, str]
+        if isinstance(self.conflict_type, CoiTypeEnum):
+            conflict_type = self.conflict_type.value
+        else:
+            conflict_type = self.conflict_type
+
+        conflict_reason: Union[None, str]
+        conflict_reason = self.conflict_reason
 
         has_reviewer_profile = self.has_reviewer_profile
 
@@ -109,6 +126,8 @@ class ProposalRoleCandidate:
                 "holds_other_role": holds_other_role,
                 "held_role_name": held_role_name,
                 "has_recorded_conflict": has_recorded_conflict,
+                "conflict_type": conflict_type,
+                "conflict_reason": conflict_reason,
                 "has_reviewer_profile": has_reviewer_profile,
                 "availability": availability,
                 "availability_set_by_office": availability_set_by_office,
@@ -156,6 +175,28 @@ class ProposalRoleCandidate:
 
         has_recorded_conflict = _parse_has_recorded_conflict(d.pop("has_recorded_conflict"))
 
+        def _parse_conflict_type(data: object) -> Union[CoiTypeEnum, None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                conflict_type_type_0 = CoiTypeEnum(data)
+
+                return conflict_type_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[CoiTypeEnum, None], data)
+
+        conflict_type = _parse_conflict_type(d.pop("conflict_type"))
+
+        def _parse_conflict_reason(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        conflict_reason = _parse_conflict_reason(d.pop("conflict_reason"))
+
         has_reviewer_profile = d.pop("has_reviewer_profile")
 
         def _parse_availability(data: object) -> Union[ExpertAvailabilityEnum, None]:
@@ -199,6 +240,8 @@ class ProposalRoleCandidate:
             holds_other_role=holds_other_role,
             held_role_name=held_role_name,
             has_recorded_conflict=has_recorded_conflict,
+            conflict_type=conflict_type,
+            conflict_reason=conflict_reason,
             has_reviewer_profile=has_reviewer_profile,
             availability=availability,
             availability_set_by_office=availability_set_by_office,
