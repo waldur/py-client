@@ -60,8 +60,11 @@ def sync_detailed(
 ) -> Response[ProposalRoleAssignment]:
     """Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment
     step for the role while it runs -- who may make someone the lead only while the role has none, or
-    when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of
-    interest, a member of the applicant team, or one holder too many.
+    when they are its lead handing it over. Refused for an ineligible user, an expert not available for
+    the round where the call asks for it, a recorded conflict of interest, a member of the applicant
+    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
+    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
+    manager approves it.
 
     Args:
         uuid (UUID):
@@ -95,8 +98,11 @@ def sync(
 ) -> ProposalRoleAssignment:
     """Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment
     step for the role while it runs -- who may make someone the lead only while the role has none, or
-    when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of
-    interest, a member of the applicant team, or one holder too many.
+    when they are its lead handing it over. Refused for an ineligible user, an expert not available for
+    the round where the call asks for it, a recorded conflict of interest, a member of the applicant
+    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
+    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
+    manager approves it.
 
     Args:
         uuid (UUID):
@@ -125,8 +131,11 @@ async def asyncio_detailed(
 ) -> Response[ProposalRoleAssignment]:
     """Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment
     step for the role while it runs -- who may make someone the lead only while the role has none, or
-    when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of
-    interest, a member of the applicant team, or one holder too many.
+    when they are its lead handing it over. Refused for an ineligible user, an expert not available for
+    the round where the call asks for it, a recorded conflict of interest, a member of the applicant
+    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
+    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
+    manager approves it.
 
     Args:
         uuid (UUID):
@@ -158,8 +167,11 @@ async def asyncio(
 ) -> ProposalRoleAssignment:
     """Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment
     step for the role while it runs -- who may make someone the lead only while the role has none, or
-    when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of
-    interest, a member of the applicant team, or one holder too many.
+    when they are its lead handing it over. Refused for an ineligible user, an expert not available for
+    the round where the call asks for it, a recorded conflict of interest, a member of the applicant
+    team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the
+    call's managers is made proposed (approval_state): it gives no access and tells nobody until a call
+    manager approves it.
 
     Args:
         uuid (UUID):

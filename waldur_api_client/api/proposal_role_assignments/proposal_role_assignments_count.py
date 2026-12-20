@@ -6,19 +6,28 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.proposal_role_assignment_approval_state_enum import ProposalRoleAssignmentApprovalStateEnum
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
+    approval_state: Union[Unset, ProposalRoleAssignmentApprovalStateEnum] = UNSET,
     call_uuid: Union[Unset, UUID] = UNSET,
     is_active: Union[Unset, bool] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
+
+    json_approval_state: Union[Unset, str] = UNSET
+    if not isinstance(approval_state, Unset):
+        json_approval_state = approval_state.value
+
+    params["approval_state"] = json_approval_state
 
     json_call_uuid: Union[Unset, str] = UNSET
     if not isinstance(call_uuid, Unset):
@@ -35,6 +44,11 @@ def _get_kwargs(
     if not isinstance(proposal_uuid, Unset):
         json_proposal_uuid = str(proposal_uuid)
     params["proposal_uuid"] = json_proposal_uuid
+
+    json_round_uuid: Union[Unset, str] = UNSET
+    if not isinstance(round_uuid, Unset):
+        json_round_uuid = str(round_uuid)
+    params["round_uuid"] = json_round_uuid
 
     json_user_uuid: Union[Unset, str] = UNSET
     if not isinstance(user_uuid, Unset):
@@ -81,21 +95,25 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    approval_state: Union[Unset, ProposalRoleAssignmentApprovalStateEnum] = UNSET,
     call_uuid: Union[Unset, UUID] = UNSET,
     is_active: Union[Unset, bool] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[int]:
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        approval_state (Union[Unset, ProposalRoleAssignmentApprovalStateEnum]):
         call_uuid (Union[Unset, UUID]):
         is_active (Union[Unset, bool]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        round_uuid (Union[Unset, UUID]):
         user_uuid (Union[Unset, UUID]):
 
     Raises:
@@ -107,11 +125,13 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        approval_state=approval_state,
         call_uuid=call_uuid,
         is_active=is_active,
         page=page,
         page_size=page_size,
         proposal_uuid=proposal_uuid,
+        round_uuid=round_uuid,
         user_uuid=user_uuid,
     )
 
@@ -125,21 +145,25 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    approval_state: Union[Unset, ProposalRoleAssignmentApprovalStateEnum] = UNSET,
     call_uuid: Union[Unset, UUID] = UNSET,
     is_active: Union[Unset, bool] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> int:
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        approval_state (Union[Unset, ProposalRoleAssignmentApprovalStateEnum]):
         call_uuid (Union[Unset, UUID]):
         is_active (Union[Unset, bool]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        round_uuid (Union[Unset, UUID]):
         user_uuid (Union[Unset, UUID]):
 
     Raises:
@@ -152,11 +176,13 @@ def sync(
 
     return sync_detailed(
         client=client,
+        approval_state=approval_state,
         call_uuid=call_uuid,
         is_active=is_active,
         page=page,
         page_size=page_size,
         proposal_uuid=proposal_uuid,
+        round_uuid=round_uuid,
         user_uuid=user_uuid,
     ).parsed
 
@@ -164,21 +190,25 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    approval_state: Union[Unset, ProposalRoleAssignmentApprovalStateEnum] = UNSET,
     call_uuid: Union[Unset, UUID] = UNSET,
     is_active: Union[Unset, bool] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[int]:
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        approval_state (Union[Unset, ProposalRoleAssignmentApprovalStateEnum]):
         call_uuid (Union[Unset, UUID]):
         is_active (Union[Unset, bool]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        round_uuid (Union[Unset, UUID]):
         user_uuid (Union[Unset, UUID]):
 
     Raises:
@@ -190,11 +220,13 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        approval_state=approval_state,
         call_uuid=call_uuid,
         is_active=is_active,
         page=page,
         page_size=page_size,
         proposal_uuid=proposal_uuid,
+        round_uuid=round_uuid,
         user_uuid=user_uuid,
     )
 
@@ -206,21 +238,25 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    approval_state: Union[Unset, ProposalRoleAssignmentApprovalStateEnum] = UNSET,
     call_uuid: Union[Unset, UUID] = UNSET,
     is_active: Union[Unset, bool] = UNSET,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
     proposal_uuid: Union[Unset, UUID] = UNSET,
+    round_uuid: Union[Unset, UUID] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> int:
     """Get number of items in the collection matching the request parameters.
 
     Args:
+        approval_state (Union[Unset, ProposalRoleAssignmentApprovalStateEnum]):
         call_uuid (Union[Unset, UUID]):
         is_active (Union[Unset, bool]):
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
         proposal_uuid (Union[Unset, UUID]):
+        round_uuid (Union[Unset, UUID]):
         user_uuid (Union[Unset, UUID]):
 
     Raises:
@@ -234,11 +270,13 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            approval_state=approval_state,
             call_uuid=call_uuid,
             is_active=is_active,
             page=page,
             page_size=page_size,
             proposal_uuid=proposal_uuid,
+            round_uuid=round_uuid,
             user_uuid=user_uuid,
         )
     ).parsed

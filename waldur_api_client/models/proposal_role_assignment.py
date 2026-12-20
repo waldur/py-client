@@ -7,7 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.blank_enum import BlankEnum
 from ..models.call_states import CallStates
+from ..models.pick_approval_state_enum import PickApprovalStateEnum
 from ..models.proposal_states import ProposalStates
 
 if TYPE_CHECKING:
@@ -48,6 +50,12 @@ class ProposalRoleAssignment:
         coi_declaration_text (Union[None, str]): The conflict-of-interest declaration the holder confirms: as confirmed
             once they did, else as worded now. Empty for the platform's standard declaration, or when none is asked for.
         is_active (bool):
+        approval_state (Union[BlankEnum, PickApprovalStateEnum]): On a call whose picks wait for a call manager's
+            approval: proposed, approved or rejected. Empty for a pick that needed no approval. A proposed pick gives no
+            access yet.
+        approval_decided_at (Union[None, datetime.datetime]):
+        approval_decided_by_full_name (Union[None, str]):
+        approval_reason (str): Why the call's managers rejected the pick, for whoever made it.
         awaits_coi_confirmation (Union[None, bool]):
         awaits_expert_contract (Union[None, bool]): The call requires a signed expert contract and none of the holder's
             covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of
@@ -84,6 +92,10 @@ class ProposalRoleAssignment:
     coi_declaration_only: Union[None, bool]
     coi_declaration_text: Union[None, str]
     is_active: bool
+    approval_state: Union[BlankEnum, PickApprovalStateEnum]
+    approval_decided_at: Union[None, datetime.datetime]
+    approval_decided_by_full_name: Union[None, str]
+    approval_reason: str
     awaits_coi_confirmation: Union[None, bool]
     awaits_expert_contract: Union[None, bool]
     has_standing_conflict: Union[None, bool]
@@ -160,6 +172,23 @@ class ProposalRoleAssignment:
 
         is_active = self.is_active
 
+        approval_state: str
+        if isinstance(self.approval_state, PickApprovalStateEnum):
+            approval_state = self.approval_state.value
+        else:
+            approval_state = self.approval_state.value
+
+        approval_decided_at: Union[None, str]
+        if isinstance(self.approval_decided_at, datetime.datetime):
+            approval_decided_at = self.approval_decided_at.isoformat()
+        else:
+            approval_decided_at = self.approval_decided_at
+
+        approval_decided_by_full_name: Union[None, str]
+        approval_decided_by_full_name = self.approval_decided_by_full_name
+
+        approval_reason = self.approval_reason
+
         awaits_coi_confirmation: Union[None, bool]
         awaits_coi_confirmation = self.awaits_coi_confirmation
 
@@ -205,6 +234,10 @@ class ProposalRoleAssignment:
                 "coi_declaration_only": coi_declaration_only,
                 "coi_declaration_text": coi_declaration_text,
                 "is_active": is_active,
+                "approval_state": approval_state,
+                "approval_decided_at": approval_decided_at,
+                "approval_decided_by_full_name": approval_decided_by_full_name,
+                "approval_reason": approval_reason,
                 "awaits_coi_confirmation": awaits_coi_confirmation,
                 "awaits_expert_contract": awaits_expert_contract,
                 "has_standing_conflict": has_standing_conflict,
@@ -332,6 +365,47 @@ class ProposalRoleAssignment:
 
         is_active = d.pop("is_active")
 
+        def _parse_approval_state(data: object) -> Union[BlankEnum, PickApprovalStateEnum]:
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                approval_state_type_0 = PickApprovalStateEnum(data)
+
+                return approval_state_type_0
+            except:  # noqa: E722
+                pass
+            if not isinstance(data, str):
+                raise TypeError()
+            approval_state_type_1 = BlankEnum(data)
+
+            return approval_state_type_1
+
+        approval_state = _parse_approval_state(d.pop("approval_state"))
+
+        def _parse_approval_decided_at(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                approval_decided_at_type_0 = isoparse(data)
+
+                return approval_decided_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        approval_decided_at = _parse_approval_decided_at(d.pop("approval_decided_at"))
+
+        def _parse_approval_decided_by_full_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        approval_decided_by_full_name = _parse_approval_decided_by_full_name(d.pop("approval_decided_by_full_name"))
+
+        approval_reason = d.pop("approval_reason")
+
         def _parse_awaits_coi_confirmation(data: object) -> Union[None, bool]:
             if data is None:
                 return data
@@ -395,6 +469,10 @@ class ProposalRoleAssignment:
             coi_declaration_only=coi_declaration_only,
             coi_declaration_text=coi_declaration_text,
             is_active=is_active,
+            approval_state=approval_state,
+            approval_decided_at=approval_decided_at,
+            approval_decided_by_full_name=approval_decided_by_full_name,
+            approval_reason=approval_reason,
             awaits_coi_confirmation=awaits_coi_confirmation,
             awaits_expert_contract=awaits_expert_contract,
             has_standing_conflict=has_standing_conflict,

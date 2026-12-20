@@ -5,6 +5,8 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.expert_availability_enum import ExpertAvailabilityEnum
+
 T = TypeVar("T", bound="ProposalRoleCandidate")
 
 
@@ -24,6 +26,16 @@ class ProposalRoleCandidate:
             they cannot be assigned. Shown to staff and those overseeing the call only, null for anyone else.
         has_reviewer_profile (bool): Without a reviewer profile no conflict can be on record: the user is checked by
             their own declaration only.
+        availability (Union[ExpertAvailabilityEnum, None]): Whether the expert is available for the proposal's round: as
+            the call's managers decided it, else as the expert answered it. Null without either.
+        availability_set_by_office (bool): The call's managers decided the availability, not the expert.
+        round_count (int): How many proposals of the round the expert holds the role on, picks waiting for approval
+            included.
+        round_lead_count (int): Of those, how many as the role's lead.
+        round_second_count (int): Of those, how many not as the lead.
+        workload_limit (Union[None, int]): The call's workload limit per round; null for none.
+        workload_warning (bool): The expert already holds the role on as many proposals of the round as the call's
+            workload limit: another pick takes them above it. Nothing is refused.
     """
 
     uuid: UUID
@@ -35,6 +47,13 @@ class ProposalRoleCandidate:
     held_role_name: Union[None, str]
     has_recorded_conflict: Union[None, bool]
     has_reviewer_profile: bool
+    availability: Union[ExpertAvailabilityEnum, None]
+    availability_set_by_office: bool
+    round_count: int
+    round_lead_count: int
+    round_second_count: int
+    workload_limit: Union[None, int]
+    workload_warning: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,6 +78,25 @@ class ProposalRoleCandidate:
 
         has_reviewer_profile = self.has_reviewer_profile
 
+        availability: Union[None, str]
+        if isinstance(self.availability, ExpertAvailabilityEnum):
+            availability = self.availability.value
+        else:
+            availability = self.availability
+
+        availability_set_by_office = self.availability_set_by_office
+
+        round_count = self.round_count
+
+        round_lead_count = self.round_lead_count
+
+        round_second_count = self.round_second_count
+
+        workload_limit: Union[None, int]
+        workload_limit = self.workload_limit
+
+        workload_warning = self.workload_warning
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -72,6 +110,13 @@ class ProposalRoleCandidate:
                 "held_role_name": held_role_name,
                 "has_recorded_conflict": has_recorded_conflict,
                 "has_reviewer_profile": has_reviewer_profile,
+                "availability": availability,
+                "availability_set_by_office": availability_set_by_office,
+                "round_count": round_count,
+                "round_lead_count": round_lead_count,
+                "round_second_count": round_second_count,
+                "workload_limit": workload_limit,
+                "workload_warning": workload_warning,
             }
         )
 
@@ -113,6 +158,38 @@ class ProposalRoleCandidate:
 
         has_reviewer_profile = d.pop("has_reviewer_profile")
 
+        def _parse_availability(data: object) -> Union[ExpertAvailabilityEnum, None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                availability_type_0 = ExpertAvailabilityEnum(data)
+
+                return availability_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[ExpertAvailabilityEnum, None], data)
+
+        availability = _parse_availability(d.pop("availability"))
+
+        availability_set_by_office = d.pop("availability_set_by_office")
+
+        round_count = d.pop("round_count")
+
+        round_lead_count = d.pop("round_lead_count")
+
+        round_second_count = d.pop("round_second_count")
+
+        def _parse_workload_limit(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        workload_limit = _parse_workload_limit(d.pop("workload_limit"))
+
+        workload_warning = d.pop("workload_warning")
+
         proposal_role_candidate = cls(
             uuid=uuid,
             full_name=full_name,
@@ -123,6 +200,13 @@ class ProposalRoleCandidate:
             held_role_name=held_role_name,
             has_recorded_conflict=has_recorded_conflict,
             has_reviewer_profile=has_reviewer_profile,
+            availability=availability,
+            availability_set_by_office=availability_set_by_office,
+            round_count=round_count,
+            round_lead_count=round_lead_count,
+            round_second_count=round_second_count,
+            workload_limit=workload_limit,
+            workload_warning=workload_warning,
         )
 
         proposal_role_candidate.additional_properties = d

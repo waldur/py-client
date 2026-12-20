@@ -59,7 +59,8 @@ def sync_detailed(
     body: ProposalRoleAssignmentActionRequest,
 ) -> Response[ProposalRoleAssignment]:
     """Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history.
-    The completer of an assignment step takes away only their own; the call manager anyone's.
+    The completer of an assignment step takes away only their own, and withdraws a pick of theirs still
+    waiting for approval; the call manager anyone's.
 
     Args:
         uuid (UUID):
@@ -92,7 +93,8 @@ def sync(
     body: ProposalRoleAssignmentActionRequest,
 ) -> ProposalRoleAssignment:
     """Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history.
-    The completer of an assignment step takes away only their own; the call manager anyone's.
+    The completer of an assignment step takes away only their own, and withdraws a pick of theirs still
+    waiting for approval; the call manager anyone's.
 
     Args:
         uuid (UUID):
@@ -120,7 +122,8 @@ async def asyncio_detailed(
     body: ProposalRoleAssignmentActionRequest,
 ) -> Response[ProposalRoleAssignment]:
     """Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history.
-    The completer of an assignment step takes away only their own; the call manager anyone's.
+    The completer of an assignment step takes away only their own, and withdraws a pick of theirs still
+    waiting for approval; the call manager anyone's.
 
     Args:
         uuid (UUID):
@@ -151,7 +154,8 @@ async def asyncio(
     body: ProposalRoleAssignmentActionRequest,
 ) -> ProposalRoleAssignment:
     """Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history.
-    The completer of an assignment step takes away only their own; the call manager anyone's.
+    The completer of an assignment step takes away only their own, and withdraws a pick of theirs still
+    waiting for approval; the call manager anyone's.
 
     Args:
         uuid (UUID):

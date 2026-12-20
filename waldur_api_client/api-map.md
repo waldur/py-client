@@ -3812,6 +3812,13 @@ Module: `waldur_api_client.api.proposal_calendar_feed`
 - `proposal_calendar_feed_revoke` POST `/api/proposal-calendar-feed/revoke/` — Revoke the caller's calendar feed (no params)
 - `proposal_calendar_feed_ics_retrieve` GET `/api/proposal-calendar-feed/{token}.ics` — A calendar feed as iCalendar (path: token)
 
+## proposal-expert-availability
+Module: `waldur_api_client.api.proposal_expert_availability`
+
+- `proposal_expert_availability_list` GET `/api/proposal-expert-availability/` — The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision (no params)
+- `proposal_expert_availability_count` HEAD `/api/proposal-expert-availability/` — Get number of items in the collection matching the request parameters (no params)
+- `proposal_expert_availability_answer` POST `/api/proposal-expert-availability/answer/` — Answer whether one is available to evaluate a round's proposals (request body)
+
 ## proposal-expert-contracts
 Module: `waldur_api_client.api.proposal_expert_contracts`
 
@@ -3859,6 +3866,7 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_add_user` POST `/api/proposal-proposals/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
 - `proposal_proposals_administrative_checks_list` GET `/api/proposal-proposals/{uuid}/administrative_checks/` — Results of the proposal's automatic administrative checks (path: uuid | 22 query params)
 - `proposal_proposals_advance_workflow_step` POST `/api/proposal-proposals/{uuid}/advance_workflow_step/` — Manually advance a workflow that is awaiting call-manager confirmation (path: uuid)
+- `proposal_proposals_approve_role_assignment` POST `/api/proposal-proposals/{uuid}/approve_role_assignment/` — Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers (path: uuid | request body)
 - `proposal_proposals_attach_document` POST `/api/proposal-proposals/{uuid}/attach_document/` — Attach document to proposal (path: uuid | request body)
 - `proposal_proposals_awarded_resources_list` GET `/api/proposal-proposals/{uuid}/awarded_resources/` — List what the allocation decision awards the proposal (path: uuid)
 - `proposal_proposals_awarded_resources_set` POST `/api/proposal-proposals/{uuid}/awarded_resources/` — Add an item to the award (path: uuid | request body)
@@ -3891,6 +3899,7 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_preview_as` POST `/api/proposal-proposals/{uuid}/preview-as/` — Preview the proposal as a role of its call (path: uuid | request body)
 - `proposal_proposals_preview_roles_list` GET `/api/proposal-proposals/{uuid}/preview-roles/` — The roles the proposal may be previewed as (path: uuid)
 - `proposal_proposals_provision_awarded_item` POST `/api/proposal-proposals/{uuid}/provision_awarded_item/` — Order an item of an allocated proposal's award again: one that allocation could not order (see its provision_error) or whose order the provider refused (path: uuid | request body)
+- `proposal_proposals_reject_role_assignment` POST `/api/proposal-proposals/{uuid}/reject_role_assignment/` — Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else (path: uuid | request body)
 - `proposal_proposals_reject_workflow_step` POST `/api/proposal-proposals/{uuid}/reject_workflow_step/` — Reject the proposal at an active workflow step: the one step_uuid names (path: uuid | request body)
 - `proposal_proposals_release_step_report` POST `/api/proposal-proposals/{uuid}/release_step_report/` — Release the report of a completed assessment step configured to be released, such as a consolidated report or final feedback, to the applicant -- optionally as an edited text (path: uuid | request body)
 - `proposal_proposals_released_reports_list` GET `/api/proposal-proposals/{uuid}/released_reports/` — The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback (path: uuid | 22 query params)
@@ -3969,6 +3978,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_archive` POST `/api/proposal-protected-calls/{uuid}/archive/` — Archive a call (path: uuid | request body)
 - `proposal_protected_calls_assignment_configuration_retrieve` GET `/api/proposal-protected-calls/{uuid}/assignment-configuration/` — Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment (path: uuid)
 - `proposal_protected_calls_assignment_configuration_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/assignment-configuration/` — Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment (path: uuid | request body)
+- `proposal_protected_calls_assignment_summary_retrieve` GET `/api/proposal-protected-calls/{uuid}/assignment-summary/` — Who holds a round's panel-based evaluator roles, per panel (path: uuid | 2 query params)
 - `proposal_protected_calls_attach_documents` POST `/api/proposal-protected-calls/{uuid}/attach_documents/` — Attach documents to call (path: uuid | request body)
 - `proposal_protected_calls_calendar_retrieve` GET `/api/proposal-protected-calls/{uuid}/calendar/` — The call's calendar (path: uuid | 3 query params)
 - `proposal_protected_calls_coi_configuration_retrieve` GET `/api/proposal-protected-calls/{uuid}/coi-configuration/` — Get COI configuration for this call (path: uuid)
@@ -3984,6 +3994,8 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_detach_documents` POST `/api/proposal-protected-calls/{uuid}/detach_documents/` — Detach documents from call (path: uuid | request body)
 - `proposal_protected_calls_detect_conflicts` POST `/api/proposal-protected-calls/{uuid}/detect-conflicts/` — Trigger automated COI detection for all reviewer-proposal pairs (path: uuid | request body)
 - `proposal_protected_calls_duplicate` POST `/api/proposal-protected-calls/{uuid}/duplicate/` — Duplicate a call (path: uuid | request body)
+- `proposal_protected_calls_expert_availability_list` GET `/api/proposal-protected-calls/{uuid}/expert-availability/` — The experts' availability for a round (path: uuid | 2 query params)
+- `proposal_protected_calls_export_assignment_summary` GET `/api/proposal-protected-calls/{uuid}/export-assignment-summary/` — Export who holds a round's panel-based evaluator roles (path: uuid | 3 query params)
 - `proposal_protected_calls_export_evaluations` GET `/api/proposal-protected-calls/{uuid}/export-evaluations/` — Download the call's step contributions as CSV or as an Excel workbook, one row per proposal and contribution: individual and consolidated reports, technical assessments and every other contribution to a step, with its outcome, conditions, comment and one column per question of the step's form (path: uuid | 6 query params)
 - `proposal_protected_calls_export_panel_sheet` GET `/api/proposal-protected-calls/{uuid}/export-panel-sheet/` — Download a panel's evaluation sheet: one row per proposal routed to the panel, with the amounts it requests, its review scores and their average per criterion, the outcome of each assessment step and the technical assessment of each requested offering (path: uuid | 3 query params)
 - `proposal_protected_calls_export_proposals` GET `/api/proposal-protected-calls/{uuid}/export-proposals/` — Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component (path: uuid | 8 query params)
@@ -4083,6 +4095,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_save_as_template` POST `/api/proposal-protected-calls/{uuid}/save_as_template/` — Save call configuration as a template (path: uuid | request body)
 - `proposal_protected_calls_send_all_assignments` POST `/api/proposal-protected-calls/{uuid}/send-all-assignments/` — Send all draft assignment batches for this call (path: uuid | request body)
 - `proposal_protected_calls_send_invitations` POST `/api/proposal-protected-calls/{uuid}/send-invitations/` — Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round (path: uuid | request body)
+- `proposal_protected_calls_set_expert_availability` POST `/api/proposal-protected-calls/{uuid}/set-expert-availability/` — Decide whether an expert is available for a round (path: uuid | request body)
 - `proposal_protected_calls_start_application_form` POST `/api/proposal-protected-calls/{uuid}/start_application_form/` — Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form (path: uuid | request body)
 - `proposal_protected_calls_stats_retrieve` GET `/api/proposal-protected-calls/{uuid}/stats/` — Proposal, review and workflow step counts per call and round (path: uuid)
 - `proposal_protected_calls_suggestions_list` GET `/api/proposal-protected-calls/{uuid}/suggestions/` — List all reviewer suggestions for this call with affinity scores (path: uuid | 12 query params)
@@ -4168,8 +4181,8 @@ Module: `waldur_api_client.api.proposal_reviews`
 ## proposal-role-assignments
 Module: `waldur_api_client.api.proposal_role_assignments`
 
-- `proposal_role_assignments_list` GET `/api/proposal-role-assignments/` (4 query params)
-- `proposal_role_assignments_count` HEAD `/api/proposal-role-assignments/` — Get number of items in the collection matching the request parameters (4 query params)
+- `proposal_role_assignments_list` GET `/api/proposal-role-assignments/` (6 query params)
+- `proposal_role_assignments_count` HEAD `/api/proposal-role-assignments/` — Get number of items in the collection matching the request parameters (6 query params)
 - `proposal_role_assignments_retrieve` GET `/api/proposal-role-assignments/{uuid}/` (path: uuid)
 - `proposal_role_assignments_confirm_no_conflict` POST `/api/proposal-role-assignments/{uuid}/confirm_no_conflict/` — Confirm having no conflict of interest with the proposal, as the holder of the role (path: uuid)
 - `proposal_role_assignments_report_conflict` POST `/api/proposal-role-assignments/{uuid}/report_conflict/` — Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none (path: uuid | request body)

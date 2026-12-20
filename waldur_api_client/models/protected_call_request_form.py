@@ -70,6 +70,15 @@ class ProtectedCallRequestForm:
             proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded
             as signed.
         panel_reads (Union[Unset, PanelReadsEnum]):
+        evaluators_need_availability (Union[Unset, bool]): An evaluator role held through the members of the proposal's
+            panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers
+            decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+        evaluator_picks_need_approval (Union[Unset, bool]): An evaluator picked by anyone but the call's managers (the
+            panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call
+            manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes
+            effect at once.
+        evaluator_workload_limit (Union[None, Unset, int]): How many proposals of one round an expert may hold an
+            evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
         proposal_slug_template (Union[None, Unset, str]): Template for proposal slugs. Supports: {call_slug},
             {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}
         project_description_template (Union[None, Unset, str]): Description given to the project an accepted proposal
@@ -146,6 +155,9 @@ class ProtectedCallRequestForm:
     team_rounds: Union[Unset, list[UUID]] = UNSET
     requires_expert_contract: Union[Unset, bool] = UNSET
     panel_reads: Union[Unset, PanelReadsEnum] = UNSET
+    evaluators_need_availability: Union[Unset, bool] = UNSET
+    evaluator_picks_need_approval: Union[Unset, bool] = UNSET
+    evaluator_workload_limit: Union[None, Unset, int] = UNSET
     proposal_slug_template: Union[None, Unset, str] = UNSET
     project_description_template: Union[None, Unset, str] = UNSET
     user_email_patterns: Union[Unset, list[str]] = UNSET
@@ -285,6 +297,16 @@ class ProtectedCallRequestForm:
         panel_reads: Union[Unset, str] = UNSET
         if not isinstance(self.panel_reads, Unset):
             panel_reads = self.panel_reads.value
+
+        evaluators_need_availability = self.evaluators_need_availability
+
+        evaluator_picks_need_approval = self.evaluator_picks_need_approval
+
+        evaluator_workload_limit: Union[None, Unset, int]
+        if isinstance(self.evaluator_workload_limit, Unset):
+            evaluator_workload_limit = UNSET
+        else:
+            evaluator_workload_limit = self.evaluator_workload_limit
 
         proposal_slug_template: Union[None, Unset, str]
         if isinstance(self.proposal_slug_template, Unset):
@@ -448,6 +470,12 @@ class ProtectedCallRequestForm:
             field_dict["requires_expert_contract"] = requires_expert_contract
         if panel_reads is not UNSET:
             field_dict["panel_reads"] = panel_reads
+        if evaluators_need_availability is not UNSET:
+            field_dict["evaluators_need_availability"] = evaluators_need_availability
+        if evaluator_picks_need_approval is not UNSET:
+            field_dict["evaluator_picks_need_approval"] = evaluator_picks_need_approval
+        if evaluator_workload_limit is not UNSET:
+            field_dict["evaluator_workload_limit"] = evaluator_workload_limit
         if proposal_slug_template is not UNSET:
             field_dict["proposal_slug_template"] = proposal_slug_template
         if project_description_template is not UNSET:
@@ -681,6 +709,19 @@ class ProtectedCallRequestForm:
         else:
             panel_reads = PanelReadsEnum(_panel_reads)
 
+        evaluators_need_availability = d.pop("evaluators_need_availability", UNSET)
+
+        evaluator_picks_need_approval = d.pop("evaluator_picks_need_approval", UNSET)
+
+        def _parse_evaluator_workload_limit(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        evaluator_workload_limit = _parse_evaluator_workload_limit(d.pop("evaluator_workload_limit", UNSET))
+
         def _parse_proposal_slug_template(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -848,6 +889,9 @@ class ProtectedCallRequestForm:
             team_rounds=team_rounds,
             requires_expert_contract=requires_expert_contract,
             panel_reads=panel_reads,
+            evaluators_need_availability=evaluators_need_availability,
+            evaluator_picks_need_approval=evaluator_picks_need_approval,
+            evaluator_workload_limit=evaluator_workload_limit,
             proposal_slug_template=proposal_slug_template,
             project_description_template=project_description_template,
             user_email_patterns=user_email_patterns,

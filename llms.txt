@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.14.dev.20261219232430).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.14.dev.20261220000918).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -336,12 +336,13 @@ waldur_api_client/
 - **promotions-campaigns** (10 endpoints)
 - **proposal-bulk-step-decisions** (3 endpoints)
 - **proposal-calendar-feed** (4 endpoints)
+- **proposal-expert-availability** (3 endpoints)
 - **proposal-expert-contracts** (9 endpoints)
 - **proposal-my-requested-resources** (3 endpoints)
 - **proposal-my-tasks** (3 endpoints)
 - **proposal-offering-demand** (2 endpoints)
-- **proposal-proposals** (94 endpoints)
-- **proposal-protected-calls** (158 endpoints)
+- **proposal-proposals** (96 endpoints)
+- **proposal-protected-calls** (162 endpoints)
 - **proposal-public-calls** (5 endpoints)
 - **proposal-rankings** (8 endpoints)
 - **proposal-requested-offerings** (13 endpoints)

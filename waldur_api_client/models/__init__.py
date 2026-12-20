@@ -1287,8 +1287,13 @@ from .execute_action_response import ExecuteActionResponse
 from .execute_action_response_metadata import ExecuteActionResponseMetadata
 from .execution_mode_enum import ExecutionModeEnum
 from .execution_state_enum import ExecutionStateEnum
+from .expert_availability import ExpertAvailability
+from .expert_availability_answer_request import ExpertAvailabilityAnswerRequest
+from .expert_availability_decision_request import ExpertAvailabilityDecisionRequest
+from .expert_availability_enum import ExpertAvailabilityEnum
 from .expert_contract import ExpertContract
 from .expert_contract_request import ExpertContractRequest
+from .expert_panel_ref import ExpertPanelRef
 from .expertise_category import ExpertiseCategory
 from .expertise_category_o_enum import ExpertiseCategoryOEnum
 from .export_component_data import ExportComponentData
@@ -2641,6 +2646,11 @@ from .outcome_set_enum import OutcomeSetEnum
 from .paid_request import PaidRequest
 from .paid_request_form import PaidRequestForm
 from .paid_request_multipart import PaidRequestMultipart
+from .panel_assignment_summary import PanelAssignmentSummary
+from .panel_assignment_summary_conflict import PanelAssignmentSummaryConflict
+from .panel_assignment_summary_expert import PanelAssignmentSummaryExpert
+from .panel_assignment_summary_gap import PanelAssignmentSummaryGap
+from .panel_assignment_summary_holding import PanelAssignmentSummaryHolding
 from .panel_reads_enum import PanelReadsEnum
 from .partition_qo_s_item_request import PartitionQoSItemRequest
 from .partition_summary import PartitionSummary
@@ -2991,6 +3001,7 @@ from .personal_access_token import PersonalAccessToken
 from .personal_access_token_create_request import PersonalAccessTokenCreateRequest
 from .personal_access_token_created import PersonalAccessTokenCreated
 from .personal_access_token_network_acl_request import PersonalAccessTokenNetworkAclRequest
+from .pick_approval_state_enum import PickApprovalStateEnum
 from .plan_billing_mode import PlanBillingMode
 from .plan_component import PlanComponent
 from .plan_usage_response import PlanUsageResponse
@@ -3196,7 +3207,9 @@ from .proposal_reviewer_suggestion_withdraw_request import ProposalReviewerSugge
 from .proposal_role_assign_request import ProposalRoleAssignRequest
 from .proposal_role_assignment import ProposalRoleAssignment
 from .proposal_role_assignment_action_request import ProposalRoleAssignmentActionRequest
+from .proposal_role_assignment_approval_state_enum import ProposalRoleAssignmentApprovalStateEnum
 from .proposal_role_candidate import ProposalRoleCandidate
+from .proposal_role_pick_reject_request import ProposalRolePickRejectRequest
 from .proposal_run import ProposalRun
 from .proposal_run_applied_changes import ProposalRunAppliedChanges
 from .proposal_run_granted_limits import ProposalRunGrantedLimits
@@ -5834,10 +5847,15 @@ __all__ = (
     "ExecuteActionResponseMetadata",
     "ExecutionModeEnum",
     "ExecutionStateEnum",
+    "ExpertAvailability",
+    "ExpertAvailabilityAnswerRequest",
+    "ExpertAvailabilityDecisionRequest",
+    "ExpertAvailabilityEnum",
     "ExpertContract",
     "ExpertContractRequest",
     "ExpertiseCategory",
     "ExpertiseCategoryOEnum",
+    "ExpertPanelRef",
     "ExportComponentData",
     "ExportComponentDataRequest",
     "ExportComponentDataRequestSpendingLimitPeriods",
@@ -7104,6 +7122,11 @@ __all__ = (
     "PaidRequest",
     "PaidRequestForm",
     "PaidRequestMultipart",
+    "PanelAssignmentSummary",
+    "PanelAssignmentSummaryConflict",
+    "PanelAssignmentSummaryExpert",
+    "PanelAssignmentSummaryGap",
+    "PanelAssignmentSummaryHolding",
     "PanelReadsEnum",
     "PartitionQoSItemRequest",
     "PartitionSummary",
@@ -7432,6 +7455,7 @@ __all__ = (
     "PersonalAccessTokenNetworkAclRequest",
     "PersonIdentifierFieldsResponse",
     "PersonIdentifierFieldsResponsePersonIdentifierFields",
+    "PickApprovalStateEnum",
     "PlanBillingMode",
     "PlanComponent",
     "PlannedOutcomeEnum",
@@ -7626,8 +7650,10 @@ __all__ = (
     "ProposalReviewStateEnum",
     "ProposalRoleAssignment",
     "ProposalRoleAssignmentActionRequest",
+    "ProposalRoleAssignmentApprovalStateEnum",
     "ProposalRoleAssignRequest",
     "ProposalRoleCandidate",
+    "ProposalRolePickRejectRequest",
     "ProposalRun",
     "ProposalRunAppliedChanges",
     "ProposalRunGrantedLimits",

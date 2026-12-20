@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261219232430
+# Version: 8.1.5-rc.14.dev.20261220000918
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24343,6 +24343,26 @@ Path parameters:
   - token
 
 ============================================================
+## proposal-expert-availability  (module: waldur_api_client.api.proposal_expert_availability)
+============================================================
+
+### proposal_expert_availability_list
+GET /api/proposal-expert-availability/
+Summary: The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision
+Description: The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision.
+
+### proposal_expert_availability_count
+HEAD /api/proposal-expert-availability/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+
+### proposal_expert_availability_answer
+POST /api/proposal-expert-availability/answer/
+Summary: Answer whether one is available to evaluate a round's proposals
+Description: Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+Request body: yes
+
+============================================================
 ## proposal-expert-contracts  (module: waldur_api_client.api.proposal_expert_contracts)
 ============================================================
 
@@ -24684,6 +24704,14 @@ Summary: Manually advance a workflow that is awaiting call-manager confirmation
 Description: Manually advance a workflow that is awaiting call-manager confirmation.
 Path parameters:
   - uuid
+
+### proposal_proposals_approve_role_assignment
+POST /api/proposal-proposals/{uuid}/approve_role_assignment/
+Summary: Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers
+Description: Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+Path parameters:
+  - uuid
+Request body: yes
 
 ### proposal_proposals_attach_document
 POST /api/proposal-proposals/{uuid}/attach_document/
@@ -25047,6 +25075,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_proposals_reject_role_assignment
+POST /api/proposal-proposals/{uuid}/reject_role_assignment/
+Summary: Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else
+Description: Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+Path parameters:
+  - uuid
+Request body: yes
+
 ### proposal_proposals_reject_workflow_step
 POST /api/proposal-proposals/{uuid}/reject_workflow_step/
 Summary: Reject the proposal at an active workflow step: the one step_uuid names
@@ -25231,7 +25267,7 @@ Query parameters (1):
 ### proposal_proposals_revoke_role_assignment
 POST /api/proposal-proposals/{uuid}/revoke_role_assignment/
 Summary: Take an evaluator role away
-Description: Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+Description: Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 Path parameters:
   - uuid
 Request body: yes
@@ -25239,7 +25275,7 @@ Request body: yes
 ### proposal_proposals_role_assignment_candidates_list
 GET /api/proposal-proposals/{uuid}/role_assignment_candidates/
 Summary: Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out
-Description: Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. The applicant team is left out. Email, and whether a conflict...
+Description: Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through t...
 Path parameters:
   - uuid
 Query parameters (2):
@@ -25258,7 +25294,7 @@ Query parameters (1):
 ### proposal_proposals_role_assignments_set
 POST /api/proposal-proposals/{uuid}/role_assignments/
 Summary: Assign an evaluator role on the proposal
-Description: Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of inte...
+Description: Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for...
 Path parameters:
   - uuid
 Request body: yes
@@ -25855,6 +25891,16 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_protected_calls_assignment_summary_retrieve
+GET /api/proposal-protected-calls/{uuid}/assignment-summary/
+Summary: Who holds a round's panel-based evaluator roles, per panel
+Description: For one round and one panel (or every panel, for those overseeing the call): each of the panel's experts with their availability for the round, how many proposals of the round they hold the call's panel-member evaluator roles on (lead and second apart, against the call's workload limit) and the p...
+Path parameters:
+  - uuid
+Query parameters (2):
+  - panel_uuid — Limit the export to the proposals routed to one panel of the call.
+  - round_uuid (required) — The round (cut-off).
+
 ### proposal_protected_calls_attach_documents
 POST /api/proposal-protected-calls/{uuid}/attach_documents/
 Summary: Attach documents to call
@@ -25998,6 +26044,27 @@ Description: Duplicate a call. The new call inherits the source call's configura
 Path parameters:
   - uuid
 Request body: yes
+
+### proposal_protected_calls_expert_availability_list
+GET /api/proposal-protected-calls/{uuid}/expert-availability/
+Summary: The experts' availability for a round
+Description: The panel members of a round -- of one panel, its chair and members, when panel_uuid names it -- each with their own answer whether they are available to evaluate the round's proposals and the call managers' decision, which counts over it. Open to those overseeing the call and to a panel's chair ...
+Path parameters:
+  - uuid
+Query parameters (2):
+  - panel_uuid — Limit the export to the proposals routed to one panel of the call.
+  - round_uuid (required) — The round (cut-off).
+
+### proposal_protected_calls_export_assignment_summary
+GET /api/proposal-protected-calls/{uuid}/export-assignment-summary/
+Summary: Export who holds a round's panel-based evaluator roles
+Description: The assignment-summary as one table, CSV or an Excel workbook: a row per expert and proposal they hold a role on, a row per gap and a row per pending conflict, told apart by the Section column.
+Path parameters:
+  - uuid
+Query parameters (3):
+  - file_format — csv (the default) or xlsx, an Excel workbook of the same header and rows. Named file_format because a bare `format` is read by the API itself.
+  - panel_uuid — Limit the export to the proposals routed to one panel of the call.
+  - round_uuid (required) — The round (cut-off).
 
 ### proposal_protected_calls_export_evaluations
 GET /api/proposal-protected-calls/{uuid}/export-evaluations/
@@ -26884,6 +26951,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_protected_calls_set_expert_availability
+POST /api/proposal-protected-calls/{uuid}/set-expert-availability/
+Summary: Decide whether an expert is available for a round
+Description: Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused fo...
+Path parameters:
+  - uuid
+Request body: yes
+
 ### proposal_protected_calls_start_application_form
 POST /api/proposal-protected-calls/{uuid}/start_application_form/
 Summary: Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form
@@ -27489,20 +27564,24 @@ Request body: yes
 
 ### proposal_role_assignments_list
 GET /api/proposal-role-assignments/
-Query parameters (4):
+Query parameters (6):
+  - approval_state — Where a pick waiting for a call manager's approval stands
   - call_uuid
   - is_active
   - proposal_uuid
+  - round_uuid
   - user_uuid
 
 ### proposal_role_assignments_count
 HEAD /api/proposal-role-assignments/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (4):
+Query parameters (6):
+  - approval_state — Where a pick waiting for a call manager's approval stands
   - call_uuid
   - is_active
   - proposal_uuid
+  - round_uuid
   - user_uuid
 
 ### proposal_role_assignments_retrieve
