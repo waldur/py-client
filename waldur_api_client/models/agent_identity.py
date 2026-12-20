@@ -25,6 +25,7 @@ class AgentIdentity:
         uuid (UUID):
         url (str):
         offering (UUID): UUID of an offering with a site-agent compatible type.
+        offering_name (str):
         created_by (Union[None, UUID]):
         name (str):
         created (datetime.datetime):
@@ -43,6 +44,7 @@ class AgentIdentity:
     uuid: UUID
     url: str
     offering: UUID
+    offering_name: str
     created_by: Union[None, UUID]
     name: str
     created: datetime.datetime
@@ -62,6 +64,8 @@ class AgentIdentity:
         url = self.url
 
         offering = str(self.offering)
+
+        offering_name = self.offering_name
 
         created_by: Union[None, str]
         if isinstance(self.created_by, UUID):
@@ -118,6 +122,7 @@ class AgentIdentity:
                 "uuid": uuid,
                 "url": url,
                 "offering": offering,
+                "offering_name": offering_name,
                 "created_by": created_by,
                 "name": name,
                 "created": created,
@@ -151,6 +156,8 @@ class AgentIdentity:
         url = d.pop("url")
 
         offering = UUID(d.pop("offering"))
+
+        offering_name = d.pop("offering_name")
 
         def _parse_created_by(data: object) -> Union[None, UUID]:
             if data is None:
@@ -227,6 +234,7 @@ class AgentIdentity:
             uuid=uuid,
             url=url,
             offering=offering,
+            offering_name=offering_name,
             created_by=created_by,
             name=name,
             created=created,
