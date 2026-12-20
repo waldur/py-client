@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261220000918
+# Version: 8.1.5-rc.14.dev.20261220065446
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -25389,7 +25389,7 @@ Query parameters (24):
 ### proposal_proposals_step_checklist_retrieve
 GET /api/proposal-proposals/{uuid}/step-checklist/
 Summary: Get a workflow step's checklist with questions and answers
-Description: Get a workflow step's checklist with questions and answers.
+Description: Get a workflow step's checklist with questions and answers. A rating question that sets no min_value, max_value or step_value of its own is returned with the call's review score scale (review_score_min, review_score_max, review_score_step), which its answers are held to.
 Path parameters:
   - uuid
 Query parameters (4):
@@ -25432,7 +25432,7 @@ Query parameters (23):
 ### proposal_proposals_submit_step_checklist_answers
 POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/
 Summary: Submit answers to a workflow step's checklist
-Description: Submit answers to a workflow step's checklist.
+Description: Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 Path parameters:
   - uuid
 Query parameters (3):

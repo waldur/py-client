@@ -121,13 +121,13 @@ class ProtectedCallRequestForm:
             planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
         extra_non_working_days (Union[Unset, list['NonWorkingPeriodRequest']]): Days not worked in this call besides its
             managing organization's. Counted when the organization counts working days.
-        review_score_min (Union[Unset, float]): The lowest score of the call's review scale. Cannot be changed once a
-            review of the call is scored.
-        review_score_max (Union[Unset, float]): The highest score of the call's review scale. Cannot be changed once a
-            review of the call is scored.
+        review_score_min (Union[Unset, float]): The lowest score of the call's review scale. Cannot be changed once the
+            call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
+        review_score_max (Union[Unset, float]): The highest score of the call's review scale. Cannot be changed once the
+            call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
         review_score_step (Union[Unset, float]): The step between two scores of the call's review scale: 1 for whole
-            points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a
-            review of the call is scored.
+            points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once
+            the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
     """
 
     name: str

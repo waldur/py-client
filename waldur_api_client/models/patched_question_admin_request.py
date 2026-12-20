@@ -52,6 +52,8 @@ class PatchedQuestionAdminRequest:
             row to row.
         min_value (Union[None, Unset, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, Unset, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
+        step_value (Union[None, Unset, str]): Step between the answers a NUMBER or RATING question takes: an answer less
+            min_value (0 without one) is a whole number of steps. 0.5 takes half points.
         integer_only (Union[Unset, bool]): Accept only whole numbers as answers to a NUMBER question.
         min_length (Union[None, Unset, int]): Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may
             have. A blank answer is no answer, so it is not held to it.
@@ -115,6 +117,7 @@ class PatchedQuestionAdminRequest:
     unique_columns: Union[Unset, list[str]] = UNSET
     min_value: Union[None, Unset, str] = UNSET
     max_value: Union[None, Unset, str] = UNSET
+    step_value: Union[None, Unset, str] = UNSET
     integer_only: Union[Unset, bool] = UNSET
     min_length: Union[None, Unset, int] = UNSET
     max_length: Union[None, Unset, int] = UNSET
@@ -230,6 +233,12 @@ class PatchedQuestionAdminRequest:
             max_value = UNSET
         else:
             max_value = self.max_value
+
+        step_value: Union[None, Unset, str]
+        if isinstance(self.step_value, Unset):
+            step_value = UNSET
+        else:
+            step_value = self.step_value
 
         integer_only = self.integer_only
 
@@ -400,6 +409,8 @@ class PatchedQuestionAdminRequest:
             field_dict["min_value"] = min_value
         if max_value is not UNSET:
             field_dict["max_value"] = max_value
+        if step_value is not UNSET:
+            field_dict["step_value"] = step_value
         if integer_only is not UNSET:
             field_dict["integer_only"] = integer_only
         if min_length is not UNSET:
@@ -598,6 +609,15 @@ class PatchedQuestionAdminRequest:
             return cast(Union[None, Unset, str], data)
 
         max_value = _parse_max_value(d.pop("max_value", UNSET))
+
+        def _parse_step_value(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        step_value = _parse_step_value(d.pop("step_value", UNSET))
 
         integer_only = d.pop("integer_only", UNSET)
 
@@ -840,6 +860,7 @@ class PatchedQuestionAdminRequest:
             unique_columns=unique_columns,
             min_value=min_value,
             max_value=max_value,
+            step_value=step_value,
             integer_only=integer_only,
             min_length=min_length,
             max_length=max_length,

@@ -29,6 +29,7 @@ class SurveyQuestionRequest:
         user_guidance (Union[Unset, str]):  Default: ''.
         min_value (Union[None, Unset, str]):
         max_value (Union[None, Unset, str]):
+        step_value (Union[None, Unset, str]):
         integer_only (Union[Unset, bool]):
         min_length (Union[None, Unset, int]):
         max_length (Union[None, Unset, int]):
@@ -50,6 +51,7 @@ class SurveyQuestionRequest:
     user_guidance: Union[Unset, str] = ""
     min_value: Union[None, Unset, str] = UNSET
     max_value: Union[None, Unset, str] = UNSET
+    step_value: Union[None, Unset, str] = UNSET
     integer_only: Union[Unset, bool] = UNSET
     min_length: Union[None, Unset, int] = UNSET
     max_length: Union[None, Unset, int] = UNSET
@@ -86,6 +88,12 @@ class SurveyQuestionRequest:
             max_value = UNSET
         else:
             max_value = self.max_value
+
+        step_value: Union[None, Unset, str]
+        if isinstance(self.step_value, Unset):
+            step_value = UNSET
+        else:
+            step_value = self.step_value
 
         integer_only = self.integer_only
 
@@ -160,6 +168,8 @@ class SurveyQuestionRequest:
             field_dict["min_value"] = min_value
         if max_value is not UNSET:
             field_dict["max_value"] = max_value
+        if step_value is not UNSET:
+            field_dict["step_value"] = step_value
         if integer_only is not UNSET:
             field_dict["integer_only"] = integer_only
         if min_length is not UNSET:
@@ -220,6 +230,15 @@ class SurveyQuestionRequest:
             return cast(Union[None, Unset, str], data)
 
         max_value = _parse_max_value(d.pop("max_value", UNSET))
+
+        def _parse_step_value(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        step_value = _parse_step_value(d.pop("step_value", UNSET))
 
         integer_only = d.pop("integer_only", UNSET)
 
@@ -309,6 +328,7 @@ class SurveyQuestionRequest:
             user_guidance=user_guidance,
             min_value=min_value,
             max_value=max_value,
+            step_value=step_value,
             integer_only=integer_only,
             min_length=min_length,
             max_length=max_length,

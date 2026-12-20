@@ -49,6 +49,8 @@ class QuestionWithAnswer:
         section (Union[None, UUID]): SECTION type question the question is shown under.
         min_value (Union[None, str]): Minimum value allowed for NUMBER, YEAR, and RATING type questions
         max_value (Union[None, str]): Maximum value allowed for NUMBER, YEAR, and RATING type questions
+        step_value (Union[None, str]): Step between the answers a NUMBER or RATING question takes: an answer less
+            min_value (0 without one) is a whole number of steps. 0.5 takes half points.
         integer_only (bool): Accept only whole numbers as answers to a NUMBER question.
         min_length (Union[None, int]): Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A
             blank answer is no answer, so it is not held to it.
@@ -105,6 +107,7 @@ class QuestionWithAnswer:
     section: Union[None, UUID]
     min_value: Union[None, str]
     max_value: Union[None, str]
+    step_value: Union[None, str]
     integer_only: bool
     min_length: Union[None, int]
     max_length: Union[None, int]
@@ -199,6 +202,9 @@ class QuestionWithAnswer:
         max_value: Union[None, str]
         max_value = self.max_value
 
+        step_value: Union[None, str]
+        step_value = self.step_value
+
         integer_only = self.integer_only
 
         min_length: Union[None, int]
@@ -284,6 +290,7 @@ class QuestionWithAnswer:
                 "section": section,
                 "min_value": min_value,
                 "max_value": max_value,
+                "step_value": step_value,
                 "integer_only": integer_only,
                 "min_length": min_length,
                 "max_length": max_length,
@@ -446,6 +453,13 @@ class QuestionWithAnswer:
 
         max_value = _parse_max_value(d.pop("max_value"))
 
+        def _parse_step_value(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        step_value = _parse_step_value(d.pop("step_value"))
+
         integer_only = d.pop("integer_only")
 
         def _parse_min_length(data: object) -> Union[None, int]:
@@ -586,6 +600,7 @@ class QuestionWithAnswer:
             section=section,
             min_value=min_value,
             max_value=max_value,
+            step_value=step_value,
             integer_only=integer_only,
             min_length=min_length,
             max_length=max_length,

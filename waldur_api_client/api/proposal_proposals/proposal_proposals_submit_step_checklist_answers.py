@@ -89,7 +89,8 @@ def sync_detailed(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]:
-    """Submit answers to a workflow step's checklist.
+    """Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes
+    the call's review score scale.
 
     Args:
         uuid (UUID):
@@ -130,7 +131,8 @@ def sync(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Union[Any, ProposalChecklistAnswerSubmitResponse]:
-    """Submit answers to a workflow step's checklist.
+    """Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes
+    the call's review score scale.
 
     Args:
         uuid (UUID):
@@ -166,7 +168,8 @@ async def asyncio_detailed(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]:
-    """Submit answers to a workflow step's checklist.
+    """Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes
+    the call's review score scale.
 
     Args:
         uuid (UUID):
@@ -205,7 +208,8 @@ async def asyncio(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Union[Any, ProposalChecklistAnswerSubmitResponse]:
-    """Submit answers to a workflow step's checklist.
+    """Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes
+    the call's review score scale.
 
     Args:
         uuid (UUID):

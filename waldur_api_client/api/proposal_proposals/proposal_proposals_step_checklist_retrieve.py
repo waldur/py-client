@@ -80,7 +80,9 @@ def sync_detailed(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[Union[Any, ChecklistResponse]]:
-    """Get a workflow step's checklist with questions and answers.
+    """Get a workflow step's checklist with questions and answers. A rating question that sets no
+    min_value, max_value or step_value of its own is returned with the call's review score scale
+    (review_score_min, review_score_max, review_score_step), which its answers are held to.
 
     Args:
         uuid (UUID):
@@ -121,7 +123,9 @@ def sync(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Union[Any, ChecklistResponse]:
-    """Get a workflow step's checklist with questions and answers.
+    """Get a workflow step's checklist with questions and answers. A rating question that sets no
+    min_value, max_value or step_value of its own is returned with the call's review score scale
+    (review_score_min, review_score_max, review_score_step), which its answers are held to.
 
     Args:
         uuid (UUID):
@@ -157,7 +161,9 @@ async def asyncio_detailed(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[Union[Any, ChecklistResponse]]:
-    """Get a workflow step's checklist with questions and answers.
+    """Get a workflow step's checklist with questions and answers. A rating question that sets no
+    min_value, max_value or step_value of its own is returned with the call's review score scale
+    (review_score_min, review_score_max, review_score_step), which its answers are held to.
 
     Args:
         uuid (UUID):
@@ -196,7 +202,9 @@ async def asyncio(
     step: Union[Unset, str] = UNSET,
     step_uuid: Union[Unset, UUID] = UNSET,
 ) -> Union[Any, ChecklistResponse]:
-    """Get a workflow step's checklist with questions and answers.
+    """Get a workflow step's checklist with questions and answers. A rating question that sets no
+    min_value, max_value or step_value of its own is returned with the call's review score scale
+    (review_score_min, review_score_max, review_score_step), which its answers are held to.
 
     Args:
         uuid (UUID):
