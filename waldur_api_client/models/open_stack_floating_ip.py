@@ -59,9 +59,6 @@ class OpenStackFloatingIP:
         external_address (Union[None, Unset, str]): Optional address that maps to floating IP's address in external
             networks
         port_fixed_ips (Union[Unset, list['OpenStackFixedIp']]):
-        instance_uuid (Union[None, Unset, str]):
-        instance_name (Union[None, Unset, str]):
-        instance_url (Union[None, Unset, str]):
         marketplace_offering_uuid (Union[None, Unset, str]):
         marketplace_offering_name (Union[None, Unset, str]):
         marketplace_offering_type (Union[None, Unset, str]):
@@ -74,6 +71,9 @@ class OpenStackFloatingIP:
         marketplace_resource_state (Union[None, Unset, str]):
         is_usage_based (Union[None, Unset, bool]):
         is_limit_based (Union[None, Unset, bool]):
+        instance_uuid (Union[None, Unset, str]):
+        instance_name (Union[None, Unset, str]):
+        instance_url (Union[None, Unset, str]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -110,9 +110,6 @@ class OpenStackFloatingIP:
     port: Union[Unset, str] = UNSET
     external_address: Union[None, Unset, str] = UNSET
     port_fixed_ips: Union[Unset, list["OpenStackFixedIp"]] = UNSET
-    instance_uuid: Union[None, Unset, str] = UNSET
-    instance_name: Union[None, Unset, str] = UNSET
-    instance_url: Union[None, Unset, str] = UNSET
     marketplace_offering_uuid: Union[None, Unset, str] = UNSET
     marketplace_offering_name: Union[None, Unset, str] = UNSET
     marketplace_offering_type: Union[None, Unset, str] = UNSET
@@ -126,6 +123,9 @@ class OpenStackFloatingIP:
     marketplace_resource_state: Union[None, Unset, str] = UNSET
     is_usage_based: Union[None, Unset, bool] = UNSET
     is_limit_based: Union[None, Unset, bool] = UNSET
+    instance_uuid: Union[None, Unset, str] = UNSET
+    instance_name: Union[None, Unset, str] = UNSET
+    instance_url: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -237,24 +237,6 @@ class OpenStackFloatingIP:
                 port_fixed_ips_item = port_fixed_ips_item_data.to_dict()
                 port_fixed_ips.append(port_fixed_ips_item)
 
-        instance_uuid: Union[None, Unset, str]
-        if isinstance(self.instance_uuid, Unset):
-            instance_uuid = UNSET
-        else:
-            instance_uuid = self.instance_uuid
-
-        instance_name: Union[None, Unset, str]
-        if isinstance(self.instance_name, Unset):
-            instance_name = UNSET
-        else:
-            instance_name = self.instance_name
-
-        instance_url: Union[None, Unset, str]
-        if isinstance(self.instance_url, Unset):
-            instance_url = UNSET
-        else:
-            instance_url = self.instance_url
-
         marketplace_offering_uuid: Union[None, Unset, str]
         if isinstance(self.marketplace_offering_uuid, Unset):
             marketplace_offering_uuid = UNSET
@@ -324,6 +306,24 @@ class OpenStackFloatingIP:
             is_limit_based = UNSET
         else:
             is_limit_based = self.is_limit_based
+
+        instance_uuid: Union[None, Unset, str]
+        if isinstance(self.instance_uuid, Unset):
+            instance_uuid = UNSET
+        else:
+            instance_uuid = self.instance_uuid
+
+        instance_name: Union[None, Unset, str]
+        if isinstance(self.instance_name, Unset):
+            instance_name = UNSET
+        else:
+            instance_name = self.instance_name
+
+        instance_url: Union[None, Unset, str]
+        if isinstance(self.instance_url, Unset):
+            instance_url = UNSET
+        else:
+            instance_url = self.instance_url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -396,12 +396,6 @@ class OpenStackFloatingIP:
             field_dict["external_address"] = external_address
         if port_fixed_ips is not UNSET:
             field_dict["port_fixed_ips"] = port_fixed_ips
-        if instance_uuid is not UNSET:
-            field_dict["instance_uuid"] = instance_uuid
-        if instance_name is not UNSET:
-            field_dict["instance_name"] = instance_name
-        if instance_url is not UNSET:
-            field_dict["instance_url"] = instance_url
         if marketplace_offering_uuid is not UNSET:
             field_dict["marketplace_offering_uuid"] = marketplace_offering_uuid
         if marketplace_offering_name is not UNSET:
@@ -424,6 +418,12 @@ class OpenStackFloatingIP:
             field_dict["is_usage_based"] = is_usage_based
         if is_limit_based is not UNSET:
             field_dict["is_limit_based"] = is_limit_based
+        if instance_uuid is not UNSET:
+            field_dict["instance_uuid"] = instance_uuid
+        if instance_name is not UNSET:
+            field_dict["instance_name"] = instance_name
+        if instance_url is not UNSET:
+            field_dict["instance_url"] = instance_url
 
         return field_dict
 
@@ -577,33 +577,6 @@ class OpenStackFloatingIP:
 
             port_fixed_ips.append(port_fixed_ips_item)
 
-        def _parse_instance_uuid(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        instance_uuid = _parse_instance_uuid(d.pop("instance_uuid", UNSET))
-
-        def _parse_instance_name(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        instance_name = _parse_instance_name(d.pop("instance_name", UNSET))
-
-        def _parse_instance_url(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        instance_url = _parse_instance_url(d.pop("instance_url", UNSET))
-
         def _parse_marketplace_offering_uuid(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -717,6 +690,33 @@ class OpenStackFloatingIP:
 
         is_limit_based = _parse_is_limit_based(d.pop("is_limit_based", UNSET))
 
+        def _parse_instance_uuid(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        instance_uuid = _parse_instance_uuid(d.pop("instance_uuid", UNSET))
+
+        def _parse_instance_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        instance_name = _parse_instance_name(d.pop("instance_name", UNSET))
+
+        def _parse_instance_url(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        instance_url = _parse_instance_url(d.pop("instance_url", UNSET))
+
         open_stack_floating_ip = cls(
             url=url,
             uuid=uuid,
@@ -752,9 +752,6 @@ class OpenStackFloatingIP:
             port=port,
             external_address=external_address,
             port_fixed_ips=port_fixed_ips,
-            instance_uuid=instance_uuid,
-            instance_name=instance_name,
-            instance_url=instance_url,
             marketplace_offering_uuid=marketplace_offering_uuid,
             marketplace_offering_name=marketplace_offering_name,
             marketplace_offering_type=marketplace_offering_type,
@@ -766,6 +763,9 @@ class OpenStackFloatingIP:
             marketplace_resource_state=marketplace_resource_state,
             is_usage_based=is_usage_based,
             is_limit_based=is_limit_based,
+            instance_uuid=instance_uuid,
+            instance_name=instance_name,
+            instance_url=instance_url,
         )
 
         open_stack_floating_ip.additional_properties = d

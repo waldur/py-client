@@ -19,6 +19,7 @@ class CallProposalFieldConfigRequest:
         field_description (Union[Unset, ProposalFieldStateEnum]):
         field_science_fields (Union[Unset, ProposalFieldStateEnum]):
         field_supporting_documentation (Union[Unset, ProposalFieldStateEnum]):
+        field_contact_emails (Union[Unset, ProposalFieldStateEnum]):
         minimum_supporting_documents (Union[Unset, int]): How many supporting documents a proposal needs before it can
             be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
         supporting_documentation_types (Union[Unset, list[SupportingDocumentationTypesEnum]]): The document formats a
@@ -32,6 +33,7 @@ class CallProposalFieldConfigRequest:
     field_description: Union[Unset, ProposalFieldStateEnum] = UNSET
     field_science_fields: Union[Unset, ProposalFieldStateEnum] = UNSET
     field_supporting_documentation: Union[Unset, ProposalFieldStateEnum] = UNSET
+    field_contact_emails: Union[Unset, ProposalFieldStateEnum] = UNSET
     minimum_supporting_documents: Union[Unset, int] = UNSET
     supporting_documentation_types: Union[Unset, list[SupportingDocumentationTypesEnum]] = UNSET
     supporting_documents_max_pdf_pages: Union[None, Unset, int] = UNSET
@@ -53,6 +55,10 @@ class CallProposalFieldConfigRequest:
         field_supporting_documentation: Union[Unset, str] = UNSET
         if not isinstance(self.field_supporting_documentation, Unset):
             field_supporting_documentation = self.field_supporting_documentation.value
+
+        field_contact_emails: Union[Unset, str] = UNSET
+        if not isinstance(self.field_contact_emails, Unset):
+            field_contact_emails = self.field_contact_emails.value
 
         minimum_supporting_documents = self.minimum_supporting_documents
 
@@ -80,6 +86,8 @@ class CallProposalFieldConfigRequest:
             field_dict["field_science_fields"] = field_science_fields
         if field_supporting_documentation is not UNSET:
             field_dict["field_supporting_documentation"] = field_supporting_documentation
+        if field_contact_emails is not UNSET:
+            field_dict["field_contact_emails"] = field_contact_emails
         if minimum_supporting_documents is not UNSET:
             field_dict["minimum_supporting_documents"] = minimum_supporting_documents
         if supporting_documentation_types is not UNSET:
@@ -120,6 +128,13 @@ class CallProposalFieldConfigRequest:
         else:
             field_supporting_documentation = ProposalFieldStateEnum(_field_supporting_documentation)
 
+        _field_contact_emails = d.pop("field_contact_emails", UNSET)
+        field_contact_emails: Union[Unset, ProposalFieldStateEnum]
+        if isinstance(_field_contact_emails, Unset):
+            field_contact_emails = UNSET
+        else:
+            field_contact_emails = ProposalFieldStateEnum(_field_contact_emails)
+
         minimum_supporting_documents = d.pop("minimum_supporting_documents", UNSET)
 
         supporting_documentation_types = []
@@ -147,6 +162,7 @@ class CallProposalFieldConfigRequest:
             field_description=field_description,
             field_science_fields=field_science_fields,
             field_supporting_documentation=field_supporting_documentation,
+            field_contact_emails=field_contact_emails,
             minimum_supporting_documents=minimum_supporting_documents,
             supporting_documentation_types=supporting_documentation_types,
             supporting_documents_max_pdf_pages=supporting_documents_max_pdf_pages,

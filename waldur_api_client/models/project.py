@@ -59,7 +59,6 @@ class Project:
         oecd_fos_2007_label (Union[Unset, str]): Human-readable label for the OECD FOS 2007 classification code
         is_industry (Union[Unset, bool]):
         image (Union[None, Unset, str]):
-        resources_count (Union[Unset, int]): Number of active resources in this project
         project_metadata (Union[Unset, list['ProjectMetadataAnswer']]): Answers to the customer's project-metadata
             checklist (read-only): the latest answer per question.
         max_service_accounts (Union[None, Unset, int]): Maximum number of service accounts allowed
@@ -95,9 +94,10 @@ class Project:
         science_domain_uuid (Union[Unset, UUID]):
         science_domain_name (Union[Unset, str]):
         science_domain_code (Union[Unset, str]): Domain code (e.g. '1'). Auto-derived if left blank.
+        billing_price_estimate (Union[Unset, NestedPriceEstimate]):
         project_credit (Union[None, Unset, float]):
         marketplace_resource_count (Union[Unset, ProjectMarketplaceResourceCount]):
-        billing_price_estimate (Union[Unset, NestedPriceEstimate]):
+        resources_count (Union[Unset, int]): Number of active resources in this project
         has_metrics (Union[Unset, bool]):
         awarded_proposal (Union['AwardedProposal', None, Unset]):
     """
@@ -128,7 +128,6 @@ class Project:
     oecd_fos_2007_label: Union[Unset, str] = UNSET
     is_industry: Union[Unset, bool] = UNSET
     image: Union[None, Unset, str] = UNSET
-    resources_count: Union[Unset, int] = UNSET
     project_metadata: Union[Unset, list["ProjectMetadataAnswer"]] = UNSET
     max_service_accounts: Union[None, Unset, int] = UNSET
     kind: Union[Unset, ProjectKindEnum] = UNSET
@@ -155,9 +154,10 @@ class Project:
     science_domain_uuid: Union[Unset, UUID] = UNSET
     science_domain_name: Union[Unset, str] = UNSET
     science_domain_code: Union[Unset, str] = UNSET
+    billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
     project_credit: Union[None, Unset, float] = UNSET
     marketplace_resource_count: Union[Unset, "ProjectMarketplaceResourceCount"] = UNSET
-    billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
+    resources_count: Union[Unset, int] = UNSET
     has_metrics: Union[Unset, bool] = UNSET
     awarded_proposal: Union["AwardedProposal", None, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -275,8 +275,6 @@ class Project:
         else:
             image = self.image
 
-        resources_count = self.resources_count
-
         project_metadata: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.project_metadata, Unset):
             project_metadata = []
@@ -392,6 +390,10 @@ class Project:
 
         science_domain_code = self.science_domain_code
 
+        billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.billing_price_estimate, Unset):
+            billing_price_estimate = self.billing_price_estimate.to_dict()
+
         project_credit: Union[None, Unset, float]
         if isinstance(self.project_credit, Unset):
             project_credit = UNSET
@@ -402,9 +404,7 @@ class Project:
         if not isinstance(self.marketplace_resource_count, Unset):
             marketplace_resource_count = self.marketplace_resource_count.to_dict()
 
-        billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.billing_price_estimate, Unset):
-            billing_price_estimate = self.billing_price_estimate.to_dict()
+        resources_count = self.resources_count
 
         has_metrics = self.has_metrics
 
@@ -471,8 +471,6 @@ class Project:
             field_dict["is_industry"] = is_industry
         if image is not UNSET:
             field_dict["image"] = image
-        if resources_count is not UNSET:
-            field_dict["resources_count"] = resources_count
         if project_metadata is not UNSET:
             field_dict["project_metadata"] = project_metadata
         if max_service_accounts is not UNSET:
@@ -525,12 +523,14 @@ class Project:
             field_dict["science_domain_name"] = science_domain_name
         if science_domain_code is not UNSET:
             field_dict["science_domain_code"] = science_domain_code
+        if billing_price_estimate is not UNSET:
+            field_dict["billing_price_estimate"] = billing_price_estimate
         if project_credit is not UNSET:
             field_dict["project_credit"] = project_credit
         if marketplace_resource_count is not UNSET:
             field_dict["marketplace_resource_count"] = marketplace_resource_count
-        if billing_price_estimate is not UNSET:
-            field_dict["billing_price_estimate"] = billing_price_estimate
+        if resources_count is not UNSET:
+            field_dict["resources_count"] = resources_count
         if has_metrics is not UNSET:
             field_dict["has_metrics"] = has_metrics
         if awarded_proposal is not UNSET:
@@ -731,8 +731,6 @@ class Project:
 
         image = _parse_image(d.pop("image", UNSET))
 
-        resources_count = d.pop("resources_count", UNSET)
-
         project_metadata = []
         _project_metadata = d.pop("project_metadata", UNSET)
         for project_metadata_item_data in _project_metadata or []:
@@ -896,6 +894,13 @@ class Project:
 
         science_domain_code = d.pop("science_domain_code", UNSET)
 
+        _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
+        billing_price_estimate: Union[Unset, NestedPriceEstimate]
+        if isinstance(_billing_price_estimate, Unset):
+            billing_price_estimate = UNSET
+        else:
+            billing_price_estimate = NestedPriceEstimate.from_dict(_billing_price_estimate)
+
         def _parse_project_credit(data: object) -> Union[None, Unset, float]:
             if data is None:
                 return data
@@ -912,12 +917,7 @@ class Project:
         else:
             marketplace_resource_count = ProjectMarketplaceResourceCount.from_dict(_marketplace_resource_count)
 
-        _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
-        billing_price_estimate: Union[Unset, NestedPriceEstimate]
-        if isinstance(_billing_price_estimate, Unset):
-            billing_price_estimate = UNSET
-        else:
-            billing_price_estimate = NestedPriceEstimate.from_dict(_billing_price_estimate)
+        resources_count = d.pop("resources_count", UNSET)
 
         has_metrics = d.pop("has_metrics", UNSET)
 
@@ -965,7 +965,6 @@ class Project:
             oecd_fos_2007_label=oecd_fos_2007_label,
             is_industry=is_industry,
             image=image,
-            resources_count=resources_count,
             project_metadata=project_metadata,
             max_service_accounts=max_service_accounts,
             kind=kind,
@@ -992,9 +991,10 @@ class Project:
             science_domain_uuid=science_domain_uuid,
             science_domain_name=science_domain_name,
             science_domain_code=science_domain_code,
+            billing_price_estimate=billing_price_estimate,
             project_credit=project_credit,
             marketplace_resource_count=marketplace_resource_count,
-            billing_price_estimate=billing_price_estimate,
+            resources_count=resources_count,
             has_metrics=has_metrics,
             awarded_proposal=awarded_proposal,
         )

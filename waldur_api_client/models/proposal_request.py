@@ -24,6 +24,8 @@ class ProposalRequest:
         round_uuid (UUID):
         description (Union[Unset, str]):
         project_summary (Union[Unset, str]):
+        contact_emails (Union[Unset, str]): Comma-separated email addresses copied on every mail to the applicant about
+            the proposal, while its call asks for them (field_contact_emails).
         oecd_fos_2007_code (Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]):
         science_fields (Union[Unset, list['ProposalScienceFieldRequest']]): The research fields the proposal names, each
             a science sub-domain with a share, in the applicant's order.
@@ -33,6 +35,7 @@ class ProposalRequest:
     round_uuid: UUID
     description: Union[Unset, str] = UNSET
     project_summary: Union[Unset, str] = UNSET
+    contact_emails: Union[Unset, str] = UNSET
     oecd_fos_2007_code: Union[BlankEnum, None, OecdFos2007CodeEnum, Unset] = UNSET
     science_fields: Union[Unset, list["ProposalScienceFieldRequest"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -45,6 +48,8 @@ class ProposalRequest:
         description = self.description
 
         project_summary = self.project_summary
+
+        contact_emails = self.contact_emails
 
         oecd_fos_2007_code: Union[None, Unset, str]
         if isinstance(self.oecd_fos_2007_code, Unset):
@@ -75,6 +80,8 @@ class ProposalRequest:
             field_dict["description"] = description
         if project_summary is not UNSET:
             field_dict["project_summary"] = project_summary
+        if contact_emails is not UNSET:
+            field_dict["contact_emails"] = contact_emails
         if oecd_fos_2007_code is not UNSET:
             field_dict["oecd_fos_2007_code"] = oecd_fos_2007_code
         if science_fields is not UNSET:
@@ -94,6 +101,8 @@ class ProposalRequest:
         description = d.pop("description", UNSET)
 
         project_summary = d.pop("project_summary", UNSET)
+
+        contact_emails = d.pop("contact_emails", UNSET)
 
         def _parse_oecd_fos_2007_code(data: object) -> Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]:
             if data is None:
@@ -132,6 +141,7 @@ class ProposalRequest:
             round_uuid=round_uuid,
             description=description,
             project_summary=project_summary,
+            contact_emails=contact_emails,
             oecd_fos_2007_code=oecd_fos_2007_code,
             science_fields=science_fields,
         )

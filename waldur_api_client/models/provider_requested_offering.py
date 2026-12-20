@@ -53,6 +53,8 @@ class ProviderRequestedOffering:
         call (str):
         current_round (Union['NestedRound', None]): The call's round that matters now: the open one, else the next to
             open, else the one that ended last.
+        rounds (list['NestedRound']): The rounds whose proposals may request the offering. Empty: every round of the
+            call.
         proposals_count (int): Proposals, past their draft, requesting the offering in this call.
         offering_managers_count (int): People holding the offering manager role on the offering: the team the call's
             offering-team steps hand work to.
@@ -95,6 +97,7 @@ class ProviderRequestedOffering:
     call_state: CallStates
     call: str
     current_round: Union["NestedRound", None]
+    rounds: list["NestedRound"]
     proposals_count: int
     offering_managers_count: int
     team_steps_count: int
@@ -172,6 +175,11 @@ class ProviderRequestedOffering:
         else:
             current_round = self.current_round
 
+        rounds = []
+        for rounds_item_data in self.rounds:
+            rounds_item = rounds_item_data.to_dict()
+            rounds.append(rounds_item)
+
         proposals_count = self.proposals_count
 
         offering_managers_count = self.offering_managers_count
@@ -238,6 +246,7 @@ class ProviderRequestedOffering:
                 "call_state": call_state,
                 "call": call,
                 "current_round": current_round,
+                "rounds": rounds,
                 "proposals_count": proposals_count,
                 "offering_managers_count": offering_managers_count,
                 "team_steps_count": team_steps_count,
@@ -357,6 +366,13 @@ class ProviderRequestedOffering:
 
         current_round = _parse_current_round(d.pop("current_round"))
 
+        rounds = []
+        _rounds = d.pop("rounds")
+        for rounds_item_data in _rounds:
+            rounds_item = NestedRound.from_dict(rounds_item_data)
+
+            rounds.append(rounds_item)
+
         proposals_count = d.pop("proposals_count")
 
         offering_managers_count = d.pop("offering_managers_count")
@@ -440,6 +456,7 @@ class ProviderRequestedOffering:
             call_state=call_state,
             call=call,
             current_round=current_round,
+            rounds=rounds,
             proposals_count=proposals_count,
             offering_managers_count=offering_managers_count,
             team_steps_count=team_steps_count,

@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,8 +24,8 @@ class FinancialReport:
         name (str):
         uuid (UUID):
         created (datetime.datetime):
-        payment_profiles (list['PaymentProfile']):
         billing_price_estimate (NestedPriceEstimate):
+        payment_profiles (Union[None, list['PaymentProfile']]):
         abbreviation (Union[Unset, str]):
         accounting_start_date (Union[Unset, datetime.datetime]):
         registration_code (Union[Unset, str]):
@@ -35,8 +35,8 @@ class FinancialReport:
     name: str
     uuid: UUID
     created: datetime.datetime
-    payment_profiles: list["PaymentProfile"]
     billing_price_estimate: "NestedPriceEstimate"
+    payment_profiles: Union[None, list["PaymentProfile"]]
     abbreviation: Union[Unset, str] = UNSET
     accounting_start_date: Union[Unset, datetime.datetime] = UNSET
     registration_code: Union[Unset, str] = UNSET
@@ -50,12 +50,17 @@ class FinancialReport:
 
         created = self.created.isoformat()
 
-        payment_profiles = []
-        for payment_profiles_item_data in self.payment_profiles:
-            payment_profiles_item = payment_profiles_item_data.to_dict()
-            payment_profiles.append(payment_profiles_item)
-
         billing_price_estimate = self.billing_price_estimate.to_dict()
+
+        payment_profiles: Union[None, list[dict[str, Any]]]
+        if isinstance(self.payment_profiles, list):
+            payment_profiles = []
+            for payment_profiles_type_0_item_data in self.payment_profiles:
+                payment_profiles_type_0_item = payment_profiles_type_0_item_data.to_dict()
+                payment_profiles.append(payment_profiles_type_0_item)
+
+        else:
+            payment_profiles = self.payment_profiles
 
         abbreviation = self.abbreviation
 
@@ -74,8 +79,8 @@ class FinancialReport:
                 "name": name,
                 "uuid": uuid,
                 "created": created,
-                "payment_profiles": payment_profiles,
                 "billing_price_estimate": billing_price_estimate,
+                "payment_profiles": payment_profiles,
             }
         )
         if abbreviation is not UNSET:
@@ -101,14 +106,27 @@ class FinancialReport:
 
         created = isoparse(d.pop("created"))
 
-        payment_profiles = []
-        _payment_profiles = d.pop("payment_profiles")
-        for payment_profiles_item_data in _payment_profiles:
-            payment_profiles_item = PaymentProfile.from_dict(payment_profiles_item_data)
-
-            payment_profiles.append(payment_profiles_item)
-
         billing_price_estimate = NestedPriceEstimate.from_dict(d.pop("billing_price_estimate"))
+
+        def _parse_payment_profiles(data: object) -> Union[None, list["PaymentProfile"]]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                payment_profiles_type_0 = []
+                _payment_profiles_type_0 = data
+                for payment_profiles_type_0_item_data in _payment_profiles_type_0:
+                    payment_profiles_type_0_item = PaymentProfile.from_dict(payment_profiles_type_0_item_data)
+
+                    payment_profiles_type_0.append(payment_profiles_type_0_item)
+
+                return payment_profiles_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, list["PaymentProfile"]], data)
+
+        payment_profiles = _parse_payment_profiles(d.pop("payment_profiles"))
 
         abbreviation = d.pop("abbreviation", UNSET)
 
@@ -127,8 +145,8 @@ class FinancialReport:
             name=name,
             uuid=uuid,
             created=created,
-            payment_profiles=payment_profiles,
             billing_price_estimate=billing_price_estimate,
+            payment_profiles=payment_profiles,
             abbreviation=abbreviation,
             accounting_start_date=accounting_start_date,
             registration_code=registration_code,

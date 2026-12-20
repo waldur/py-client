@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -32,7 +32,7 @@ class MarketplaceProviderCustomer:
         projects (Union[Unset, list['ProviderProject']]):
         users (Union[Unset, list['ProviderUser']]):
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
-        payment_profiles (Union[Unset, list['PaymentProfile']]):
+        payment_profiles (Union[None, Unset, list['PaymentProfile']]):
     """
 
     uuid: Union[Unset, UUID] = UNSET
@@ -46,7 +46,7 @@ class MarketplaceProviderCustomer:
     projects: Union[Unset, list["ProviderProject"]] = UNSET
     users: Union[Unset, list["ProviderUser"]] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
-    payment_profiles: Union[Unset, list["PaymentProfile"]] = UNSET
+    payment_profiles: Union[None, Unset, list["PaymentProfile"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -86,12 +86,17 @@ class MarketplaceProviderCustomer:
         if not isinstance(self.billing_price_estimate, Unset):
             billing_price_estimate = self.billing_price_estimate.to_dict()
 
-        payment_profiles: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.payment_profiles, Unset):
+        payment_profiles: Union[None, Unset, list[dict[str, Any]]]
+        if isinstance(self.payment_profiles, Unset):
+            payment_profiles = UNSET
+        elif isinstance(self.payment_profiles, list):
             payment_profiles = []
-            for payment_profiles_item_data in self.payment_profiles:
-                payment_profiles_item = payment_profiles_item_data.to_dict()
-                payment_profiles.append(payment_profiles_item)
+            for payment_profiles_type_0_item_data in self.payment_profiles:
+                payment_profiles_type_0_item = payment_profiles_type_0_item_data.to_dict()
+                payment_profiles.append(payment_profiles_type_0_item)
+
+        else:
+            payment_profiles = self.payment_profiles
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -173,12 +178,27 @@ class MarketplaceProviderCustomer:
         else:
             billing_price_estimate = NestedPriceEstimate.from_dict(_billing_price_estimate)
 
-        payment_profiles = []
-        _payment_profiles = d.pop("payment_profiles", UNSET)
-        for payment_profiles_item_data in _payment_profiles or []:
-            payment_profiles_item = PaymentProfile.from_dict(payment_profiles_item_data)
+        def _parse_payment_profiles(data: object) -> Union[None, Unset, list["PaymentProfile"]]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                payment_profiles_type_0 = []
+                _payment_profiles_type_0 = data
+                for payment_profiles_type_0_item_data in _payment_profiles_type_0:
+                    payment_profiles_type_0_item = PaymentProfile.from_dict(payment_profiles_type_0_item_data)
 
-            payment_profiles.append(payment_profiles_item)
+                    payment_profiles_type_0.append(payment_profiles_type_0_item)
+
+                return payment_profiles_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, list["PaymentProfile"]], data)
+
+        payment_profiles = _parse_payment_profiles(d.pop("payment_profiles", UNSET))
 
         marketplace_provider_customer = cls(
             uuid=uuid,

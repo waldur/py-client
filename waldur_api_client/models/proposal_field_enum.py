@@ -41,6 +41,7 @@ class ProposalFieldEnum(str, Enum):
     CAN_SUBMIT = "can_submit"
     COMPLETED_AT = "completed_at"
     COMPLIANCE_STATUS = "compliance_status"
+    CONTACT_EMAILS = "contact_emails"
     CREATED = "created"
     CREATED_BY = "created_by"
     CREATED_BY_NAME = "created_by_name"

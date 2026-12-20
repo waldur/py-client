@@ -24,6 +24,8 @@ class ProposalUpdateProjectDetailsRequest:
             Replaces those it has; left out, they are kept.
         requested_duration_months (Union[None, Unset, int]): The project length, in months: one of the call's
             allowed_duration_months.
+        contact_emails (Union[Unset, str]): Comma-separated email addresses copied on every mail to the applicant about
+            the proposal, while its call asks for them (field_contact_emails).
     """
 
     name: str
@@ -31,6 +33,7 @@ class ProposalUpdateProjectDetailsRequest:
     project_summary: Union[Unset, str] = UNSET
     science_fields: Union[Unset, list["ProposalScienceFieldRequest"]] = UNSET
     requested_duration_months: Union[None, Unset, int] = UNSET
+    contact_emails: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,6 +56,8 @@ class ProposalUpdateProjectDetailsRequest:
         else:
             requested_duration_months = self.requested_duration_months
 
+        contact_emails = self.contact_emails
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -68,6 +73,8 @@ class ProposalUpdateProjectDetailsRequest:
             field_dict["science_fields"] = science_fields
         if requested_duration_months is not UNSET:
             field_dict["requested_duration_months"] = requested_duration_months
+        if contact_emails is not UNSET:
+            field_dict["contact_emails"] = contact_emails
 
         return field_dict
 
@@ -98,12 +105,15 @@ class ProposalUpdateProjectDetailsRequest:
 
         requested_duration_months = _parse_requested_duration_months(d.pop("requested_duration_months", UNSET))
 
+        contact_emails = d.pop("contact_emails", UNSET)
+
         proposal_update_project_details_request = cls(
             name=name,
             description=description,
             project_summary=project_summary,
             science_fields=science_fields,
             requested_duration_months=requested_duration_months,
+            contact_emails=contact_emails,
         )
 
         proposal_update_project_details_request.additional_properties = d

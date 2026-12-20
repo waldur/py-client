@@ -96,7 +96,6 @@ class OpenStackInstance:
         external_address (Union[Unset, list[str]]):
         metadata (Union[Unset, OpenStackInstanceMetadata]): Nova instance metadata as string-to-string pairs. At most
             128 entries; keys and values up to 255 characters.
-        rancher_cluster (Union['RancherClusterReference', None, Unset]):
         marketplace_offering_uuid (Union[None, Unset, str]):
         marketplace_offering_name (Union[None, Unset, str]):
         marketplace_offering_type (Union[None, Unset, str]):
@@ -109,6 +108,7 @@ class OpenStackInstance:
         marketplace_resource_state (Union[None, Unset, str]):
         is_usage_based (Union[None, Unset, bool]):
         is_limit_based (Union[None, Unset, bool]):
+        rancher_cluster (Union['RancherClusterReference', None, Unset]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -169,7 +169,6 @@ class OpenStackInstance:
     tenant: Union[Unset, str] = UNSET
     external_address: Union[Unset, list[str]] = UNSET
     metadata: Union[Unset, "OpenStackInstanceMetadata"] = UNSET
-    rancher_cluster: Union["RancherClusterReference", None, Unset] = UNSET
     marketplace_offering_uuid: Union[None, Unset, str] = UNSET
     marketplace_offering_name: Union[None, Unset, str] = UNSET
     marketplace_offering_type: Union[None, Unset, str] = UNSET
@@ -183,6 +182,7 @@ class OpenStackInstance:
     marketplace_resource_state: Union[None, Unset, str] = UNSET
     is_usage_based: Union[None, Unset, bool] = UNSET
     is_limit_based: Union[None, Unset, bool] = UNSET
+    rancher_cluster: Union["RancherClusterReference", None, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -397,14 +397,6 @@ class OpenStackInstance:
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
 
-        rancher_cluster: Union[None, Unset, dict[str, Any]]
-        if isinstance(self.rancher_cluster, Unset):
-            rancher_cluster = UNSET
-        elif isinstance(self.rancher_cluster, RancherClusterReference):
-            rancher_cluster = self.rancher_cluster.to_dict()
-        else:
-            rancher_cluster = self.rancher_cluster
-
         marketplace_offering_uuid: Union[None, Unset, str]
         if isinstance(self.marketplace_offering_uuid, Unset):
             marketplace_offering_uuid = UNSET
@@ -474,6 +466,14 @@ class OpenStackInstance:
             is_limit_based = UNSET
         else:
             is_limit_based = self.is_limit_based
+
+        rancher_cluster: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.rancher_cluster, Unset):
+            rancher_cluster = UNSET
+        elif isinstance(self.rancher_cluster, RancherClusterReference):
+            rancher_cluster = self.rancher_cluster.to_dict()
+        else:
+            rancher_cluster = self.rancher_cluster
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -594,8 +594,6 @@ class OpenStackInstance:
             field_dict["external_address"] = external_address
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
-        if rancher_cluster is not UNSET:
-            field_dict["rancher_cluster"] = rancher_cluster
         if marketplace_offering_uuid is not UNSET:
             field_dict["marketplace_offering_uuid"] = marketplace_offering_uuid
         if marketplace_offering_name is not UNSET:
@@ -618,6 +616,8 @@ class OpenStackInstance:
             field_dict["is_usage_based"] = is_usage_based
         if is_limit_based is not UNSET:
             field_dict["is_limit_based"] = is_limit_based
+        if rancher_cluster is not UNSET:
+            field_dict["rancher_cluster"] = rancher_cluster
 
         return field_dict
 
@@ -909,23 +909,6 @@ class OpenStackInstance:
         else:
             metadata = OpenStackInstanceMetadata.from_dict(_metadata)
 
-        def _parse_rancher_cluster(data: object) -> Union["RancherClusterReference", None, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                rancher_cluster_type_1 = RancherClusterReference.from_dict(data)
-
-                return rancher_cluster_type_1
-            except:  # noqa: E722
-                pass
-            return cast(Union["RancherClusterReference", None, Unset], data)
-
-        rancher_cluster = _parse_rancher_cluster(d.pop("rancher_cluster", UNSET))
-
         def _parse_marketplace_offering_uuid(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1039,6 +1022,23 @@ class OpenStackInstance:
 
         is_limit_based = _parse_is_limit_based(d.pop("is_limit_based", UNSET))
 
+        def _parse_rancher_cluster(data: object) -> Union["RancherClusterReference", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rancher_cluster_type_1 = RancherClusterReference.from_dict(data)
+
+                return rancher_cluster_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["RancherClusterReference", None, Unset], data)
+
+        rancher_cluster = _parse_rancher_cluster(d.pop("rancher_cluster", UNSET))
+
         open_stack_instance = cls(
             url=url,
             uuid=uuid,
@@ -1098,7 +1098,6 @@ class OpenStackInstance:
             tenant=tenant,
             external_address=external_address,
             metadata=metadata,
-            rancher_cluster=rancher_cluster,
             marketplace_offering_uuid=marketplace_offering_uuid,
             marketplace_offering_name=marketplace_offering_name,
             marketplace_offering_type=marketplace_offering_type,
@@ -1110,6 +1109,7 @@ class OpenStackInstance:
             marketplace_resource_state=marketplace_resource_state,
             is_usage_based=is_usage_based,
             is_limit_based=is_limit_based,
+            rancher_cluster=rancher_cluster,
         )
 
         open_stack_instance.additional_properties = d

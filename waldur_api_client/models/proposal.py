@@ -41,6 +41,8 @@ class Proposal:
         description (Union[Unset, str]):
         project_name (Union[Unset, str]):
         project_summary (Union[Unset, str]):
+        contact_emails (Union[Unset, str]): Comma-separated email addresses copied on every mail to the applicant about
+            the proposal, while its call asks for them (field_contact_emails).
         supporting_documentation (Union[Unset, list['ProposalDocumentation']]):
         state (Union[Unset, ProposalStates]):
         approved_by (Union[None, Unset, str]):
@@ -138,6 +140,7 @@ class Proposal:
     description: Union[Unset, str] = UNSET
     project_name: Union[Unset, str] = UNSET
     project_summary: Union[Unset, str] = UNSET
+    contact_emails: Union[Unset, str] = UNSET
     supporting_documentation: Union[Unset, list["ProposalDocumentation"]] = UNSET
     state: Union[Unset, ProposalStates] = UNSET
     approved_by: Union[None, Unset, str] = UNSET
@@ -223,6 +226,8 @@ class Proposal:
         project_name = self.project_name
 
         project_summary = self.project_summary
+
+        contact_emails = self.contact_emails
 
         supporting_documentation: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.supporting_documentation, Unset):
@@ -534,6 +539,8 @@ class Proposal:
             field_dict["project_name"] = project_name
         if project_summary is not UNSET:
             field_dict["project_summary"] = project_summary
+        if contact_emails is not UNSET:
+            field_dict["contact_emails"] = contact_emails
         if supporting_documentation is not UNSET:
             field_dict["supporting_documentation"] = supporting_documentation
         if state is not UNSET:
@@ -697,6 +704,8 @@ class Proposal:
         project_name = d.pop("project_name", UNSET)
 
         project_summary = d.pop("project_summary", UNSET)
+
+        contact_emails = d.pop("contact_emails", UNSET)
 
         supporting_documentation = []
         _supporting_documentation = d.pop("supporting_documentation", UNSET)
@@ -1161,6 +1170,7 @@ class Proposal:
             description=description,
             project_name=project_name,
             project_summary=project_summary,
+            contact_emails=contact_emails,
             supporting_documentation=supporting_documentation,
             state=state,
             approved_by=approved_by,

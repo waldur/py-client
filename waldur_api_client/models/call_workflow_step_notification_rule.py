@@ -37,6 +37,8 @@ class CallWorkflowStepNotificationRule:
             whose holders are notified. Empty notifies the proposal creator and every member of the proposal team.
         proposal_role (Union[None, UUID, Unset]): Only for the proposal_role audience: the call's evaluator role whose
             holders are notified.
+        extra_emails (Union[Unset, str]): Comma-separated email addresses copied on every mail the rule sends, whatever
+            its audience: a mailbox that does not change from one proposal to the next.
     """
 
     url: str
@@ -54,6 +56,7 @@ class CallWorkflowStepNotificationRule:
     is_enabled: Union[Unset, bool] = UNSET
     notified_proposal_roles: Union[Unset, list[str]] = UNSET
     proposal_role: Union[None, UUID, Unset] = UNSET
+    extra_emails: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -100,6 +103,8 @@ class CallWorkflowStepNotificationRule:
         else:
             proposal_role = self.proposal_role
 
+        extra_emails = self.extra_emails
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -125,6 +130,8 @@ class CallWorkflowStepNotificationRule:
             field_dict["notified_proposal_roles"] = notified_proposal_roles
         if proposal_role is not UNSET:
             field_dict["proposal_role"] = proposal_role
+        if extra_emails is not UNSET:
+            field_dict["extra_emails"] = extra_emails
 
         return field_dict
 
@@ -188,6 +195,8 @@ class CallWorkflowStepNotificationRule:
 
         proposal_role = _parse_proposal_role(d.pop("proposal_role", UNSET))
 
+        extra_emails = d.pop("extra_emails", UNSET)
+
         call_workflow_step_notification_rule = cls(
             url=url,
             uuid=uuid,
@@ -204,6 +213,7 @@ class CallWorkflowStepNotificationRule:
             is_enabled=is_enabled,
             notified_proposal_roles=notified_proposal_roles,
             proposal_role=proposal_role,
+            extra_emails=extra_emails,
         )
 
         call_workflow_step_notification_rule.additional_properties = d
