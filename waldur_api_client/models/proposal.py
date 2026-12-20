@@ -113,6 +113,9 @@ class Proposal:
         offering_team_providers (Union[Unset, list['OfferingTeamProvider']]): The providers whose offering requested by
             the proposal the caller holds a role on -- its managers, or someone its part of a step can be handed to: each
             opens the proposal as that offering's team. Empty for everyone else.
+        offering_team_views (Union[Unset, list['OfferingTeamProvider']]): The providers whose offering team's view of
+            the proposal the caller may open: those of ``offering_team_providers``, and for staff and support, who look into
+            any provider, every provider whose offering the proposal requests. Empty for everyone else.
         workflow_step (Union[None, Unset, str]): Key of the call step the proposal stands in.
         status_labels (Union[Unset, list['ProposalStatusLabel']]): What the call configured the caller's dashboard to
             call the proposal's current stage: one label per step of the stage that has one for the caller (several when the
@@ -196,6 +199,7 @@ class Proposal:
     open_change_requests: Union[Unset, list["ProposalChangeRequest"]] = UNSET
     reads_own_offerings_only: Union[Unset, bool] = UNSET
     offering_team_providers: Union[Unset, list["OfferingTeamProvider"]] = UNSET
+    offering_team_views: Union[Unset, list["OfferingTeamProvider"]] = UNSET
     workflow_step: Union[None, Unset, str] = UNSET
     status_labels: Union[Unset, list["ProposalStatusLabel"]] = UNSET
     requested_duration_months: Union[None, Unset, int] = UNSET
@@ -455,6 +459,13 @@ class Proposal:
                 offering_team_providers_item = offering_team_providers_item_data.to_dict()
                 offering_team_providers.append(offering_team_providers_item)
 
+        offering_team_views: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.offering_team_views, Unset):
+            offering_team_views = []
+            for offering_team_views_item_data in self.offering_team_views:
+                offering_team_views_item = offering_team_views_item_data.to_dict()
+                offering_team_views.append(offering_team_views_item)
+
         workflow_step: Union[None, Unset, str]
         if isinstance(self.workflow_step, Unset):
             workflow_step = UNSET
@@ -651,6 +662,8 @@ class Proposal:
             field_dict["reads_own_offerings_only"] = reads_own_offerings_only
         if offering_team_providers is not UNSET:
             field_dict["offering_team_providers"] = offering_team_providers
+        if offering_team_views is not UNSET:
+            field_dict["offering_team_views"] = offering_team_views
         if workflow_step is not UNSET:
             field_dict["workflow_step"] = workflow_step
         if status_labels is not UNSET:
@@ -1041,6 +1054,13 @@ class Proposal:
 
             offering_team_providers.append(offering_team_providers_item)
 
+        offering_team_views = []
+        _offering_team_views = d.pop("offering_team_views", UNSET)
+        for offering_team_views_item_data in _offering_team_views or []:
+            offering_team_views_item = OfferingTeamProvider.from_dict(offering_team_views_item_data)
+
+            offering_team_views.append(offering_team_views_item)
+
         def _parse_workflow_step(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1226,6 +1246,7 @@ class Proposal:
             open_change_requests=open_change_requests,
             reads_own_offerings_only=reads_own_offerings_only,
             offering_team_providers=offering_team_providers,
+            offering_team_views=offering_team_views,
             workflow_step=workflow_step,
             status_labels=status_labels,
             requested_duration_months=requested_duration_months,

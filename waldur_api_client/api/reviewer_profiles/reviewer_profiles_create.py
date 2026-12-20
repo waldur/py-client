@@ -6,13 +6,13 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.reviewer_profile import ReviewerProfile
-from ...models.reviewer_profile_request import ReviewerProfileRequest
+from ...models.reviewer_profile_create_request import ReviewerProfileCreateRequest
 from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: ReviewerProfileRequest,
+    body: ReviewerProfileCreateRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -53,11 +53,13 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: ReviewerProfileRequest,
+    body: ReviewerProfileCreateRequest,
 ) -> Response[ReviewerProfile]:
-    """
+    """Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a
+    second is refused.
+
     Args:
-        body (ReviewerProfileRequest):
+        body (ReviewerProfileCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -81,11 +83,13 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: ReviewerProfileRequest,
+    body: ReviewerProfileCreateRequest,
 ) -> ReviewerProfile:
-    """
+    """Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a
+    second is refused.
+
     Args:
-        body (ReviewerProfileRequest):
+        body (ReviewerProfileCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -104,11 +108,13 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: ReviewerProfileRequest,
+    body: ReviewerProfileCreateRequest,
 ) -> Response[ReviewerProfile]:
-    """
+    """Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a
+    second is refused.
+
     Args:
-        body (ReviewerProfileRequest):
+        body (ReviewerProfileCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -130,11 +136,13 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: ReviewerProfileRequest,
+    body: ReviewerProfileCreateRequest,
 ) -> ReviewerProfile:
-    """
+    """Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a
+    second is refused.
+
     Args:
-        body (ReviewerProfileRequest):
+        body (ReviewerProfileCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.

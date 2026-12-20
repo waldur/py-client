@@ -4538,7 +4538,7 @@ Module: `waldur_api_client.api.reviewer_profiles`
 
 - `reviewer_profiles_list` GET `/api/reviewer-profiles/` (8 query params)
 - `reviewer_profiles_count` HEAD `/api/reviewer-profiles/` — Get number of items in the collection matching the request parameters (8 query params)
-- `reviewer_profiles_create` POST `/api/reviewer-profiles/` (request body)
+- `reviewer_profiles_create` POST `/api/reviewer-profiles/` — Create the reviewer profile of the current user, as POST to me/ does (request body)
 - `reviewer_profiles_me_retrieve` GET `/api/reviewer-profiles/me/` — Get or create reviewer profile for the current user (no params)
 - `reviewer_profiles_me_count` HEAD `/api/reviewer-profiles/me/` — Get number of items in the collection matching the request parameters (no params)
 - `reviewer_profiles_me` POST `/api/reviewer-profiles/me/` — Get or create reviewer profile for the current user (request body)

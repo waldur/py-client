@@ -54,6 +54,7 @@ class ProposalFieldEnum(str, Enum):
     OECD_FOS_2007_CODE = "oecd_fos_2007_code"
     OECD_FOS_2007_LABEL = "oecd_fos_2007_label"
     OFFERING_TEAM_PROVIDERS = "offering_team_providers"
+    OFFERING_TEAM_VIEWS = "offering_team_views"
     OPEN_CHANGE_REQUESTS = "open_change_requests"
     OPEN_RUN_PHASE = "open_run_phase"
     OPEN_RUN_UUID = "open_run_uuid"

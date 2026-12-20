@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261220181514
+# Version: 8.1.5-rc.14.dev.20261220204041
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -29371,6 +29371,8 @@ Query parameters (8):
 
 ### reviewer_profiles_create
 POST /api/reviewer-profiles/
+Summary: Create the reviewer profile of the current user, as POST to me/ does
+Description: Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 Request body: yes
 
 ### reviewer_profiles_me_retrieve
