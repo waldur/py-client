@@ -19,6 +19,8 @@ class ExpertContract:
         uuid (UUID):
         call (UUID):
         call_name (str):
+        call_requires_contract (bool): The call grants its expert roles only under a signed contract; otherwise the
+            contract is on record and nothing waits for it.
         round_name (Union[None, str]):
         user (UUID):
         user_full_name (str):
@@ -42,6 +44,7 @@ class ExpertContract:
     uuid: UUID
     call: UUID
     call_name: str
+    call_requires_contract: bool
     round_name: Union[None, str]
     user: UUID
     user_full_name: str
@@ -65,6 +68,8 @@ class ExpertContract:
         call = str(self.call)
 
         call_name = self.call_name
+
+        call_requires_contract = self.call_requires_contract
 
         round_name: Union[None, str]
         round_name = self.round_name
@@ -129,6 +134,7 @@ class ExpertContract:
                 "uuid": uuid,
                 "call": call,
                 "call_name": call_name,
+                "call_requires_contract": call_requires_contract,
                 "round_name": round_name,
                 "user": user,
                 "user_full_name": user_full_name,
@@ -163,6 +169,8 @@ class ExpertContract:
         call = UUID(d.pop("call"))
 
         call_name = d.pop("call_name")
+
+        call_requires_contract = d.pop("call_requires_contract")
 
         def _parse_round_name(data: object) -> Union[None, str]:
             if data is None:
@@ -268,6 +276,7 @@ class ExpertContract:
             uuid=uuid,
             call=call,
             call_name=call_name,
+            call_requires_contract=call_requires_contract,
             round_name=round_name,
             user=user,
             user_full_name=user_full_name,
