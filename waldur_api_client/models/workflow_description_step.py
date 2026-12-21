@@ -54,6 +54,8 @@ class WorkflowDescriptionStep:
         include_award_response (bool):
         allows_change_requests (bool):
         allows_conditional_acceptance (bool):
+        collects_recommended_amounts (bool): Whether the offering's team records the amounts it recommends with its
+            assessment.
         completer (Union[None, str]):
         completer_proposal_role (Union[None, str]):
         completion_lead_only (bool):
@@ -100,6 +102,7 @@ class WorkflowDescriptionStep:
     include_award_response: bool
     allows_change_requests: bool
     allows_conditional_acceptance: bool
+    collects_recommended_amounts: bool
     completer: Union[None, str]
     completer_proposal_role: Union[None, str]
     completion_lead_only: bool
@@ -193,6 +196,8 @@ class WorkflowDescriptionStep:
 
         allows_conditional_acceptance = self.allows_conditional_acceptance
 
+        collects_recommended_amounts = self.collects_recommended_amounts
+
         completer: Union[None, str]
         completer = self.completer
 
@@ -280,6 +285,7 @@ class WorkflowDescriptionStep:
                 "include_award_response": include_award_response,
                 "allows_change_requests": allows_change_requests,
                 "allows_conditional_acceptance": allows_conditional_acceptance,
+                "collects_recommended_amounts": collects_recommended_amounts,
                 "completer": completer,
                 "completer_proposal_role": completer_proposal_role,
                 "completion_lead_only": completion_lead_only,
@@ -433,6 +439,8 @@ class WorkflowDescriptionStep:
 
         allows_conditional_acceptance = d.pop("allows_conditional_acceptance")
 
+        collects_recommended_amounts = d.pop("collects_recommended_amounts")
+
         def _parse_completer(data: object) -> Union[None, str]:
             if data is None:
                 return data
@@ -560,6 +568,7 @@ class WorkflowDescriptionStep:
             include_award_response=include_award_response,
             allows_change_requests=allows_change_requests,
             allows_conditional_acceptance=allows_conditional_acceptance,
+            collects_recommended_amounts=collects_recommended_amounts,
             completer=completer,
             completer_proposal_role=completer_proposal_role,
             completion_lead_only=completion_lead_only,

@@ -90,6 +90,9 @@ class PatchedCallWorkflowStepRequest:
             meanwhile. Not for the allocation decision nor an applicant step.
         allows_conditional_acceptance (Union[Unset, bool]): Per-offering assessment: a contribution may accept a
             requested offering under conditions. Off, it accepts or rejects it.
+        collects_recommended_amounts (Union[Unset, bool]): Per-offering assessment: the offering's team may record, with
+            its outcome, the amount it recommends of each component the proposal requests of the offering, in the units of
+            the request.
         transition_mode (Union[Unset, TransitionModeEnum]):
         run_condition (Union['StepRunConditionRequest', None, Unset]): When the step runs: empty to run on every
             proposal; the key of an earlier step and the outcomes of it, or of its contributions, on which it runs; or the
@@ -159,6 +162,7 @@ class PatchedCallWorkflowStepRequest:
     collects_reviewer_suggestions: Union[Unset, bool] = UNSET
     allows_change_requests: Union[Unset, bool] = UNSET
     allows_conditional_acceptance: Union[Unset, bool] = UNSET
+    collects_recommended_amounts: Union[Unset, bool] = UNSET
     transition_mode: Union[Unset, TransitionModeEnum] = UNSET
     run_condition: Union["StepRunConditionRequest", None, Unset] = UNSET
     parallel_with_previous: Union[Unset, bool] = UNSET
@@ -313,6 +317,8 @@ class PatchedCallWorkflowStepRequest:
 
         allows_conditional_acceptance = self.allows_conditional_acceptance
 
+        collects_recommended_amounts = self.collects_recommended_amounts
+
         transition_mode: Union[Unset, str] = UNSET
         if not isinstance(self.transition_mode, Unset):
             transition_mode = self.transition_mode.value
@@ -449,6 +455,8 @@ class PatchedCallWorkflowStepRequest:
             field_dict["allows_change_requests"] = allows_change_requests
         if allows_conditional_acceptance is not UNSET:
             field_dict["allows_conditional_acceptance"] = allows_conditional_acceptance
+        if collects_recommended_amounts is not UNSET:
+            field_dict["collects_recommended_amounts"] = collects_recommended_amounts
         if transition_mode is not UNSET:
             field_dict["transition_mode"] = transition_mode
         if run_condition is not UNSET:
@@ -692,6 +700,8 @@ class PatchedCallWorkflowStepRequest:
 
         allows_conditional_acceptance = d.pop("allows_conditional_acceptance", UNSET)
 
+        collects_recommended_amounts = d.pop("collects_recommended_amounts", UNSET)
+
         _transition_mode = d.pop("transition_mode", UNSET)
         transition_mode: Union[Unset, TransitionModeEnum]
         if isinstance(_transition_mode, Unset):
@@ -828,6 +838,7 @@ class PatchedCallWorkflowStepRequest:
             collects_reviewer_suggestions=collects_reviewer_suggestions,
             allows_change_requests=allows_change_requests,
             allows_conditional_acceptance=allows_conditional_acceptance,
+            collects_recommended_amounts=collects_recommended_amounts,
             transition_mode=transition_mode,
             run_condition=run_condition,
             parallel_with_previous=parallel_with_previous,

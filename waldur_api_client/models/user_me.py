@@ -13,6 +13,7 @@ from ..models.gender_enum import GenderEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.cookie_consent import CookieConsent
     from ..models.me_permission import MePermission
     from ..models.profile_completeness import ProfileCompleteness
     from ..models.user_me_attribute_sources import UserMeAttributeSources
@@ -69,6 +70,7 @@ class UserMe:
         identity_source (Union[Unset, str]): Indicates what identity provider was used.
         should_protect_user_details (Union[Unset, bool]):
         has_active_session (Union[Unset, bool]):
+        cookie_consent (Union[Unset, CookieConsent]):
         has_usable_password (Union[Unset, bool]):
         has_passkey (Union[Unset, bool]):
         passkey_count (Union[Unset, int]):
@@ -156,6 +158,7 @@ class UserMe:
     identity_source: Union[Unset, str] = UNSET
     should_protect_user_details: Union[Unset, bool] = UNSET
     has_active_session: Union[Unset, bool] = UNSET
+    cookie_consent: Union[Unset, "CookieConsent"] = UNSET
     has_usable_password: Union[Unset, bool] = UNSET
     has_passkey: Union[Unset, bool] = UNSET
     passkey_count: Union[Unset, int] = UNSET
@@ -313,6 +316,10 @@ class UserMe:
         should_protect_user_details = self.should_protect_user_details
 
         has_active_session = self.has_active_session
+
+        cookie_consent: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.cookie_consent, Unset):
+            cookie_consent = self.cookie_consent.to_dict()
 
         has_usable_password = self.has_usable_password
 
@@ -502,6 +509,8 @@ class UserMe:
             field_dict["should_protect_user_details"] = should_protect_user_details
         if has_active_session is not UNSET:
             field_dict["has_active_session"] = has_active_session
+        if cookie_consent is not UNSET:
+            field_dict["cookie_consent"] = cookie_consent
         if has_usable_password is not UNSET:
             field_dict["has_usable_password"] = has_usable_password
         if has_passkey is not UNSET:
@@ -575,6 +584,7 @@ class UserMe:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cookie_consent import CookieConsent
         from ..models.me_permission import MePermission
         from ..models.profile_completeness import ProfileCompleteness
         from ..models.user_me_attribute_sources import UserMeAttributeSources
@@ -745,6 +755,13 @@ class UserMe:
         should_protect_user_details = d.pop("should_protect_user_details", UNSET)
 
         has_active_session = d.pop("has_active_session", UNSET)
+
+        _cookie_consent = d.pop("cookie_consent", UNSET)
+        cookie_consent: Union[Unset, CookieConsent]
+        if isinstance(_cookie_consent, Unset):
+            cookie_consent = UNSET
+        else:
+            cookie_consent = CookieConsent.from_dict(_cookie_consent)
 
         has_usable_password = d.pop("has_usable_password", UNSET)
 
@@ -924,6 +941,7 @@ class UserMe:
             identity_source=identity_source,
             should_protect_user_details=should_protect_user_details,
             has_active_session=has_active_session,
+            cookie_consent=cookie_consent,
             has_usable_password=has_usable_password,
             has_passkey=has_passkey,
             passkey_count=passkey_count,

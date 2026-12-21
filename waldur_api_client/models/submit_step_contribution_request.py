@@ -1,11 +1,17 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.submit_step_contribution_request_recommended_limits import (
+        SubmitStepContributionRequestRecommendedLimits,
+    )
+
 
 T = TypeVar("T", bound="SubmitStepContributionRequest")
 
@@ -21,6 +27,9 @@ class SubmitStepContributionRequest:
         outcome (Union[Unset, str]): What the contribution concludes. On a per-offering step one of accepted,
             conditionally_accepted or rejected; elsewhere, if given, one of the step's outcomes. Default: ''.
         conditions (Union[Unset, str]): Conditions of a conditional acceptance. Default: ''.
+        recommended_limits (Union[Unset, SubmitStepContributionRequestRecommendedLimits]): On a step collecting
+            recommended amounts, a per-offering slot's recommended amount of each component the proposal requests of the
+            offering, {<component type>: amount}, in the units of the request's limits. Optional; fixed once submitted.
         comment (Union[Unset, str]):  Default: ''.
     """
 
@@ -28,6 +37,7 @@ class SubmitStepContributionRequest:
     step_uuid: Union[None, UUID, Unset] = UNSET
     outcome: Union[Unset, str] = ""
     conditions: Union[Unset, str] = ""
+    recommended_limits: Union[Unset, "SubmitStepContributionRequestRecommendedLimits"] = UNSET
     comment: Union[Unset, str] = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,6 +62,10 @@ class SubmitStepContributionRequest:
 
         conditions = self.conditions
 
+        recommended_limits: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.recommended_limits, Unset):
+            recommended_limits = self.recommended_limits.to_dict()
+
         comment = self.comment
 
         field_dict: dict[str, Any] = {}
@@ -65,6 +79,8 @@ class SubmitStepContributionRequest:
             field_dict["outcome"] = outcome
         if conditions is not UNSET:
             field_dict["conditions"] = conditions
+        if recommended_limits is not UNSET:
+            field_dict["recommended_limits"] = recommended_limits
         if comment is not UNSET:
             field_dict["comment"] = comment
 
@@ -72,6 +88,10 @@ class SubmitStepContributionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.submit_step_contribution_request_recommended_limits import (
+            SubmitStepContributionRequestRecommendedLimits,
+        )
+
         d = dict(src_dict)
 
         def _parse_contribution_uuid(data: object) -> Union[None, UUID, Unset]:
@@ -112,6 +132,13 @@ class SubmitStepContributionRequest:
 
         conditions = d.pop("conditions", UNSET)
 
+        _recommended_limits = d.pop("recommended_limits", UNSET)
+        recommended_limits: Union[Unset, SubmitStepContributionRequestRecommendedLimits]
+        if isinstance(_recommended_limits, Unset):
+            recommended_limits = UNSET
+        else:
+            recommended_limits = SubmitStepContributionRequestRecommendedLimits.from_dict(_recommended_limits)
+
         comment = d.pop("comment", UNSET)
 
         submit_step_contribution_request = cls(
@@ -119,6 +146,7 @@ class SubmitStepContributionRequest:
             step_uuid=step_uuid,
             outcome=outcome,
             conditions=conditions,
+            recommended_limits=recommended_limits,
             comment=comment,
         )
 

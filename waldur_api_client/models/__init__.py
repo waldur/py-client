@@ -703,6 +703,8 @@ from .complete_round_refusal import CompleteRoundRefusal
 from .complete_round_response import CompleteRoundResponse
 from .complete_round_workflow_step_request import CompleteRoundWorkflowStepRequest
 from .complete_round_workflow_step_response import CompleteRoundWorkflowStepResponse
+from .complete_step_for_selection_request import CompleteStepForSelectionRequest
+from .complete_step_for_selection_response import CompleteStepForSelectionResponse
 from .complete_workflow_step_request import CompleteWorkflowStepRequest
 from .complete_workflow_step_response import CompleteWorkflowStepResponse
 from .compliance_overview import ComplianceOverview
@@ -793,6 +795,8 @@ from .content_type_input_enum import ContentTypeInputEnum
 from .contract_state_enum import ContractStateEnum
 from .contribution_delegation_candidate import ContributionDelegationCandidate
 from .contribution_outcome_enum import ContributionOutcomeEnum
+from .cookie_consent import CookieConsent
+from .cookie_consent_decision_request import CookieConsentDecisionRequest
 from .copy_target import CopyTarget
 from .copy_target_plan import CopyTargetPlan
 from .core_auth_token import CoreAuthToken
@@ -2066,6 +2070,7 @@ from .offering_access_subnets import OfferingAccessSubnets
 from .offering_account_preview import OfferingAccountPreview
 from .offering_account_settings import OfferingAccountSettings
 from .offering_assessment import OfferingAssessment
+from .offering_assessment_recommended_limits_type_0 import OfferingAssessmentRecommendedLimitsType0
 from .offering_attributes import OfferingAttributes
 from .offering_backend_id_rules_update_request import OfferingBackendIdRulesUpdateRequest
 from .offering_backend_id_rules_update_request_backend_id_rules import OfferingBackendIdRulesUpdateRequestBackendIdRules
@@ -3573,6 +3578,7 @@ from .requested_resource_purchase_order import RequestedResourcePurchaseOrder
 from .requested_resource_purchase_order_request import RequestedResourcePurchaseOrderRequest
 from .requested_resource_purchase_order_request_form import RequestedResourcePurchaseOrderRequestForm
 from .requested_resource_purchase_order_request_multipart import RequestedResourcePurchaseOrderRequestMultipart
+from .requested_resource_recommended_limits_type_0 import RequestedResourceRecommendedLimitsType0
 from .requested_resource_request import RequestedResourceRequest
 from .requested_resource_request_attributes import RequestedResourceRequestAttributes
 from .requested_resource_request_limits import RequestedResourceRequestLimits
@@ -4169,8 +4175,10 @@ from .step_audience_status_labels_request import StepAudienceStatusLabelsRequest
 from .step_audience_status_labels_request_outcomes import StepAudienceStatusLabelsRequestOutcomes
 from .step_checklist_status import StepChecklistStatus
 from .step_contribution import StepContribution
+from .step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
 from .step_contribution_status import StepContributionStatus
 from .step_contribution_with_answers import StepContributionWithAnswers
+from .step_contribution_with_answers_recommended_limits_type_0 import StepContributionWithAnswersRecommendedLimitsType0
 from .step_discussion import StepDiscussion
 from .step_discussion_participant import StepDiscussionParticipant
 from .step_discussion_state_enum import StepDiscussionStateEnum
@@ -4198,6 +4206,7 @@ from .submit_request_request import SubmitRequestRequest
 from .submit_request_response import SubmitRequestResponse
 from .submit_round_report_response import SubmitRoundReportResponse
 from .submit_step_contribution_request import SubmitStepContributionRequest
+from .submit_step_contribution_request_recommended_limits import SubmitStepContributionRequestRecommendedLimits
 from .submit_step_contribution_response import SubmitStepContributionResponse
 from .subresource_offering import SubresourceOffering
 from .suggest_alternative_reviewers import SuggestAlternativeReviewers
@@ -5282,6 +5291,8 @@ __all__ = (
     "CompleteRoundResponse",
     "CompleteRoundWorkflowStepRequest",
     "CompleteRoundWorkflowStepResponse",
+    "CompleteStepForSelectionRequest",
+    "CompleteStepForSelectionResponse",
     "CompleteWorkflowStepRequest",
     "CompleteWorkflowStepResponse",
     "ComplianceOverview",
@@ -5370,6 +5381,8 @@ __all__ = (
     "ContractStateEnum",
     "ContributionDelegationCandidate",
     "ContributionOutcomeEnum",
+    "CookieConsent",
+    "CookieConsentDecisionRequest",
     "CopyTarget",
     "CopyTargetPlan",
     "CoreAuthToken",
@@ -6603,6 +6616,7 @@ __all__ = (
     "OfferingAccountPreview",
     "OfferingAccountSettings",
     "OfferingAssessment",
+    "OfferingAssessmentRecommendedLimitsType0",
     "OfferingAttributes",
     "OfferingBackendIdRulesUpdateRequest",
     "OfferingBackendIdRulesUpdateRequestBackendIdRules",
@@ -8006,6 +8020,7 @@ __all__ = (
     "RequestedResourcePurchaseOrderRequest",
     "RequestedResourcePurchaseOrderRequestForm",
     "RequestedResourcePurchaseOrderRequestMultipart",
+    "RequestedResourceRecommendedLimitsType0",
     "RequestedResourceRequest",
     "RequestedResourceRequestAttributes",
     "RequestedResourceRequestLimits",
@@ -8592,8 +8607,10 @@ __all__ = (
     "StepAudienceStatusLabelsRequestOutcomes",
     "StepChecklistStatus",
     "StepContribution",
+    "StepContributionRecommendedLimitsType0",
     "StepContributionStatus",
     "StepContributionWithAnswers",
+    "StepContributionWithAnswersRecommendedLimitsType0",
     "StepDiscussion",
     "StepDiscussionParticipant",
     "StepDiscussionStateEnum",
@@ -8619,6 +8636,7 @@ __all__ = (
     "SubmitRequestResponse",
     "SubmitRoundReportResponse",
     "SubmitStepContributionRequest",
+    "SubmitStepContributionRequestRecommendedLimits",
     "SubmitStepContributionResponse",
     "SubNetMapping",
     "SubNetMappingRequest",

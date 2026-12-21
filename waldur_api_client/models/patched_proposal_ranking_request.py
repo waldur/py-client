@@ -27,7 +27,11 @@ class PatchedProposalRankingRequest:
         rank (Union[Unset, int]):
         final_score (Union[None, Unset, float]):
         recommended_resources (Union[Unset, PatchedProposalRankingRequestRecommendedResources]): Recommended amounts per
-            requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}.
+            requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}. Left out when a
+            ranking is created, it starts from the amounts the offerings' teams recommended in their technical assessments
+            that its author may read. They are then the ranking's, read by whoever reads the round's ranking -- the call's
+            panel members and results readers included -- though those may not read the assessments themselves. Applicants
+            never read rankings.
         notes (Union[Unset, str]):
     """
 

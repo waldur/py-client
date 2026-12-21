@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221103248
+# Version: 8.1.5-rc.14.dev.20261221114610
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -26896,6 +26896,15 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_protected_calls_rounds_complete_workflow_step_for_selection
+POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/
+Summary: Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them
+Description: Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's d...
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
+
 ### proposal_protected_calls_rounds_open_workflow_step
 POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/open_workflow_step/
 Summary: Open a step run once per round (round_scoped) for the round, named by step_uuid or its key
@@ -31982,6 +31991,12 @@ Query parameters (1):
 HEAD /api/users/me/
 Summary: Get current user details
 Description: Get number of items in the collection matching the request parameters.
+
+### users_me_cookie_consent_update
+PUT /api/users/me/cookie-consent/
+Summary: Record the current user's cookie consent
+Description: Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+Request body: yes
 
 ### users_profile_completeness_retrieve
 GET /api/users/profile_completeness/

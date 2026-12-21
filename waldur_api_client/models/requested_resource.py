@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from ..models.nested_requested_offering import NestedRequestedOffering
     from ..models.requested_resource_attributes import RequestedResourceAttributes
     from ..models.requested_resource_limits import RequestedResourceLimits
+    from ..models.requested_resource_recommended_limits_type_0 import RequestedResourceRecommendedLimitsType0
 
 
 T = TypeVar("T", bound="RequestedResource")
@@ -41,6 +42,11 @@ class RequestedResource:
             nothing has been provisioned for it.
         order_rejection_comment (Union[None, str]): Why the order was refused, for a viewer who may read the order; null
             otherwise.
+        recommended_limits (Union['RequestedResourceRecommendedLimitsType0', None]): What the requested offering's team
+            recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per
+            requested offering, so every request of the offering shows the same, for the components the request still asks
+            for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in
+            a report released to it. The award's amounts are on the proposal's awarded resources.
         attributes (Union[Unset, RequestedResourceAttributes]):
         limits (Union[Unset, RequestedResourceLimits]):
         purchase_order_reference (Union[Unset, str]):
@@ -61,6 +67,7 @@ class RequestedResource:
     created_by_name: str
     order_state: Union[None, OrderState]
     order_rejection_comment: Union[None, str]
+    recommended_limits: Union["RequestedResourceRecommendedLimitsType0", None]
     attributes: Union[Unset, "RequestedResourceAttributes"] = UNSET
     limits: Union[Unset, "RequestedResourceLimits"] = UNSET
     purchase_order_reference: Union[Unset, str] = UNSET
@@ -68,6 +75,8 @@ class RequestedResource:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.requested_resource_recommended_limits_type_0 import RequestedResourceRecommendedLimitsType0
+
         uuid = str(self.uuid)
 
         url = self.url
@@ -103,6 +112,12 @@ class RequestedResource:
         order_rejection_comment: Union[None, str]
         order_rejection_comment = self.order_rejection_comment
 
+        recommended_limits: Union[None, dict[str, Any]]
+        if isinstance(self.recommended_limits, RequestedResourceRecommendedLimitsType0):
+            recommended_limits = self.recommended_limits.to_dict()
+        else:
+            recommended_limits = self.recommended_limits
+
         attributes: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.attributes, Unset):
             attributes = self.attributes.to_dict()
@@ -133,6 +148,7 @@ class RequestedResource:
                 "created_by_name": created_by_name,
                 "order_state": order_state,
                 "order_rejection_comment": order_rejection_comment,
+                "recommended_limits": recommended_limits,
             }
         )
         if attributes is not UNSET:
@@ -151,6 +167,7 @@ class RequestedResource:
         from ..models.nested_requested_offering import NestedRequestedOffering
         from ..models.requested_resource_attributes import RequestedResourceAttributes
         from ..models.requested_resource_limits import RequestedResourceLimits
+        from ..models.requested_resource_recommended_limits_type_0 import RequestedResourceRecommendedLimitsType0
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
@@ -209,6 +226,21 @@ class RequestedResource:
 
         order_rejection_comment = _parse_order_rejection_comment(d.pop("order_rejection_comment"))
 
+        def _parse_recommended_limits(data: object) -> Union["RequestedResourceRecommendedLimitsType0", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                recommended_limits_type_0 = RequestedResourceRecommendedLimitsType0.from_dict(data)
+
+                return recommended_limits_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union["RequestedResourceRecommendedLimitsType0", None], data)
+
+        recommended_limits = _parse_recommended_limits(d.pop("recommended_limits"))
+
         _attributes = d.pop("attributes", UNSET)
         attributes: Union[Unset, RequestedResourceAttributes]
         if isinstance(_attributes, Unset):
@@ -242,6 +274,7 @@ class RequestedResource:
             created_by_name=created_by_name,
             order_state=order_state,
             order_rejection_comment=order_rejection_comment,
+            recommended_limits=recommended_limits,
             attributes=attributes,
             limits=limits,
             purchase_order_reference=purchase_order_reference,

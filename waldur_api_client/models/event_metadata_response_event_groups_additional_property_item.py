@@ -36,6 +36,7 @@ class EventMetadataResponseEventGroupsAdditionalPropertyItem(str, Enum):
     CHAT_SESSION_ACCESSED = "chat_session_accessed"
     CHAT_THREAD_ACCESSED = "chat_thread_accessed"
     CHAT_USER_FOOTPRINT_VIEWED = "chat_user_footprint_viewed"
+    COOKIE_CONSENT_UPDATED = "cookie_consent_updated"
     CREATE_OF_AFFILIATE_BY_STAFF = "create_of_affiliate_by_staff"
     CREATE_OF_CREDIT_BY_STAFF = "create_of_credit_by_staff"
     CREATE_OF_PROJECT_CREDIT_BY_STAFF = "create_of_project_credit_by_staff"

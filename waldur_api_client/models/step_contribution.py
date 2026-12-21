@@ -11,6 +11,7 @@ from ..models.step_contribution_status import StepContributionStatus
 
 if TYPE_CHECKING:
     from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
+    from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
 
 
 T = TypeVar("T", bound="StepContribution")
@@ -34,6 +35,11 @@ class StepContribution:
         status (StepContributionStatus):
         outcome (str):
         conditions (str):
+        recommended_limits (Union['StepContributionRecommendedLimitsType0', None]): Per-offering slot of a step
+            collecting recommended amounts: the amounts its offering's team recommends of each component the proposal
+            requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any
+            other slot, and for a reader who may not see them: the applicant team reads them only in a report released to
+            it.
         comment (str):
         review_uuid (Union[None, UUID]):
         due_at (Union[None, datetime.datetime]):
@@ -68,6 +74,7 @@ class StepContribution:
     status: StepContributionStatus
     outcome: str
     conditions: str
+    recommended_limits: Union["StepContributionRecommendedLimitsType0", None]
     comment: str
     review_uuid: Union[None, UUID]
     due_at: Union[None, datetime.datetime]
@@ -85,6 +92,8 @@ class StepContribution:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
+
         uuid = str(self.uuid)
 
         proposal_step_uuid = str(self.proposal_step_uuid)
@@ -126,6 +135,12 @@ class StepContribution:
         outcome = self.outcome
 
         conditions = self.conditions
+
+        recommended_limits: Union[None, dict[str, Any]]
+        if isinstance(self.recommended_limits, StepContributionRecommendedLimitsType0):
+            recommended_limits = self.recommended_limits.to_dict()
+        else:
+            recommended_limits = self.recommended_limits
 
         comment = self.comment
 
@@ -197,6 +212,7 @@ class StepContribution:
                 "status": status,
                 "outcome": outcome,
                 "conditions": conditions,
+                "recommended_limits": recommended_limits,
                 "comment": comment,
                 "review_uuid": review_uuid,
                 "due_at": due_at,
@@ -219,6 +235,7 @@ class StepContribution:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
+        from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
@@ -297,6 +314,21 @@ class StepContribution:
         outcome = d.pop("outcome")
 
         conditions = d.pop("conditions")
+
+        def _parse_recommended_limits(data: object) -> Union["StepContributionRecommendedLimitsType0", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                recommended_limits_type_0 = StepContributionRecommendedLimitsType0.from_dict(data)
+
+                return recommended_limits_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union["StepContributionRecommendedLimitsType0", None], data)
+
+        recommended_limits = _parse_recommended_limits(d.pop("recommended_limits"))
 
         comment = d.pop("comment")
 
@@ -416,6 +448,7 @@ class StepContribution:
             status=status,
             outcome=outcome,
             conditions=conditions,
+            recommended_limits=recommended_limits,
             comment=comment,
             review_uuid=review_uuid,
             due_at=due_at,

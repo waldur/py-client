@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,6 +10,10 @@ from dateutil.parser import isoparse
 from ..models.blank_enum import BlankEnum
 from ..models.contribution_outcome_enum import ContributionOutcomeEnum
 from ..models.step_contribution_status import StepContributionStatus
+
+if TYPE_CHECKING:
+    from ..models.offering_assessment_recommended_limits_type_0 import OfferingAssessmentRecommendedLimitsType0
+
 
 T = TypeVar("T", bound="OfferingAssessment")
 
@@ -27,6 +31,10 @@ class OfferingAssessment:
         status (StepContributionStatus):
         outcome (Union[BlankEnum, ContributionOutcomeEnum]):
         conditions (str):
+        recommended_limits (Union['OfferingAssessmentRecommendedLimitsType0', None]): The amounts the offering's team
+            recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's
+            limits; empty when it recommended none. Null on a step not collecting recommended amounts, and for a reader who
+            may not see them.
         comment (str):
         submitted_at (Union[None, datetime.datetime]):
     """
@@ -40,11 +48,14 @@ class OfferingAssessment:
     status: StepContributionStatus
     outcome: Union[BlankEnum, ContributionOutcomeEnum]
     conditions: str
+    recommended_limits: Union["OfferingAssessmentRecommendedLimitsType0", None]
     comment: str
     submitted_at: Union[None, datetime.datetime]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.offering_assessment_recommended_limits_type_0 import OfferingAssessmentRecommendedLimitsType0
+
         contribution_uuid = str(self.contribution_uuid)
 
         call_step_uuid = str(self.call_step_uuid)
@@ -67,6 +78,12 @@ class OfferingAssessment:
 
         conditions = self.conditions
 
+        recommended_limits: Union[None, dict[str, Any]]
+        if isinstance(self.recommended_limits, OfferingAssessmentRecommendedLimitsType0):
+            recommended_limits = self.recommended_limits.to_dict()
+        else:
+            recommended_limits = self.recommended_limits
+
         comment = self.comment
 
         submitted_at: Union[None, str]
@@ -88,6 +105,7 @@ class OfferingAssessment:
                 "status": status,
                 "outcome": outcome,
                 "conditions": conditions,
+                "recommended_limits": recommended_limits,
                 "comment": comment,
                 "submitted_at": submitted_at,
             }
@@ -97,6 +115,8 @@ class OfferingAssessment:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.offering_assessment_recommended_limits_type_0 import OfferingAssessmentRecommendedLimitsType0
+
         d = dict(src_dict)
         contribution_uuid = UUID(d.pop("contribution_uuid"))
 
@@ -131,6 +151,21 @@ class OfferingAssessment:
 
         conditions = d.pop("conditions")
 
+        def _parse_recommended_limits(data: object) -> Union["OfferingAssessmentRecommendedLimitsType0", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                recommended_limits_type_0 = OfferingAssessmentRecommendedLimitsType0.from_dict(data)
+
+                return recommended_limits_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union["OfferingAssessmentRecommendedLimitsType0", None], data)
+
+        recommended_limits = _parse_recommended_limits(d.pop("recommended_limits"))
+
         comment = d.pop("comment")
 
         def _parse_submitted_at(data: object) -> Union[None, datetime.datetime]:
@@ -158,6 +193,7 @@ class OfferingAssessment:
             status=status,
             outcome=outcome,
             conditions=conditions,
+            recommended_limits=recommended_limits,
             comment=comment,
             submitted_at=submitted_at,
         )

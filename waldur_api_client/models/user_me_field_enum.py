@@ -12,6 +12,7 @@ class UserMeFieldEnum(str, Enum):
     CALL_POSITIONS = "call_positions"
     CAN_USE_PERSONAL_ACCESS_TOKENS = "can_use_personal_access_tokens"
     CIVIL_NUMBER = "civil_number"
+    COOKIE_CONSENT = "cookie_consent"
     COUNTRY_OF_RESIDENCE = "country_of_residence"
     DATE_JOINED = "date_joined"
     DEACTIVATION_REASON = "deactivation_reason"
