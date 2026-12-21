@@ -29,7 +29,12 @@ class ExpertContract:
         created (datetime.datetime):
         modified (datetime.datetime):
         round_ (Union[None, UUID, Unset]): The round it covers; null for every round of the call.
-        signed_on (Union[None, Unset, datetime.date]): When the contract was fully signed; empty while it is not.
+        expert_signed_on (Union[None, Unset, datetime.date]): When the expert signed the contract; empty while they have
+            not.
+        ju_signed_on (Union[None, Unset, datetime.date]): When the call's managing side signed the contract; empty while
+            it has not.
+        signed_on (Union[None, Unset, datetime.date]): When the contract was fully signed: the later of the two
+            signatures, once both are recorded; empty while it is not.
         reference (Union[Unset, str]):
         notes (Union[Unset, str]):
     """
@@ -47,6 +52,8 @@ class ExpertContract:
     created: datetime.datetime
     modified: datetime.datetime
     round_: Union[None, UUID, Unset] = UNSET
+    expert_signed_on: Union[None, Unset, datetime.date] = UNSET
+    ju_signed_on: Union[None, Unset, datetime.date] = UNSET
     signed_on: Union[None, Unset, datetime.date] = UNSET
     reference: Union[Unset, str] = UNSET
     notes: Union[Unset, str] = UNSET
@@ -87,6 +94,22 @@ class ExpertContract:
         else:
             round_ = self.round_
 
+        expert_signed_on: Union[None, Unset, str]
+        if isinstance(self.expert_signed_on, Unset):
+            expert_signed_on = UNSET
+        elif isinstance(self.expert_signed_on, datetime.date):
+            expert_signed_on = self.expert_signed_on.isoformat()
+        else:
+            expert_signed_on = self.expert_signed_on
+
+        ju_signed_on: Union[None, Unset, str]
+        if isinstance(self.ju_signed_on, Unset):
+            ju_signed_on = UNSET
+        elif isinstance(self.ju_signed_on, datetime.date):
+            ju_signed_on = self.ju_signed_on.isoformat()
+        else:
+            ju_signed_on = self.ju_signed_on
+
         signed_on: Union[None, Unset, str]
         if isinstance(self.signed_on, Unset):
             signed_on = UNSET
@@ -119,6 +142,10 @@ class ExpertContract:
         )
         if round_ is not UNSET:
             field_dict["round"] = round_
+        if expert_signed_on is not UNSET:
+            field_dict["expert_signed_on"] = expert_signed_on
+        if ju_signed_on is not UNSET:
+            field_dict["ju_signed_on"] = ju_signed_on
         if signed_on is not UNSET:
             field_dict["signed_on"] = signed_on
         if reference is not UNSET:
@@ -182,6 +209,40 @@ class ExpertContract:
 
         round_ = _parse_round_(d.pop("round", UNSET))
 
+        def _parse_expert_signed_on(data: object) -> Union[None, Unset, datetime.date]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                expert_signed_on_type_0 = isoparse(data).date()
+
+                return expert_signed_on_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.date], data)
+
+        expert_signed_on = _parse_expert_signed_on(d.pop("expert_signed_on", UNSET))
+
+        def _parse_ju_signed_on(data: object) -> Union[None, Unset, datetime.date]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ju_signed_on_type_0 = isoparse(data).date()
+
+                return ju_signed_on_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.date], data)
+
+        ju_signed_on = _parse_ju_signed_on(d.pop("ju_signed_on", UNSET))
+
         def _parse_signed_on(data: object) -> Union[None, Unset, datetime.date]:
             if data is None:
                 return data
@@ -217,6 +278,8 @@ class ExpertContract:
             created=created,
             modified=modified,
             round_=round_,
+            expert_signed_on=expert_signed_on,
+            ju_signed_on=ju_signed_on,
             signed_on=signed_on,
             reference=reference,
             notes=notes,

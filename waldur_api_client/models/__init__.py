@@ -1295,12 +1295,15 @@ from .execute_action_response import ExecuteActionResponse
 from .execute_action_response_metadata import ExecuteActionResponseMetadata
 from .execution_mode_enum import ExecutionModeEnum
 from .execution_state_enum import ExecutionStateEnum
+from .expert_assignment import ExpertAssignment
+from .expert_assignment_kind_enum import ExpertAssignmentKindEnum
 from .expert_availability import ExpertAvailability
 from .expert_availability_answer_request import ExpertAvailabilityAnswerRequest
 from .expert_availability_decision_request import ExpertAvailabilityDecisionRequest
 from .expert_availability_enum import ExpertAvailabilityEnum
 from .expert_contract import ExpertContract
 from .expert_contract_request import ExpertContractRequest
+from .expert_contract_row import ExpertContractRow
 from .expert_panel_ref import ExpertPanelRef
 from .expertise_category import ExpertiseCategory
 from .expertise_category_o_enum import ExpertiseCategoryOEnum
@@ -5879,12 +5882,15 @@ __all__ = (
     "ExecuteActionResponseMetadata",
     "ExecutionModeEnum",
     "ExecutionStateEnum",
+    "ExpertAssignment",
+    "ExpertAssignmentKindEnum",
     "ExpertAvailability",
     "ExpertAvailabilityAnswerRequest",
     "ExpertAvailabilityDecisionRequest",
     "ExpertAvailabilityEnum",
     "ExpertContract",
     "ExpertContractRequest",
+    "ExpertContractRow",
     "ExpertiseCategory",
     "ExpertiseCategoryOEnum",
     "ExpertPanelRef",

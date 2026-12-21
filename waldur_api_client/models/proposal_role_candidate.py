@@ -38,6 +38,9 @@ class ProposalRoleCandidate:
             publications, biography) matches the proposal, from 0 to 1, by the call's matching configuration. Comparable
             between the candidates of one list only. Null without a reviewer profile, for a profile out of good standing,
             while reviewer profiles are turned off, and for a role any user may hold.
+        awaits_expert_contract (Union[None, bool]): The call requires a signed expert contract and none of the user's
+            covers the proposal's round: assigned, the role waits for it and gives no access until it is signed. Null for a
+            role anyone may hold, to those who do not oversee the call's evaluators.
         availability (Union[ExpertAvailabilityEnum, None]): Whether the expert is available for the proposal's round: as
             the call's managers decided it, else as the expert answered it. Null without either.
         availability_set_by_office (bool): The call's managers decided the availability, not the expert.
@@ -62,6 +65,7 @@ class ProposalRoleCandidate:
     conflict_reason: Union[None, str]
     has_reviewer_profile: bool
     expertise_match: Union[None, float]
+    awaits_expert_contract: Union[None, bool]
     availability: Union[ExpertAvailabilityEnum, None]
     availability_set_by_office: bool
     round_count: int
@@ -105,6 +109,9 @@ class ProposalRoleCandidate:
         expertise_match: Union[None, float]
         expertise_match = self.expertise_match
 
+        awaits_expert_contract: Union[None, bool]
+        awaits_expert_contract = self.awaits_expert_contract
+
         availability: Union[None, str]
         if isinstance(self.availability, ExpertAvailabilityEnum):
             availability = self.availability.value
@@ -140,6 +147,7 @@ class ProposalRoleCandidate:
                 "conflict_reason": conflict_reason,
                 "has_reviewer_profile": has_reviewer_profile,
                 "expertise_match": expertise_match,
+                "awaits_expert_contract": awaits_expert_contract,
                 "availability": availability,
                 "availability_set_by_office": availability_set_by_office,
                 "round_count": round_count,
@@ -217,6 +225,13 @@ class ProposalRoleCandidate:
 
         expertise_match = _parse_expertise_match(d.pop("expertise_match"))
 
+        def _parse_awaits_expert_contract(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        awaits_expert_contract = _parse_awaits_expert_contract(d.pop("awaits_expert_contract"))
+
         def _parse_availability(data: object) -> Union[ExpertAvailabilityEnum, None]:
             if data is None:
                 return data
@@ -262,6 +277,7 @@ class ProposalRoleCandidate:
             conflict_reason=conflict_reason,
             has_reviewer_profile=has_reviewer_profile,
             expertise_match=expertise_match,
+            awaits_expert_contract=awaits_expert_contract,
             availability=availability,
             availability_set_by_office=availability_set_by_office,
             round_count=round_count,

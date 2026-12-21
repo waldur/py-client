@@ -80,6 +80,7 @@ class EventTypesEnum(str, Enum):
     EVENT_CONSUMER_REGISTERED_WITH_BROAD_CREDENTIAL = "event_consumer_registered_with_broad_credential"
     EVENT_CONSUMER_RESYNC_REQUESTED = "event_consumer_resync_requested"
     EVENT_CONSUMER_WEBHOOK_UPDATED = "event_consumer_webhook_updated"
+    EXPERT_ASSIGNMENTS_ACTIVATED = "expert_assignments_activated"
     FEATURE_RULE_CREATED = "feature_rule_created"
     FEATURE_RULE_DELETED = "feature_rule_deleted"
     FEATURE_RULE_UPDATED = "feature_rule_updated"

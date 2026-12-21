@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221133137
+# Version: 8.1.5-rc.14.dev.20261221141953
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24437,6 +24437,32 @@ Query parameters (7):
 ### proposal_expert_contracts_create
 POST /api/proposal-expert-contracts/
 Request body: yes
+
+### proposal_expert_contracts_experts_list
+GET /api/proposal-expert-contracts/experts/
+Summary: A call's experts and their contracts, per round
+Description: Every expert named on the call -- a panel member or reviewer of the call or of a round, a panel chair or vice-chair, the holder of an evaluator role on one of its proposals -- or with a contract recorded, one row per round: what they were named for there, the contract covering it with each party'...
+Query parameters (7):
+  - call_uuid (required)
+  - for_whole_call
+  - has_access
+  - is_signed
+  - query
+  - round_uuid
+  - user_uuid
+
+### proposal_expert_contracts_experts_count
+HEAD /api/proposal-expert-contracts/experts/
+Summary: A call's experts and their contracts, per round
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (7):
+  - call_uuid (required)
+  - for_whole_call
+  - has_access
+  - is_signed
+  - query
+  - round_uuid
+  - user_uuid
 
 ### proposal_expert_contracts_uncontracted_list
 GET /api/proposal-expert-contracts/uncontracted/
