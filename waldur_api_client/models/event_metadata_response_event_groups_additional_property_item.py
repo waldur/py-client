@@ -341,6 +341,7 @@ class EventMetadataResponseEventGroupsAdditionalPropertyItem(str, Enum):
     PROPOSAL_CHANGES_REQUESTED = "proposal_changes_requested"
     PROPOSAL_CHANGES_SUBMITTED = "proposal_changes_submitted"
     PROPOSAL_CHANGE_REQUEST_CLOSED = "proposal_change_request_closed"
+    PROPOSAL_CONTRIBUTION_DEADLINE_EXTENDED = "proposal_contribution_deadline_extended"
     PROPOSAL_CONTRIBUTION_REOPENED = "proposal_contribution_reopened"
     PROPOSAL_CONTRIBUTION_SUBMITTED = "proposal_contribution_submitted"
     PROPOSAL_CREATED = "proposal_created"

@@ -15,14 +15,15 @@ class AgentQueueInfo:
     Attributes:
         name (str): Queue name
         messages (int): Number of messages in queue
-        consumers (int): Number of active consumers
+        consumers (Union[None, int]): Number of active consumers; null when unknown because RabbitMQ keeps no statistics
+            (management_agent.disable_metrics_collector, on in the official rabbitmq image)
         object_type (Union[None, str]): Parsed object type from queue name
         kind (QueueKindEnum):
     """
 
     name: str
     messages: int
-    consumers: int
+    consumers: Union[None, int]
     object_type: Union[None, str]
     kind: QueueKindEnum
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -32,6 +33,7 @@ class AgentQueueInfo:
 
         messages = self.messages
 
+        consumers: Union[None, int]
         consumers = self.consumers
 
         object_type: Union[None, str]
@@ -60,7 +62,12 @@ class AgentQueueInfo:
 
         messages = d.pop("messages")
 
-        consumers = d.pop("consumers")
+        def _parse_consumers(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        consumers = _parse_consumers(d.pop("consumers"))
 
         def _parse_object_type(data: object) -> Union[None, str]:
             if data is None:

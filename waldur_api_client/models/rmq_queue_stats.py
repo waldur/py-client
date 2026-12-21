@@ -17,7 +17,8 @@ class RmqQueueStats:
         messages (int): Total number of messages in the queue
         messages_ready (int): Number of messages ready for delivery
         messages_unacknowledged (int): Number of messages awaiting acknowledgement
-        consumers (int): Number of active consumers for this queue
+        consumers (Union[None, int]): Number of active consumers for this queue; null when unknown because RabbitMQ
+            keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
         subscription_uuid (Union[None, str]): Parsed subscription UUID from queue name
         offering_uuid (Union[None, str]): Parsed offering UUID from queue name
         object_type (Union[None, str]): Parsed object type from queue name (e.g., 'resource', 'order')
@@ -39,7 +40,7 @@ class RmqQueueStats:
     messages: int
     messages_ready: int
     messages_unacknowledged: int
-    consumers: int
+    consumers: Union[None, int]
     subscription_uuid: Union[None, str]
     offering_uuid: Union[None, str]
     object_type: Union[None, str]
@@ -66,6 +67,7 @@ class RmqQueueStats:
 
         messages_unacknowledged = self.messages_unacknowledged
 
+        consumers: Union[None, int]
         consumers = self.consumers
 
         subscription_uuid: Union[None, str]
@@ -152,7 +154,12 @@ class RmqQueueStats:
 
         messages_unacknowledged = d.pop("messages_unacknowledged")
 
-        consumers = d.pop("consumers")
+        def _parse_consumers(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        consumers = _parse_consumers(d.pop("consumers"))
 
         def _parse_subscription_uuid(data: object) -> Union[None, str]:
             if data is None:

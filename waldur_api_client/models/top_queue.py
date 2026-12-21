@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,13 +14,14 @@ class TopQueue:
         vhost (str): Virtual host name
         name (str): Queue name
         messages (int): Number of messages in queue
-        consumers (int): Number of consumers attached
+        consumers (Union[None, int]): Number of consumers attached; null when unknown because RabbitMQ keeps no
+            statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
     """
 
     vhost: str
     name: str
     messages: int
-    consumers: int
+    consumers: Union[None, int]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,6 +31,7 @@ class TopQueue:
 
         messages = self.messages
 
+        consumers: Union[None, int]
         consumers = self.consumers
 
         field_dict: dict[str, Any] = {}
@@ -54,7 +56,12 @@ class TopQueue:
 
         messages = d.pop("messages")
 
-        consumers = d.pop("consumers")
+        def _parse_consumers(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        consumers = _parse_consumers(d.pop("consumers"))
 
         top_queue = cls(
             vhost=vhost,

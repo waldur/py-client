@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221130457
+# Version: 8.1.5-rc.14.dev.20261221133137
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24993,6 +24993,14 @@ Query parameters (22):
   - workflow_step — Multiple values may be separated by commas.
 Request body: yes
 
+### proposal_proposals_extend_contribution
+POST /api/proposal-proposals/{uuid}/extend_contribution/
+Summary: Give one open contribution to the proposal a due date later than its step's deadline
+Description: Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it ...
+Path parameters:
+  - uuid
+Request body: yes
+
 ### proposal_proposals_invite_suggested_reviewers
 POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/
 Summary: Invite suggested reviewers to the call's reviewer pool, as an invitation by e-mail is sent: the call's response window and the invitation e-mail apply
@@ -26173,6 +26181,14 @@ Query parameters (8):
 POST /api/proposal-protected-calls/{uuid}/export_call/
 Summary: Export call configuration
 Description: Export the call's configuration as a portable document that import_call can recreate on another portal. Offerings, plans, checklists and roles are referenced by name. Proposals, reviews, reviewer pools, assignments and user references are never exported.
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_protected_calls_extend_contributions
+POST /api/proposal-protected-calls/{uuid}/extend_contributions/
+Summary: Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say
+Description: Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the ...
 Path parameters:
   - uuid
 Request body: yes

@@ -42,7 +42,9 @@ class StepContribution:
             it.
         comment (str):
         review_uuid (Union[None, UUID]):
-        due_at (Union[None, datetime.datetime]):
+        due_at (Union[None, datetime.datetime]): When the contribution is due: its step's deadline, or a later date of
+            its own the call's managers gave it.
+        step_deadline (Union[None, datetime.datetime]): The deadline of its step; due_at later than it is an extension.
         submitted_at (Union[None, datetime.datetime]):
         can_fill (bool):
         checklist_completed (bool):
@@ -78,6 +80,7 @@ class StepContribution:
     comment: str
     review_uuid: Union[None, UUID]
     due_at: Union[None, datetime.datetime]
+    step_deadline: Union[None, datetime.datetime]
     submitted_at: Union[None, datetime.datetime]
     can_fill: bool
     checklist_completed: bool
@@ -156,6 +159,12 @@ class StepContribution:
         else:
             due_at = self.due_at
 
+        step_deadline: Union[None, str]
+        if isinstance(self.step_deadline, datetime.datetime):
+            step_deadline = self.step_deadline.isoformat()
+        else:
+            step_deadline = self.step_deadline
+
         submitted_at: Union[None, str]
         if isinstance(self.submitted_at, datetime.datetime):
             submitted_at = self.submitted_at.isoformat()
@@ -216,6 +225,7 @@ class StepContribution:
                 "comment": comment,
                 "review_uuid": review_uuid,
                 "due_at": due_at,
+                "step_deadline": step_deadline,
                 "submitted_at": submitted_at,
                 "can_fill": can_fill,
                 "checklist_completed": checklist_completed,
@@ -362,6 +372,21 @@ class StepContribution:
 
         due_at = _parse_due_at(d.pop("due_at"))
 
+        def _parse_step_deadline(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                step_deadline_type_0 = isoparse(data)
+
+                return step_deadline_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        step_deadline = _parse_step_deadline(d.pop("step_deadline"))
+
         def _parse_submitted_at(data: object) -> Union[None, datetime.datetime]:
             if data is None:
                 return data
@@ -452,6 +477,7 @@ class StepContribution:
             comment=comment,
             review_uuid=review_uuid,
             due_at=due_at,
+            step_deadline=step_deadline,
             submitted_at=submitted_at,
             can_fill=can_fill,
             checklist_completed=checklist_completed,

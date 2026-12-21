@@ -63,6 +63,12 @@ def sync_detailed(
     - Connection source IP, timestamp, and state
     - Traffic statistics (bytes sent/received)
 
+    A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+    on in the official rabbitmq image) lists queues without a consumer count and no
+    connections. Then a queue's `consumers` is null, an agent's `connected` is null
+    (unknown) unless something proves it connected, `summary.unknown_agents` counts
+    those agents and `summary.consumer_stats_available` is false.
+
     Requires support user permissions.
 
     Raises:
@@ -101,6 +107,12 @@ def sync(
     - Connection source IP, timestamp, and state
     - Traffic statistics (bytes sent/received)
 
+    A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+    on in the official rabbitmq image) lists queues without a consumer count and no
+    connections. Then a queue's `consumers` is null, an agent's `connected` is null
+    (unknown) unless something proves it connected, `summary.unknown_agents` counts
+    those agents and `summary.consumer_stats_available` is false.
+
     Requires support user permissions.
 
     Raises:
@@ -134,6 +146,12 @@ async def asyncio_detailed(
     - Whether the agent is currently connected
     - Connection source IP, timestamp, and state
     - Traffic statistics (bytes sent/received)
+
+    A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+    on in the official rabbitmq image) lists queues without a consumer count and no
+    connections. Then a queue's `consumers` is null, an agent's `connected` is null
+    (unknown) unless something proves it connected, `summary.unknown_agents` counts
+    those agents and `summary.consumer_stats_available` is false.
 
     Requires support user permissions.
 
@@ -170,6 +188,12 @@ async def asyncio(
     - Whether the agent is currently connected
     - Connection source IP, timestamp, and state
     - Traffic statistics (bytes sent/received)
+
+    A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+    on in the official rabbitmq image) lists queues without a consumer count and no
+    connections. Then a queue's `consumers` is null, an agent's `connected` is null
+    (unknown) unless something proves it connected, `summary.unknown_agents` counts
+    those agents and `summary.consumer_stats_available` is false.
 
     Requires support user permissions.
 

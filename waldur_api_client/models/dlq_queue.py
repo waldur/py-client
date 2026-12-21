@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,14 +15,15 @@ class DLQQueue:
         queue_name (str): DLQ queue name
         messages (int): Total messages in DLQ
         messages_ready (int): Messages ready for delivery
-        consumers (int): Number of consumers attached
+        consumers (Union[None, int]): Number of consumers attached; null when unknown because RabbitMQ keeps no
+            statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
     """
 
     vhost: str
     queue_name: str
     messages: int
     messages_ready: int
-    consumers: int
+    consumers: Union[None, int]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +35,7 @@ class DLQQueue:
 
         messages_ready = self.messages_ready
 
+        consumers: Union[None, int]
         consumers = self.consumers
 
         field_dict: dict[str, Any] = {}
@@ -61,7 +63,12 @@ class DLQQueue:
 
         messages_ready = d.pop("messages_ready")
 
-        consumers = d.pop("consumers")
+        def _parse_consumers(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        consumers = _parse_consumers(d.pop("consumers"))
 
         dlq_queue = cls(
             vhost=vhost,

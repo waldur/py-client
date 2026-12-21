@@ -1331,8 +1331,13 @@ from .export_terms_of_service_data import ExportTermsOfServiceData
 from .export_terms_of_service_data_request import ExportTermsOfServiceDataRequest
 from .export_type_compatibility import ExportTypeCompatibility
 from .export_type_enum import ExportTypeEnum
+from .extend_contribution_request import ExtendContributionRequest
+from .extend_contributions_request import ExtendContributionsRequest
+from .extend_contributions_response import ExtendContributionsResponse
 from .extend_deadline_request_request import ExtendDeadlineRequestRequest
 from .extend_deadline_response import ExtendDeadlineResponse
+from .extended_contribution import ExtendedContribution
+from .extended_contribution_status_enum import ExtendedContributionStatusEnum
 from .external_link import ExternalLink
 from .external_link_request import ExternalLinkRequest
 from .external_link_request_form import ExternalLinkRequestForm
@@ -5910,8 +5915,13 @@ __all__ = (
     "ExportTermsOfServiceDataRequest",
     "ExportTypeCompatibility",
     "ExportTypeEnum",
+    "ExtendContributionRequest",
+    "ExtendContributionsRequest",
+    "ExtendContributionsResponse",
     "ExtendDeadlineRequestRequest",
     "ExtendDeadlineResponse",
+    "ExtendedContribution",
+    "ExtendedContributionStatusEnum",
     "ExternalLink",
     "ExternalLinkRequest",
     "ExternalLinkRequestForm",

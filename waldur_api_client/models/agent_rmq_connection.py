@@ -13,7 +13,8 @@ T = TypeVar("T", bound="AgentRmqConnection")
 class AgentRmqConnection:
     """
     Attributes:
-        connected (bool): Whether the agent has an active connection
+        connected (Union[None, bool]): Whether the agent has an active connection; null when unknown because RabbitMQ
+            keeps no statistics and lists no connections
         source_ip (Union[None, str]): Client IP address of active connection
         connected_at (Union[None, datetime.datetime]): Connection establishment timestamp
         state (Union[None, str]): Connection state: 'running', 'blocked', 'blocking'
@@ -21,7 +22,7 @@ class AgentRmqConnection:
         send_oct (Union[None, int]): Bytes sent on this connection
     """
 
-    connected: bool
+    connected: Union[None, bool]
     source_ip: Union[None, str]
     connected_at: Union[None, datetime.datetime]
     state: Union[None, str]
@@ -30,6 +31,7 @@ class AgentRmqConnection:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        connected: Union[None, bool]
         connected = self.connected
 
         source_ip: Union[None, str]
@@ -68,7 +70,13 @@ class AgentRmqConnection:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        connected = d.pop("connected")
+
+        def _parse_connected(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        connected = _parse_connected(d.pop("connected"))
 
         def _parse_source_ip(data: object) -> Union[None, str]:
             if data is None:

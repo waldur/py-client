@@ -13,13 +13,20 @@ class AgentConnectionSummary:
     Attributes:
         total_agents (int): Total number of registered agents
         connected_agents (int): Number of agents with active RMQ connections
-        disconnected_agents (int): Number of agents without active connections
+        disconnected_agents (int): Number of agents known to have no active connection
+        unknown_agents (int): Number of agents whose connection state is unknown because RabbitMQ keeps no statistics;
+            counted in neither connected_agents nor disconnected_agents
+        consumer_stats_available (bool): False when RabbitMQ lists queues without a consumer count
+            (management_agent.disable_metrics_collector, on in the official rabbitmq image): consumer counts and connection
+            states are then unknown, not zero
         total_queued_messages (int): Total messages across all agent queues
     """
 
     total_agents: int
     connected_agents: int
     disconnected_agents: int
+    unknown_agents: int
+    consumer_stats_available: bool
     total_queued_messages: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -30,6 +37,10 @@ class AgentConnectionSummary:
 
         disconnected_agents = self.disconnected_agents
 
+        unknown_agents = self.unknown_agents
+
+        consumer_stats_available = self.consumer_stats_available
+
         total_queued_messages = self.total_queued_messages
 
         field_dict: dict[str, Any] = {}
@@ -39,6 +50,8 @@ class AgentConnectionSummary:
                 "total_agents": total_agents,
                 "connected_agents": connected_agents,
                 "disconnected_agents": disconnected_agents,
+                "unknown_agents": unknown_agents,
+                "consumer_stats_available": consumer_stats_available,
                 "total_queued_messages": total_queued_messages,
             }
         )
@@ -54,12 +67,18 @@ class AgentConnectionSummary:
 
         disconnected_agents = d.pop("disconnected_agents")
 
+        unknown_agents = d.pop("unknown_agents")
+
+        consumer_stats_available = d.pop("consumer_stats_available")
+
         total_queued_messages = d.pop("total_queued_messages")
 
         agent_connection_summary = cls(
             total_agents=total_agents,
             connected_agents=connected_agents,
             disconnected_agents=disconnected_agents,
+            unknown_agents=unknown_agents,
+            consumer_stats_available=consumer_stats_available,
             total_queued_messages=total_queued_messages,
         )
 

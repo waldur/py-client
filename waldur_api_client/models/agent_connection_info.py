@@ -30,6 +30,10 @@ class AgentConnectionInfo:
         offering_name (str): Associated offering name
         version (Union[None, str]): Agent version
         last_restarted (datetime.datetime): When the agent was last restarted
+        connected (Union[None, bool]): Whether the agent is connected to RabbitMQ: a consumer reads its queue or a
+            legacy subscription has a connection. Null when unknown: RabbitMQ keeps no statistics
+            (management_agent.disable_metrics_collector, on in the official rabbitmq image), so queues carry no consumer
+            count and no connection is listed
         event_consumer_uuid (Union[None, UUID]): UUID of the unified event consumer the agent drains, null while it
             still runs on legacy subscriptions
         user_uuid (Union[None, UUID]): Consumer owner UUID
@@ -53,6 +57,7 @@ class AgentConnectionInfo:
     offering_name: str
     version: Union[None, str]
     last_restarted: datetime.datetime
+    connected: Union[None, bool]
     event_consumer_uuid: Union[None, UUID]
     user_uuid: Union[None, UUID]
     user_username: Union[None, str]
@@ -81,6 +86,9 @@ class AgentConnectionInfo:
         version = self.version
 
         last_restarted = self.last_restarted.isoformat()
+
+        connected: Union[None, bool]
+        connected = self.connected
 
         event_consumer_uuid: Union[None, str]
         if isinstance(self.event_consumer_uuid, UUID):
@@ -153,6 +161,7 @@ class AgentConnectionInfo:
                 "offering_name": offering_name,
                 "version": version,
                 "last_restarted": last_restarted,
+                "connected": connected,
                 "event_consumer_uuid": event_consumer_uuid,
                 "user_uuid": user_uuid,
                 "user_username": user_username,
@@ -194,6 +203,13 @@ class AgentConnectionInfo:
         version = _parse_version(d.pop("version"))
 
         last_restarted = isoparse(d.pop("last_restarted"))
+
+        def _parse_connected(data: object) -> Union[None, bool]:
+            if data is None:
+                return data
+            return cast(Union[None, bool], data)
+
+        connected = _parse_connected(d.pop("connected"))
 
         def _parse_event_consumer_uuid(data: object) -> Union[None, UUID]:
             if data is None:
@@ -341,6 +357,7 @@ class AgentConnectionInfo:
             offering_name=offering_name,
             version=version,
             last_restarted=last_restarted,
+            connected=connected,
             event_consumer_uuid=event_consumer_uuid,
             user_uuid=user_uuid,
             user_username=user_username,
