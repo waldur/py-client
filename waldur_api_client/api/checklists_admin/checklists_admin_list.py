@@ -17,6 +17,7 @@ def _get_kwargs(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -43,6 +44,8 @@ def _get_kwargs(
     if not isinstance(customer_uuid, Unset):
         json_customer_uuid = str(customer_uuid)
     params["customer_uuid"] = json_customer_uuid
+
+    params["is_form_template"] = is_form_template
 
     params["is_shared"] = is_shared
 
@@ -95,6 +98,7 @@ def sync_detailed(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -105,6 +109,7 @@ def sync_detailed(
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
+        is_form_template (Union[Unset, bool]):
         is_shared (Union[Unset, bool]):
         name (Union[Unset, str]):
         page (Union[Unset, int]):
@@ -122,6 +127,7 @@ def sync_detailed(
         checklist_type=checklist_type,
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
+        is_form_template=is_form_template,
         is_shared=is_shared,
         name=name,
         page=page,
@@ -141,6 +147,7 @@ def sync(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -151,6 +158,7 @@ def sync(
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
+        is_form_template (Union[Unset, bool]):
         is_shared (Union[Unset, bool]):
         name (Union[Unset, str]):
         page (Union[Unset, int]):
@@ -169,6 +177,7 @@ def sync(
         checklist_type=checklist_type,
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
+        is_form_template=is_form_template,
         is_shared=is_shared,
         name=name,
         page=page,
@@ -182,6 +191,7 @@ async def asyncio_detailed(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -192,6 +202,7 @@ async def asyncio_detailed(
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
+        is_form_template (Union[Unset, bool]):
         is_shared (Union[Unset, bool]):
         name (Union[Unset, str]):
         page (Union[Unset, int]):
@@ -209,6 +220,7 @@ async def asyncio_detailed(
         checklist_type=checklist_type,
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
+        is_form_template=is_form_template,
         is_shared=is_shared,
         name=name,
         page=page,
@@ -226,6 +238,7 @@ async def asyncio(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -236,6 +249,7 @@ async def asyncio(
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
+        is_form_template (Union[Unset, bool]):
         is_shared (Union[Unset, bool]):
         name (Union[Unset, str]):
         page (Union[Unset, int]):
@@ -255,6 +269,7 @@ async def asyncio(
             checklist_type=checklist_type,
             checklist_type_in=checklist_type_in,
             customer_uuid=customer_uuid,
+            is_form_template=is_form_template,
             is_shared=is_shared,
             name=name,
             page=page,
@@ -269,6 +284,7 @@ def sync_all(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
 ) -> list["Checklist"]:
@@ -283,6 +299,7 @@ def sync_all(
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
+        is_form_template (Union[Unset, bool]):
         is_shared (Union[Unset, bool]):
         name (Union[Unset, str]):
 
@@ -302,6 +319,7 @@ def sync_all(
         checklist_type=checklist_type,
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
+        is_form_template=is_form_template,
         is_shared=is_shared,
         name=name,
     )
@@ -354,6 +372,7 @@ async def asyncio_all(
     checklist_type: Union[Unset, ChecklistTypeEnum] = UNSET,
     checklist_type_in: Union[Unset, list[ChecklistTypeEnum]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    is_form_template: Union[Unset, bool] = UNSET,
     is_shared: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
 ) -> list["Checklist"]:
@@ -368,6 +387,7 @@ async def asyncio_all(
         checklist_type (Union[Unset, ChecklistTypeEnum]):
         checklist_type_in (Union[Unset, list[ChecklistTypeEnum]]):
         customer_uuid (Union[Unset, UUID]):
+        is_form_template (Union[Unset, bool]):
         is_shared (Union[Unset, bool]):
         name (Union[Unset, str]):
 
@@ -387,6 +407,7 @@ async def asyncio_all(
         checklist_type=checklist_type,
         checklist_type_in=checklist_type_in,
         customer_uuid=customer_uuid,
+        is_form_template=is_form_template,
         is_shared=is_shared,
         name=name,
     )

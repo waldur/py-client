@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221114610
+# Version: 8.1.5-rc.14.dev.20261221130457
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2966,10 +2966,11 @@ Request body: yes
 
 ### checklists_admin_list
 GET /api/checklists-admin/
-Query parameters (5):
+Query parameters (6):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
+  - is_form_template — Application and step forms no call owns: the templates a call's forms start from.
   - is_shared — Checklists the whole portal shares (no organization)
   - name
 
@@ -2977,10 +2978,11 @@ Query parameters (5):
 HEAD /api/checklists-admin/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (5):
+Query parameters (6):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
+  - is_form_template — Application and step forms no call owns: the templates a call's forms start from.
   - is_shared — Checklists the whole portal shares (no organization)
   - name
 
@@ -3012,10 +3014,11 @@ Path parameters:
 
 ### checklists_admin_duplicate
 POST /api/checklists-admin/{uuid}/duplicate/
-Summary: Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'
-Description: Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+Summary: Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given
+Description: Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on a...
 Path parameters:
   - uuid
+Request body: yes
 
 ### checklists_admin_checklist_questions
 GET /api/checklists-admin/{uuid}/questions/
@@ -3023,10 +3026,11 @@ Summary: Return checklist questions
 Description: Return checklist questions.
 Path parameters:
   - uuid
-Query parameters (5):
+Query parameters (6):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
+  - is_form_template — Application and step forms no call owns: the templates a call's forms start from.
   - is_shared — Checklists the whole portal shares (no organization)
   - name
 
@@ -3036,10 +3040,11 @@ Summary: Put the checklist's top-level questions in the given order, each in the
 Description: Put the checklist's top-level questions in the given order, each in the given section or in none. Lists every top-level question once; a repeating group's questions keep their place in it. Saves all of it or, if one move is refused, none.
 Path parameters:
   - uuid
-Query parameters (5):
+Query parameters (6):
   - checklist_type — Type of compliance this checklist addresses
   - checklist_type__in — Filter by multiple checklist types
   - customer_uuid — Checklists of this organization
+  - is_form_template — Application and step forms no call owns: the templates a call's forms start from.
   - is_shared — Checklists the whole portal shares (no organization)
   - name
 Request body: yes

@@ -7,17 +7,27 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.checklist import Checklist
+from ...models.checklist_duplicate_request import ChecklistDuplicateRequest
 from ...types import Response
 
 
 def _get_kwargs(
     uuid: UUID,
+    *,
+    body: ChecklistDuplicateRequest,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": f"/api/checklists-admin/{uuid}/duplicate/",
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -44,12 +54,16 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: ChecklistDuplicateRequest,
 ) -> Response[Checklist]:
-    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'.
-    Answers are not copied.
+    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or
+    the name given, for the same organization or the one given. A name already in use gets the
+    organization's name or a number added. Answers are not copied. Only staff can copy one with a
+    condition on another checklist.
 
     Args:
         uuid (UUID):
+        body (ChecklistDuplicateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -61,6 +75,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         uuid=uuid,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -74,12 +89,16 @@ def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: ChecklistDuplicateRequest,
 ) -> Checklist:
-    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'.
-    Answers are not copied.
+    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or
+    the name given, for the same organization or the one given. A name already in use gets the
+    organization's name or a number added. Answers are not copied. Only staff can copy one with a
+    condition on another checklist.
 
     Args:
         uuid (UUID):
+        body (ChecklistDuplicateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -92,6 +111,7 @@ def sync(
     return sync_detailed(
         uuid=uuid,
         client=client,
+        body=body,
     ).parsed
 
 
@@ -99,12 +119,16 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: ChecklistDuplicateRequest,
 ) -> Response[Checklist]:
-    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'.
-    Answers are not copied.
+    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or
+    the name given, for the same organization or the one given. A name already in use gets the
+    organization's name or a number added. Answers are not copied. Only staff can copy one with a
+    condition on another checklist.
 
     Args:
         uuid (UUID):
+        body (ChecklistDuplicateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -116,6 +140,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         uuid=uuid,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -127,12 +152,16 @@ async def asyncio(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: ChecklistDuplicateRequest,
 ) -> Checklist:
-    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'.
-    Answers are not copied.
+    """Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or
+    the name given, for the same organization or the one given. A name already in use gets the
+    organization's name or a number added. Answers are not copied. Only staff can copy one with a
+    condition on another checklist.
 
     Args:
         uuid (UUID):
+        body (ChecklistDuplicateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -146,5 +175,6 @@ async def asyncio(
         await asyncio_detailed(
             uuid=uuid,
             client=client,
+            body=body,
         )
     ).parsed

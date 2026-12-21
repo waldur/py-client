@@ -534,16 +534,16 @@ Module: `waldur_api_client.api.chat_tools`
 ## checklists-admin
 Module: `waldur_api_client.api.checklists_admin`
 
-- `checklists_admin_list` GET `/api/checklists-admin/` (5 query params)
-- `checklists_admin_count` HEAD `/api/checklists-admin/` — Get number of items in the collection matching the request parameters (5 query params)
+- `checklists_admin_list` GET `/api/checklists-admin/` (6 query params)
+- `checklists_admin_count` HEAD `/api/checklists-admin/` — Get number of items in the collection matching the request parameters (6 query params)
 - `checklists_admin_create` POST `/api/checklists-admin/` (request body)
 - `checklists_admin_retrieve` GET `/api/checklists-admin/{uuid}/` (path: uuid)
 - `checklists_admin_update` PUT `/api/checklists-admin/{uuid}/` (path: uuid | request body)
 - `checklists_admin_partial_update` PATCH `/api/checklists-admin/{uuid}/` (path: uuid | request body)
 - `checklists_admin_destroy` DELETE `/api/checklists-admin/{uuid}/` (path: uuid)
-- `checklists_admin_duplicate` POST `/api/checklists-admin/{uuid}/duplicate/` — Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' (path: uuid)
-- `checklists_admin_checklist_questions` GET `/api/checklists-admin/{uuid}/questions/` — Return checklist questions (path: uuid | 5 query params)
-- `checklists_admin_reorder` POST `/api/checklists-admin/{uuid}/reorder/` — Put the checklist's top-level questions in the given order, each in the given section or in none (path: uuid | 5 query params | request body)
+- `checklists_admin_duplicate` POST `/api/checklists-admin/{uuid}/duplicate/` — Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given (path: uuid | request body)
+- `checklists_admin_checklist_questions` GET `/api/checklists-admin/{uuid}/questions/` — Return checklist questions (path: uuid | 6 query params)
+- `checklists_admin_reorder` POST `/api/checklists-admin/{uuid}/reorder/` — Put the checklist's top-level questions in the given order, each in the given section or in none (path: uuid | 6 query params | request body)
 
 ## checklists-admin-question-dependencies
 Module: `waldur_api_client.api.checklists_admin_question_dependencies`

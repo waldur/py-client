@@ -651,6 +651,7 @@ from .check_unique_backend_id_response import CheckUniqueBackendIDResponse
 from .checklist import Checklist
 from .checklist_completion import ChecklistCompletion
 from .checklist_completion_reviewer import ChecklistCompletionReviewer
+from .checklist_duplicate_request import ChecklistDuplicateRequest
 from .checklist_info import ChecklistInfo
 from .checklist_operators import ChecklistOperators
 from .checklist_reorder_request import ChecklistReorderRequest
@@ -5236,6 +5237,7 @@ __all__ = (
     "Checklist",
     "ChecklistCompletion",
     "ChecklistCompletionReviewer",
+    "ChecklistDuplicateRequest",
     "ChecklistInfo",
     "ChecklistOperators",
     "ChecklistReorderRequest",
