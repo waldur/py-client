@@ -23,8 +23,10 @@ class ProposalRoleCandidate:
         holds_other_role (bool): The user holds another evaluator role on the proposal; one person holds one, so they
             cannot be assigned.
         held_role_name (Union[None, str]): The evaluator role the user holds on the proposal, if any.
-        has_recorded_conflict (Union[None, bool]): A conflict of interest is recorded for the user and the proposal;
-            they cannot be assigned. Shown to staff and those overseeing the call only, null for anyone else.
+        has_recorded_conflict (Union[None, bool]): A conflict of interest is recorded for the user and the proposal, not
+            dismissed or waived; they cannot be assigned. Shown to whoever may assign the role -- a panel's chair included,
+            without the conflict's type or evidence. For a role any user may hold, null for anyone but staff and those
+            overseeing the call. Recorded conflicts only: detection runs again when the user is assigned.
         conflict_type (Union[CoiTypeEnum, None]): The type of the conflict of interest recorded for the user and the
             proposal, the latest when several stand. Null without one, and for anyone but staff and those overseeing the
             call.
@@ -32,6 +34,10 @@ class ProposalRoleCandidate:
             shows it (evidence_description): why the user cannot be assigned. Null as conflict_type is.
         has_reviewer_profile (bool): Without a reviewer profile no conflict can be on record: the user is checked by
             their own declaration only.
+        expertise_match (Union[None, float]): How well the user's reviewer profile (expertise keywords, recent
+            publications, biography) matches the proposal, from 0 to 1, by the call's matching configuration. Comparable
+            between the candidates of one list only. Null without a reviewer profile, for a profile out of good standing,
+            while reviewer profiles are turned off, and for a role any user may hold.
         availability (Union[ExpertAvailabilityEnum, None]): Whether the expert is available for the proposal's round: as
             the call's managers decided it, else as the expert answered it. Null without either.
         availability_set_by_office (bool): The call's managers decided the availability, not the expert.
@@ -55,6 +61,7 @@ class ProposalRoleCandidate:
     conflict_type: Union[CoiTypeEnum, None]
     conflict_reason: Union[None, str]
     has_reviewer_profile: bool
+    expertise_match: Union[None, float]
     availability: Union[ExpertAvailabilityEnum, None]
     availability_set_by_office: bool
     round_count: int
@@ -95,6 +102,9 @@ class ProposalRoleCandidate:
 
         has_reviewer_profile = self.has_reviewer_profile
 
+        expertise_match: Union[None, float]
+        expertise_match = self.expertise_match
+
         availability: Union[None, str]
         if isinstance(self.availability, ExpertAvailabilityEnum):
             availability = self.availability.value
@@ -129,6 +139,7 @@ class ProposalRoleCandidate:
                 "conflict_type": conflict_type,
                 "conflict_reason": conflict_reason,
                 "has_reviewer_profile": has_reviewer_profile,
+                "expertise_match": expertise_match,
                 "availability": availability,
                 "availability_set_by_office": availability_set_by_office,
                 "round_count": round_count,
@@ -199,6 +210,13 @@ class ProposalRoleCandidate:
 
         has_reviewer_profile = d.pop("has_reviewer_profile")
 
+        def _parse_expertise_match(data: object) -> Union[None, float]:
+            if data is None:
+                return data
+            return cast(Union[None, float], data)
+
+        expertise_match = _parse_expertise_match(d.pop("expertise_match"))
+
         def _parse_availability(data: object) -> Union[ExpertAvailabilityEnum, None]:
             if data is None:
                 return data
@@ -243,6 +261,7 @@ class ProposalRoleCandidate:
             conflict_type=conflict_type,
             conflict_reason=conflict_reason,
             has_reviewer_profile=has_reviewer_profile,
+            expertise_match=expertise_match,
             availability=availability,
             availability_set_by_office=availability_set_by_office,
             round_count=round_count,

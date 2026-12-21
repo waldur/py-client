@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.applicant_response_enum import ApplicantResponseEnum
 from ..models.order_state import OrderState
 from ..types import UNSET, Unset
 
@@ -36,6 +37,7 @@ class AwardedResource:
             otherwise.
         provision_error (str): Why allocation could not order the item -- the offering stopped taking orders, its plan
             was archived, its limits no longer fit. Empty once it is provisioned.
+        applicant_response (ApplicantResponseEnum):
         created_by (Union[None, UUID]):
         created_by_name (Union[None, str]):
         modified_by_name (Union[None, str]): Who last changed the item; null if nobody did since it was made.
@@ -59,6 +61,7 @@ class AwardedResource:
     order_state: Union[None, OrderState]
     order_rejection_comment: Union[None, str]
     provision_error: str
+    applicant_response: ApplicantResponseEnum
     created_by: Union[None, UUID]
     created_by_name: Union[None, str]
     modified_by_name: Union[None, str]
@@ -105,6 +108,8 @@ class AwardedResource:
         order_rejection_comment = self.order_rejection_comment
 
         provision_error = self.provision_error
+
+        applicant_response = self.applicant_response.value
 
         created_by: Union[None, str]
         if isinstance(self.created_by, UUID):
@@ -154,6 +159,7 @@ class AwardedResource:
                 "order_state": order_state,
                 "order_rejection_comment": order_rejection_comment,
                 "provision_error": provision_error,
+                "applicant_response": applicant_response,
                 "created_by": created_by,
                 "created_by_name": created_by_name,
                 "modified_by_name": modified_by_name,
@@ -253,6 +259,8 @@ class AwardedResource:
 
         provision_error = d.pop("provision_error")
 
+        applicant_response = ApplicantResponseEnum(d.pop("applicant_response"))
+
         def _parse_created_by(data: object) -> Union[None, UUID]:
             if data is None:
                 return data
@@ -330,6 +338,7 @@ class AwardedResource:
             order_state=order_state,
             order_rejection_comment=order_rejection_comment,
             provision_error=provision_error,
+            applicant_response=applicant_response,
             created_by=created_by,
             created_by_name=created_by_name,
             modified_by_name=modified_by_name,

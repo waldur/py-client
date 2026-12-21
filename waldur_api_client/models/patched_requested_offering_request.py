@@ -20,6 +20,8 @@ class PatchedRequestedOfferingRequest:
     Attributes:
         attributes (Union[Unset, PatchedRequestedOfferingRequestAttributes]):
         plan (Union[None, Unset, str]):
+        optional_to_accept (Union[Unset, bool]): Whether an applicant may decline what is awarded on this offering while
+            accepting the rest of the award, in the award response. A declined item is not provisioned.
         request_checklist (Union[None, UUID, Unset]): The form asked on each resource request for this offering, a
             resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the
             offering.
@@ -30,6 +32,7 @@ class PatchedRequestedOfferingRequest:
 
     attributes: Union[Unset, "PatchedRequestedOfferingRequestAttributes"] = UNSET
     plan: Union[None, Unset, str] = UNSET
+    optional_to_accept: Union[Unset, bool] = UNSET
     request_checklist: Union[None, UUID, Unset] = UNSET
     rounds: Union[Unset, list[UUID]] = UNSET
     description: Union[Unset, str] = UNSET
@@ -45,6 +48,8 @@ class PatchedRequestedOfferingRequest:
             plan = UNSET
         else:
             plan = self.plan
+
+        optional_to_accept = self.optional_to_accept
 
         request_checklist: Union[None, Unset, str]
         if isinstance(self.request_checklist, Unset):
@@ -70,6 +75,8 @@ class PatchedRequestedOfferingRequest:
             field_dict["attributes"] = attributes
         if plan is not UNSET:
             field_dict["plan"] = plan
+        if optional_to_accept is not UNSET:
+            field_dict["optional_to_accept"] = optional_to_accept
         if request_checklist is not UNSET:
             field_dict["request_checklist"] = request_checklist
         if rounds is not UNSET:
@@ -100,6 +107,8 @@ class PatchedRequestedOfferingRequest:
 
         plan = _parse_plan(d.pop("plan", UNSET))
 
+        optional_to_accept = d.pop("optional_to_accept", UNSET)
+
         def _parse_request_checklist(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -129,6 +138,7 @@ class PatchedRequestedOfferingRequest:
         patched_requested_offering_request = cls(
             attributes=attributes,
             plan=plan,
+            optional_to_accept=optional_to_accept,
             request_checklist=request_checklist,
             rounds=rounds,
             description=description,

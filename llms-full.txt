@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221030357
+# Version: 8.1.5-rc.14.dev.20261221103248
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -3240,6 +3240,13 @@ Request body: yes
 
 ### coi_disclosures_retrieve
 GET /api/coi-disclosures/{uuid}/
+Path parameters:
+  - uuid
+
+### coi_disclosures_withdraw
+POST /api/coi-disclosures/{uuid}/withdraw/
+Summary: Withdraw a disclosure the caller filed
+Description: Withdraw a disclosure the caller filed. It stays on record, with is_current false and withdrawn_at set, so it no longer counts as a current disclosure for the call. Recorded conflicts of interest and assignments are not affected.
 Path parameters:
   - uuid
 
@@ -26420,6 +26427,15 @@ DELETE /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/
 Path parameters:
   - obj_uuid
   - uuid
+
+### proposal_protected_calls_offering_optional_to_accept
+POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/
+Summary: Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering
+Description: Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
 
 ### proposal_protected_calls_offering_request_checklist
 POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/

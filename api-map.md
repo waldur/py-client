@@ -593,6 +593,7 @@ Module: `waldur_api_client.api.coi_disclosures`
 - `coi_disclosures_count` HEAD `/api/coi-disclosures/` — Get number of items in the collection matching the request parameters (5 query params)
 - `coi_disclosures_create` POST `/api/coi-disclosures/` (request body)
 - `coi_disclosures_retrieve` GET `/api/coi-disclosures/{uuid}/` (path: uuid)
+- `coi_disclosures_withdraw` POST `/api/coi-disclosures/{uuid}/withdraw/` — Withdraw a disclosure the caller filed (path: uuid)
 
 ## component-user-usage-limits
 Module: `waldur_api_client.api.component_user_usage_limits`
@@ -4033,6 +4034,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_offerings_update` PUT `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_offerings_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_offerings_destroy` DELETE `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/` (path: obj_uuid, uuid)
+- `proposal_protected_calls_offering_optional_to_accept` POST `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/` — Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_offering_request_checklist` POST `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/` — Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_offering_rounds` POST `/api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/` — Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_panels_list` GET `/api/proposal-protected-calls/{uuid}/panels/` — List the call's panels: the science domains each covers, its chair and members (path: uuid)

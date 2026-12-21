@@ -5,6 +5,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.contract_state_enum import ContractStateEnum
 from ..models.expert_availability_enum import ExpertAvailabilityEnum
 
 if TYPE_CHECKING:
@@ -25,6 +26,7 @@ class PanelAssignmentSummaryExpert:
         is_chair (bool):
         availability (Union[ExpertAvailabilityEnum, None]):
         availability_set_by_office (bool):
+        contract_state (ContractStateEnum):
         round_count (int):
         round_lead_count (int):
         round_second_count (int):
@@ -40,6 +42,7 @@ class PanelAssignmentSummaryExpert:
     is_chair: bool
     availability: Union[ExpertAvailabilityEnum, None]
     availability_set_by_office: bool
+    contract_state: ContractStateEnum
     round_count: int
     round_lead_count: int
     round_second_count: int
@@ -66,6 +69,8 @@ class PanelAssignmentSummaryExpert:
             availability = self.availability
 
         availability_set_by_office = self.availability_set_by_office
+
+        contract_state = self.contract_state.value
 
         round_count = self.round_count
 
@@ -94,6 +99,7 @@ class PanelAssignmentSummaryExpert:
                 "is_chair": is_chair,
                 "availability": availability,
                 "availability_set_by_office": availability_set_by_office,
+                "contract_state": contract_state,
                 "round_count": round_count,
                 "round_lead_count": round_lead_count,
                 "round_second_count": round_second_count,
@@ -137,6 +143,8 @@ class PanelAssignmentSummaryExpert:
 
         availability_set_by_office = d.pop("availability_set_by_office")
 
+        contract_state = ContractStateEnum(d.pop("contract_state"))
+
         round_count = d.pop("round_count")
 
         round_lead_count = d.pop("round_lead_count")
@@ -167,6 +175,7 @@ class PanelAssignmentSummaryExpert:
             is_chair=is_chair,
             availability=availability,
             availability_set_by_office=availability_set_by_office,
+            contract_state=contract_state,
             round_count=round_count,
             round_lead_count=round_lead_count,
             round_second_count=round_second_count,

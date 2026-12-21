@@ -71,6 +71,8 @@ class ProviderRequestedOffering:
         require_purchase_order (Union[Unset, bool]): Whether a purchase order must accompany a resource request for this
             offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and
             stays under the call manager's control afterwards.
+        optional_to_accept (Union[Unset, bool]): Whether an applicant may decline what is awarded on this offering while
+            accepting the rest of the award, in the award response. A declined item is not provisioned.
         rejection_reason (Union[Unset, str]): Why the provider declined to take part in the call.
     """
 
@@ -110,6 +112,7 @@ class ProviderRequestedOffering:
     default_delegate_name: Union[None, str]
     attributes: Union[Unset, "ProviderRequestedOfferingAttributes"] = UNSET
     require_purchase_order: Union[Unset, bool] = UNSET
+    optional_to_accept: Union[Unset, bool] = UNSET
     rejection_reason: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -217,6 +220,8 @@ class ProviderRequestedOffering:
 
         require_purchase_order = self.require_purchase_order
 
+        optional_to_accept = self.optional_to_accept
+
         rejection_reason = self.rejection_reason
 
         field_dict: dict[str, Any] = {}
@@ -263,6 +268,8 @@ class ProviderRequestedOffering:
             field_dict["attributes"] = attributes
         if require_purchase_order is not UNSET:
             field_dict["require_purchase_order"] = require_purchase_order
+        if optional_to_accept is not UNSET:
+            field_dict["optional_to_accept"] = optional_to_accept
         if rejection_reason is not UNSET:
             field_dict["rejection_reason"] = rejection_reason
 
@@ -430,6 +437,8 @@ class ProviderRequestedOffering:
 
         require_purchase_order = d.pop("require_purchase_order", UNSET)
 
+        optional_to_accept = d.pop("optional_to_accept", UNSET)
+
         rejection_reason = d.pop("rejection_reason", UNSET)
 
         provider_requested_offering = cls(
@@ -469,6 +478,7 @@ class ProviderRequestedOffering:
             default_delegate_name=default_delegate_name,
             attributes=attributes,
             require_purchase_order=require_purchase_order,
+            optional_to_accept=optional_to_accept,
             rejection_reason=rejection_reason,
         )
 

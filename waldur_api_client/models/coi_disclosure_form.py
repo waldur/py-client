@@ -32,6 +32,8 @@ class COIDisclosureForm:
         financial_interests (list['COIDisclosureFinancialInterest']):
         valid_until (datetime.date): Typically 1 year from certification
         is_current (bool):
+        withdrawn_at (Union[None, datetime.datetime]): When the expert withdrew the disclosure. A withdrawn disclosure
+            is kept on record but no longer current.
         created (datetime.datetime):
         call (Union[None, Unset, str]): Null for general annual disclosure
         certified (Union[Unset, bool]):
@@ -54,6 +56,7 @@ class COIDisclosureForm:
     financial_interests: list["COIDisclosureFinancialInterest"]
     valid_until: datetime.date
     is_current: bool
+    withdrawn_at: Union[None, datetime.datetime]
     created: datetime.datetime
     call: Union[None, Unset, str] = UNSET
     certified: Union[Unset, bool] = UNSET
@@ -95,6 +98,12 @@ class COIDisclosureForm:
 
         is_current = self.is_current
 
+        withdrawn_at: Union[None, str]
+        if isinstance(self.withdrawn_at, datetime.datetime):
+            withdrawn_at = self.withdrawn_at.isoformat()
+        else:
+            withdrawn_at = self.withdrawn_at
+
         created = self.created.isoformat()
 
         call: Union[None, Unset, str]
@@ -134,6 +143,7 @@ class COIDisclosureForm:
                 "financial_interests": financial_interests,
                 "valid_until": valid_until,
                 "is_current": is_current,
+                "withdrawn_at": withdrawn_at,
                 "created": created,
             }
         )
@@ -202,6 +212,21 @@ class COIDisclosureForm:
 
         is_current = d.pop("is_current")
 
+        def _parse_withdrawn_at(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                withdrawn_at_type_0 = isoparse(data)
+
+                return withdrawn_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        withdrawn_at = _parse_withdrawn_at(d.pop("withdrawn_at"))
+
         created = isoparse(d.pop("created"))
 
         def _parse_call(data: object) -> Union[None, Unset, str]:
@@ -244,6 +269,7 @@ class COIDisclosureForm:
             financial_interests=financial_interests,
             valid_until=valid_until,
             is_current=is_current,
+            withdrawn_at=withdrawn_at,
             created=created,
             call=call,
             certified=certified,

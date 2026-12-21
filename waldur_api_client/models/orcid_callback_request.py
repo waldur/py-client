@@ -1,10 +1,8 @@
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="OrcidCallbackRequest")
 
@@ -14,11 +12,12 @@ class OrcidCallbackRequest:
     """
     Attributes:
         code (str): Authorization code from ORCID OAuth callback
-        state (Union[Unset, str]): State token for CSRF protection
+        state (str): The state that connect-orcid put into the authorization URL; it binds the code to the caller and
+            the profile.
     """
 
     code: str
-    state: Union[Unset, str] = UNSET
+    state: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,10 +30,9 @@ class OrcidCallbackRequest:
         field_dict.update(
             {
                 "code": code,
+                "state": state,
             }
         )
-        if state is not UNSET:
-            field_dict["state"] = state
 
         return field_dict
 
@@ -43,7 +41,7 @@ class OrcidCallbackRequest:
         d = dict(src_dict)
         code = d.pop("code")
 
-        state = d.pop("state", UNSET)
+        state = d.pop("state")
 
         orcid_callback_request = cls(
             code=code,

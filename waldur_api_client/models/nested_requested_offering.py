@@ -42,6 +42,8 @@ class NestedRequestedOffering:
         require_purchase_order (Union[Unset, bool]): Whether a purchase order must accompany a resource request for this
             offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and
             stays under the call manager's control afterwards.
+        optional_to_accept (Union[Unset, bool]): Whether an applicant may decline what is awarded on this offering while
+            accepting the rest of the award, in the award response. A declined item is not provisioned.
         request_checklist (Union[None, UUID, Unset]): The form asked on each resource request for this offering; null
             when the offering asks no questions of a request.
         request_checklist_name (Union[None, Unset, str]):
@@ -64,6 +66,7 @@ class NestedRequestedOffering:
     options: Union[Unset, "OfferingOptions"] = UNSET
     components: Union[Unset, list["OfferingComponent"]] = UNSET
     require_purchase_order: Union[Unset, bool] = UNSET
+    optional_to_accept: Union[Unset, bool] = UNSET
     request_checklist: Union[None, UUID, Unset] = UNSET
     request_checklist_name: Union[None, Unset, str] = UNSET
     created: Union[Unset, datetime.datetime] = UNSET
@@ -125,6 +128,8 @@ class NestedRequestedOffering:
 
         require_purchase_order = self.require_purchase_order
 
+        optional_to_accept = self.optional_to_accept
+
         request_checklist: Union[None, Unset, str]
         if isinstance(self.request_checklist, Unset):
             request_checklist = UNSET
@@ -178,6 +183,8 @@ class NestedRequestedOffering:
             field_dict["components"] = components
         if require_purchase_order is not UNSET:
             field_dict["require_purchase_order"] = require_purchase_order
+        if optional_to_accept is not UNSET:
+            field_dict["optional_to_accept"] = optional_to_accept
         if request_checklist is not UNSET:
             field_dict["request_checklist"] = request_checklist
         if request_checklist_name is not UNSET:
@@ -274,6 +281,8 @@ class NestedRequestedOffering:
 
         require_purchase_order = d.pop("require_purchase_order", UNSET)
 
+        optional_to_accept = d.pop("optional_to_accept", UNSET)
+
         def _parse_request_checklist(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -324,6 +333,7 @@ class NestedRequestedOffering:
             options=options,
             components=components,
             require_purchase_order=require_purchase_order,
+            optional_to_accept=optional_to_accept,
             request_checklist=request_checklist,
             request_checklist_name=request_checklist_name,
             created=created,

@@ -84,10 +84,13 @@ def sync_detailed(
     and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
     a role held through the panel's members lists only the members available for the proposal's round.
     Each candidate comes with their availability for the round and how many proposals of the round they
-    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
-    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
-    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
-    only by their whole address. For whoever may assign the role.
+    hold the role on, lead and second apart, against the call's workload limit. Listed best expertise
+    match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among
+    equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The
+    applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role
+    any user may hold to staff only; anyone else finds a user by email only by their whole address.
+    Whether a conflict is on record is shown to whoever may assign the role, except for a role any user
+    may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 
     Args:
         uuid (UUID):
@@ -134,10 +137,13 @@ def sync(
     and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
     a role held through the panel's members lists only the members available for the proposal's round.
     Each candidate comes with their availability for the round and how many proposals of the round they
-    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
-    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
-    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
-    only by their whole address. For whoever may assign the role.
+    hold the role on, lead and second apart, against the call's workload limit. Listed best expertise
+    match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among
+    equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The
+    applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role
+    any user may hold to staff only; anyone else finds a user by email only by their whole address.
+    Whether a conflict is on record is shown to whoever may assign the role, except for a role any user
+    may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 
     Args:
         uuid (UUID):
@@ -179,10 +185,13 @@ async def asyncio_detailed(
     and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
     a role held through the panel's members lists only the members available for the proposal's round.
     Each candidate comes with their availability for the round and how many proposals of the round they
-    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
-    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
-    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
-    only by their whole address. For whoever may assign the role.
+    hold the role on, lead and second apart, against the call's workload limit. Listed best expertise
+    match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among
+    equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The
+    applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role
+    any user may hold to staff only; anyone else finds a user by email only by their whole address.
+    Whether a conflict is on record is shown to whoever may assign the role, except for a role any user
+    may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 
     Args:
         uuid (UUID):
@@ -227,10 +236,13 @@ async def asyncio(
     and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts,
     a role held through the panel's members lists only the members available for the proposal's round.
     Each candidate comes with their availability for the round and how many proposals of the round they
-    hold the role on, lead and second apart, against the call's workload limit. The applicant team is
-    left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the
-    call only -- email for a role any user may hold to staff only; anyone else finds a user by email
-    only by their whole address. For whoever may assign the role.
+    hold the role on, lead and second apart, against the call's workload limit. Listed best expertise
+    match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among
+    equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The
+    applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role
+    any user may hold to staff only; anyone else finds a user by email only by their whole address.
+    Whether a conflict is on record is shown to whoever may assign the role, except for a role any user
+    may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 
     Args:
         uuid (UUID):
