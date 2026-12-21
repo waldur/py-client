@@ -41,10 +41,10 @@ class BasePublicPlan:
         backend_id (Union[Unset, str]):
         organization_groups (Union[Unset, list['OrganizationGroup']]):
         components (Union[Unset, list['NestedPlanComponent']]):
+        resources_count (Union[Unset, int]):
         prices (Union[Unset, BasePublicPlanPrices]):
         future_prices (Union[Unset, BasePublicPlanFuturePrices]):
         quotas (Union[Unset, BasePublicPlanQuotas]):
-        resources_count (Union[Unset, int]):
         plan_type (Union[Unset, str]):
         minimal_price (Union[Unset, str]):
     """
@@ -65,10 +65,10 @@ class BasePublicPlan:
     backend_id: Union[Unset, str] = UNSET
     organization_groups: Union[Unset, list["OrganizationGroup"]] = UNSET
     components: Union[Unset, list["NestedPlanComponent"]] = UNSET
+    resources_count: Union[Unset, int] = UNSET
     prices: Union[Unset, "BasePublicPlanPrices"] = UNSET
     future_prices: Union[Unset, "BasePublicPlanFuturePrices"] = UNSET
     quotas: Union[Unset, "BasePublicPlanQuotas"] = UNSET
-    resources_count: Union[Unset, int] = UNSET
     plan_type: Union[Unset, str] = UNSET
     minimal_price: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -126,6 +126,8 @@ class BasePublicPlan:
                 components_item = components_item_data.to_dict()
                 components.append(components_item)
 
+        resources_count = self.resources_count
+
         prices: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.prices, Unset):
             prices = self.prices.to_dict()
@@ -137,8 +139,6 @@ class BasePublicPlan:
         quotas: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.quotas, Unset):
             quotas = self.quotas.to_dict()
-
-        resources_count = self.resources_count
 
         plan_type = self.plan_type
 
@@ -179,14 +179,14 @@ class BasePublicPlan:
             field_dict["organization_groups"] = organization_groups
         if components is not UNSET:
             field_dict["components"] = components
+        if resources_count is not UNSET:
+            field_dict["resources_count"] = resources_count
         if prices is not UNSET:
             field_dict["prices"] = prices
         if future_prices is not UNSET:
             field_dict["future_prices"] = future_prices
         if quotas is not UNSET:
             field_dict["quotas"] = quotas
-        if resources_count is not UNSET:
-            field_dict["resources_count"] = resources_count
         if plan_type is not UNSET:
             field_dict["plan_type"] = plan_type
         if minimal_price is not UNSET:
@@ -267,6 +267,8 @@ class BasePublicPlan:
 
             components.append(components_item)
 
+        resources_count = d.pop("resources_count", UNSET)
+
         _prices = d.pop("prices", UNSET)
         prices: Union[Unset, BasePublicPlanPrices]
         if isinstance(_prices, Unset):
@@ -287,8 +289,6 @@ class BasePublicPlan:
             quotas = UNSET
         else:
             quotas = BasePublicPlanQuotas.from_dict(_quotas)
-
-        resources_count = d.pop("resources_count", UNSET)
 
         plan_type = d.pop("plan_type", UNSET)
 
@@ -311,10 +311,10 @@ class BasePublicPlan:
             backend_id=backend_id,
             organization_groups=organization_groups,
             components=components,
+            resources_count=resources_count,
             prices=prices,
             future_prices=future_prices,
             quotas=quotas,
-            resources_count=resources_count,
             plan_type=plan_type,
             minimal_price=minimal_price,
         )

@@ -108,9 +108,6 @@ class ProviderOfferingDetails:
         scope_name (Union[None, Unset, str]):
         scope_state (Union[CoreStates, None, Unset]):
         scope_error_message (Union[None, Unset, str]):
-        scope_resource (Union[None, Unset, str]):
-        scope_resource_uuid (Union[None, Unset, str]):
-        scope_resource_name (Union[None, Unset, str]):
         files (Union[Unset, list['NestedOfferingFile']]):
         quotas (Union[Unset, list['Quota']]):
         paused_reason (Union[Unset, str]):
@@ -125,9 +122,6 @@ class ProviderOfferingDetails:
         organization_groups (Union[Unset, list['OrganizationGroup']]):
         tags (Union[Unset, list['NestedTag']]):
         image (Union[None, Unset, str]):
-        total_customers (Union[None, Unset, int]):
-        total_cost (Union[None, Unset, int]):
-        total_cost_estimated (Union[None, Unset, int]):
         parent_description (Union[None, Unset, str]):
         parent_uuid (Union[None, UUID, Unset]):
         parent_name (Union[None, Unset, str]):
@@ -146,6 +140,12 @@ class ProviderOfferingDetails:
         template_uuid (Union[None, UUID, Unset]):
         template_name (Union[None, Unset, str]):
         template_version (Union[None, Unset, int]):
+        total_cost (Union[None, Unset, int]):
+        total_cost_estimated (Union[None, Unset, int]):
+        scope_resource (Union[None, Unset, str]):
+        scope_resource_uuid (Union[None, Unset, str]):
+        scope_resource_name (Union[None, Unset, str]):
+        total_customers (Union[None, Unset, int]):
         integration_status (Union[None, Unset, list['IntegrationStatus']]):
     """
 
@@ -205,9 +205,6 @@ class ProviderOfferingDetails:
     scope_name: Union[None, Unset, str] = UNSET
     scope_state: Union[CoreStates, None, Unset] = UNSET
     scope_error_message: Union[None, Unset, str] = UNSET
-    scope_resource: Union[None, Unset, str] = UNSET
-    scope_resource_uuid: Union[None, Unset, str] = UNSET
-    scope_resource_name: Union[None, Unset, str] = UNSET
     files: Union[Unset, list["NestedOfferingFile"]] = UNSET
     quotas: Union[Unset, list["Quota"]] = UNSET
     paused_reason: Union[Unset, str] = UNSET
@@ -221,9 +218,6 @@ class ProviderOfferingDetails:
     organization_groups: Union[Unset, list["OrganizationGroup"]] = UNSET
     tags: Union[Unset, list["NestedTag"]] = UNSET
     image: Union[None, Unset, str] = UNSET
-    total_customers: Union[None, Unset, int] = UNSET
-    total_cost: Union[None, Unset, int] = UNSET
-    total_cost_estimated: Union[None, Unset, int] = UNSET
     parent_description: Union[None, Unset, str] = UNSET
     parent_uuid: Union[None, UUID, Unset] = UNSET
     parent_name: Union[None, Unset, str] = UNSET
@@ -241,6 +235,12 @@ class ProviderOfferingDetails:
     template_uuid: Union[None, UUID, Unset] = UNSET
     template_name: Union[None, Unset, str] = UNSET
     template_version: Union[None, Unset, int] = UNSET
+    total_cost: Union[None, Unset, int] = UNSET
+    total_cost_estimated: Union[None, Unset, int] = UNSET
+    scope_resource: Union[None, Unset, str] = UNSET
+    scope_resource_uuid: Union[None, Unset, str] = UNSET
+    scope_resource_name: Union[None, Unset, str] = UNSET
+    total_customers: Union[None, Unset, int] = UNSET
     integration_status: Union[None, Unset, list["IntegrationStatus"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -487,24 +487,6 @@ class ProviderOfferingDetails:
         else:
             scope_error_message = self.scope_error_message
 
-        scope_resource: Union[None, Unset, str]
-        if isinstance(self.scope_resource, Unset):
-            scope_resource = UNSET
-        else:
-            scope_resource = self.scope_resource
-
-        scope_resource_uuid: Union[None, Unset, str]
-        if isinstance(self.scope_resource_uuid, Unset):
-            scope_resource_uuid = UNSET
-        else:
-            scope_resource_uuid = self.scope_resource_uuid
-
-        scope_resource_name: Union[None, Unset, str]
-        if isinstance(self.scope_resource_name, Unset):
-            scope_resource_name = UNSET
-        else:
-            scope_resource_name = self.scope_resource_name
-
         files: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.files, Unset):
             files = []
@@ -570,24 +552,6 @@ class ProviderOfferingDetails:
             image = UNSET
         else:
             image = self.image
-
-        total_customers: Union[None, Unset, int]
-        if isinstance(self.total_customers, Unset):
-            total_customers = UNSET
-        else:
-            total_customers = self.total_customers
-
-        total_cost: Union[None, Unset, int]
-        if isinstance(self.total_cost, Unset):
-            total_cost = UNSET
-        else:
-            total_cost = self.total_cost
-
-        total_cost_estimated: Union[None, Unset, int]
-        if isinstance(self.total_cost_estimated, Unset):
-            total_cost_estimated = UNSET
-        else:
-            total_cost_estimated = self.total_cost_estimated
 
         parent_description: Union[None, Unset, str]
         if isinstance(self.parent_description, Unset):
@@ -688,6 +652,42 @@ class ProviderOfferingDetails:
             template_version = UNSET
         else:
             template_version = self.template_version
+
+        total_cost: Union[None, Unset, int]
+        if isinstance(self.total_cost, Unset):
+            total_cost = UNSET
+        else:
+            total_cost = self.total_cost
+
+        total_cost_estimated: Union[None, Unset, int]
+        if isinstance(self.total_cost_estimated, Unset):
+            total_cost_estimated = UNSET
+        else:
+            total_cost_estimated = self.total_cost_estimated
+
+        scope_resource: Union[None, Unset, str]
+        if isinstance(self.scope_resource, Unset):
+            scope_resource = UNSET
+        else:
+            scope_resource = self.scope_resource
+
+        scope_resource_uuid: Union[None, Unset, str]
+        if isinstance(self.scope_resource_uuid, Unset):
+            scope_resource_uuid = UNSET
+        else:
+            scope_resource_uuid = self.scope_resource_uuid
+
+        scope_resource_name: Union[None, Unset, str]
+        if isinstance(self.scope_resource_name, Unset):
+            scope_resource_name = UNSET
+        else:
+            scope_resource_name = self.scope_resource_name
+
+        total_customers: Union[None, Unset, int]
+        if isinstance(self.total_customers, Unset):
+            total_customers = UNSET
+        else:
+            total_customers = self.total_customers
 
         integration_status: Union[None, Unset, list[dict[str, Any]]]
         if isinstance(self.integration_status, Unset):
@@ -816,12 +816,6 @@ class ProviderOfferingDetails:
             field_dict["scope_state"] = scope_state
         if scope_error_message is not UNSET:
             field_dict["scope_error_message"] = scope_error_message
-        if scope_resource is not UNSET:
-            field_dict["scope_resource"] = scope_resource
-        if scope_resource_uuid is not UNSET:
-            field_dict["scope_resource_uuid"] = scope_resource_uuid
-        if scope_resource_name is not UNSET:
-            field_dict["scope_resource_name"] = scope_resource_name
         if files is not UNSET:
             field_dict["files"] = files
         if quotas is not UNSET:
@@ -848,12 +842,6 @@ class ProviderOfferingDetails:
             field_dict["tags"] = tags
         if image is not UNSET:
             field_dict["image"] = image
-        if total_customers is not UNSET:
-            field_dict["total_customers"] = total_customers
-        if total_cost is not UNSET:
-            field_dict["total_cost"] = total_cost
-        if total_cost_estimated is not UNSET:
-            field_dict["total_cost_estimated"] = total_cost_estimated
         if parent_description is not UNSET:
             field_dict["parent_description"] = parent_description
         if parent_uuid is not UNSET:
@@ -888,6 +876,18 @@ class ProviderOfferingDetails:
             field_dict["template_name"] = template_name
         if template_version is not UNSET:
             field_dict["template_version"] = template_version
+        if total_cost is not UNSET:
+            field_dict["total_cost"] = total_cost
+        if total_cost_estimated is not UNSET:
+            field_dict["total_cost_estimated"] = total_cost_estimated
+        if scope_resource is not UNSET:
+            field_dict["scope_resource"] = scope_resource
+        if scope_resource_uuid is not UNSET:
+            field_dict["scope_resource_uuid"] = scope_resource_uuid
+        if scope_resource_name is not UNSET:
+            field_dict["scope_resource_name"] = scope_resource_name
+        if total_customers is not UNSET:
+            field_dict["total_customers"] = total_customers
         if integration_status is not UNSET:
             field_dict["integration_status"] = integration_status
 
@@ -1271,33 +1271,6 @@ class ProviderOfferingDetails:
 
         scope_error_message = _parse_scope_error_message(d.pop("scope_error_message", UNSET))
 
-        def _parse_scope_resource(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        scope_resource = _parse_scope_resource(d.pop("scope_resource", UNSET))
-
-        def _parse_scope_resource_uuid(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        scope_resource_uuid = _parse_scope_resource_uuid(d.pop("scope_resource_uuid", UNSET))
-
-        def _parse_scope_resource_name(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        scope_resource_name = _parse_scope_resource_name(d.pop("scope_resource_name", UNSET))
-
         files = []
         _files = d.pop("files", UNSET)
         for files_item_data in _files or []:
@@ -1386,33 +1359,6 @@ class ProviderOfferingDetails:
             return cast(Union[None, Unset, str], data)
 
         image = _parse_image(d.pop("image", UNSET))
-
-        def _parse_total_customers(data: object) -> Union[None, Unset, int]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, int], data)
-
-        total_customers = _parse_total_customers(d.pop("total_customers", UNSET))
-
-        def _parse_total_cost(data: object) -> Union[None, Unset, int]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, int], data)
-
-        total_cost = _parse_total_cost(d.pop("total_cost", UNSET))
-
-        def _parse_total_cost_estimated(data: object) -> Union[None, Unset, int]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, int], data)
-
-        total_cost_estimated = _parse_total_cost_estimated(d.pop("total_cost_estimated", UNSET))
 
         def _parse_parent_description(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -1584,6 +1530,60 @@ class ProviderOfferingDetails:
 
         template_version = _parse_template_version(d.pop("template_version", UNSET))
 
+        def _parse_total_cost(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        total_cost = _parse_total_cost(d.pop("total_cost", UNSET))
+
+        def _parse_total_cost_estimated(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        total_cost_estimated = _parse_total_cost_estimated(d.pop("total_cost_estimated", UNSET))
+
+        def _parse_scope_resource(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        scope_resource = _parse_scope_resource(d.pop("scope_resource", UNSET))
+
+        def _parse_scope_resource_uuid(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        scope_resource_uuid = _parse_scope_resource_uuid(d.pop("scope_resource_uuid", UNSET))
+
+        def _parse_scope_resource_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        scope_resource_name = _parse_scope_resource_name(d.pop("scope_resource_name", UNSET))
+
+        def _parse_total_customers(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        total_customers = _parse_total_customers(d.pop("total_customers", UNSET))
+
         def _parse_integration_status(data: object) -> Union[None, Unset, list["IntegrationStatus"]]:
             if data is None:
                 return data
@@ -1663,9 +1663,6 @@ class ProviderOfferingDetails:
             scope_name=scope_name,
             scope_state=scope_state,
             scope_error_message=scope_error_message,
-            scope_resource=scope_resource,
-            scope_resource_uuid=scope_resource_uuid,
-            scope_resource_name=scope_resource_name,
             files=files,
             quotas=quotas,
             paused_reason=paused_reason,
@@ -1679,9 +1676,6 @@ class ProviderOfferingDetails:
             organization_groups=organization_groups,
             tags=tags,
             image=image,
-            total_customers=total_customers,
-            total_cost=total_cost,
-            total_cost_estimated=total_cost_estimated,
             parent_description=parent_description,
             parent_uuid=parent_uuid,
             parent_name=parent_name,
@@ -1699,6 +1693,12 @@ class ProviderOfferingDetails:
             template_uuid=template_uuid,
             template_name=template_name,
             template_version=template_version,
+            total_cost=total_cost,
+            total_cost_estimated=total_cost_estimated,
+            scope_resource=scope_resource,
+            scope_resource_uuid=scope_resource_uuid,
+            scope_resource_name=scope_resource_name,
+            total_customers=total_customers,
             integration_status=integration_status,
         )
 

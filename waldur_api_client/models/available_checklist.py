@@ -19,6 +19,8 @@ class AvailableChecklist:
         questions_count (int):
         category_name (Union[None, str]):
         category_uuid (Union[None, UUID]):
+        owned_by_call (bool): Whether the form belongs to the call named in call_uuid and no other call uses it, so the
+            call's managers edit its questions. False without call_uuid, or for a call the caller does not configure.
     """
 
     uuid: UUID
@@ -28,6 +30,7 @@ class AvailableChecklist:
     questions_count: int
     category_name: Union[None, str]
     category_uuid: Union[None, UUID]
+    owned_by_call: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,6 +53,8 @@ class AvailableChecklist:
         else:
             category_uuid = self.category_uuid
 
+        owned_by_call = self.owned_by_call
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -61,6 +66,7 @@ class AvailableChecklist:
                 "questions_count": questions_count,
                 "category_name": category_name,
                 "category_uuid": category_uuid,
+                "owned_by_call": owned_by_call,
             }
         )
 
@@ -101,6 +107,8 @@ class AvailableChecklist:
 
         category_uuid = _parse_category_uuid(d.pop("category_uuid"))
 
+        owned_by_call = d.pop("owned_by_call")
+
         available_checklist = cls(
             uuid=uuid,
             name=name,
@@ -109,6 +117,7 @@ class AvailableChecklist:
             questions_count=questions_count,
             category_name=category_name,
             category_uuid=category_uuid,
+            owned_by_call=owned_by_call,
         )
 
         available_checklist.additional_properties = d

@@ -34,10 +34,10 @@ class ProviderPlanDetails:
         organization_groups (list['OrganizationGroup']):
         components (list['NestedPlanComponent']):
         offering (str):
+        resources_count (int):
         prices (ProviderPlanDetailsPrices):
         future_prices (ProviderPlanDetailsFuturePrices):
         quotas (ProviderPlanDetailsQuotas):
-        resources_count (int):
         plan_type (str):
         minimal_price (str):
         description (Union[Unset, str]):
@@ -60,10 +60,10 @@ class ProviderPlanDetails:
     organization_groups: list["OrganizationGroup"]
     components: list["NestedPlanComponent"]
     offering: str
+    resources_count: int
     prices: "ProviderPlanDetailsPrices"
     future_prices: "ProviderPlanDetailsFuturePrices"
     quotas: "ProviderPlanDetailsQuotas"
-    resources_count: int
     plan_type: str
     minimal_price: str
     description: Union[Unset, str] = UNSET
@@ -102,13 +102,13 @@ class ProviderPlanDetails:
 
         offering = self.offering
 
+        resources_count = self.resources_count
+
         prices = self.prices.to_dict()
 
         future_prices = self.future_prices.to_dict()
 
         quotas = self.quotas.to_dict()
-
-        resources_count = self.resources_count
 
         plan_type = self.plan_type
 
@@ -150,10 +150,10 @@ class ProviderPlanDetails:
                 "organization_groups": organization_groups,
                 "components": components,
                 "offering": offering,
+                "resources_count": resources_count,
                 "prices": prices,
                 "future_prices": future_prices,
                 "quotas": quotas,
-                "resources_count": resources_count,
                 "plan_type": plan_type,
                 "minimal_price": minimal_price,
             }
@@ -214,13 +214,13 @@ class ProviderPlanDetails:
 
         offering = d.pop("offering")
 
+        resources_count = d.pop("resources_count")
+
         prices = ProviderPlanDetailsPrices.from_dict(d.pop("prices"))
 
         future_prices = ProviderPlanDetailsFuturePrices.from_dict(d.pop("future_prices"))
 
         quotas = ProviderPlanDetailsQuotas.from_dict(d.pop("quotas"))
-
-        resources_count = d.pop("resources_count")
 
         plan_type = d.pop("plan_type")
 
@@ -268,10 +268,10 @@ class ProviderPlanDetails:
             organization_groups=organization_groups,
             components=components,
             offering=offering,
+            resources_count=resources_count,
             prices=prices,
             future_prices=future_prices,
             quotas=quotas,
-            resources_count=resources_count,
             plan_type=plan_type,
             minimal_price=minimal_price,
             description=description,

@@ -169,10 +169,6 @@ class BookingResource:
         renewal_date (Union['BookingResourceRenewalDateType0', None, Unset]):
         offering_state (Union[Unset, OfferingState]):
         offering_components (Union[Unset, list['OfferingComponent']]):
-        has_api_keys (Union[Unset, bool]): Whether the resource owns any API keys, so the portal can offer key
-            management without knowing which backend serves the resource.
-        api_key_counts (Union[Unset, BookingResourceApiKeyCounts]): How many keys the resource has in each state,
-            deleted ones left out, as {state: count}. States with no keys are absent.
         offering_account_settings (Union[Unset, OfferingAccountSettings]):
         display_limits (Union[Unset, BookingResourceDisplayLimits]): Resource option values shown as the limits of
             usage-based components. Display only: not stored in limits, billed or enforced.
@@ -188,6 +184,10 @@ class BookingResource:
             and @/./+/-/_ characters
         consumer_reviewed_by_full_name (Union[Unset, str]):
         slots (Union[Unset, list['BookingSlot']]):
+        has_api_keys (Union[Unset, bool]): Whether the resource owns any API keys, so the portal can offer key
+            management without knowing which backend serves the resource.
+        api_key_counts (Union[Unset, BookingResourceApiKeyCounts]): How many keys the resource has in each state,
+            deleted ones left out, as {state: count}. States with no keys are absent.
         delivery_problems (Union[None, Unset, list['DeliveryProblem']]):
     """
 
@@ -285,8 +285,6 @@ class BookingResource:
     renewal_date: Union["BookingResourceRenewalDateType0", None, Unset] = UNSET
     offering_state: Union[Unset, OfferingState] = UNSET
     offering_components: Union[Unset, list["OfferingComponent"]] = UNSET
-    has_api_keys: Union[Unset, bool] = UNSET
-    api_key_counts: Union[Unset, "BookingResourceApiKeyCounts"] = UNSET
     offering_account_settings: Union[Unset, "OfferingAccountSettings"] = UNSET
     display_limits: Union[Unset, "BookingResourceDisplayLimits"] = UNSET
     option_secrets: Union[Unset, "BookingResourceOptionSecrets"] = UNSET
@@ -298,6 +296,8 @@ class BookingResource:
     consumer_reviewed_by_username: Union[Unset, str] = UNSET
     consumer_reviewed_by_full_name: Union[Unset, str] = UNSET
     slots: Union[Unset, list["BookingSlot"]] = UNSET
+    has_api_keys: Union[Unset, bool] = UNSET
+    api_key_counts: Union[Unset, "BookingResourceApiKeyCounts"] = UNSET
     delivery_problems: Union[None, Unset, list["DeliveryProblem"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -686,12 +686,6 @@ class BookingResource:
                 offering_components_item = offering_components_item_data.to_dict()
                 offering_components.append(offering_components_item)
 
-        has_api_keys = self.has_api_keys
-
-        api_key_counts: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.api_key_counts, Unset):
-            api_key_counts = self.api_key_counts.to_dict()
-
         offering_account_settings: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.offering_account_settings, Unset):
             offering_account_settings = self.offering_account_settings.to_dict()
@@ -726,6 +720,12 @@ class BookingResource:
             for slots_item_data in self.slots:
                 slots_item = slots_item_data.to_dict()
                 slots.append(slots_item)
+
+        has_api_keys = self.has_api_keys
+
+        api_key_counts: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.api_key_counts, Unset):
+            api_key_counts = self.api_key_counts.to_dict()
 
         delivery_problems: Union[None, Unset, list[dict[str, Any]]]
         if isinstance(self.delivery_problems, Unset):
@@ -930,10 +930,6 @@ class BookingResource:
             field_dict["offering_state"] = offering_state
         if offering_components is not UNSET:
             field_dict["offering_components"] = offering_components
-        if has_api_keys is not UNSET:
-            field_dict["has_api_keys"] = has_api_keys
-        if api_key_counts is not UNSET:
-            field_dict["api_key_counts"] = api_key_counts
         if offering_account_settings is not UNSET:
             field_dict["offering_account_settings"] = offering_account_settings
         if display_limits is not UNSET:
@@ -956,6 +952,10 @@ class BookingResource:
             field_dict["consumer_reviewed_by_full_name"] = consumer_reviewed_by_full_name
         if slots is not UNSET:
             field_dict["slots"] = slots
+        if has_api_keys is not UNSET:
+            field_dict["has_api_keys"] = has_api_keys
+        if api_key_counts is not UNSET:
+            field_dict["api_key_counts"] = api_key_counts
         if delivery_problems is not UNSET:
             field_dict["delivery_problems"] = delivery_problems
 
@@ -1600,15 +1600,6 @@ class BookingResource:
 
             offering_components.append(offering_components_item)
 
-        has_api_keys = d.pop("has_api_keys", UNSET)
-
-        _api_key_counts = d.pop("api_key_counts", UNSET)
-        api_key_counts: Union[Unset, BookingResourceApiKeyCounts]
-        if isinstance(_api_key_counts, Unset):
-            api_key_counts = UNSET
-        else:
-            api_key_counts = BookingResourceApiKeyCounts.from_dict(_api_key_counts)
-
         _offering_account_settings = d.pop("offering_account_settings", UNSET)
         offering_account_settings: Union[Unset, OfferingAccountSettings]
         if isinstance(_offering_account_settings, Unset):
@@ -1655,6 +1646,15 @@ class BookingResource:
             slots_item = BookingSlot.from_dict(slots_item_data)
 
             slots.append(slots_item)
+
+        has_api_keys = d.pop("has_api_keys", UNSET)
+
+        _api_key_counts = d.pop("api_key_counts", UNSET)
+        api_key_counts: Union[Unset, BookingResourceApiKeyCounts]
+        if isinstance(_api_key_counts, Unset):
+            api_key_counts = UNSET
+        else:
+            api_key_counts = BookingResourceApiKeyCounts.from_dict(_api_key_counts)
 
         def _parse_delivery_problems(data: object) -> Union[None, Unset, list["DeliveryProblem"]]:
             if data is None:
@@ -1773,8 +1773,6 @@ class BookingResource:
             renewal_date=renewal_date,
             offering_state=offering_state,
             offering_components=offering_components,
-            has_api_keys=has_api_keys,
-            api_key_counts=api_key_counts,
             offering_account_settings=offering_account_settings,
             display_limits=display_limits,
             option_secrets=option_secrets,
@@ -1786,6 +1784,8 @@ class BookingResource:
             consumer_reviewed_by_username=consumer_reviewed_by_username,
             consumer_reviewed_by_full_name=consumer_reviewed_by_full_name,
             slots=slots,
+            has_api_keys=has_api_keys,
+            api_key_counts=api_key_counts,
             delivery_problems=delivery_problems,
         )
 

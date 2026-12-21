@@ -24,10 +24,10 @@ class QuestionAnswer:
         order (int):
         min_value (Union[None, str]):
         max_value (Union[None, str]):
-        total_projects (int): Get total projects count.
-        answered_projects_count (int): Get count of projects that answered this question.
-        project_answers (list['ProjectAnswerDetail']):
         question_options (list['QuestionAnswerQuestionOptionsItem']): Get question options for select-type questions.
+        total_projects (int):
+        answered_projects_count (int):
+        project_answers (list['ProjectAnswerDetail']):
     """
 
     question_uuid: UUID
@@ -37,10 +37,10 @@ class QuestionAnswer:
     order: int
     min_value: Union[None, str]
     max_value: Union[None, str]
+    question_options: list["QuestionAnswerQuestionOptionsItem"]
     total_projects: int
     answered_projects_count: int
     project_answers: list["ProjectAnswerDetail"]
-    question_options: list["QuestionAnswerQuestionOptionsItem"]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,6 +60,11 @@ class QuestionAnswer:
         max_value: Union[None, str]
         max_value = self.max_value
 
+        question_options = []
+        for question_options_item_data in self.question_options:
+            question_options_item = question_options_item_data.to_dict()
+            question_options.append(question_options_item)
+
         total_projects = self.total_projects
 
         answered_projects_count = self.answered_projects_count
@@ -68,11 +73,6 @@ class QuestionAnswer:
         for project_answers_item_data in self.project_answers:
             project_answers_item = project_answers_item_data.to_dict()
             project_answers.append(project_answers_item)
-
-        question_options = []
-        for question_options_item_data in self.question_options:
-            question_options_item = question_options_item_data.to_dict()
-            question_options.append(question_options_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -85,10 +85,10 @@ class QuestionAnswer:
                 "order": order,
                 "min_value": min_value,
                 "max_value": max_value,
+                "question_options": question_options,
                 "total_projects": total_projects,
                 "answered_projects_count": answered_projects_count,
                 "project_answers": project_answers,
-                "question_options": question_options,
             }
         )
 
@@ -124,6 +124,13 @@ class QuestionAnswer:
 
         max_value = _parse_max_value(d.pop("max_value"))
 
+        question_options = []
+        _question_options = d.pop("question_options")
+        for question_options_item_data in _question_options:
+            question_options_item = QuestionAnswerQuestionOptionsItem.from_dict(question_options_item_data)
+
+            question_options.append(question_options_item)
+
         total_projects = d.pop("total_projects")
 
         answered_projects_count = d.pop("answered_projects_count")
@@ -135,13 +142,6 @@ class QuestionAnswer:
 
             project_answers.append(project_answers_item)
 
-        question_options = []
-        _question_options = d.pop("question_options")
-        for question_options_item_data in _question_options:
-            question_options_item = QuestionAnswerQuestionOptionsItem.from_dict(question_options_item_data)
-
-            question_options.append(question_options_item)
-
         question_answer = cls(
             question_uuid=question_uuid,
             question_description=question_description,
@@ -150,10 +150,10 @@ class QuestionAnswer:
             order=order,
             min_value=min_value,
             max_value=max_value,
+            question_options=question_options,
             total_projects=total_projects,
             answered_projects_count=answered_projects_count,
             project_answers=project_answers,
-            question_options=question_options,
         )
 
         question_answer.additional_properties = d

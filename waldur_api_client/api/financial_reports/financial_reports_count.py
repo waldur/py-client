@@ -6,6 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.financial_report_o_enum import FinancialReportOEnum
 from ...types import UNSET, Response, Unset
 
 
@@ -27,7 +28,7 @@ def _get_kwargs(
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FinancialReportOEnum]] = UNSET,
     organization_group_name: Union[Unset, str] = UNSET,
     organization_group_uuid: Union[Unset, list[UUID]] = UNSET,
     owned_by_current_user: Union[Unset, bool] = UNSET,
@@ -80,7 +81,14 @@ def _get_kwargs(
 
     params["native_name"] = native_name
 
-    params["o"] = o
+    json_o: Union[Unset, list[str]] = UNSET
+    if not isinstance(o, Unset):
+        json_o = []
+        for o_item_data in o:
+            o_item = o_item_data.value
+            json_o.append(o_item)
+
+    params["o"] = json_o
 
     params["organization_group_name"] = organization_group_name
 
@@ -168,7 +176,7 @@ def sync_detailed(
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FinancialReportOEnum]] = UNSET,
     organization_group_name: Union[Unset, str] = UNSET,
     organization_group_uuid: Union[Unset, list[UUID]] = UNSET,
     owned_by_current_user: Union[Unset, bool] = UNSET,
@@ -199,7 +207,7 @@ def sync_detailed(
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, str]):
+        o (Union[Unset, list[FinancialReportOEnum]]):
         organization_group_name (Union[Unset, str]):
         organization_group_uuid (Union[Unset, list[UUID]]):
         owned_by_current_user (Union[Unset, bool]):
@@ -275,7 +283,7 @@ def sync(
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FinancialReportOEnum]] = UNSET,
     organization_group_name: Union[Unset, str] = UNSET,
     organization_group_uuid: Union[Unset, list[UUID]] = UNSET,
     owned_by_current_user: Union[Unset, bool] = UNSET,
@@ -306,7 +314,7 @@ def sync(
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, str]):
+        o (Union[Unset, list[FinancialReportOEnum]]):
         organization_group_name (Union[Unset, str]):
         organization_group_uuid (Union[Unset, list[UUID]]):
         owned_by_current_user (Union[Unset, bool]):
@@ -377,7 +385,7 @@ async def asyncio_detailed(
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FinancialReportOEnum]] = UNSET,
     organization_group_name: Union[Unset, str] = UNSET,
     organization_group_uuid: Union[Unset, list[UUID]] = UNSET,
     owned_by_current_user: Union[Unset, bool] = UNSET,
@@ -408,7 +416,7 @@ async def asyncio_detailed(
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, str]):
+        o (Union[Unset, list[FinancialReportOEnum]]):
         organization_group_name (Union[Unset, str]):
         organization_group_uuid (Union[Unset, list[UUID]]):
         owned_by_current_user (Union[Unset, bool]):
@@ -482,7 +490,7 @@ async def asyncio(
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FinancialReportOEnum]] = UNSET,
     organization_group_name: Union[Unset, str] = UNSET,
     organization_group_uuid: Union[Unset, list[UUID]] = UNSET,
     owned_by_current_user: Union[Unset, bool] = UNSET,
@@ -513,7 +521,7 @@ async def asyncio(
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, str]):
+        o (Union[Unset, list[FinancialReportOEnum]]):
         organization_group_name (Union[Unset, str]):
         organization_group_uuid (Union[Unset, list[UUID]]):
         owned_by_current_user (Union[Unset, bool]):

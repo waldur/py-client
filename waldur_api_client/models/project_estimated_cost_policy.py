@@ -53,12 +53,12 @@ class ProjectEstimatedCostPolicy:
         eta_date (Union[None, Unset, datetime.date]): eta_days as a calendar date, so clients do not each re-derive it.
             Null whenever eta_days is null; today when eta_days is 0.
         trigger_status (Union[Unset, PolicyTriggerStatus]):
-        project_credit (Union[None, Unset, str]):
-        customer_credit (Union[None, Unset, str]):
         resource (Union[None, UUID, Unset]):
         resource_name (Union[Unset, str]):
         use_credit (Union[Unset, bool]):
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
+        customer_credit (Union[None, Unset, str]):
+        project_credit (Union[None, Unset, str]):
     """
 
     uuid: Union[Unset, UUID] = UNSET
@@ -82,12 +82,12 @@ class ProjectEstimatedCostPolicy:
     eta_days: Union[None, Unset, int] = UNSET
     eta_date: Union[None, Unset, datetime.date] = UNSET
     trigger_status: Union[Unset, "PolicyTriggerStatus"] = UNSET
-    project_credit: Union[None, Unset, str] = UNSET
-    customer_credit: Union[None, Unset, str] = UNSET
     resource: Union[None, UUID, Unset] = UNSET
     resource_name: Union[Unset, str] = UNSET
     use_credit: Union[Unset, bool] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
+    customer_credit: Union[None, Unset, str] = UNSET
+    project_credit: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -159,18 +159,6 @@ class ProjectEstimatedCostPolicy:
         if not isinstance(self.trigger_status, Unset):
             trigger_status = self.trigger_status.to_dict()
 
-        project_credit: Union[None, Unset, str]
-        if isinstance(self.project_credit, Unset):
-            project_credit = UNSET
-        else:
-            project_credit = self.project_credit
-
-        customer_credit: Union[None, Unset, str]
-        if isinstance(self.customer_credit, Unset):
-            customer_credit = UNSET
-        else:
-            customer_credit = self.customer_credit
-
         resource: Union[None, Unset, str]
         if isinstance(self.resource, Unset):
             resource = UNSET
@@ -186,6 +174,18 @@ class ProjectEstimatedCostPolicy:
         billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.billing_price_estimate, Unset):
             billing_price_estimate = self.billing_price_estimate.to_dict()
+
+        customer_credit: Union[None, Unset, str]
+        if isinstance(self.customer_credit, Unset):
+            customer_credit = UNSET
+        else:
+            customer_credit = self.customer_credit
+
+        project_credit: Union[None, Unset, str]
+        if isinstance(self.project_credit, Unset):
+            project_credit = UNSET
+        else:
+            project_credit = self.project_credit
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -232,10 +232,6 @@ class ProjectEstimatedCostPolicy:
             field_dict["eta_date"] = eta_date
         if trigger_status is not UNSET:
             field_dict["trigger_status"] = trigger_status
-        if project_credit is not UNSET:
-            field_dict["project_credit"] = project_credit
-        if customer_credit is not UNSET:
-            field_dict["customer_credit"] = customer_credit
         if resource is not UNSET:
             field_dict["resource"] = resource
         if resource_name is not UNSET:
@@ -244,6 +240,10 @@ class ProjectEstimatedCostPolicy:
             field_dict["use_credit"] = use_credit
         if billing_price_estimate is not UNSET:
             field_dict["billing_price_estimate"] = billing_price_estimate
+        if customer_credit is not UNSET:
+            field_dict["customer_credit"] = customer_credit
+        if project_credit is not UNSET:
+            field_dict["project_credit"] = project_credit
 
         return field_dict
 
@@ -359,24 +359,6 @@ class ProjectEstimatedCostPolicy:
         else:
             trigger_status = PolicyTriggerStatus.from_dict(_trigger_status)
 
-        def _parse_project_credit(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        project_credit = _parse_project_credit(d.pop("project_credit", UNSET))
-
-        def _parse_customer_credit(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        customer_credit = _parse_customer_credit(d.pop("customer_credit", UNSET))
-
         def _parse_resource(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -405,6 +387,24 @@ class ProjectEstimatedCostPolicy:
         else:
             billing_price_estimate = NestedPriceEstimate.from_dict(_billing_price_estimate)
 
+        def _parse_customer_credit(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        customer_credit = _parse_customer_credit(d.pop("customer_credit", UNSET))
+
+        def _parse_project_credit(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        project_credit = _parse_project_credit(d.pop("project_credit", UNSET))
+
         project_estimated_cost_policy = cls(
             uuid=uuid,
             url=url,
@@ -427,12 +427,12 @@ class ProjectEstimatedCostPolicy:
             eta_days=eta_days,
             eta_date=eta_date,
             trigger_status=trigger_status,
-            project_credit=project_credit,
-            customer_credit=customer_credit,
             resource=resource,
             resource_name=resource_name,
             use_credit=use_credit,
             billing_price_estimate=billing_price_estimate,
+            customer_credit=customer_credit,
+            project_credit=project_credit,
         )
 
         project_estimated_cost_policy.additional_properties = d

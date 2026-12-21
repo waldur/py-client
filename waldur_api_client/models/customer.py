@@ -43,8 +43,6 @@ class Customer:
         is_private_person (Union[Unset, bool]): Organization represents a private person rather than a legal entity.
             Used for EU VAT calculation.
         vat_code_verified (Union[Unset, bool]): Whether the EU VIES service confirmed the current VAT number.
-        vat_percent (Union[None, Unset, str]): VAT percent calculated from EU VAT rules, when VAT taxation is on.
-        vat_rule (Union[None, Unset, str]): Which EU VAT rule picked vat_percent, or why it cannot be calculated.
         accounting_start_date (Union[Unset, datetime.datetime]):
         projects_count (Union[Unset, int]): Number of projects in this organization
         users_count (Union[Unset, int]): Number of users with access to this organization
@@ -111,6 +109,8 @@ class Customer:
         has_affiliate_links (Union[Unset, bool]):
         customer_credit (Union[None, Unset, str]):
         customer_unallocated_credit (Union[None, Unset, str]):
+        vat_percent (Union[None, Unset, str]): VAT percent calculated from EU VAT rules, when VAT taxation is on.
+        vat_rule (Union[None, Unset, str]): Which EU VAT rule picked vat_percent, or why it cannot be calculated.
         payment_profiles (Union[None, Unset, list['PaymentProfile']]):
         call_managing_organization_uuid (Union[None, Unset, str]):
         has_active_helpdesk (Union[Unset, bool]):
@@ -130,8 +130,6 @@ class Customer:
     default_tax_percent: Union[Unset, str] = UNSET
     is_private_person: Union[Unset, bool] = UNSET
     vat_code_verified: Union[Unset, bool] = UNSET
-    vat_percent: Union[None, Unset, str] = UNSET
-    vat_rule: Union[None, Unset, str] = UNSET
     accounting_start_date: Union[Unset, datetime.datetime] = UNSET
     projects_count: Union[Unset, int] = UNSET
     users_count: Union[Unset, int] = UNSET
@@ -187,6 +185,8 @@ class Customer:
     has_affiliate_links: Union[Unset, bool] = UNSET
     customer_credit: Union[None, Unset, str] = UNSET
     customer_unallocated_credit: Union[None, Unset, str] = UNSET
+    vat_percent: Union[None, Unset, str] = UNSET
+    vat_rule: Union[None, Unset, str] = UNSET
     payment_profiles: Union[None, Unset, list["PaymentProfile"]] = UNSET
     call_managing_organization_uuid: Union[None, Unset, str] = UNSET
     has_active_helpdesk: Union[Unset, bool] = UNSET
@@ -235,18 +235,6 @@ class Customer:
         is_private_person = self.is_private_person
 
         vat_code_verified = self.vat_code_verified
-
-        vat_percent: Union[None, Unset, str]
-        if isinstance(self.vat_percent, Unset):
-            vat_percent = UNSET
-        else:
-            vat_percent = self.vat_percent
-
-        vat_rule: Union[None, Unset, str]
-        if isinstance(self.vat_rule, Unset):
-            vat_rule = UNSET
-        else:
-            vat_rule = self.vat_rule
 
         accounting_start_date: Union[Unset, str] = UNSET
         if not isinstance(self.accounting_start_date, Unset):
@@ -433,6 +421,18 @@ class Customer:
         else:
             customer_unallocated_credit = self.customer_unallocated_credit
 
+        vat_percent: Union[None, Unset, str]
+        if isinstance(self.vat_percent, Unset):
+            vat_percent = UNSET
+        else:
+            vat_percent = self.vat_percent
+
+        vat_rule: Union[None, Unset, str]
+        if isinstance(self.vat_rule, Unset):
+            vat_rule = UNSET
+        else:
+            vat_rule = self.vat_rule
+
         payment_profiles: Union[None, Unset, list[dict[str, Any]]]
         if isinstance(self.payment_profiles, Unset):
             payment_profiles = UNSET
@@ -484,10 +484,6 @@ class Customer:
             field_dict["is_private_person"] = is_private_person
         if vat_code_verified is not UNSET:
             field_dict["vat_code_verified"] = vat_code_verified
-        if vat_percent is not UNSET:
-            field_dict["vat_percent"] = vat_percent
-        if vat_rule is not UNSET:
-            field_dict["vat_rule"] = vat_rule
         if accounting_start_date is not UNSET:
             field_dict["accounting_start_date"] = accounting_start_date
         if projects_count is not UNSET:
@@ -598,6 +594,10 @@ class Customer:
             field_dict["customer_credit"] = customer_credit
         if customer_unallocated_credit is not UNSET:
             field_dict["customer_unallocated_credit"] = customer_unallocated_credit
+        if vat_percent is not UNSET:
+            field_dict["vat_percent"] = vat_percent
+        if vat_rule is not UNSET:
+            field_dict["vat_rule"] = vat_rule
         if payment_profiles is not UNSET:
             field_dict["payment_profiles"] = payment_profiles
         if call_managing_organization_uuid is not UNSET:
@@ -669,24 +669,6 @@ class Customer:
         is_private_person = d.pop("is_private_person", UNSET)
 
         vat_code_verified = d.pop("vat_code_verified", UNSET)
-
-        def _parse_vat_percent(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        vat_percent = _parse_vat_percent(d.pop("vat_percent", UNSET))
-
-        def _parse_vat_rule(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        vat_rule = _parse_vat_rule(d.pop("vat_rule", UNSET))
 
         _accounting_start_date = d.pop("accounting_start_date", UNSET)
         accounting_start_date: Union[Unset, datetime.datetime]
@@ -923,6 +905,24 @@ class Customer:
 
         customer_unallocated_credit = _parse_customer_unallocated_credit(d.pop("customer_unallocated_credit", UNSET))
 
+        def _parse_vat_percent(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        vat_percent = _parse_vat_percent(d.pop("vat_percent", UNSET))
+
+        def _parse_vat_rule(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        vat_rule = _parse_vat_rule(d.pop("vat_rule", UNSET))
+
         def _parse_payment_profiles(data: object) -> Union[None, Unset, list["PaymentProfile"]]:
             if data is None:
                 return data
@@ -973,8 +973,6 @@ class Customer:
             default_tax_percent=default_tax_percent,
             is_private_person=is_private_person,
             vat_code_verified=vat_code_verified,
-            vat_percent=vat_percent,
-            vat_rule=vat_rule,
             accounting_start_date=accounting_start_date,
             projects_count=projects_count,
             users_count=users_count,
@@ -1030,6 +1028,8 @@ class Customer:
             has_affiliate_links=has_affiliate_links,
             customer_credit=customer_credit,
             customer_unallocated_credit=customer_unallocated_credit,
+            vat_percent=vat_percent,
+            vat_rule=vat_rule,
             payment_profiles=payment_profiles,
             call_managing_organization_uuid=call_managing_organization_uuid,
             has_active_helpdesk=has_active_helpdesk,

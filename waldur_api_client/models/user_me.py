@@ -72,8 +72,6 @@ class UserMe:
         has_active_session (Union[Unset, bool]):
         cookie_consent (Union[Unset, CookieConsent]):
         has_usable_password (Union[Unset, bool]):
-        has_passkey (Union[Unset, bool]):
-        passkey_count (Union[Unset, int]):
         ip_address (Union[Unset, str]):
         gender (Union[BlankEnum, GenderEnum, None, Unset]): User's gender (male, female, or unknown)
         personal_title (Union[Unset, str]): Honorific title (Mr, Ms, Dr, Prof, etc.)
@@ -115,6 +113,8 @@ class UserMe:
         micro_app_config (Union[Unset, UserMeMicroAppConfig]): The operator's values for the settings of each micro-app
             this user may open, by app; a setting left out takes the app's default.
         micro_app_feedback (Union[Unset, list[str]]): The micro-apps this user may open that collect feedback.
+        has_passkey (Union[Unset, bool]):
+        passkey_count (Union[Unset, int]):
         call_positions (Union[Unset, list[CallPositionsEnum]]): The kinds of expert position the user holds on a call
             that is not archived: evaluator_role (an evaluator role on a proposal), panel_chair (a call's or round's chair
             or vice-chair, or a panel's chair), expert_contract (an expert contract, signed or not) and reviewer_pool (an
@@ -160,8 +160,6 @@ class UserMe:
     has_active_session: Union[Unset, bool] = UNSET
     cookie_consent: Union[Unset, "CookieConsent"] = UNSET
     has_usable_password: Union[Unset, bool] = UNSET
-    has_passkey: Union[Unset, bool] = UNSET
-    passkey_count: Union[Unset, int] = UNSET
     ip_address: Union[Unset, str] = UNSET
     gender: Union[BlankEnum, GenderEnum, None, Unset] = UNSET
     personal_title: Union[Unset, str] = UNSET
@@ -192,6 +190,8 @@ class UserMe:
     micro_apps: Union[Unset, "UserMeMicroApps"] = UNSET
     micro_app_config: Union[Unset, "UserMeMicroAppConfig"] = UNSET
     micro_app_feedback: Union[Unset, list[str]] = UNSET
+    has_passkey: Union[Unset, bool] = UNSET
+    passkey_count: Union[Unset, int] = UNSET
     call_positions: Union[Unset, list[CallPositionsEnum]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -323,10 +323,6 @@ class UserMe:
 
         has_usable_password = self.has_usable_password
 
-        has_passkey = self.has_passkey
-
-        passkey_count = self.passkey_count
-
         ip_address = self.ip_address
 
         gender: Union[None, Unset, str]
@@ -425,6 +421,10 @@ class UserMe:
         if not isinstance(self.micro_app_feedback, Unset):
             micro_app_feedback = self.micro_app_feedback
 
+        has_passkey = self.has_passkey
+
+        passkey_count = self.passkey_count
+
         call_positions: Union[Unset, list[str]] = UNSET
         if not isinstance(self.call_positions, Unset):
             call_positions = []
@@ -513,10 +513,6 @@ class UserMe:
             field_dict["cookie_consent"] = cookie_consent
         if has_usable_password is not UNSET:
             field_dict["has_usable_password"] = has_usable_password
-        if has_passkey is not UNSET:
-            field_dict["has_passkey"] = has_passkey
-        if passkey_count is not UNSET:
-            field_dict["passkey_count"] = passkey_count
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
         if gender is not UNSET:
@@ -577,6 +573,10 @@ class UserMe:
             field_dict["micro_app_config"] = micro_app_config
         if micro_app_feedback is not UNSET:
             field_dict["micro_app_feedback"] = micro_app_feedback
+        if has_passkey is not UNSET:
+            field_dict["has_passkey"] = has_passkey
+        if passkey_count is not UNSET:
+            field_dict["passkey_count"] = passkey_count
         if call_positions is not UNSET:
             field_dict["call_positions"] = call_positions
 
@@ -765,10 +765,6 @@ class UserMe:
 
         has_usable_password = d.pop("has_usable_password", UNSET)
 
-        has_passkey = d.pop("has_passkey", UNSET)
-
-        passkey_count = d.pop("passkey_count", UNSET)
-
         ip_address = d.pop("ip_address", UNSET)
 
         def _parse_gender(data: object) -> Union[BlankEnum, GenderEnum, None, Unset]:
@@ -896,6 +892,10 @@ class UserMe:
 
         micro_app_feedback = cast(list[str], d.pop("micro_app_feedback", UNSET))
 
+        has_passkey = d.pop("has_passkey", UNSET)
+
+        passkey_count = d.pop("passkey_count", UNSET)
+
         call_positions = []
         _call_positions = d.pop("call_positions", UNSET)
         for call_positions_item_data in _call_positions or []:
@@ -943,8 +943,6 @@ class UserMe:
             has_active_session=has_active_session,
             cookie_consent=cookie_consent,
             has_usable_password=has_usable_password,
-            has_passkey=has_passkey,
-            passkey_count=passkey_count,
             ip_address=ip_address,
             gender=gender,
             personal_title=personal_title,
@@ -975,6 +973,8 @@ class UserMe:
             micro_apps=micro_apps,
             micro_app_config=micro_app_config,
             micro_app_feedback=micro_app_feedback,
+            has_passkey=has_passkey,
+            passkey_count=passkey_count,
             call_positions=call_positions,
         )
 

@@ -67,8 +67,6 @@ class User:
         has_active_session (Union[Unset, bool]):
         cookie_consent (Union[Unset, CookieConsent]):
         has_usable_password (Union[Unset, bool]):
-        has_passkey (Union[Unset, bool]):
-        passkey_count (Union[Unset, int]):
         ip_address (Union[None, Unset, str]):
         gender (Union[BlankEnum, GenderEnum, None, Unset]): User's gender (male, female, or unknown)
         personal_title (Union[Unset, str]): Honorific title (Mr, Ms, Dr, Prof, etc.)
@@ -101,6 +99,8 @@ class User:
         is_admin_deactivated (Union[Unset, bool]): Designates that the user was deactivated by an administrator and must
             not be reactivated automatically by the role-sync task. Visible to staff and support.
         details (Union[Unset, UserDetails]): Extra details from authentication backend.
+        has_passkey (Union[Unset, bool]):
+        passkey_count (Union[Unset, int]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -142,8 +142,6 @@ class User:
     has_active_session: Union[Unset, bool] = UNSET
     cookie_consent: Union[Unset, "CookieConsent"] = UNSET
     has_usable_password: Union[Unset, bool] = UNSET
-    has_passkey: Union[Unset, bool] = UNSET
-    passkey_count: Union[Unset, int] = UNSET
     ip_address: Union[None, Unset, str] = UNSET
     gender: Union[BlankEnum, GenderEnum, None, Unset] = UNSET
     personal_title: Union[Unset, str] = UNSET
@@ -169,6 +167,8 @@ class User:
     deactivation_reason: Union[Unset, str] = UNSET
     is_admin_deactivated: Union[Unset, bool] = UNSET
     details: Union[Unset, "UserDetails"] = UNSET
+    has_passkey: Union[Unset, bool] = UNSET
+    passkey_count: Union[Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -299,10 +299,6 @@ class User:
 
         has_usable_password = self.has_usable_password
 
-        has_passkey = self.has_passkey
-
-        passkey_count = self.passkey_count
-
         ip_address: Union[None, Unset, str]
         if isinstance(self.ip_address, Unset):
             ip_address = UNSET
@@ -385,6 +381,10 @@ class User:
         if not isinstance(self.details, Unset):
             details = self.details.to_dict()
 
+        has_passkey = self.has_passkey
+
+        passkey_count = self.passkey_count
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -466,10 +466,6 @@ class User:
             field_dict["cookie_consent"] = cookie_consent
         if has_usable_password is not UNSET:
             field_dict["has_usable_password"] = has_usable_password
-        if has_passkey is not UNSET:
-            field_dict["has_passkey"] = has_passkey
-        if passkey_count is not UNSET:
-            field_dict["passkey_count"] = passkey_count
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
         if gender is not UNSET:
@@ -520,6 +516,10 @@ class User:
             field_dict["is_admin_deactivated"] = is_admin_deactivated
         if details is not UNSET:
             field_dict["details"] = details
+        if has_passkey is not UNSET:
+            field_dict["has_passkey"] = has_passkey
+        if passkey_count is not UNSET:
+            field_dict["passkey_count"] = passkey_count
 
         return field_dict
 
@@ -702,10 +702,6 @@ class User:
 
         has_usable_password = d.pop("has_usable_password", UNSET)
 
-        has_passkey = d.pop("has_passkey", UNSET)
-
-        passkey_count = d.pop("passkey_count", UNSET)
-
         def _parse_ip_address(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -810,6 +806,10 @@ class User:
         else:
             details = UserDetails.from_dict(_details)
 
+        has_passkey = d.pop("has_passkey", UNSET)
+
+        passkey_count = d.pop("passkey_count", UNSET)
+
         user = cls(
             url=url,
             uuid=uuid,
@@ -850,8 +850,6 @@ class User:
             has_active_session=has_active_session,
             cookie_consent=cookie_consent,
             has_usable_password=has_usable_password,
-            has_passkey=has_passkey,
-            passkey_count=passkey_count,
             ip_address=ip_address,
             gender=gender,
             personal_title=personal_title,
@@ -877,6 +875,8 @@ class User:
             deactivation_reason=deactivation_reason,
             is_admin_deactivated=is_admin_deactivated,
             details=details,
+            has_passkey=has_passkey,
+            passkey_count=passkey_count,
         )
 
         user.additional_properties = d

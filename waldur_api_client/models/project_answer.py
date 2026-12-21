@@ -14,12 +14,12 @@ class ProjectAnswer:
     Attributes:
         project_uuid (UUID):
         project_name (str):
-        completion_uuid (Union[None, str]): Get completion UUID.
-        completion_percentage (float): Get completion percentage.
-        is_completed (bool): Get completion status.
-        requires_review (bool): Get review requirement status.
-        answers_count (int): Get count of answers.
-        unanswered_required_count (int): Get count of unanswered required questions shown to the user.
+        completion_uuid (Union[None, str]):
+        completion_percentage (float):
+        is_completed (bool):
+        requires_review (bool):
+        answers_count (int):
+        unanswered_required_count (int):
     """
 
     project_uuid: UUID

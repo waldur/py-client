@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221154811
+# Version: 8.1.5-rc.14.dev.20261221204502
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -3904,7 +3904,7 @@ Query parameters (19):
   - job_title — Job title
   - modified — Date modified after
   - native_name — Native name
-  - o — Ordering. Sort by a combination of first name, last name, and username.
+  - o — Ordering
   - organization — Organization
   - organization_role — Filter by one or more organization roles. Select a standard role or provide a custom role string. Can be specified multiple times.
   - phone_number
@@ -3930,7 +3930,7 @@ Query parameters (18):
   - job_title — Job title
   - modified — Date modified after
   - native_name — Native name
-  - o — Ordering. Sort by a combination of first name, last name, and username.
+  - o — Ordering
   - organization — Organization
   - organization_role — Filter by one or more organization roles. Select a standard role or provide a custom role string. Can be specified multiple times.
   - phone_number
@@ -5451,11 +5451,11 @@ Query parameters (25):
   - has_resources — Filter by customers with resources.
   - is_call_managing_organization — Filter by customers that are call managing organizations.
   - is_service_provider — Filter by customers that are service providers.
-  - month — Filter by month.
+  - month
   - name — Name
   - name_exact — Name (exact)
   - native_name — Native name
-  - o — Which field to use when ordering the results.
+  - o — Ordering
   - organization_group_name — Organization group name
   - organization_group_uuid — Organization group UUID
   - owned_by_current_user — Return a list of customers where current user is owner.
@@ -5463,7 +5463,7 @@ Query parameters (25):
   - registration_code
   - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
-  - year — Filter by year.
+  - year
 
 ### financial_reports_count
 HEAD /api/financial-reports/
@@ -5482,11 +5482,11 @@ Query parameters (25):
   - has_resources — Filter by customers with resources.
   - is_call_managing_organization — Filter by customers that are call managing organizations.
   - is_service_provider — Filter by customers that are service providers.
-  - month — Filter by month.
+  - month
   - name — Name
   - name_exact — Name (exact)
   - native_name — Native name
-  - o — Which field to use when ordering the results.
+  - o — Ordering
   - organization_group_name — Organization group name
   - organization_group_uuid — Organization group UUID
   - owned_by_current_user — Return a list of customers where current user is owner.
@@ -5494,7 +5494,7 @@ Query parameters (25):
   - registration_code
   - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
-  - year — Filter by year.
+  - year
 
 ### financial_reports_retrieve
 GET /api/financial-reports/{uuid}/
@@ -23988,7 +23988,7 @@ Query parameters (16):
   - job_title — Job title
   - modified — Date modified after
   - native_name — Native name
-  - o — Ordering. Sort by a combination of first name, last name, and username.
+  - o — Ordering
   - organization — Organization
   - phone_number
   - registration_method
@@ -24012,7 +24012,7 @@ Query parameters (16):
   - job_title — Job title
   - modified — Date modified after
   - native_name — Native name
-  - o — Ordering. Sort by a combination of first name, last name, and username.
+  - o — Ordering
   - organization — Organization
   - phone_number
   - registration_method
@@ -25780,7 +25780,7 @@ GET /api/proposal-protected-calls/available_compliance_checklists/
 Summary: Get available compliance checklists for call creation/editing
 Description: Get available compliance checklists for call creation/editing.
 Query parameters (14):
-  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+  - call_uuid — The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - checklist_type — Filter by checklist type (default: proposal_compliance)
   - customer
   - customer_keyword
@@ -25800,7 +25800,7 @@ HEAD /api/proposal-protected-calls/available_compliance_checklists/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
 Query parameters (14):
-  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+  - call_uuid — The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - checklist_type — Filter by checklist type (default: proposal_compliance)
   - customer
   - customer_keyword
@@ -25831,7 +25831,7 @@ GET /api/proposal-protected-calls/step_checklists/
 Summary: List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed)
 Description: List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call managers so the workflow config UI can populate its checklist picker without staff-only access to the checklist admin API. Lists the forms the whole portal shares and those of the organizations whose ...
 Query parameters (13):
-  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+  - call_uuid — The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - customer
   - customer_keyword
   - customer_uuid — Only the forms a call of this organization can use: the shared ones and the organization's own.
@@ -25850,7 +25850,7 @@ HEAD /api/proposal-protected-calls/step_checklists/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
 Query parameters (13):
-  - call_uuid — The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+  - call_uuid — The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
   - customer
   - customer_keyword
   - customer_uuid — Only the forms a call of this organization can use: the shared ones and the organization's own.

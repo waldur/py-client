@@ -30,7 +30,7 @@ def _get_kwargs(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -81,9 +81,12 @@ def _get_kwargs(
 
     params["native_name"] = native_name
 
-    json_o: Union[Unset, str] = UNSET
+    json_o: Union[Unset, list[str]] = UNSET
     if not isinstance(o, Unset):
-        json_o = o.value
+        json_o = []
+        for o_item_data in o:
+            o_item = o_item_data.value
+            json_o.append(o_item)
 
     params["o"] = json_o
 
@@ -179,7 +182,7 @@ def sync_detailed(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -208,7 +211,7 @@ def sync_detailed(
         job_title (Union[Unset, str]):
         modified (Union[Unset, datetime.datetime]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, CustomerUserOEnum]):
+        o (Union[Unset, list[CustomerUserOEnum]]):
         organization (Union[Unset, str]):
         organization_role (Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0,
             str]]]):
@@ -275,7 +278,7 @@ def sync(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -304,7 +307,7 @@ def sync(
         job_title (Union[Unset, str]):
         modified (Union[Unset, datetime.datetime]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, CustomerUserOEnum]):
+        o (Union[Unset, list[CustomerUserOEnum]]):
         organization (Union[Unset, str]):
         organization_role (Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0,
             str]]]):
@@ -366,7 +369,7 @@ async def asyncio_detailed(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -395,7 +398,7 @@ async def asyncio_detailed(
         job_title (Union[Unset, str]):
         modified (Union[Unset, datetime.datetime]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, CustomerUserOEnum]):
+        o (Union[Unset, list[CustomerUserOEnum]]):
         organization (Union[Unset, str]):
         organization_role (Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0,
             str]]]):
@@ -460,7 +463,7 @@ async def asyncio(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     page: Union[Unset, int] = UNSET,
@@ -489,7 +492,7 @@ async def asyncio(
         job_title (Union[Unset, str]):
         modified (Union[Unset, datetime.datetime]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, CustomerUserOEnum]):
+        o (Union[Unset, list[CustomerUserOEnum]]):
         organization (Union[Unset, str]):
         organization_role (Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0,
             str]]]):
@@ -553,7 +556,7 @@ def sync_all(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     phone_number: Union[Unset, str] = UNSET,
@@ -582,7 +585,7 @@ def sync_all(
         job_title (Union[Unset, str]):
         modified (Union[Unset, datetime.datetime]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, CustomerUserOEnum]):
+        o (Union[Unset, list[CustomerUserOEnum]]):
         organization (Union[Unset, str]):
         organization_role (Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0,
         str]]]):
@@ -684,7 +687,7 @@ async def asyncio_all(
     job_title: Union[Unset, str] = UNSET,
     modified: Union[Unset, datetime.datetime] = UNSET,
     native_name: Union[Unset, str] = UNSET,
-    o: Union[Unset, CustomerUserOEnum] = UNSET,
+    o: Union[Unset, list[CustomerUserOEnum]] = UNSET,
     organization: Union[Unset, str] = UNSET,
     organization_role: Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0, str]]] = UNSET,
     phone_number: Union[Unset, str] = UNSET,
@@ -713,7 +716,7 @@ async def asyncio_all(
         job_title (Union[Unset, str]):
         modified (Union[Unset, datetime.datetime]):
         native_name (Union[Unset, str]):
-        o (Union[Unset, CustomerUserOEnum]):
+        o (Union[Unset, list[CustomerUserOEnum]]):
         organization (Union[Unset, str]):
         organization_role (Union[Unset, list[Union[CustomersUsersListOrganizationRoleItemType0,
         str]]]):

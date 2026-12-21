@@ -98,9 +98,6 @@ class Offering:
         scope_name (Union[None, Unset, str]):
         scope_state (Union[CoreStates, None, Unset]):
         scope_error_message (Union[None, Unset, str]):
-        scope_resource (Union[None, Unset, str]):
-        scope_resource_uuid (Union[None, Unset, str]):
-        scope_resource_name (Union[None, Unset, str]):
         files (Union[Unset, list['NestedOfferingFile']]):
         quotas (Union[Unset, list['Quota']]):
         paused_reason (Union[Unset, str]):
@@ -113,9 +110,6 @@ class Offering:
         organization_groups (Union[Unset, list['OrganizationGroup']]):
         tags (Union[Unset, list['NestedTag']]):
         image (Union[None, Unset, str]):
-        total_customers (Union[None, Unset, int]):
-        total_cost (Union[None, Unset, int]):
-        total_cost_estimated (Union[None, Unset, int]):
         parent_description (Union[None, Unset, str]):
         parent_uuid (Union[None, UUID, Unset]):
         parent_name (Union[None, Unset, str]):
@@ -136,7 +130,6 @@ class Offering:
         user_uses_offering (Union[Unset, bool]): Whether the current user has an account of the offering, or a project
             role on a project with a live resource of it: the offerings whose Terms of Service concern the user.
         is_accessible (Union[Unset, bool]):
-        open_for_proposals (Union[Unset, bool]):
         supplier_details (Union['SupplierDetails', None, Unset]): The provider organization's contact details (name,
             address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The
             service provider chooses to show them to every signed-in user who can see its offerings; null when it does not,
@@ -144,6 +137,11 @@ class Offering:
         aggregated_offering_count (Union[None, Unset, int]): For an aggregate in a list with collapse_child_offerings:
             how many of the child offerings it stands for the caller could order, in the organization and project the list
             is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.
+        open_for_proposals (Union[Unset, bool]): Offering can be requested via a proposal in an active call with an open
+            or upcoming round.
+        scope_resource (Union[None, Unset, str]):
+        scope_resource_uuid (Union[None, Unset, str]):
+        scope_resource_name (Union[None, Unset, str]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -197,9 +195,6 @@ class Offering:
     scope_name: Union[None, Unset, str] = UNSET
     scope_state: Union[CoreStates, None, Unset] = UNSET
     scope_error_message: Union[None, Unset, str] = UNSET
-    scope_resource: Union[None, Unset, str] = UNSET
-    scope_resource_uuid: Union[None, Unset, str] = UNSET
-    scope_resource_name: Union[None, Unset, str] = UNSET
     files: Union[Unset, list["NestedOfferingFile"]] = UNSET
     quotas: Union[Unset, list["Quota"]] = UNSET
     paused_reason: Union[Unset, str] = UNSET
@@ -212,9 +207,6 @@ class Offering:
     organization_groups: Union[Unset, list["OrganizationGroup"]] = UNSET
     tags: Union[Unset, list["NestedTag"]] = UNSET
     image: Union[None, Unset, str] = UNSET
-    total_customers: Union[None, Unset, int] = UNSET
-    total_cost: Union[None, Unset, int] = UNSET
-    total_cost_estimated: Union[None, Unset, int] = UNSET
     parent_description: Union[None, Unset, str] = UNSET
     parent_uuid: Union[None, UUID, Unset] = UNSET
     parent_name: Union[None, Unset, str] = UNSET
@@ -233,9 +225,12 @@ class Offering:
     user_has_offering_user: Union[Unset, bool] = UNSET
     user_uses_offering: Union[Unset, bool] = UNSET
     is_accessible: Union[Unset, bool] = UNSET
-    open_for_proposals: Union[Unset, bool] = UNSET
     supplier_details: Union["SupplierDetails", None, Unset] = UNSET
     aggregated_offering_count: Union[None, Unset, int] = UNSET
+    open_for_proposals: Union[Unset, bool] = UNSET
+    scope_resource: Union[None, Unset, str] = UNSET
+    scope_resource_uuid: Union[None, Unset, str] = UNSET
+    scope_resource_name: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -458,24 +453,6 @@ class Offering:
         else:
             scope_error_message = self.scope_error_message
 
-        scope_resource: Union[None, Unset, str]
-        if isinstance(self.scope_resource, Unset):
-            scope_resource = UNSET
-        else:
-            scope_resource = self.scope_resource
-
-        scope_resource_uuid: Union[None, Unset, str]
-        if isinstance(self.scope_resource_uuid, Unset):
-            scope_resource_uuid = UNSET
-        else:
-            scope_resource_uuid = self.scope_resource_uuid
-
-        scope_resource_name: Union[None, Unset, str]
-        if isinstance(self.scope_resource_name, Unset):
-            scope_resource_name = UNSET
-        else:
-            scope_resource_name = self.scope_resource_name
-
         files: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.files, Unset):
             files = []
@@ -537,24 +514,6 @@ class Offering:
             image = UNSET
         else:
             image = self.image
-
-        total_customers: Union[None, Unset, int]
-        if isinstance(self.total_customers, Unset):
-            total_customers = UNSET
-        else:
-            total_customers = self.total_customers
-
-        total_cost: Union[None, Unset, int]
-        if isinstance(self.total_cost, Unset):
-            total_cost = UNSET
-        else:
-            total_cost = self.total_cost
-
-        total_cost_estimated: Union[None, Unset, int]
-        if isinstance(self.total_cost_estimated, Unset):
-            total_cost_estimated = UNSET
-        else:
-            total_cost_estimated = self.total_cost_estimated
 
         parent_description: Union[None, Unset, str]
         if isinstance(self.parent_description, Unset):
@@ -644,8 +603,6 @@ class Offering:
 
         is_accessible = self.is_accessible
 
-        open_for_proposals = self.open_for_proposals
-
         supplier_details: Union[None, Unset, dict[str, Any]]
         if isinstance(self.supplier_details, Unset):
             supplier_details = UNSET
@@ -659,6 +616,26 @@ class Offering:
             aggregated_offering_count = UNSET
         else:
             aggregated_offering_count = self.aggregated_offering_count
+
+        open_for_proposals = self.open_for_proposals
+
+        scope_resource: Union[None, Unset, str]
+        if isinstance(self.scope_resource, Unset):
+            scope_resource = UNSET
+        else:
+            scope_resource = self.scope_resource
+
+        scope_resource_uuid: Union[None, Unset, str]
+        if isinstance(self.scope_resource_uuid, Unset):
+            scope_resource_uuid = UNSET
+        else:
+            scope_resource_uuid = self.scope_resource_uuid
+
+        scope_resource_name: Union[None, Unset, str]
+        if isinstance(self.scope_resource_name, Unset):
+            scope_resource_name = UNSET
+        else:
+            scope_resource_name = self.scope_resource_name
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -765,12 +742,6 @@ class Offering:
             field_dict["scope_state"] = scope_state
         if scope_error_message is not UNSET:
             field_dict["scope_error_message"] = scope_error_message
-        if scope_resource is not UNSET:
-            field_dict["scope_resource"] = scope_resource
-        if scope_resource_uuid is not UNSET:
-            field_dict["scope_resource_uuid"] = scope_resource_uuid
-        if scope_resource_name is not UNSET:
-            field_dict["scope_resource_name"] = scope_resource_name
         if files is not UNSET:
             field_dict["files"] = files
         if quotas is not UNSET:
@@ -795,12 +766,6 @@ class Offering:
             field_dict["tags"] = tags
         if image is not UNSET:
             field_dict["image"] = image
-        if total_customers is not UNSET:
-            field_dict["total_customers"] = total_customers
-        if total_cost is not UNSET:
-            field_dict["total_cost"] = total_cost
-        if total_cost_estimated is not UNSET:
-            field_dict["total_cost_estimated"] = total_cost_estimated
         if parent_description is not UNSET:
             field_dict["parent_description"] = parent_description
         if parent_uuid is not UNSET:
@@ -837,12 +802,18 @@ class Offering:
             field_dict["user_uses_offering"] = user_uses_offering
         if is_accessible is not UNSET:
             field_dict["is_accessible"] = is_accessible
-        if open_for_proposals is not UNSET:
-            field_dict["open_for_proposals"] = open_for_proposals
         if supplier_details is not UNSET:
             field_dict["supplier_details"] = supplier_details
         if aggregated_offering_count is not UNSET:
             field_dict["aggregated_offering_count"] = aggregated_offering_count
+        if open_for_proposals is not UNSET:
+            field_dict["open_for_proposals"] = open_for_proposals
+        if scope_resource is not UNSET:
+            field_dict["scope_resource"] = scope_resource
+        if scope_resource_uuid is not UNSET:
+            field_dict["scope_resource_uuid"] = scope_resource_uuid
+        if scope_resource_name is not UNSET:
+            field_dict["scope_resource_name"] = scope_resource_name
 
         return field_dict
 
@@ -1177,33 +1148,6 @@ class Offering:
 
         scope_error_message = _parse_scope_error_message(d.pop("scope_error_message", UNSET))
 
-        def _parse_scope_resource(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        scope_resource = _parse_scope_resource(d.pop("scope_resource", UNSET))
-
-        def _parse_scope_resource_uuid(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        scope_resource_uuid = _parse_scope_resource_uuid(d.pop("scope_resource_uuid", UNSET))
-
-        def _parse_scope_resource_name(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        scope_resource_name = _parse_scope_resource_name(d.pop("scope_resource_name", UNSET))
-
         files = []
         _files = d.pop("files", UNSET)
         for files_item_data in _files or []:
@@ -1285,33 +1229,6 @@ class Offering:
             return cast(Union[None, Unset, str], data)
 
         image = _parse_image(d.pop("image", UNSET))
-
-        def _parse_total_customers(data: object) -> Union[None, Unset, int]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, int], data)
-
-        total_customers = _parse_total_customers(d.pop("total_customers", UNSET))
-
-        def _parse_total_cost(data: object) -> Union[None, Unset, int]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, int], data)
-
-        total_cost = _parse_total_cost(d.pop("total_cost", UNSET))
-
-        def _parse_total_cost_estimated(data: object) -> Union[None, Unset, int]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, int], data)
-
-        total_cost_estimated = _parse_total_cost_estimated(d.pop("total_cost_estimated", UNSET))
 
         def _parse_parent_description(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -1456,8 +1373,6 @@ class Offering:
 
         is_accessible = d.pop("is_accessible", UNSET)
 
-        open_for_proposals = d.pop("open_for_proposals", UNSET)
-
         def _parse_supplier_details(data: object) -> Union["SupplierDetails", None, Unset]:
             if data is None:
                 return data
@@ -1483,6 +1398,35 @@ class Offering:
             return cast(Union[None, Unset, int], data)
 
         aggregated_offering_count = _parse_aggregated_offering_count(d.pop("aggregated_offering_count", UNSET))
+
+        open_for_proposals = d.pop("open_for_proposals", UNSET)
+
+        def _parse_scope_resource(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        scope_resource = _parse_scope_resource(d.pop("scope_resource", UNSET))
+
+        def _parse_scope_resource_uuid(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        scope_resource_uuid = _parse_scope_resource_uuid(d.pop("scope_resource_uuid", UNSET))
+
+        def _parse_scope_resource_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        scope_resource_name = _parse_scope_resource_name(d.pop("scope_resource_name", UNSET))
 
         offering = cls(
             url=url,
@@ -1536,9 +1480,6 @@ class Offering:
             scope_name=scope_name,
             scope_state=scope_state,
             scope_error_message=scope_error_message,
-            scope_resource=scope_resource,
-            scope_resource_uuid=scope_resource_uuid,
-            scope_resource_name=scope_resource_name,
             files=files,
             quotas=quotas,
             paused_reason=paused_reason,
@@ -1551,9 +1492,6 @@ class Offering:
             organization_groups=organization_groups,
             tags=tags,
             image=image,
-            total_customers=total_customers,
-            total_cost=total_cost,
-            total_cost_estimated=total_cost_estimated,
             parent_description=parent_description,
             parent_uuid=parent_uuid,
             parent_name=parent_name,
@@ -1572,9 +1510,12 @@ class Offering:
             user_has_offering_user=user_has_offering_user,
             user_uses_offering=user_uses_offering,
             is_accessible=is_accessible,
-            open_for_proposals=open_for_proposals,
             supplier_details=supplier_details,
             aggregated_offering_count=aggregated_offering_count,
+            open_for_proposals=open_for_proposals,
+            scope_resource=scope_resource,
+            scope_resource_uuid=scope_resource_uuid,
+            scope_resource_name=scope_resource_name,
         )
 
         offering.additional_properties = d

@@ -84,21 +84,20 @@ class OfferingUser:
             service provider comment
         service_provider_account_uuid (Union[None, UUID, Unset]):
         service_provider_account_username (Union[None, Unset, str]):
-        has_consent (Union[Unset, bool]): Check if the user has active consent for this offering.
-        requires_reconsent (Union[Unset, bool]): Check if the user needs to re-consent due to ToS changes.
-        offering_has_active_tos (Union[Unset, bool]):
-        has_compliance_checklist (Union[Unset, bool]): Check if the offering user has a connected compliance checklist
-            completion.
         has_initial_password (Union[Unset, bool]): Whether the site agent stored an initial password the user can
             reveal.
-        consent_data (Union['OfferingUserConsentDataType0', None, Unset]): User consent data including uuid, version,
-            and agreement_date
         is_profile_complete (Union[Unset, bool]):
         missing_profile_attributes (Union[Unset, list[str]]):
         uidnumber (Union[None, Unset, int]):
         primarygroup (Union[None, Unset, int]):
         login_shell (Union[None, Unset, str]):
         home_directory (Union[None, Unset, str]):
+        has_consent (Union[Unset, bool]):
+        requires_reconsent (Union[Unset, bool]):
+        offering_has_active_tos (Union[Unset, bool]):
+        consent_data (Union['OfferingUserConsentDataType0', None, Unset]): User consent data including uuid, version,
+            and agreement_date
+        has_compliance_checklist (Union[Unset, bool]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -150,18 +149,18 @@ class OfferingUser:
     service_provider_comment_url: Union[Unset, str] = UNSET
     service_provider_account_uuid: Union[None, UUID, Unset] = UNSET
     service_provider_account_username: Union[None, Unset, str] = UNSET
-    has_consent: Union[Unset, bool] = UNSET
-    requires_reconsent: Union[Unset, bool] = UNSET
-    offering_has_active_tos: Union[Unset, bool] = UNSET
-    has_compliance_checklist: Union[Unset, bool] = UNSET
     has_initial_password: Union[Unset, bool] = UNSET
-    consent_data: Union["OfferingUserConsentDataType0", None, Unset] = UNSET
     is_profile_complete: Union[Unset, bool] = UNSET
     missing_profile_attributes: Union[Unset, list[str]] = UNSET
     uidnumber: Union[None, Unset, int] = UNSET
     primarygroup: Union[None, Unset, int] = UNSET
     login_shell: Union[None, Unset, str] = UNSET
     home_directory: Union[None, Unset, str] = UNSET
+    has_consent: Union[Unset, bool] = UNSET
+    requires_reconsent: Union[Unset, bool] = UNSET
+    offering_has_active_tos: Union[Unset, bool] = UNSET
+    consent_data: Union["OfferingUserConsentDataType0", None, Unset] = UNSET
+    has_compliance_checklist: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -334,23 +333,7 @@ class OfferingUser:
         else:
             service_provider_account_username = self.service_provider_account_username
 
-        has_consent = self.has_consent
-
-        requires_reconsent = self.requires_reconsent
-
-        offering_has_active_tos = self.offering_has_active_tos
-
-        has_compliance_checklist = self.has_compliance_checklist
-
         has_initial_password = self.has_initial_password
-
-        consent_data: Union[None, Unset, dict[str, Any]]
-        if isinstance(self.consent_data, Unset):
-            consent_data = UNSET
-        elif isinstance(self.consent_data, OfferingUserConsentDataType0):
-            consent_data = self.consent_data.to_dict()
-        else:
-            consent_data = self.consent_data
 
         is_profile_complete = self.is_profile_complete
 
@@ -381,6 +364,22 @@ class OfferingUser:
             home_directory = UNSET
         else:
             home_directory = self.home_directory
+
+        has_consent = self.has_consent
+
+        requires_reconsent = self.requires_reconsent
+
+        offering_has_active_tos = self.offering_has_active_tos
+
+        consent_data: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.consent_data, Unset):
+            consent_data = UNSET
+        elif isinstance(self.consent_data, OfferingUserConsentDataType0):
+            consent_data = self.consent_data.to_dict()
+        else:
+            consent_data = self.consent_data
+
+        has_compliance_checklist = self.has_compliance_checklist
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -483,18 +482,8 @@ class OfferingUser:
             field_dict["service_provider_account_uuid"] = service_provider_account_uuid
         if service_provider_account_username is not UNSET:
             field_dict["service_provider_account_username"] = service_provider_account_username
-        if has_consent is not UNSET:
-            field_dict["has_consent"] = has_consent
-        if requires_reconsent is not UNSET:
-            field_dict["requires_reconsent"] = requires_reconsent
-        if offering_has_active_tos is not UNSET:
-            field_dict["offering_has_active_tos"] = offering_has_active_tos
-        if has_compliance_checklist is not UNSET:
-            field_dict["has_compliance_checklist"] = has_compliance_checklist
         if has_initial_password is not UNSET:
             field_dict["has_initial_password"] = has_initial_password
-        if consent_data is not UNSET:
-            field_dict["consent_data"] = consent_data
         if is_profile_complete is not UNSET:
             field_dict["is_profile_complete"] = is_profile_complete
         if missing_profile_attributes is not UNSET:
@@ -507,6 +496,16 @@ class OfferingUser:
             field_dict["login_shell"] = login_shell
         if home_directory is not UNSET:
             field_dict["home_directory"] = home_directory
+        if has_consent is not UNSET:
+            field_dict["has_consent"] = has_consent
+        if requires_reconsent is not UNSET:
+            field_dict["requires_reconsent"] = requires_reconsent
+        if offering_has_active_tos is not UNSET:
+            field_dict["offering_has_active_tos"] = offering_has_active_tos
+        if consent_data is not UNSET:
+            field_dict["consent_data"] = consent_data
+        if has_compliance_checklist is not UNSET:
+            field_dict["has_compliance_checklist"] = has_compliance_checklist
 
         return field_dict
 
@@ -750,32 +749,7 @@ class OfferingUser:
             d.pop("service_provider_account_username", UNSET)
         )
 
-        has_consent = d.pop("has_consent", UNSET)
-
-        requires_reconsent = d.pop("requires_reconsent", UNSET)
-
-        offering_has_active_tos = d.pop("offering_has_active_tos", UNSET)
-
-        has_compliance_checklist = d.pop("has_compliance_checklist", UNSET)
-
         has_initial_password = d.pop("has_initial_password", UNSET)
-
-        def _parse_consent_data(data: object) -> Union["OfferingUserConsentDataType0", None, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                consent_data_type_0 = OfferingUserConsentDataType0.from_dict(data)
-
-                return consent_data_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union["OfferingUserConsentDataType0", None, Unset], data)
-
-        consent_data = _parse_consent_data(d.pop("consent_data", UNSET))
 
         is_profile_complete = d.pop("is_profile_complete", UNSET)
 
@@ -816,6 +790,31 @@ class OfferingUser:
             return cast(Union[None, Unset, str], data)
 
         home_directory = _parse_home_directory(d.pop("home_directory", UNSET))
+
+        has_consent = d.pop("has_consent", UNSET)
+
+        requires_reconsent = d.pop("requires_reconsent", UNSET)
+
+        offering_has_active_tos = d.pop("offering_has_active_tos", UNSET)
+
+        def _parse_consent_data(data: object) -> Union["OfferingUserConsentDataType0", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                consent_data_type_0 = OfferingUserConsentDataType0.from_dict(data)
+
+                return consent_data_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union["OfferingUserConsentDataType0", None, Unset], data)
+
+        consent_data = _parse_consent_data(d.pop("consent_data", UNSET))
+
+        has_compliance_checklist = d.pop("has_compliance_checklist", UNSET)
 
         offering_user = cls(
             url=url,
@@ -867,18 +866,18 @@ class OfferingUser:
             service_provider_comment_url=service_provider_comment_url,
             service_provider_account_uuid=service_provider_account_uuid,
             service_provider_account_username=service_provider_account_username,
-            has_consent=has_consent,
-            requires_reconsent=requires_reconsent,
-            offering_has_active_tos=offering_has_active_tos,
-            has_compliance_checklist=has_compliance_checklist,
             has_initial_password=has_initial_password,
-            consent_data=consent_data,
             is_profile_complete=is_profile_complete,
             missing_profile_attributes=missing_profile_attributes,
             uidnumber=uidnumber,
             primarygroup=primarygroup,
             login_shell=login_shell,
             home_directory=home_directory,
+            has_consent=has_consent,
+            requires_reconsent=requires_reconsent,
+            offering_has_active_tos=offering_has_active_tos,
+            consent_data=consent_data,
+            has_compliance_checklist=has_compliance_checklist,
         )
 
         offering_user.additional_properties = d

@@ -21,9 +21,9 @@ class AccessSubnet:
         uuid (UUID):
         inet (str):
         customer (str):
-        scoped_offerings (list['ScopedOffering']):
         is_staff_managed (bool): Set when staff created the entry. Such entries are read-only for everyone else,
             regardless of mask width.
+        scoped_offerings (list['ScopedOffering']):
         description (Union[Unset, str]):
         applies_to_portal (Union[Unset, bool]): Whether this network may sign in to the portal on behalf of the
             organization. Off by default: any portal-scoped entry restricts sign-in for everyone in the organization.
@@ -34,8 +34,8 @@ class AccessSubnet:
     uuid: UUID
     inet: str
     customer: str
-    scoped_offerings: list["ScopedOffering"]
     is_staff_managed: bool
+    scoped_offerings: list["ScopedOffering"]
     description: Union[Unset, str] = UNSET
     applies_to_portal: Union[Unset, bool] = UNSET
     offerings: Union[Unset, list[UUID]] = UNSET
@@ -48,12 +48,12 @@ class AccessSubnet:
 
         customer = self.customer
 
+        is_staff_managed = self.is_staff_managed
+
         scoped_offerings = []
         for scoped_offerings_item_data in self.scoped_offerings:
             scoped_offerings_item = scoped_offerings_item_data.to_dict()
             scoped_offerings.append(scoped_offerings_item)
-
-        is_staff_managed = self.is_staff_managed
 
         description = self.description
 
@@ -73,8 +73,8 @@ class AccessSubnet:
                 "uuid": uuid,
                 "inet": inet,
                 "customer": customer,
-                "scoped_offerings": scoped_offerings,
                 "is_staff_managed": is_staff_managed,
+                "scoped_offerings": scoped_offerings,
             }
         )
         if description is not UNSET:
@@ -97,14 +97,14 @@ class AccessSubnet:
 
         customer = d.pop("customer")
 
+        is_staff_managed = d.pop("is_staff_managed")
+
         scoped_offerings = []
         _scoped_offerings = d.pop("scoped_offerings")
         for scoped_offerings_item_data in _scoped_offerings:
             scoped_offerings_item = ScopedOffering.from_dict(scoped_offerings_item_data)
 
             scoped_offerings.append(scoped_offerings_item)
-
-        is_staff_managed = d.pop("is_staff_managed")
 
         description = d.pop("description", UNSET)
 
@@ -121,8 +121,8 @@ class AccessSubnet:
             uuid=uuid,
             inet=inet,
             customer=customer,
-            scoped_offerings=scoped_offerings,
             is_staff_managed=is_staff_managed,
+            scoped_offerings=scoped_offerings,
             description=description,
             applies_to_portal=applies_to_portal,
             offerings=offerings,

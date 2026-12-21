@@ -7,8 +7,8 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.call_states import CallStates
-from ...models.checklist_short import ChecklistShort
 from ...models.protected_call_o_enum import ProtectedCallOEnum
+from ...models.step_checklist import StepChecklist
 from ...types import UNSET, Response, Unset
 from ...utils import parse_link_header
 
@@ -103,14 +103,14 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> list["ChecklistShort"]:
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> list["StepChecklist"]:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = ChecklistShort.from_dict(response_200_item_data)
+            response_200_item = StepChecklist.from_dict(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -120,7 +120,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
 
 def _build_response(
     *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["ChecklistShort"]]:
+) -> Response[list["StepChecklist"]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -147,7 +147,7 @@ def sync_detailed(
     query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
-) -> Response[list["ChecklistShort"]]:
+) -> Response[list["StepChecklist"]]:
     """List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call
     managers so the workflow config UI can populate its checklist picker without staff-only access to
     the checklist admin API. Lists the forms the whole portal shares and those of the organizations
@@ -175,7 +175,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['ChecklistShort']]
+        Response[list['StepChecklist']]
     """
 
     kwargs = _get_kwargs(
@@ -221,7 +221,7 @@ def sync(
     query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
-) -> list["ChecklistShort"]:
+) -> list["StepChecklist"]:
     """List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call
     managers so the workflow config UI can populate its checklist picker without staff-only access to
     the checklist admin API. Lists the forms the whole portal shares and those of the organizations
@@ -249,7 +249,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['ChecklistShort']
+        list['StepChecklist']
     """
 
     return sync_detailed(
@@ -290,7 +290,7 @@ async def asyncio_detailed(
     query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
-) -> Response[list["ChecklistShort"]]:
+) -> Response[list["StepChecklist"]]:
     """List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call
     managers so the workflow config UI can populate its checklist picker without staff-only access to
     the checklist admin API. Lists the forms the whole portal shares and those of the organizations
@@ -318,7 +318,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['ChecklistShort']]
+        Response[list['StepChecklist']]
     """
 
     kwargs = _get_kwargs(
@@ -362,7 +362,7 @@ async def asyncio(
     query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
-) -> list["ChecklistShort"]:
+) -> list["StepChecklist"]:
     """List checklists that can be attached to a workflow step (WORKFLOW_STEP-typed). Available to call
     managers so the workflow config UI can populate its checklist picker without staff-only access to
     the checklist admin API. Lists the forms the whole portal shares and those of the organizations
@@ -390,7 +390,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['ChecklistShort']
+        list['StepChecklist']
     """
 
     return (
@@ -431,7 +431,7 @@ def sync_all(
     query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
-) -> list["ChecklistShort"]:
+) -> list["StepChecklist"]:
     """Get All Pages
 
      Fetch all pages of paginated results. This function automatically handles pagination
@@ -459,11 +459,11 @@ def sync_all(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['ChecklistShort']: Combined results from all pages
+        list['StepChecklist']: Combined results from all pages
     """
     from urllib.parse import parse_qs, urlparse
 
-    all_results: list[ChecklistShort] = []
+    all_results: list[StepChecklist] = []
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
@@ -540,7 +540,7 @@ async def asyncio_all(
     query: Union[Unset, str] = UNSET,
     slug: Union[Unset, str] = UNSET,
     state: Union[Unset, list[CallStates]] = UNSET,
-) -> list["ChecklistShort"]:
+) -> list["StepChecklist"]:
     """Get All Pages (Async)
 
      Fetch all pages of paginated results asynchronously. This function automatically handles pagination
@@ -568,11 +568,11 @@ async def asyncio_all(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['ChecklistShort']: Combined results from all pages
+        list['StepChecklist']: Combined results from all pages
     """
     from urllib.parse import parse_qs, urlparse
 
-    all_results: list[ChecklistShort] = []
+    all_results: list[StepChecklist] = []
 
     # Get initial request kwargs
     kwargs = _get_kwargs(

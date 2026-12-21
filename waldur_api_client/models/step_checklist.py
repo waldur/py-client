@@ -1,32 +1,42 @@
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="ScopedOfferingRequest")
+T = TypeVar("T", bound="StepChecklist")
 
 
 @_attrs_define
-class ScopedOfferingRequest:
+class StepChecklist:
     """
     Attributes:
-        uuid (str):
+        uuid (UUID):
         name (str):
-        has_live_resources (bool):
+        description (str):
+        checklist_type (str):
+        owned_by_call (bool): Whether the form belongs to the call named in call_uuid and no other call uses it, so the
+            call's managers edit its questions. False without call_uuid, or for a call the caller does not configure.
     """
 
-    uuid: str
+    uuid: UUID
     name: str
-    has_live_resources: bool
+    description: str
+    checklist_type: str
+    owned_by_call: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        uuid = self.uuid
+        uuid = str(self.uuid)
 
         name = self.name
 
-        has_live_resources = self.has_live_resources
+        description = self.description
+
+        checklist_type = self.checklist_type
+
+        owned_by_call = self.owned_by_call
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -34,7 +44,9 @@ class ScopedOfferingRequest:
             {
                 "uuid": uuid,
                 "name": name,
-                "has_live_resources": has_live_resources,
+                "description": description,
+                "checklist_type": checklist_type,
+                "owned_by_call": owned_by_call,
             }
         )
 
@@ -43,20 +55,26 @@ class ScopedOfferingRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        uuid = d.pop("uuid")
+        uuid = UUID(d.pop("uuid"))
 
         name = d.pop("name")
 
-        has_live_resources = d.pop("has_live_resources")
+        description = d.pop("description")
 
-        scoped_offering_request = cls(
+        checklist_type = d.pop("checklist_type")
+
+        owned_by_call = d.pop("owned_by_call")
+
+        step_checklist = cls(
             uuid=uuid,
             name=name,
-            has_live_resources=has_live_resources,
+            description=description,
+            checklist_type=checklist_type,
+            owned_by_call=owned_by_call,
         )
 
-        scoped_offering_request.additional_properties = d
-        return scoped_offering_request
+        step_checklist.additional_properties = d
+        return step_checklist
 
     @property
     def additional_keys(self) -> list[str]:

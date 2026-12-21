@@ -1443,6 +1443,7 @@ from .filter_check_result_rule_value_type_0 import FilterCheckResultRuleValueTyp
 from .filter_check_result_user_value_type_0 import FilterCheckResultUserValueType0
 from .financial_report import FinancialReport
 from .financial_report_email_request import FinancialReportEmailRequest
+from .financial_report_o_enum import FinancialReportOEnum
 from .fingerprint import Fingerprint
 from .flavor_response import FlavorResponse
 from .fontfamily_enum import FONTFAMILYEnum
@@ -3954,7 +3955,6 @@ from .scim_pull_attributes_response import ScimPullAttributesResponse
 from .scim_sync_all_response import ScimSyncAllResponse
 from .scimusermatchwaldurattribute_enum import SCIMUSERMATCHWALDURATTRIBUTEEnum
 from .scoped_offering import ScopedOffering
-from .scoped_offering_request import ScopedOfferingRequest
 from .screenshot import Screenshot
 from .screenshot_request import ScreenshotRequest
 from .screenshot_request_form import ScreenshotRequestForm
@@ -4182,6 +4182,7 @@ from .step_audience_status_labels import StepAudienceStatusLabels
 from .step_audience_status_labels_outcomes import StepAudienceStatusLabelsOutcomes
 from .step_audience_status_labels_request import StepAudienceStatusLabelsRequest
 from .step_audience_status_labels_request_outcomes import StepAudienceStatusLabelsRequestOutcomes
+from .step_checklist import StepChecklist
 from .step_checklist_status import StepChecklistStatus
 from .step_contribution import StepContribution
 from .step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
@@ -6028,6 +6029,7 @@ __all__ = (
     "FilterCheckResultUserValueType0",
     "FinancialReport",
     "FinancialReportEmailRequest",
+    "FinancialReportOEnum",
     "Fingerprint",
     "FlavorResponse",
     "FONTFAMILYEnum",
@@ -8401,7 +8403,6 @@ __all__ = (
     "ScimSyncAllResponse",
     "SCIMUSERMATCHWALDURATTRIBUTEEnum",
     "ScopedOffering",
-    "ScopedOfferingRequest",
     "Screenshot",
     "ScreenshotRequest",
     "ScreenshotRequestForm",
@@ -8623,6 +8624,7 @@ __all__ = (
     "StepAudienceStatusLabelsOutcomes",
     "StepAudienceStatusLabelsRequest",
     "StepAudienceStatusLabelsRequestOutcomes",
+    "StepChecklist",
     "StepChecklistStatus",
     "StepContribution",
     "StepContributionRecommendedLimitsType0",
