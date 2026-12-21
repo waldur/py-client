@@ -36,6 +36,9 @@ class QuestionWithAnswer:
             required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
         required_when_operator (ChecklistOperators):
         required_when_value (Any):
+        sum_of (list[UUID]): Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING,
+            or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is
+            saved, and cannot be given directly. Empty for a question answered as usual.
         order (int):
         existing_answer (Union['Answer', None]):
         question_options (Union[None, list[Any]]):
@@ -96,6 +99,7 @@ class QuestionWithAnswer:
     required_when_question: Union[None, UUID]
     required_when_operator: ChecklistOperators
     required_when_value: Any
+    sum_of: list[UUID]
     order: int
     existing_answer: Union["Answer", None]
     question_options: Union[None, list[Any]]
@@ -156,6 +160,11 @@ class QuestionWithAnswer:
         required_when_operator = self.required_when_operator.value
 
         required_when_value = self.required_when_value
+
+        sum_of = []
+        for sum_of_item_data in self.sum_of:
+            sum_of_item = str(sum_of_item_data)
+            sum_of.append(sum_of_item)
 
         order = self.order
 
@@ -279,6 +288,7 @@ class QuestionWithAnswer:
                 "required_when_question": required_when_question,
                 "required_when_operator": required_when_operator,
                 "required_when_value": required_when_value,
+                "sum_of": sum_of,
                 "order": order,
                 "existing_answer": existing_answer,
                 "question_options": question_options,
@@ -361,6 +371,13 @@ class QuestionWithAnswer:
         required_when_operator = ChecklistOperators(d.pop("required_when_operator"))
 
         required_when_value = d.pop("required_when_value")
+
+        sum_of = []
+        _sum_of = d.pop("sum_of")
+        for sum_of_item_data in _sum_of:
+            sum_of_item = UUID(sum_of_item_data)
+
+            sum_of.append(sum_of_item)
 
         order = d.pop("order")
 
@@ -589,6 +606,7 @@ class QuestionWithAnswer:
             required_when_question=required_when_question,
             required_when_operator=required_when_operator,
             required_when_value=required_when_value,
+            sum_of=sum_of,
             order=order,
             existing_answer=existing_answer,
             question_options=question_options,

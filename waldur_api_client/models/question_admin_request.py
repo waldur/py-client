@@ -36,6 +36,9 @@ class QuestionAdminRequest:
             required_when_question with required_when_value.
         required_when_value (Union[Unset, Any]): Answer value(s) to required_when_question that make this question
             required. Not used by the not_empty operator.
+        sum_of (Union[Unset, list[UUID]]): Questions of the same checklist whose answers this NUMBER question adds up:
+            NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one
+            of them is saved, and cannot be given directly. Empty for a question answered as usual.
         description (Union[Unset, str]):
         user_guidance (Union[Unset, str]): Additional guidance text visible to users when answering and reviewing
         question_type (Union[Unset, QuestionTypeEnum]):
@@ -106,6 +109,7 @@ class QuestionAdminRequest:
     required_when_question: Union[None, UUID, Unset] = UNSET
     required_when_operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
     required_when_value: Union[Unset, Any] = UNSET
+    sum_of: Union[Unset, list[UUID]] = UNSET
     description: Union[Unset, str] = UNSET
     user_guidance: Union[Unset, str] = UNSET
     question_type: Union[Unset, QuestionTypeEnum] = UNSET
@@ -174,6 +178,13 @@ class QuestionAdminRequest:
             required_when_operator = self.required_when_operator.value
 
         required_when_value = self.required_when_value
+
+        sum_of: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.sum_of, Unset):
+            sum_of = []
+            for sum_of_item_data in self.sum_of:
+                sum_of_item = str(sum_of_item_data)
+                sum_of.append(sum_of_item)
 
         description = self.description
 
@@ -389,6 +400,8 @@ class QuestionAdminRequest:
             field_dict["required_when_operator"] = required_when_operator
         if required_when_value is not UNSET:
             field_dict["required_when_value"] = required_when_value
+        if sum_of is not UNSET:
+            field_dict["sum_of"] = sum_of
         if description is not UNSET:
             field_dict["description"] = description
         if user_guidance is not UNSET:
@@ -521,6 +534,13 @@ class QuestionAdminRequest:
         required_when_operator = _parse_required_when_operator(d.pop("required_when_operator", UNSET))
 
         required_when_value = d.pop("required_when_value", UNSET)
+
+        sum_of = []
+        _sum_of = d.pop("sum_of", UNSET)
+        for sum_of_item_data in _sum_of or []:
+            sum_of_item = UUID(sum_of_item_data)
+
+            sum_of.append(sum_of_item)
 
         description = d.pop("description", UNSET)
 
@@ -851,6 +871,7 @@ class QuestionAdminRequest:
             required_when_question=required_when_question,
             required_when_operator=required_when_operator,
             required_when_value=required_when_value,
+            sum_of=sum_of,
             description=description,
             user_guidance=user_guidance,
             question_type=question_type,
