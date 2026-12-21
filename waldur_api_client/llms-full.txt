@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261220204041
+# Version: 8.1.5-rc.14.dev.20261221030357
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -2474,6 +2474,14 @@ Query parameters (5):
   - status — Only copies in these states.
   - template — Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
   - trigger — Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
+
+### call_rounds_set_domain_panel_chair
+POST /api/call-rounds/{uuid}/set_domain_panel_chair/
+Summary: Set a domain panel's chair for the round
+Description: On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses th...
+Path parameters:
+  - uuid
+Request body: yes
 
 ### call_rounds_set_panel_chairs
 POST /api/call-rounds/{uuid}/set_panel_chairs/
@@ -5418,7 +5426,7 @@ Path parameters:
 
 ### financial_reports_list
 GET /api/financial-reports/
-Query parameters (21):
+Query parameters (25):
   - abbreviation — Abbreviation
   - accounting_is_running — Filter by whether accounting is running.
   - agreement_number
@@ -5428,6 +5436,9 @@ Query parameters (21):
   - current_user_has_project_create_permission — Return a list of customers where current user has project create permission.
   - current_user_has_role — Multiple values may be separated by commas.
   - customer_uuid — Filter by customer UUID.
+  - has_resources — Filter by customers with resources.
+  - is_call_managing_organization — Filter by customers that are call managing organizations.
+  - is_service_provider — Filter by customers that are service providers.
   - month — Filter by month.
   - name — Name
   - name_exact — Name (exact)
@@ -5438,6 +5449,7 @@ Query parameters (21):
   - owned_by_current_user — Return a list of customers where current user is owner.
   - query — Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
   - registration_code
+  - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
   - year — Filter by year.
 
@@ -5445,7 +5457,7 @@ Query parameters (21):
 HEAD /api/financial-reports/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (21):
+Query parameters (25):
   - abbreviation — Abbreviation
   - accounting_is_running — Filter by whether accounting is running.
   - agreement_number
@@ -5455,6 +5467,9 @@ Query parameters (21):
   - current_user_has_project_create_permission — Return a list of customers where current user has project create permission.
   - current_user_has_role — Multiple values may be separated by commas.
   - customer_uuid — Filter by customer UUID.
+  - has_resources — Filter by customers with resources.
+  - is_call_managing_organization — Filter by customers that are call managing organizations.
+  - is_service_provider — Filter by customers that are service providers.
   - month — Filter by month.
   - name — Name
   - name_exact — Name (exact)
@@ -5465,6 +5480,7 @@ Query parameters (21):
   - owned_by_current_user — Return a list of customers where current user is owner.
   - query — Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
   - registration_code
+  - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
   - year — Filter by year.
 
@@ -15772,7 +15788,7 @@ Summary: List customers of a service provider
 Description: Returns a paginated list of customers who have consumed resources from the specified service provider.
 Path parameters:
   - service_provider_uuid
-Query parameters (17):
+Query parameters (21):
   - abbreviation — Abbreviation
   - agreement_number
   - archived
@@ -15781,6 +15797,9 @@ Query parameters (17):
   - current_user_has_project_create_permission — Return a list of customers where current user has project create permission.
   - current_user_has_role — Multiple values may be separated by commas.
   - field
+  - has_resources — Filter by customers with resources.
+  - is_call_managing_organization — Filter by customers that are call managing organizations.
+  - is_service_provider — Filter by customers that are service providers.
   - name — Name
   - name_exact — Name (exact)
   - native_name — Native name
@@ -15789,6 +15808,7 @@ Query parameters (17):
   - owned_by_current_user — Return a list of customers where current user is owner.
   - query — Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
   - registration_code
+  - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
 
 ### marketplace_service_providers_customers_count
@@ -15797,7 +15817,7 @@ Summary: List customers of a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (16):
+Query parameters (20):
   - abbreviation — Abbreviation
   - agreement_number
   - archived
@@ -15805,6 +15825,9 @@ Query parameters (16):
   - contact_details — Contact details
   - current_user_has_project_create_permission — Return a list of customers where current user has project create permission.
   - current_user_has_role — Multiple values may be separated by commas.
+  - has_resources — Filter by customers with resources.
+  - is_call_managing_organization — Filter by customers that are call managing organizations.
+  - is_service_provider — Filter by customers that are service providers.
   - name — Name
   - name_exact — Name (exact)
   - native_name — Native name
@@ -15813,6 +15836,7 @@ Query parameters (16):
   - owned_by_current_user — Return a list of customers where current user is owner.
   - query — Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
   - registration_code
+  - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
 
 ### marketplace_service_providers_keys_list
@@ -16307,7 +16331,7 @@ Description: Returns a paginated list of customers that a specified user has acc
         - Customers related to t...
 Path parameters:
   - service_provider_uuid
-Query parameters (18):
+Query parameters (22):
   - abbreviation — Abbreviation
   - agreement_number
   - archived
@@ -16316,6 +16340,9 @@ Query parameters (18):
   - current_user_has_project_create_permission — Return a list of customers where current user has project create permission.
   - current_user_has_role — Multiple values may be separated by commas.
   - field
+  - has_resources — Filter by customers with resources.
+  - is_call_managing_organization — Filter by customers that are call managing organizations.
+  - is_service_provider — Filter by customers that are service providers.
   - name — Name
   - name_exact — Name (exact)
   - native_name — Native name
@@ -16324,6 +16351,7 @@ Query parameters (18):
   - owned_by_current_user — Return a list of customers where current user is owner.
   - query — Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
   - registration_code
+  - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
   - user_uuid (required) — UUID of the user to get related customers for.
 
@@ -16333,7 +16361,7 @@ Summary: List customers of a specific user within a service provider's scope
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (17):
+Query parameters (21):
   - abbreviation — Abbreviation
   - agreement_number
   - archived
@@ -16341,6 +16369,9 @@ Query parameters (17):
   - contact_details — Contact details
   - current_user_has_project_create_permission — Return a list of customers where current user has project create permission.
   - current_user_has_role — Multiple values may be separated by commas.
+  - has_resources — Filter by customers with resources.
+  - is_call_managing_organization — Filter by customers that are call managing organizations.
+  - is_service_provider — Filter by customers that are service providers.
   - name — Name
   - name_exact — Name (exact)
   - native_name — Native name
@@ -16349,6 +16380,7 @@ Query parameters (17):
   - owned_by_current_user — Return a list of customers where current user is owner.
   - query — Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
   - registration_code
+  - service_provider_uuid — Filter by service provider UUID.
   - slug — Slug
   - user_uuid (required) — UUID of the user to get related customers for.
 

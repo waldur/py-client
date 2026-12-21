@@ -20,6 +20,9 @@ def _get_kwargs(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     month: Union[Unset, int] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
@@ -32,6 +35,7 @@ def _get_kwargs(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     year: Union[Unset, int] = UNSET,
 ) -> dict[str, Any]:
@@ -61,6 +65,12 @@ def _get_kwargs(
     if not isinstance(customer_uuid, Unset):
         json_customer_uuid = str(customer_uuid)
     params["customer_uuid"] = json_customer_uuid
+
+    params["has_resources"] = has_resources
+
+    params["is_call_managing_organization"] = is_call_managing_organization
+
+    params["is_service_provider"] = is_service_provider
 
     params["month"] = month
 
@@ -92,6 +102,11 @@ def _get_kwargs(
     params["query"] = query
 
     params["registration_code"] = registration_code
+
+    json_service_provider_uuid: Union[Unset, str] = UNSET
+    if not isinstance(service_provider_uuid, Unset):
+        json_service_provider_uuid = str(service_provider_uuid)
+    params["service_provider_uuid"] = json_service_provider_uuid
 
     params["slug"] = slug
 
@@ -146,6 +161,9 @@ def sync_detailed(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     month: Union[Unset, int] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
@@ -158,6 +176,7 @@ def sync_detailed(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     year: Union[Unset, int] = UNSET,
 ) -> Response[int]:
@@ -173,6 +192,9 @@ def sync_detailed(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         customer_uuid (Union[Unset, UUID]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         month (Union[Unset, int]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
@@ -185,6 +207,7 @@ def sync_detailed(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         year (Union[Unset, int]):
 
@@ -206,6 +229,9 @@ def sync_detailed(
         current_user_has_project_create_permission=current_user_has_project_create_permission,
         current_user_has_role=current_user_has_role,
         customer_uuid=customer_uuid,
+        has_resources=has_resources,
+        is_call_managing_organization=is_call_managing_organization,
+        is_service_provider=is_service_provider,
         month=month,
         name=name,
         name_exact=name_exact,
@@ -218,6 +244,7 @@ def sync_detailed(
         page_size=page_size,
         query=query,
         registration_code=registration_code,
+        service_provider_uuid=service_provider_uuid,
         slug=slug,
         year=year,
     )
@@ -241,6 +268,9 @@ def sync(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     month: Union[Unset, int] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
@@ -253,6 +283,7 @@ def sync(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     year: Union[Unset, int] = UNSET,
 ) -> int:
@@ -268,6 +299,9 @@ def sync(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         customer_uuid (Union[Unset, UUID]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         month (Union[Unset, int]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
@@ -280,6 +314,7 @@ def sync(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         year (Union[Unset, int]):
 
@@ -302,6 +337,9 @@ def sync(
         current_user_has_project_create_permission=current_user_has_project_create_permission,
         current_user_has_role=current_user_has_role,
         customer_uuid=customer_uuid,
+        has_resources=has_resources,
+        is_call_managing_organization=is_call_managing_organization,
+        is_service_provider=is_service_provider,
         month=month,
         name=name,
         name_exact=name_exact,
@@ -314,6 +352,7 @@ def sync(
         page_size=page_size,
         query=query,
         registration_code=registration_code,
+        service_provider_uuid=service_provider_uuid,
         slug=slug,
         year=year,
     ).parsed
@@ -331,6 +370,9 @@ async def asyncio_detailed(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     month: Union[Unset, int] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
@@ -343,6 +385,7 @@ async def asyncio_detailed(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     year: Union[Unset, int] = UNSET,
 ) -> Response[int]:
@@ -358,6 +401,9 @@ async def asyncio_detailed(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         customer_uuid (Union[Unset, UUID]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         month (Union[Unset, int]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
@@ -370,6 +416,7 @@ async def asyncio_detailed(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         year (Union[Unset, int]):
 
@@ -391,6 +438,9 @@ async def asyncio_detailed(
         current_user_has_project_create_permission=current_user_has_project_create_permission,
         current_user_has_role=current_user_has_role,
         customer_uuid=customer_uuid,
+        has_resources=has_resources,
+        is_call_managing_organization=is_call_managing_organization,
+        is_service_provider=is_service_provider,
         month=month,
         name=name,
         name_exact=name_exact,
@@ -403,6 +453,7 @@ async def asyncio_detailed(
         page_size=page_size,
         query=query,
         registration_code=registration_code,
+        service_provider_uuid=service_provider_uuid,
         slug=slug,
         year=year,
     )
@@ -424,6 +475,9 @@ async def asyncio(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     month: Union[Unset, int] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
@@ -436,6 +490,7 @@ async def asyncio(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
     year: Union[Unset, int] = UNSET,
 ) -> int:
@@ -451,6 +506,9 @@ async def asyncio(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         customer_uuid (Union[Unset, UUID]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         month (Union[Unset, int]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
@@ -463,6 +521,7 @@ async def asyncio(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
         year (Union[Unset, int]):
 
@@ -486,6 +545,9 @@ async def asyncio(
             current_user_has_project_create_permission=current_user_has_project_create_permission,
             current_user_has_role=current_user_has_role,
             customer_uuid=customer_uuid,
+            has_resources=has_resources,
+            is_call_managing_organization=is_call_managing_organization,
+            is_service_provider=is_service_provider,
             month=month,
             name=name,
             name_exact=name_exact,
@@ -498,6 +560,7 @@ async def asyncio(
             page_size=page_size,
             query=query,
             registration_code=registration_code,
+            service_provider_uuid=service_provider_uuid,
             slug=slug,
             year=year,
         )

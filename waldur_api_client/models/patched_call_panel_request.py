@@ -17,7 +17,8 @@ class PatchedCallPanelRequest:
         name (Union[Unset, str]):
         description (Union[Unset, str]):
         order (Union[Unset, int]): Position of the panel in the call's list.
-        chair (Union[None, UUID, Unset]): The panel's chair, one of its members.
+        chair (Union[None, UUID, Unset]): The panel's chair for every round, one of its members. Empty on a call whose
+            team is per round: see round_chairs.
         members (Union[Unset, list[UUID]]): Panel members of the call who sit on the panel.
         science_domains (Union[Unset, list[UUID]]): Proposals of these science domains go to the panel.
         science_sub_domains (Union[Unset, list[UUID]]): Proposals of these science sub-domains go to the panel,

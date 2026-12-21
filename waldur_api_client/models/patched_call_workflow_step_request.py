@@ -9,6 +9,7 @@ from ..models.allocation_time_enum import AllocationTimeEnum
 from ..models.applicant_visibility_timing_enum import ApplicantVisibilityTimingEnum
 from ..models.automatic_decision_guard_enum import AutomaticDecisionGuardEnum
 from ..models.blank_enum import BlankEnum
+from ..models.on_deadline_enum import OnDeadlineEnum
 from ..models.on_negative_enum import OnNegativeEnum
 from ..models.outcome_set_enum import OutcomeSetEnum
 from ..models.responsible_role_enum import ResponsibleRoleEnum
@@ -60,6 +61,9 @@ class PatchedCallWorkflowStepRequest:
         min_contributions (Union[None, Unset, int]): Minimum contributions submitted before the step can complete. On a
             step without contributors, the minimum of the proposal's submitted reviews.
         max_contributions (Union[None, Unset, int]): Most contributions the step accepts; no limit when empty.
+        completes_on_contributions (Union[Unset, bool]): Complete the step by itself, with its one outcome, once its
+            minimum of contributions is submitted and none is still open.
+        on_deadline (Union[Unset, OnDeadlineEnum]):
         min_reviewers (Union[None, Unset, int]): Deprecated alias of min_contributions.
         min_score_threshold (Union[None, Unset, str]): Minimum average score required before this step can complete with
             any outcome but declined (a completion gate; it does not auto-reject lower scores). A step with contributors
@@ -140,6 +144,8 @@ class PatchedCallWorkflowStepRequest:
     delegable_to: Union[Unset, str] = UNSET
     min_contributions: Union[None, Unset, int] = UNSET
     max_contributions: Union[None, Unset, int] = UNSET
+    completes_on_contributions: Union[Unset, bool] = UNSET
+    on_deadline: Union[Unset, OnDeadlineEnum] = UNSET
     min_reviewers: Union[None, Unset, int] = UNSET
     min_score_threshold: Union[None, Unset, str] = UNSET
     applicant_visible: Union[Unset, bool] = UNSET
@@ -234,6 +240,12 @@ class PatchedCallWorkflowStepRequest:
             max_contributions = UNSET
         else:
             max_contributions = self.max_contributions
+
+        completes_on_contributions = self.completes_on_contributions
+
+        on_deadline: Union[Unset, str] = UNSET
+        if not isinstance(self.on_deadline, Unset):
+            on_deadline = self.on_deadline.value
 
         min_reviewers: Union[None, Unset, int]
         if isinstance(self.min_reviewers, Unset):
@@ -407,6 +419,10 @@ class PatchedCallWorkflowStepRequest:
             field_dict["min_contributions"] = min_contributions
         if max_contributions is not UNSET:
             field_dict["max_contributions"] = max_contributions
+        if completes_on_contributions is not UNSET:
+            field_dict["completes_on_contributions"] = completes_on_contributions
+        if on_deadline is not UNSET:
+            field_dict["on_deadline"] = on_deadline
         if min_reviewers is not UNSET:
             field_dict["min_reviewers"] = min_reviewers
         if min_score_threshold is not UNSET:
@@ -558,6 +574,15 @@ class PatchedCallWorkflowStepRequest:
             return cast(Union[None, Unset, int], data)
 
         max_contributions = _parse_max_contributions(d.pop("max_contributions", UNSET))
+
+        completes_on_contributions = d.pop("completes_on_contributions", UNSET)
+
+        _on_deadline = d.pop("on_deadline", UNSET)
+        on_deadline: Union[Unset, OnDeadlineEnum]
+        if isinstance(_on_deadline, Unset):
+            on_deadline = UNSET
+        else:
+            on_deadline = OnDeadlineEnum(_on_deadline)
 
         def _parse_min_reviewers(data: object) -> Union[None, Unset, int]:
             if data is None:
@@ -788,6 +813,8 @@ class PatchedCallWorkflowStepRequest:
             delegable_to=delegable_to,
             min_contributions=min_contributions,
             max_contributions=max_contributions,
+            completes_on_contributions=completes_on_contributions,
+            on_deadline=on_deadline,
             min_reviewers=min_reviewers,
             min_score_threshold=min_score_threshold,
             applicant_visible=applicant_visible,

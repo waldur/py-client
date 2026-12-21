@@ -40,8 +40,8 @@ class ProposalWorkflowStepInstance:
         run_uuid (Union[None, UUID]): The extension request or final report the step belongs to; null for a step of the
             evaluation.
         phase (WorkflowPhaseEnum):
-        is_overdue (bool): A final report past its due date, still to be submitted. Other steps lapse at their deadline
-            instead.
+        is_overdue (bool): A step past its due date that still waits for its work: a final report still to be submitted,
+            or a step set to hold the proposal when overdue. Other steps lapse at their deadline instead.
         run_condition (StepRunCondition):
         skipped_reason (Union[None, SkippedReasonEnum]): Why a skipped step did not run: 'condition_not_met' when its
             run condition did not hold. Null otherwise.

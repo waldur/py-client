@@ -420,6 +420,7 @@ Module: `waldur_api_client.api.call_rounds`
 - `call_rounds_missing_result_notices_list` GET `/api/call-rounds/{uuid}/missing-result-notices/` — The round's proposals with no result notice sent (path: uuid)
 - `call_rounds_reviewers_list` GET `/api/call-rounds/{uuid}/reviewers/` — Return list of reviewers for round (path: uuid)
 - `call_rounds_sent_emails_list` GET `/api/call-rounds/{uuid}/sent-emails/` — Workflow mail sent for the round's proposals (path: uuid | 5 query params)
+- `call_rounds_set_domain_panel_chair` POST `/api/call-rounds/{uuid}/set_domain_panel_chair/` — Set a domain panel's chair for the round (path: uuid | request body)
 - `call_rounds_set_panel_chairs` POST `/api/call-rounds/{uuid}/set_panel_chairs/` — Set the round's panel chair and vice-chair (path: uuid | request body)
 - `call_rounds_update_user` POST `/api/call-rounds/{uuid}/update_user/` — Update a user's role expiration (path: uuid | request body)
 
@@ -968,8 +969,8 @@ Module: `waldur_api_client.api.feedback_surveys`
 ## financial-reports
 Module: `waldur_api_client.api.financial_reports`
 
-- `financial_reports_list` GET `/api/financial-reports/` (21 query params)
-- `financial_reports_count` HEAD `/api/financial-reports/` — Get number of items in the collection matching the request parameters (21 query params)
+- `financial_reports_list` GET `/api/financial-reports/` (25 query params)
+- `financial_reports_count` HEAD `/api/financial-reports/` — Get number of items in the collection matching the request parameters (25 query params)
 - `financial_reports_retrieve` GET `/api/financial-reports/{uuid}/` (path: uuid)
 
 ## freeipa-profiles
@@ -2536,8 +2537,8 @@ Module: `waldur_api_client.api.marketplace_service_providers`
 - `marketplace_service_providers_course_accounts_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/course_accounts/` — List course project accounts for a service provider (path: service_provider_uuid | 9 query params)
 - `marketplace_service_providers_customer_projects_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/customer_projects/` — List customer projects of a service provider (path: service_provider_uuid | 37 query params)
 - `marketplace_service_providers_customer_projects_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/customer_projects/` — List customer projects of a service provider (path: service_provider_uuid | 36 query params)
-- `marketplace_service_providers_customers_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/customers/` — List customers of a service provider (path: service_provider_uuid | 17 query params)
-- `marketplace_service_providers_customers_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/customers/` — List customers of a service provider (path: service_provider_uuid | 16 query params)
+- `marketplace_service_providers_customers_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/customers/` — List customers of a service provider (path: service_provider_uuid | 21 query params)
+- `marketplace_service_providers_customers_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/customers/` — List customers of a service provider (path: service_provider_uuid | 20 query params)
 - `marketplace_service_providers_keys_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/keys/` — List SSH keys of a service provider (path: service_provider_uuid | 13 query params)
 - `marketplace_service_providers_keys_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/keys/` — List SSH keys of a service provider (path: service_provider_uuid | 12 query params)
 - `marketplace_service_providers_offerings_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/offerings/` — List offerings of a service provider (path: service_provider_uuid | 46 query params)
@@ -2551,8 +2552,8 @@ Module: `waldur_api_client.api.marketplace_service_providers`
 - `marketplace_service_providers_project_service_accounts_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/project_service_accounts/` — List project service accounts for a service provider (path: service_provider_uuid | 5 query params)
 - `marketplace_service_providers_projects_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/projects/` — List projects of a service provider (path: service_provider_uuid | 36 query params)
 - `marketplace_service_providers_projects_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/projects/` — List projects of a service provider (path: service_provider_uuid | 35 query params)
-- `marketplace_service_providers_user_customers_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/user_customers/` — List customers of a specific user within a service provider's scope (path: service_provider_uuid | 18 query params)
-- `marketplace_service_providers_user_customers_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/user_customers/` — List customers of a specific user within a service provider's scope (path: service_provider_uuid | 17 query params)
+- `marketplace_service_providers_user_customers_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/user_customers/` — List customers of a specific user within a service provider's scope (path: service_provider_uuid | 22 query params)
+- `marketplace_service_providers_user_customers_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/user_customers/` — List customers of a specific user within a service provider's scope (path: service_provider_uuid | 21 query params)
 - `marketplace_service_providers_users_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/users/` — List users of a service provider (path: service_provider_uuid | 27 query params)
 - `marketplace_service_providers_users_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/users/` — List users of a service provider (path: service_provider_uuid | 26 query params)
 - `marketplace_service_providers_retrieve` GET `/api/marketplace-service-providers/{uuid}/` — Retrieve a service provider (path: uuid | 1 query param)

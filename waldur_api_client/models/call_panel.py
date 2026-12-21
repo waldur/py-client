@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.call_panel_domain import CallPanelDomain
     from ..models.call_panel_person import CallPanelPerson
+    from ..models.call_panel_round_chair import CallPanelRoundChair
 
 
 T = TypeVar("T", bound="CallPanel")
@@ -27,6 +28,8 @@ class CallPanel:
         call_uuid (UUID):
         name (str):
         chair_name (Union[None, str]):
+        round_chairs (list['CallPanelRoundChair']): On a call whose team is per round, the panel's chair in each round
+            that names one.
         member_details (list['CallPanelPerson']):
         science_domain_details (list['CallPanelDomain']):
         science_sub_domain_details (list['CallPanelDomain']):
@@ -35,7 +38,8 @@ class CallPanel:
             change once the panel exists.
         description (Union[Unset, str]):
         order (Union[Unset, int]): Position of the panel in the call's list.
-        chair (Union[None, UUID, Unset]): The panel's chair, one of its members.
+        chair (Union[None, UUID, Unset]): The panel's chair for every round, one of its members. Empty on a call whose
+            team is per round: see round_chairs.
         members (Union[Unset, list[UUID]]): Panel members of the call who sit on the panel.
         science_domains (Union[Unset, list[UUID]]): Proposals of these science domains go to the panel.
         science_sub_domains (Union[Unset, list[UUID]]): Proposals of these science sub-domains go to the panel,
@@ -48,6 +52,7 @@ class CallPanel:
     call_uuid: UUID
     name: str
     chair_name: Union[None, str]
+    round_chairs: list["CallPanelRoundChair"]
     member_details: list["CallPanelPerson"]
     science_domain_details: list["CallPanelDomain"]
     science_sub_domain_details: list["CallPanelDomain"]
@@ -74,6 +79,11 @@ class CallPanel:
 
         chair_name: Union[None, str]
         chair_name = self.chair_name
+
+        round_chairs = []
+        for round_chairs_item_data in self.round_chairs:
+            round_chairs_item = round_chairs_item_data.to_dict()
+            round_chairs.append(round_chairs_item)
 
         member_details = []
         for member_details_item_data in self.member_details:
@@ -137,6 +147,7 @@ class CallPanel:
                 "call_uuid": call_uuid,
                 "name": name,
                 "chair_name": chair_name,
+                "round_chairs": round_chairs,
                 "member_details": member_details,
                 "science_domain_details": science_domain_details,
                 "science_sub_domain_details": science_sub_domain_details,
@@ -164,6 +175,7 @@ class CallPanel:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.call_panel_domain import CallPanelDomain
         from ..models.call_panel_person import CallPanelPerson
+        from ..models.call_panel_round_chair import CallPanelRoundChair
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
@@ -182,6 +194,13 @@ class CallPanel:
             return cast(Union[None, str], data)
 
         chair_name = _parse_chair_name(d.pop("chair_name"))
+
+        round_chairs = []
+        _round_chairs = d.pop("round_chairs")
+        for round_chairs_item_data in _round_chairs:
+            round_chairs_item = CallPanelRoundChair.from_dict(round_chairs_item_data)
+
+            round_chairs.append(round_chairs_item)
 
         member_details = []
         _member_details = d.pop("member_details")
@@ -257,6 +276,7 @@ class CallPanel:
             call_uuid=call_uuid,
             name=name,
             chair_name=chair_name,
+            round_chairs=round_chairs,
             member_details=member_details,
             science_domain_details=science_domain_details,
             science_sub_domain_details=science_sub_domain_details,

@@ -10,7 +10,7 @@ from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    service_provider_uuid: UUID,
+    service_provider_uuid_path: UUID,
     *,
     abbreviation: Union[Unset, str] = UNSET,
     agreement_number: Union[Unset, str] = UNSET,
@@ -19,6 +19,9 @@ def _get_kwargs(
     contact_details: Union[Unset, str] = UNSET,
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
@@ -29,6 +32,7 @@ def _get_kwargs(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid_query: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
@@ -50,6 +54,12 @@ def _get_kwargs(
         json_current_user_has_role = current_user_has_role
 
     params["current_user_has_role"] = json_current_user_has_role
+
+    params["has_resources"] = has_resources
+
+    params["is_call_managing_organization"] = is_call_managing_organization
+
+    params["is_service_provider"] = is_service_provider
 
     params["name"] = name
 
@@ -78,13 +88,18 @@ def _get_kwargs(
 
     params["registration_code"] = registration_code
 
+    json_service_provider_uuid_query: Union[Unset, str] = UNSET
+    if not isinstance(service_provider_uuid_query, Unset):
+        json_service_provider_uuid_query = str(service_provider_uuid_query)
+    params["service_provider_uuid"] = json_service_provider_uuid_query
+
     params["slug"] = slug
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "head",
-        "url": f"/api/marketplace-service-providers/{service_provider_uuid}/customers/",
+        "url": f"/api/marketplace-service-providers/{service_provider_uuid_path}/customers/",
         "params": params,
     }
 
@@ -118,7 +133,7 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 
 
 def sync_detailed(
-    service_provider_uuid: UUID,
+    service_provider_uuid_path: UUID,
     *,
     client: AuthenticatedClient,
     abbreviation: Union[Unset, str] = UNSET,
@@ -128,6 +143,9 @@ def sync_detailed(
     contact_details: Union[Unset, str] = UNSET,
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
@@ -138,6 +156,7 @@ def sync_detailed(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid_query: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
 ) -> Response[int]:
     """List customers of a service provider
@@ -145,7 +164,7 @@ def sync_detailed(
      Get number of items in the collection matching the request parameters.
 
     Args:
-        service_provider_uuid (UUID):
+        service_provider_uuid_path (UUID):
         abbreviation (Union[Unset, str]):
         agreement_number (Union[Unset, str]):
         archived (Union[Unset, bool]):
@@ -153,6 +172,9 @@ def sync_detailed(
         contact_details (Union[Unset, str]):
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
@@ -163,6 +185,7 @@ def sync_detailed(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid_query (Union[Unset, UUID]):
         slug (Union[Unset, str]):
 
     Raises:
@@ -174,7 +197,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
-        service_provider_uuid=service_provider_uuid,
+        service_provider_uuid_path=service_provider_uuid_path,
         abbreviation=abbreviation,
         agreement_number=agreement_number,
         archived=archived,
@@ -182,6 +205,9 @@ def sync_detailed(
         contact_details=contact_details,
         current_user_has_project_create_permission=current_user_has_project_create_permission,
         current_user_has_role=current_user_has_role,
+        has_resources=has_resources,
+        is_call_managing_organization=is_call_managing_organization,
+        is_service_provider=is_service_provider,
         name=name,
         name_exact=name_exact,
         native_name=native_name,
@@ -192,6 +218,7 @@ def sync_detailed(
         page_size=page_size,
         query=query,
         registration_code=registration_code,
+        service_provider_uuid_query=service_provider_uuid_query,
         slug=slug,
     )
 
@@ -203,7 +230,7 @@ def sync_detailed(
 
 
 def sync(
-    service_provider_uuid: UUID,
+    service_provider_uuid_path: UUID,
     *,
     client: AuthenticatedClient,
     abbreviation: Union[Unset, str] = UNSET,
@@ -213,6 +240,9 @@ def sync(
     contact_details: Union[Unset, str] = UNSET,
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
@@ -223,6 +253,7 @@ def sync(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid_query: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
 ) -> int:
     """List customers of a service provider
@@ -230,7 +261,7 @@ def sync(
      Get number of items in the collection matching the request parameters.
 
     Args:
-        service_provider_uuid (UUID):
+        service_provider_uuid_path (UUID):
         abbreviation (Union[Unset, str]):
         agreement_number (Union[Unset, str]):
         archived (Union[Unset, bool]):
@@ -238,6 +269,9 @@ def sync(
         contact_details (Union[Unset, str]):
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
@@ -248,6 +282,7 @@ def sync(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid_query (Union[Unset, UUID]):
         slug (Union[Unset, str]):
 
     Raises:
@@ -259,7 +294,7 @@ def sync(
     """
 
     return sync_detailed(
-        service_provider_uuid=service_provider_uuid,
+        service_provider_uuid_path=service_provider_uuid_path,
         client=client,
         abbreviation=abbreviation,
         agreement_number=agreement_number,
@@ -268,6 +303,9 @@ def sync(
         contact_details=contact_details,
         current_user_has_project_create_permission=current_user_has_project_create_permission,
         current_user_has_role=current_user_has_role,
+        has_resources=has_resources,
+        is_call_managing_organization=is_call_managing_organization,
+        is_service_provider=is_service_provider,
         name=name,
         name_exact=name_exact,
         native_name=native_name,
@@ -278,12 +316,13 @@ def sync(
         page_size=page_size,
         query=query,
         registration_code=registration_code,
+        service_provider_uuid_query=service_provider_uuid_query,
         slug=slug,
     ).parsed
 
 
 async def asyncio_detailed(
-    service_provider_uuid: UUID,
+    service_provider_uuid_path: UUID,
     *,
     client: AuthenticatedClient,
     abbreviation: Union[Unset, str] = UNSET,
@@ -293,6 +332,9 @@ async def asyncio_detailed(
     contact_details: Union[Unset, str] = UNSET,
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
@@ -303,6 +345,7 @@ async def asyncio_detailed(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid_query: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
 ) -> Response[int]:
     """List customers of a service provider
@@ -310,7 +353,7 @@ async def asyncio_detailed(
      Get number of items in the collection matching the request parameters.
 
     Args:
-        service_provider_uuid (UUID):
+        service_provider_uuid_path (UUID):
         abbreviation (Union[Unset, str]):
         agreement_number (Union[Unset, str]):
         archived (Union[Unset, bool]):
@@ -318,6 +361,9 @@ async def asyncio_detailed(
         contact_details (Union[Unset, str]):
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
@@ -328,6 +374,7 @@ async def asyncio_detailed(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid_query (Union[Unset, UUID]):
         slug (Union[Unset, str]):
 
     Raises:
@@ -339,7 +386,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
-        service_provider_uuid=service_provider_uuid,
+        service_provider_uuid_path=service_provider_uuid_path,
         abbreviation=abbreviation,
         agreement_number=agreement_number,
         archived=archived,
@@ -347,6 +394,9 @@ async def asyncio_detailed(
         contact_details=contact_details,
         current_user_has_project_create_permission=current_user_has_project_create_permission,
         current_user_has_role=current_user_has_role,
+        has_resources=has_resources,
+        is_call_managing_organization=is_call_managing_organization,
+        is_service_provider=is_service_provider,
         name=name,
         name_exact=name_exact,
         native_name=native_name,
@@ -357,6 +407,7 @@ async def asyncio_detailed(
         page_size=page_size,
         query=query,
         registration_code=registration_code,
+        service_provider_uuid_query=service_provider_uuid_query,
         slug=slug,
     )
 
@@ -366,7 +417,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    service_provider_uuid: UUID,
+    service_provider_uuid_path: UUID,
     *,
     client: AuthenticatedClient,
     abbreviation: Union[Unset, str] = UNSET,
@@ -376,6 +427,9 @@ async def asyncio(
     contact_details: Union[Unset, str] = UNSET,
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
+    is_call_managing_organization: Union[Unset, bool] = UNSET,
+    is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
     name_exact: Union[Unset, str] = UNSET,
     native_name: Union[Unset, str] = UNSET,
@@ -386,6 +440,7 @@ async def asyncio(
     page_size: Union[Unset, int] = UNSET,
     query: Union[Unset, str] = UNSET,
     registration_code: Union[Unset, str] = UNSET,
+    service_provider_uuid_query: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
 ) -> int:
     """List customers of a service provider
@@ -393,7 +448,7 @@ async def asyncio(
      Get number of items in the collection matching the request parameters.
 
     Args:
-        service_provider_uuid (UUID):
+        service_provider_uuid_path (UUID):
         abbreviation (Union[Unset, str]):
         agreement_number (Union[Unset, str]):
         archived (Union[Unset, bool]):
@@ -401,6 +456,9 @@ async def asyncio(
         contact_details (Union[Unset, str]):
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
+        has_resources (Union[Unset, bool]):
+        is_call_managing_organization (Union[Unset, bool]):
+        is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
         name_exact (Union[Unset, str]):
         native_name (Union[Unset, str]):
@@ -411,6 +469,7 @@ async def asyncio(
         page_size (Union[Unset, int]):
         query (Union[Unset, str]):
         registration_code (Union[Unset, str]):
+        service_provider_uuid_query (Union[Unset, UUID]):
         slug (Union[Unset, str]):
 
     Raises:
@@ -423,7 +482,7 @@ async def asyncio(
 
     return (
         await asyncio_detailed(
-            service_provider_uuid=service_provider_uuid,
+            service_provider_uuid_path=service_provider_uuid_path,
             client=client,
             abbreviation=abbreviation,
             agreement_number=agreement_number,
@@ -432,6 +491,9 @@ async def asyncio(
             contact_details=contact_details,
             current_user_has_project_create_permission=current_user_has_project_create_permission,
             current_user_has_role=current_user_has_role,
+            has_resources=has_resources,
+            is_call_managing_organization=is_call_managing_organization,
+            is_service_provider=is_service_provider,
             name=name,
             name_exact=name_exact,
             native_name=native_name,
@@ -442,6 +504,7 @@ async def asyncio(
             page_size=page_size,
             query=query,
             registration_code=registration_code,
+            service_provider_uuid_query=service_provider_uuid_query,
             slug=slug,
         )
     ).parsed

@@ -24,7 +24,7 @@ def _get_kwargs(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -170,7 +170,7 @@ def sync_detailed(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -203,7 +203,7 @@ def sync_detailed(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         field (Union[Unset, list[ServiceProviderFieldEnum]]):
-        has_resources (Union[Unset, str]):
+        has_resources (Union[Unset, bool]):
         is_call_managing_organization (Union[Unset, bool]):
         is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
@@ -279,7 +279,7 @@ def sync(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -312,7 +312,7 @@ def sync(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         field (Union[Unset, list[ServiceProviderFieldEnum]]):
-        has_resources (Union[Unset, str]):
+        has_resources (Union[Unset, bool]):
         is_call_managing_organization (Union[Unset, bool]):
         is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
@@ -383,7 +383,7 @@ async def asyncio_detailed(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -416,7 +416,7 @@ async def asyncio_detailed(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         field (Union[Unset, list[ServiceProviderFieldEnum]]):
-        has_resources (Union[Unset, str]):
+        has_resources (Union[Unset, bool]):
         is_call_managing_organization (Union[Unset, bool]):
         is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
@@ -490,7 +490,7 @@ async def asyncio(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -523,7 +523,7 @@ async def asyncio(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         field (Union[Unset, list[ServiceProviderFieldEnum]]):
-        has_resources (Union[Unset, str]):
+        has_resources (Union[Unset, bool]):
         is_call_managing_organization (Union[Unset, bool]):
         is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
@@ -596,7 +596,7 @@ def sync_all(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -630,7 +630,7 @@ def sync_all(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         field (Union[Unset, list[ServiceProviderFieldEnum]]):
-        has_resources (Union[Unset, str]):
+        has_resources (Union[Unset, bool]):
         is_call_managing_organization (Union[Unset, bool]):
         is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):
@@ -741,7 +741,7 @@ async def asyncio_all(
     current_user_has_project_create_permission: Union[Unset, bool] = UNSET,
     current_user_has_role: Union[Unset, list[str]] = UNSET,
     field: Union[Unset, list[ServiceProviderFieldEnum]] = UNSET,
-    has_resources: Union[Unset, str] = UNSET,
+    has_resources: Union[Unset, bool] = UNSET,
     is_call_managing_organization: Union[Unset, bool] = UNSET,
     is_service_provider: Union[Unset, bool] = UNSET,
     name: Union[Unset, str] = UNSET,
@@ -775,7 +775,7 @@ async def asyncio_all(
         current_user_has_project_create_permission (Union[Unset, bool]):
         current_user_has_role (Union[Unset, list[str]]):
         field (Union[Unset, list[ServiceProviderFieldEnum]]):
-        has_resources (Union[Unset, str]):
+        has_resources (Union[Unset, bool]):
         is_call_managing_organization (Union[Unset, bool]):
         is_service_provider (Union[Unset, bool]):
         name (Union[Unset, str]):

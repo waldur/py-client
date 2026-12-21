@@ -475,6 +475,7 @@ from .call_panel import CallPanel
 from .call_panel_domain import CallPanelDomain
 from .call_panel_person import CallPanelPerson
 from .call_panel_request import CallPanelRequest
+from .call_panel_round_chair import CallPanelRoundChair
 from .call_person import CallPerson
 from .call_person_kind_enum import CallPersonKindEnum
 from .call_person_scope_type_enum import CallPersonScopeTypeEnum
@@ -2310,6 +2311,7 @@ from .offering_user_update_runtime_state_request import OfferingUserUpdateRuntim
 from .offering_user_warning_counts import OfferingUserWarningCounts
 from .offering_user_warnings import OfferingUserWarnings
 from .oidc_endpoints import OidcEndpoints
+from .on_deadline_enum import OnDeadlineEnum
 from .on_depleted_enum import OnDepletedEnum
 from .on_negative_enum import OnNegativeEnum
 from .onboarding_company_validation_request_request import OnboardingCompanyValidationRequestRequest
@@ -3828,6 +3830,7 @@ from .role_template_o_enum import RoleTemplateOEnum
 from .role_type import RoleType
 from .roles_enum import RolesEnum
 from .round_adoption_request import RoundAdoptionRequest
+from .round_domain_panel_chair_request import RoundDomainPanelChairRequest
 from .round_meeting_note import RoundMeetingNote
 from .round_meeting_note_document import RoundMeetingNoteDocument
 from .round_meeting_note_request import RoundMeetingNoteRequest
@@ -5048,6 +5051,7 @@ __all__ = (
     "CallPanelDomain",
     "CallPanelPerson",
     "CallPanelRequest",
+    "CallPanelRoundChair",
     "CallPerson",
     "CallPersonKindEnum",
     "CallPersonScopeTypeEnum",
@@ -6860,6 +6864,7 @@ __all__ = (
     "OnboardingVerificationValidationMethodEnum",
     "OnboardingVerificationVerifiedCompanyData",
     "OnboardingVerificationVerifiedUserRoles",
+    "OnDeadlineEnum",
     "OnDepletedEnum",
     "OnNegativeEnum",
     "OPENPORTALMEMBERSHIPSYNCMODEEnum",
@@ -8250,6 +8255,7 @@ __all__ = (
     "RoleTemplateOEnum",
     "RoleType",
     "RoundAdoptionRequest",
+    "RoundDomainPanelChairRequest",
     "RoundMeetingNote",
     "RoundMeetingNoteDocument",
     "RoundMeetingNoteRequest",
