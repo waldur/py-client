@@ -43,11 +43,16 @@ class StepContributionWithAnswers:
             requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any
             other slot, and for a reader who may not see them: the applicant team reads them only in a report released to
             it.
+        recommendable_components (Union[None, list[str]]): The component types the offering's team may recommend an
+            amount of, sorted: those the offering bills by the limit under the call's plan and the proposal requests an
+            amount of. Null whenever recommended_limits is.
         comment (str):
         review_uuid (Union[None, UUID]):
         due_at (Union[None, datetime.datetime]): When the contribution is due: its step's deadline, or a later date of
             its own the call's managers gave it.
         step_deadline (Union[None, datetime.datetime]): The deadline of its step; due_at later than it is an extension.
+        is_extended (bool): Whether the call's managers gave the contribution more time: a due date of its own, later
+            than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
         submitted_at (Union[None, datetime.datetime]):
         can_fill (bool):
         checklist_completed (bool):
@@ -84,10 +89,12 @@ class StepContributionWithAnswers:
     outcome: str
     conditions: str
     recommended_limits: Union["StepContributionWithAnswersRecommendedLimitsType0", None]
+    recommendable_components: Union[None, list[str]]
     comment: str
     review_uuid: Union[None, UUID]
     due_at: Union[None, datetime.datetime]
     step_deadline: Union[None, datetime.datetime]
+    is_extended: bool
     submitted_at: Union[None, datetime.datetime]
     can_fill: bool
     checklist_completed: bool
@@ -158,6 +165,13 @@ class StepContributionWithAnswers:
         else:
             recommended_limits = self.recommended_limits
 
+        recommendable_components: Union[None, list[str]]
+        if isinstance(self.recommendable_components, list):
+            recommendable_components = self.recommendable_components
+
+        else:
+            recommendable_components = self.recommendable_components
+
         comment = self.comment
 
         review_uuid: Union[None, str]
@@ -177,6 +191,8 @@ class StepContributionWithAnswers:
             step_deadline = self.step_deadline.isoformat()
         else:
             step_deadline = self.step_deadline
+
+        is_extended = self.is_extended
 
         submitted_at: Union[None, str]
         if isinstance(self.submitted_at, datetime.datetime):
@@ -252,10 +268,12 @@ class StepContributionWithAnswers:
                 "outcome": outcome,
                 "conditions": conditions,
                 "recommended_limits": recommended_limits,
+                "recommendable_components": recommendable_components,
                 "comment": comment,
                 "review_uuid": review_uuid,
                 "due_at": due_at,
                 "step_deadline": step_deadline,
+                "is_extended": is_extended,
                 "submitted_at": submitted_at,
                 "can_fill": can_fill,
                 "checklist_completed": checklist_completed,
@@ -377,6 +395,21 @@ class StepContributionWithAnswers:
 
         recommended_limits = _parse_recommended_limits(d.pop("recommended_limits"))
 
+        def _parse_recommendable_components(data: object) -> Union[None, list[str]]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                recommendable_components_type_0 = cast(list[str], data)
+
+                return recommendable_components_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, list[str]], data)
+
+        recommendable_components = _parse_recommendable_components(d.pop("recommendable_components"))
+
         comment = d.pop("comment")
 
         def _parse_review_uuid(data: object) -> Union[None, UUID]:
@@ -423,6 +456,8 @@ class StepContributionWithAnswers:
             return cast(Union[None, datetime.datetime], data)
 
         step_deadline = _parse_step_deadline(d.pop("step_deadline"))
+
+        is_extended = d.pop("is_extended")
 
         def _parse_submitted_at(data: object) -> Union[None, datetime.datetime]:
             if data is None:
@@ -547,10 +582,12 @@ class StepContributionWithAnswers:
             outcome=outcome,
             conditions=conditions,
             recommended_limits=recommended_limits,
+            recommendable_components=recommendable_components,
             comment=comment,
             review_uuid=review_uuid,
             due_at=due_at,
             step_deadline=step_deadline,
+            is_extended=is_extended,
             submitted_at=submitted_at,
             can_fill=can_fill,
             checklist_completed=checklist_completed,
