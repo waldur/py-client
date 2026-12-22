@@ -58,8 +58,9 @@ def sync_detailed(
 ) -> Response[Project]:
     """Recover a soft-deleted project
 
-     Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore
-    previous team members automatically (staff-only) or send them new invitations.
+     Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with
+    its grace period, has passed needs a later end_date. Provides options to restore previous team
+    members automatically (staff-only) or send them new invitations.
 
     Args:
         uuid (UUID):
@@ -93,8 +94,9 @@ def sync(
 ) -> Project:
     """Recover a soft-deleted project
 
-     Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore
-    previous team members automatically (staff-only) or send them new invitations.
+     Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with
+    its grace period, has passed needs a later end_date. Provides options to restore previous team
+    members automatically (staff-only) or send them new invitations.
 
     Args:
         uuid (UUID):
@@ -123,8 +125,9 @@ async def asyncio_detailed(
 ) -> Response[Project]:
     """Recover a soft-deleted project
 
-     Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore
-    previous team members automatically (staff-only) or send them new invitations.
+     Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with
+    its grace period, has passed needs a later end_date. Provides options to restore previous team
+    members automatically (staff-only) or send them new invitations.
 
     Args:
         uuid (UUID):
@@ -156,8 +159,9 @@ async def asyncio(
 ) -> Project:
     """Recover a soft-deleted project
 
-     Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore
-    previous team members automatically (staff-only) or send them new invitations.
+     Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with
+    its grace period, has passed needs a later end_date. Provides options to restore previous team
+    members automatically (staff-only) or send them new invitations.
 
     Args:
         uuid (UUID):

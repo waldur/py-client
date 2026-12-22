@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.15.dev.20261222200205
+# Version: 8.1.5-rc.15.dev.20261222204025
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -20247,7 +20247,7 @@ Request body: yes
 ### openportal_unmanaged_projects_recover
 POST /api/openportal-unmanaged-projects/{uuid}/recover/
 Summary: Recover a soft-deleted project
-Description: Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+Description: Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 Path parameters:
   - uuid
 Request body: yes
@@ -24187,7 +24187,7 @@ Request body: yes
 ### projects_recover
 POST /api/projects/{uuid}/recover/
 Summary: Recover a soft-deleted project
-Description: Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+Description: Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 Path parameters:
   - uuid
 Request body: yes
