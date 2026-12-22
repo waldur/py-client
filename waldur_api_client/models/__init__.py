@@ -193,6 +193,8 @@ from .answer_submit_response import AnswerSubmitResponse
 from .api_auth_token_exchange_response_400 import ApiAuthTokenExchangeResponse400
 from .applicant_response_enum import ApplicantResponseEnum
 from .applicant_visibility_timing_enum import ApplicantVisibilityTimingEnum
+from .apply_call_template_request import ApplyCallTemplateRequest
+from .apply_call_template_response import ApplyCallTemplateResponse
 from .apply_component_request import ApplyComponentRequest
 from .apply_round_schedule_response import ApplyRoundScheduleResponse
 from .archive_call_request import ArchiveCallRequest
@@ -3874,6 +3876,7 @@ from .round_status_enum import RoundStatusEnum
 from .round_step import RoundStep
 from .round_step_discussion import RoundStepDiscussion
 from .round_step_proposal_result import RoundStepProposalResult
+from .round_step_request import RoundStepRequest
 from .round_team_copy_request import RoundTeamCopyRequest
 from .round_team_copy_result import RoundTeamCopyResult
 from .round_team_copy_skipped import RoundTeamCopySkipped
@@ -4795,6 +4798,8 @@ __all__ = (
     "ApiAuthTokenExchangeResponse400",
     "ApplicantResponseEnum",
     "ApplicantVisibilityTimingEnum",
+    "ApplyCallTemplateRequest",
+    "ApplyCallTemplateResponse",
     "ApplyComponentRequest",
     "ApplyRoundScheduleResponse",
     "ArchiveCallRequest",
@@ -8322,6 +8327,7 @@ __all__ = (
     "RoundStep",
     "RoundStepDiscussion",
     "RoundStepProposalResult",
+    "RoundStepRequest",
     "RoundTeamCopyRequest",
     "RoundTeamCopyResult",
     "RoundTeamCopySkipped",

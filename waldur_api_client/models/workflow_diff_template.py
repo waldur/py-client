@@ -14,7 +14,7 @@ class WorkflowDiffTemplate:
     Attributes:
         uuid (UUID):
         name (str):
-        version (Union[None, int]): The version the call was created from.
+        version (Union[None, int]): The version the call was created from or last given.
         latest_version (int):
     """
 

@@ -67,7 +67,6 @@ class OpenStackVolume:
         action_details (Union[Unset, OpenStackVolumeActionDetails]):
         instance (Union[None, Unset, str]): Instance that this volume is attached to, if any
         instance_name (Union[Unset, str]):
-        instance_marketplace_uuid (Union[Unset, UUID]):
         tenant (Union[Unset, str]):
         tenant_uuid (Union[Unset, UUID]):
         extend_enabled (Union[Unset, bool]):
@@ -83,6 +82,7 @@ class OpenStackVolume:
         marketplace_resource_state (Union[None, Unset, str]):
         is_usage_based (Union[None, Unset, bool]):
         is_limit_based (Union[None, Unset, bool]):
+        instance_marketplace_uuid (Union[Unset, UUID]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -127,7 +127,6 @@ class OpenStackVolume:
     action_details: Union[Unset, "OpenStackVolumeActionDetails"] = UNSET
     instance: Union[None, Unset, str] = UNSET
     instance_name: Union[Unset, str] = UNSET
-    instance_marketplace_uuid: Union[Unset, UUID] = UNSET
     tenant: Union[Unset, str] = UNSET
     tenant_uuid: Union[Unset, UUID] = UNSET
     extend_enabled: Union[Unset, bool] = UNSET
@@ -144,6 +143,7 @@ class OpenStackVolume:
     marketplace_resource_state: Union[None, Unset, str] = UNSET
     is_usage_based: Union[None, Unset, bool] = UNSET
     is_limit_based: Union[None, Unset, bool] = UNSET
+    instance_marketplace_uuid: Union[Unset, UUID] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -296,10 +296,6 @@ class OpenStackVolume:
 
         instance_name = self.instance_name
 
-        instance_marketplace_uuid: Union[Unset, str] = UNSET
-        if not isinstance(self.instance_marketplace_uuid, Unset):
-            instance_marketplace_uuid = str(self.instance_marketplace_uuid)
-
         tenant = self.tenant
 
         tenant_uuid: Union[Unset, str] = UNSET
@@ -375,6 +371,10 @@ class OpenStackVolume:
             is_limit_based = UNSET
         else:
             is_limit_based = self.is_limit_based
+
+        instance_marketplace_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.instance_marketplace_uuid, Unset):
+            instance_marketplace_uuid = str(self.instance_marketplace_uuid)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -463,8 +463,6 @@ class OpenStackVolume:
             field_dict["instance"] = instance
         if instance_name is not UNSET:
             field_dict["instance_name"] = instance_name
-        if instance_marketplace_uuid is not UNSET:
-            field_dict["instance_marketplace_uuid"] = instance_marketplace_uuid
         if tenant is not UNSET:
             field_dict["tenant"] = tenant
         if tenant_uuid is not UNSET:
@@ -493,6 +491,8 @@ class OpenStackVolume:
             field_dict["is_usage_based"] = is_usage_based
         if is_limit_based is not UNSET:
             field_dict["is_limit_based"] = is_limit_based
+        if instance_marketplace_uuid is not UNSET:
+            field_dict["instance_marketplace_uuid"] = instance_marketplace_uuid
 
         return field_dict
 
@@ -712,13 +712,6 @@ class OpenStackVolume:
 
         instance_name = d.pop("instance_name", UNSET)
 
-        _instance_marketplace_uuid = d.pop("instance_marketplace_uuid", UNSET)
-        instance_marketplace_uuid: Union[Unset, UUID]
-        if isinstance(_instance_marketplace_uuid, Unset):
-            instance_marketplace_uuid = UNSET
-        else:
-            instance_marketplace_uuid = UUID(_instance_marketplace_uuid)
-
         tenant = d.pop("tenant", UNSET)
 
         _tenant_uuid = d.pop("tenant_uuid", UNSET)
@@ -843,6 +836,13 @@ class OpenStackVolume:
 
         is_limit_based = _parse_is_limit_based(d.pop("is_limit_based", UNSET))
 
+        _instance_marketplace_uuid = d.pop("instance_marketplace_uuid", UNSET)
+        instance_marketplace_uuid: Union[Unset, UUID]
+        if isinstance(_instance_marketplace_uuid, Unset):
+            instance_marketplace_uuid = UNSET
+        else:
+            instance_marketplace_uuid = UUID(_instance_marketplace_uuid)
+
         open_stack_volume = cls(
             url=url,
             uuid=uuid,
@@ -886,7 +886,6 @@ class OpenStackVolume:
             action_details=action_details,
             instance=instance,
             instance_name=instance_name,
-            instance_marketplace_uuid=instance_marketplace_uuid,
             tenant=tenant,
             tenant_uuid=tenant_uuid,
             extend_enabled=extend_enabled,
@@ -901,6 +900,7 @@ class OpenStackVolume:
             marketplace_resource_state=marketplace_resource_state,
             is_usage_based=is_usage_based,
             is_limit_based=is_limit_based,
+            instance_marketplace_uuid=instance_marketplace_uuid,
         )
 
         open_stack_volume.additional_properties = d

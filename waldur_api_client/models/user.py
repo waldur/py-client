@@ -51,7 +51,6 @@ class User:
         notifications_enabled (Union[Unset, bool]): Designates whether the user is allowed to receive email
             notifications.
         preferred_language (Union[Unset, str]):
-        permissions (Union[Unset, list['Permission']]):
         requested_email (Union[None, Unset, str]):
         affiliations (Union[Unset, list[str]]):
         first_name (Union[Unset, str]):
@@ -99,6 +98,7 @@ class User:
         is_admin_deactivated (Union[Unset, bool]): Designates that the user was deactivated by an administrator and must
             not be reactivated automatically by the role-sync task. Visible to staff and support.
         details (Union[Unset, UserDetails]): Extra details from authentication backend.
+        permissions (Union[Unset, list['Permission']]):
         has_passkey (Union[Unset, bool]):
         passkey_count (Union[Unset, int]):
     """
@@ -126,7 +126,6 @@ class User:
     agreement_date: Union[None, Unset, datetime.datetime] = UNSET
     notifications_enabled: Union[Unset, bool] = UNSET
     preferred_language: Union[Unset, str] = UNSET
-    permissions: Union[Unset, list["Permission"]] = UNSET
     requested_email: Union[None, Unset, str] = UNSET
     affiliations: Union[Unset, list[str]] = UNSET
     first_name: Union[Unset, str] = UNSET
@@ -167,6 +166,7 @@ class User:
     deactivation_reason: Union[Unset, str] = UNSET
     is_admin_deactivated: Union[Unset, bool] = UNSET
     details: Union[Unset, "UserDetails"] = UNSET
+    permissions: Union[Unset, list["Permission"]] = UNSET
     has_passkey: Union[Unset, bool] = UNSET
     passkey_count: Union[Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -241,13 +241,6 @@ class User:
         notifications_enabled = self.notifications_enabled
 
         preferred_language = self.preferred_language
-
-        permissions: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.permissions, Unset):
-            permissions = []
-            for permissions_item_data in self.permissions:
-                permissions_item = permissions_item_data.to_dict()
-                permissions.append(permissions_item)
 
         requested_email: Union[None, Unset, str]
         if isinstance(self.requested_email, Unset):
@@ -381,6 +374,13 @@ class User:
         if not isinstance(self.details, Unset):
             details = self.details.to_dict()
 
+        permissions: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.permissions, Unset):
+            permissions = []
+            for permissions_item_data in self.permissions:
+                permissions_item = permissions_item_data.to_dict()
+                permissions.append(permissions_item)
+
         has_passkey = self.has_passkey
 
         passkey_count = self.passkey_count
@@ -434,8 +434,6 @@ class User:
             field_dict["notifications_enabled"] = notifications_enabled
         if preferred_language is not UNSET:
             field_dict["preferred_language"] = preferred_language
-        if permissions is not UNSET:
-            field_dict["permissions"] = permissions
         if requested_email is not UNSET:
             field_dict["requested_email"] = requested_email
         if affiliations is not UNSET:
@@ -516,6 +514,8 @@ class User:
             field_dict["is_admin_deactivated"] = is_admin_deactivated
         if details is not UNSET:
             field_dict["details"] = details
+        if permissions is not UNSET:
+            field_dict["permissions"] = permissions
         if has_passkey is not UNSET:
             field_dict["has_passkey"] = has_passkey
         if passkey_count is not UNSET:
@@ -630,13 +630,6 @@ class User:
         notifications_enabled = d.pop("notifications_enabled", UNSET)
 
         preferred_language = d.pop("preferred_language", UNSET)
-
-        permissions = []
-        _permissions = d.pop("permissions", UNSET)
-        for permissions_item_data in _permissions or []:
-            permissions_item = Permission.from_dict(permissions_item_data)
-
-            permissions.append(permissions_item)
 
         def _parse_requested_email(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -806,6 +799,13 @@ class User:
         else:
             details = UserDetails.from_dict(_details)
 
+        permissions = []
+        _permissions = d.pop("permissions", UNSET)
+        for permissions_item_data in _permissions or []:
+            permissions_item = Permission.from_dict(permissions_item_data)
+
+            permissions.append(permissions_item)
+
         has_passkey = d.pop("has_passkey", UNSET)
 
         passkey_count = d.pop("passkey_count", UNSET)
@@ -834,7 +834,6 @@ class User:
             agreement_date=agreement_date,
             notifications_enabled=notifications_enabled,
             preferred_language=preferred_language,
-            permissions=permissions,
             requested_email=requested_email,
             affiliations=affiliations,
             first_name=first_name,
@@ -875,6 +874,7 @@ class User:
             deactivation_reason=deactivation_reason,
             is_admin_deactivated=is_admin_deactivated,
             details=details,
+            permissions=permissions,
             has_passkey=has_passkey,
             passkey_count=passkey_count,
         )

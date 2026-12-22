@@ -57,7 +57,6 @@ class OpenStackBackup:
         metadata (Union[Unset, OpenStackBackupMetadata]):
         instance (Union[Unset, str]): Instance that this backup is created from
         instance_name (Union[Unset, str]):
-        instance_marketplace_uuid (Union[Unset, UUID]):
         restorations (Union[Unset, list['OpenStackBackupRestoration']]):
         instance_security_groups (Union[Unset, list['OpenStackNestedSecurityGroup']]):
         instance_ports (Union[Unset, list['OpenStackNestedPort']]):
@@ -75,6 +74,7 @@ class OpenStackBackup:
         marketplace_resource_state (Union[None, Unset, str]):
         is_usage_based (Union[None, Unset, bool]):
         is_limit_based (Union[None, Unset, bool]):
+        instance_marketplace_uuid (Union[Unset, UUID]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -106,7 +106,6 @@ class OpenStackBackup:
     metadata: Union[Unset, "OpenStackBackupMetadata"] = UNSET
     instance: Union[Unset, str] = UNSET
     instance_name: Union[Unset, str] = UNSET
-    instance_marketplace_uuid: Union[Unset, UUID] = UNSET
     restorations: Union[Unset, list["OpenStackBackupRestoration"]] = UNSET
     instance_security_groups: Union[Unset, list["OpenStackNestedSecurityGroup"]] = UNSET
     instance_ports: Union[Unset, list["OpenStackNestedPort"]] = UNSET
@@ -125,6 +124,7 @@ class OpenStackBackup:
     marketplace_resource_state: Union[None, Unset, str] = UNSET
     is_usage_based: Union[None, Unset, bool] = UNSET
     is_limit_based: Union[None, Unset, bool] = UNSET
+    instance_marketplace_uuid: Union[Unset, UUID] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -218,10 +218,6 @@ class OpenStackBackup:
         instance = self.instance
 
         instance_name = self.instance_name
-
-        instance_marketplace_uuid: Union[Unset, str] = UNSET
-        if not isinstance(self.instance_marketplace_uuid, Unset):
-            instance_marketplace_uuid = str(self.instance_marketplace_uuid)
 
         restorations: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.restorations, Unset):
@@ -323,6 +319,10 @@ class OpenStackBackup:
         else:
             is_limit_based = self.is_limit_based
 
+        instance_marketplace_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.instance_marketplace_uuid, Unset):
+            instance_marketplace_uuid = str(self.instance_marketplace_uuid)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -384,8 +384,6 @@ class OpenStackBackup:
             field_dict["instance"] = instance
         if instance_name is not UNSET:
             field_dict["instance_name"] = instance_name
-        if instance_marketplace_uuid is not UNSET:
-            field_dict["instance_marketplace_uuid"] = instance_marketplace_uuid
         if restorations is not UNSET:
             field_dict["restorations"] = restorations
         if instance_security_groups is not UNSET:
@@ -418,6 +416,8 @@ class OpenStackBackup:
             field_dict["is_usage_based"] = is_usage_based
         if is_limit_based is not UNSET:
             field_dict["is_limit_based"] = is_limit_based
+        if instance_marketplace_uuid is not UNSET:
+            field_dict["instance_marketplace_uuid"] = instance_marketplace_uuid
 
         return field_dict
 
@@ -560,13 +560,6 @@ class OpenStackBackup:
         instance = d.pop("instance", UNSET)
 
         instance_name = d.pop("instance_name", UNSET)
-
-        _instance_marketplace_uuid = d.pop("instance_marketplace_uuid", UNSET)
-        instance_marketplace_uuid: Union[Unset, UUID]
-        if isinstance(_instance_marketplace_uuid, Unset):
-            instance_marketplace_uuid = UNSET
-        else:
-            instance_marketplace_uuid = UUID(_instance_marketplace_uuid)
 
         restorations = []
         _restorations = d.pop("restorations", UNSET)
@@ -716,6 +709,13 @@ class OpenStackBackup:
 
         is_limit_based = _parse_is_limit_based(d.pop("is_limit_based", UNSET))
 
+        _instance_marketplace_uuid = d.pop("instance_marketplace_uuid", UNSET)
+        instance_marketplace_uuid: Union[Unset, UUID]
+        if isinstance(_instance_marketplace_uuid, Unset):
+            instance_marketplace_uuid = UNSET
+        else:
+            instance_marketplace_uuid = UUID(_instance_marketplace_uuid)
+
         open_stack_backup = cls(
             url=url,
             uuid=uuid,
@@ -746,7 +746,6 @@ class OpenStackBackup:
             metadata=metadata,
             instance=instance,
             instance_name=instance_name,
-            instance_marketplace_uuid=instance_marketplace_uuid,
             restorations=restorations,
             instance_security_groups=instance_security_groups,
             instance_ports=instance_ports,
@@ -763,6 +762,7 @@ class OpenStackBackup:
             marketplace_resource_state=marketplace_resource_state,
             is_usage_based=is_usage_based,
             is_limit_based=is_limit_based,
+            instance_marketplace_uuid=instance_marketplace_uuid,
         )
 
         open_stack_backup.additional_properties = d

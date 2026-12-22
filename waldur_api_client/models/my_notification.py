@@ -27,15 +27,15 @@ class MyNotification:
         body_text (str):
         body_html (str):
         seen_at (Union[None, datetime.datetime]):
-        scope_type (Union[None, str]): The type of the object the notification is about, as
-            ``app_label.model``; null unless the caller may see the object.
-        scope_uuid (UUID): The uuid of the object the notification is about; null unless the
-            caller may see the object.
         redacted (bool): Whether a secret the notification carried (a password, a token, a link with one) was removed
             from the subject or a body stored here: the mail itself has it.
         source (NotificationSourceEnum):
         matched_by_address (bool): Shown because it was sent to the user's address, not recorded for the user: read-
             only, and its email is the user's own address, whoever else received it.
+        scope_type (Union[None, str]): The type of the object the notification is about, as ``app_label.model``; null
+            unless the caller may see the object.
+        scope_uuid (Union[None, UUID]): The uuid of the object the notification is about; null unless the caller may see
+            the object.
     """
 
     uuid: UUID
@@ -48,11 +48,11 @@ class MyNotification:
     body_text: str
     body_html: str
     seen_at: Union[None, datetime.datetime]
-    scope_type: Union[None, str]
-    scope_uuid: UUID
     redacted: bool
     source: NotificationSourceEnum
     matched_by_address: bool
+    scope_type: Union[None, str]
+    scope_uuid: Union[None, UUID]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -80,16 +80,20 @@ class MyNotification:
         else:
             seen_at = self.seen_at
 
-        scope_type: Union[None, str]
-        scope_type = self.scope_type
-
-        scope_uuid = str(self.scope_uuid)
-
         redacted = self.redacted
 
         source = self.source.value
 
         matched_by_address = self.matched_by_address
+
+        scope_type: Union[None, str]
+        scope_type = self.scope_type
+
+        scope_uuid: Union[None, str]
+        if isinstance(self.scope_uuid, UUID):
+            scope_uuid = str(self.scope_uuid)
+        else:
+            scope_uuid = self.scope_uuid
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -105,11 +109,11 @@ class MyNotification:
                 "body_text": body_text,
                 "body_html": body_html,
                 "seen_at": seen_at,
-                "scope_type": scope_type,
-                "scope_uuid": scope_uuid,
                 "redacted": redacted,
                 "source": source,
                 "matched_by_address": matched_by_address,
+                "scope_type": scope_type,
+                "scope_uuid": scope_uuid,
             }
         )
 
@@ -151,6 +155,12 @@ class MyNotification:
 
         seen_at = _parse_seen_at(d.pop("seen_at"))
 
+        redacted = d.pop("redacted")
+
+        source = NotificationSourceEnum(d.pop("source"))
+
+        matched_by_address = d.pop("matched_by_address")
+
         def _parse_scope_type(data: object) -> Union[None, str]:
             if data is None:
                 return data
@@ -158,13 +168,20 @@ class MyNotification:
 
         scope_type = _parse_scope_type(d.pop("scope_type"))
 
-        scope_uuid = UUID(d.pop("scope_uuid"))
+        def _parse_scope_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                scope_uuid_type_0 = UUID(data)
 
-        redacted = d.pop("redacted")
+                return scope_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
 
-        source = NotificationSourceEnum(d.pop("source"))
-
-        matched_by_address = d.pop("matched_by_address")
+        scope_uuid = _parse_scope_uuid(d.pop("scope_uuid"))
 
         my_notification = cls(
             uuid=uuid,
@@ -177,11 +194,11 @@ class MyNotification:
             body_text=body_text,
             body_html=body_html,
             seen_at=seen_at,
-            scope_type=scope_type,
-            scope_uuid=scope_uuid,
             redacted=redacted,
             source=source,
             matched_by_address=matched_by_address,
+            scope_type=scope_type,
+            scope_uuid=scope_uuid,
         )
 
         my_notification.additional_properties = d

@@ -29,7 +29,6 @@ class RemoteProject:
         uuid (UUID):
         destination (str): Routing path from the local portal to the remote resource, e.g. 'airr.brics.isambard-ai'.
             Never changes after creation.
-        resource_uuid (Union[None, UUID]):
         resource_name (Union[None, str]):
         state_display (str):
         allocation_string (Union[None, str]):
@@ -50,6 +49,7 @@ class RemoteProject:
         current_project_uuid (UUID):
         created (datetime.datetime):
         modified (datetime.datetime):
+        resource_uuid (Union[None, UUID]):
         identifier (Union[None, Unset, str]): Stable remote project identifier, e.g. 'u6ac.brics'.  Uniquely identifies
             the project on the remote portal and never changes.  Null while the project is pending first approval.
         state (Union[Unset, RemoteProjectStateEnum]):
@@ -69,7 +69,6 @@ class RemoteProject:
 
     uuid: UUID
     destination: str
-    resource_uuid: Union[None, UUID]
     resource_name: Union[None, str]
     state_display: str
     allocation_string: Union[None, str]
@@ -90,6 +89,7 @@ class RemoteProject:
     current_project_uuid: UUID
     created: datetime.datetime
     modified: datetime.datetime
+    resource_uuid: Union[None, UUID]
     identifier: Union[None, Unset, str] = UNSET
     state: Union[Unset, RemoteProjectStateEnum] = UNSET
     current_allocation: Union[Unset, str] = UNSET
@@ -107,12 +107,6 @@ class RemoteProject:
         uuid = str(self.uuid)
 
         destination = self.destination
-
-        resource_uuid: Union[None, str]
-        if isinstance(self.resource_uuid, UUID):
-            resource_uuid = str(self.resource_uuid)
-        else:
-            resource_uuid = self.resource_uuid
 
         resource_name: Union[None, str]
         resource_name = self.resource_name
@@ -201,6 +195,12 @@ class RemoteProject:
 
         modified = self.modified.isoformat()
 
+        resource_uuid: Union[None, str]
+        if isinstance(self.resource_uuid, UUID):
+            resource_uuid = str(self.resource_uuid)
+        else:
+            resource_uuid = self.resource_uuid
+
         identifier: Union[None, Unset, str]
         if isinstance(self.identifier, Unset):
             identifier = UNSET
@@ -253,7 +253,6 @@ class RemoteProject:
             {
                 "uuid": uuid,
                 "destination": destination,
-                "resource_uuid": resource_uuid,
                 "resource_name": resource_name,
                 "state_display": state_display,
                 "allocation_string": allocation_string,
@@ -274,6 +273,7 @@ class RemoteProject:
                 "current_project_uuid": current_project_uuid,
                 "created": created,
                 "modified": modified,
+                "resource_uuid": resource_uuid,
             }
         )
         if identifier is not UNSET:
@@ -306,21 +306,6 @@ class RemoteProject:
         uuid = UUID(d.pop("uuid"))
 
         destination = d.pop("destination")
-
-        def _parse_resource_uuid(data: object) -> Union[None, UUID]:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                resource_uuid_type_0 = UUID(data)
-
-                return resource_uuid_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, UUID], data)
-
-        resource_uuid = _parse_resource_uuid(d.pop("resource_uuid"))
 
         def _parse_resource_name(data: object) -> Union[None, str]:
             if data is None:
@@ -507,6 +492,21 @@ class RemoteProject:
 
         modified = isoparse(d.pop("modified"))
 
+        def _parse_resource_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                resource_uuid_type_0 = UUID(data)
+
+                return resource_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        resource_uuid = _parse_resource_uuid(d.pop("resource_uuid"))
+
         def _parse_identifier(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -598,7 +598,6 @@ class RemoteProject:
         remote_project = cls(
             uuid=uuid,
             destination=destination,
-            resource_uuid=resource_uuid,
             resource_name=resource_name,
             state_display=state_display,
             allocation_string=allocation_string,
@@ -619,6 +618,7 @@ class RemoteProject:
             current_project_uuid=current_project_uuid,
             created=created,
             modified=modified,
+            resource_uuid=resource_uuid,
             identifier=identifier,
             state=state,
             current_allocation=current_allocation,

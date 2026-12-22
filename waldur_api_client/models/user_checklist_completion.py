@@ -19,51 +19,76 @@ class UserChecklistCompletion:
     """
     Attributes:
         uuid (UUID):
-        offering_user (Union['UserChecklistCompletionOfferingUser', None]):
-        offering_user_uuid (Union[None, str]):
-        offering_name (Union[None, str]):
-        offering_uuid (Union[None, str]):
-        customer_provider_uuid (Union[None, str]):
-        customer_provider_name (Union[None, str]):
         checklist_uuid (str):
         checklist_name (str):
         checklist_description (str):
         is_completed (bool): Whether all required questions have been answered
-        completion_percentage (float):
-        unanswered_required_questions (int):
         requires_review (bool): Whether any answers triggered review requirements
         reviewed_by (Union[None, int]): User who reviewed the checklist completion
         reviewed_at (Union[None, datetime.datetime]):
         review_notes (str): Notes from the reviewer
         created (datetime.datetime):
         modified (datetime.datetime):
+        offering_user (Union['UserChecklistCompletionOfferingUser', None]):
+        offering_user_uuid (Union[None, str]):
+        offering_name (Union[None, str]):
+        offering_uuid (Union[None, str]):
+        customer_provider_uuid (Union[None, str]):
+        customer_provider_name (Union[None, str]):
+        completion_percentage (float):
+        unanswered_required_questions (int):
     """
 
     uuid: UUID
-    offering_user: Union["UserChecklistCompletionOfferingUser", None]
-    offering_user_uuid: Union[None, str]
-    offering_name: Union[None, str]
-    offering_uuid: Union[None, str]
-    customer_provider_uuid: Union[None, str]
-    customer_provider_name: Union[None, str]
     checklist_uuid: str
     checklist_name: str
     checklist_description: str
     is_completed: bool
-    completion_percentage: float
-    unanswered_required_questions: int
     requires_review: bool
     reviewed_by: Union[None, int]
     reviewed_at: Union[None, datetime.datetime]
     review_notes: str
     created: datetime.datetime
     modified: datetime.datetime
+    offering_user: Union["UserChecklistCompletionOfferingUser", None]
+    offering_user_uuid: Union[None, str]
+    offering_name: Union[None, str]
+    offering_uuid: Union[None, str]
+    customer_provider_uuid: Union[None, str]
+    customer_provider_name: Union[None, str]
+    completion_percentage: float
+    unanswered_required_questions: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.user_checklist_completion_offering_user import UserChecklistCompletionOfferingUser
 
         uuid = str(self.uuid)
+
+        checklist_uuid = self.checklist_uuid
+
+        checklist_name = self.checklist_name
+
+        checklist_description = self.checklist_description
+
+        is_completed = self.is_completed
+
+        requires_review = self.requires_review
+
+        reviewed_by: Union[None, int]
+        reviewed_by = self.reviewed_by
+
+        reviewed_at: Union[None, str]
+        if isinstance(self.reviewed_at, datetime.datetime):
+            reviewed_at = self.reviewed_at.isoformat()
+        else:
+            reviewed_at = self.reviewed_at
+
+        review_notes = self.review_notes
+
+        created = self.created.isoformat()
+
+        modified = self.modified.isoformat()
 
         offering_user: Union[None, dict[str, Any]]
         if isinstance(self.offering_user, UserChecklistCompletionOfferingUser):
@@ -86,58 +111,33 @@ class UserChecklistCompletion:
         customer_provider_name: Union[None, str]
         customer_provider_name = self.customer_provider_name
 
-        checklist_uuid = self.checklist_uuid
-
-        checklist_name = self.checklist_name
-
-        checklist_description = self.checklist_description
-
-        is_completed = self.is_completed
-
         completion_percentage = self.completion_percentage
 
         unanswered_required_questions = self.unanswered_required_questions
-
-        requires_review = self.requires_review
-
-        reviewed_by: Union[None, int]
-        reviewed_by = self.reviewed_by
-
-        reviewed_at: Union[None, str]
-        if isinstance(self.reviewed_at, datetime.datetime):
-            reviewed_at = self.reviewed_at.isoformat()
-        else:
-            reviewed_at = self.reviewed_at
-
-        review_notes = self.review_notes
-
-        created = self.created.isoformat()
-
-        modified = self.modified.isoformat()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "uuid": uuid,
-                "offering_user": offering_user,
-                "offering_user_uuid": offering_user_uuid,
-                "offering_name": offering_name,
-                "offering_uuid": offering_uuid,
-                "customer_provider_uuid": customer_provider_uuid,
-                "customer_provider_name": customer_provider_name,
                 "checklist_uuid": checklist_uuid,
                 "checklist_name": checklist_name,
                 "checklist_description": checklist_description,
                 "is_completed": is_completed,
-                "completion_percentage": completion_percentage,
-                "unanswered_required_questions": unanswered_required_questions,
                 "requires_review": requires_review,
                 "reviewed_by": reviewed_by,
                 "reviewed_at": reviewed_at,
                 "review_notes": review_notes,
                 "created": created,
                 "modified": modified,
+                "offering_user": offering_user,
+                "offering_user_uuid": offering_user_uuid,
+                "offering_name": offering_name,
+                "offering_uuid": offering_uuid,
+                "customer_provider_uuid": customer_provider_uuid,
+                "customer_provider_name": customer_provider_name,
+                "completion_percentage": completion_percentage,
+                "unanswered_required_questions": unanswered_required_questions,
             }
         )
 
@@ -149,6 +149,44 @@ class UserChecklistCompletion:
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
+
+        checklist_uuid = d.pop("checklist_uuid")
+
+        checklist_name = d.pop("checklist_name")
+
+        checklist_description = d.pop("checklist_description")
+
+        is_completed = d.pop("is_completed")
+
+        requires_review = d.pop("requires_review")
+
+        def _parse_reviewed_by(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        reviewed_by = _parse_reviewed_by(d.pop("reviewed_by"))
+
+        def _parse_reviewed_at(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reviewed_at_type_0 = isoparse(data)
+
+                return reviewed_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        reviewed_at = _parse_reviewed_at(d.pop("reviewed_at"))
+
+        review_notes = d.pop("review_notes")
+
+        created = isoparse(d.pop("created"))
+
+        modified = isoparse(d.pop("modified"))
 
         def _parse_offering_user(data: object) -> Union["UserChecklistCompletionOfferingUser", None]:
             if data is None:
@@ -200,68 +238,30 @@ class UserChecklistCompletion:
 
         customer_provider_name = _parse_customer_provider_name(d.pop("customer_provider_name"))
 
-        checklist_uuid = d.pop("checklist_uuid")
-
-        checklist_name = d.pop("checklist_name")
-
-        checklist_description = d.pop("checklist_description")
-
-        is_completed = d.pop("is_completed")
-
         completion_percentage = d.pop("completion_percentage")
 
         unanswered_required_questions = d.pop("unanswered_required_questions")
 
-        requires_review = d.pop("requires_review")
-
-        def _parse_reviewed_by(data: object) -> Union[None, int]:
-            if data is None:
-                return data
-            return cast(Union[None, int], data)
-
-        reviewed_by = _parse_reviewed_by(d.pop("reviewed_by"))
-
-        def _parse_reviewed_at(data: object) -> Union[None, datetime.datetime]:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                reviewed_at_type_0 = isoparse(data)
-
-                return reviewed_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, datetime.datetime], data)
-
-        reviewed_at = _parse_reviewed_at(d.pop("reviewed_at"))
-
-        review_notes = d.pop("review_notes")
-
-        created = isoparse(d.pop("created"))
-
-        modified = isoparse(d.pop("modified"))
-
         user_checklist_completion = cls(
             uuid=uuid,
-            offering_user=offering_user,
-            offering_user_uuid=offering_user_uuid,
-            offering_name=offering_name,
-            offering_uuid=offering_uuid,
-            customer_provider_uuid=customer_provider_uuid,
-            customer_provider_name=customer_provider_name,
             checklist_uuid=checklist_uuid,
             checklist_name=checklist_name,
             checklist_description=checklist_description,
             is_completed=is_completed,
-            completion_percentage=completion_percentage,
-            unanswered_required_questions=unanswered_required_questions,
             requires_review=requires_review,
             reviewed_by=reviewed_by,
             reviewed_at=reviewed_at,
             review_notes=review_notes,
             created=created,
             modified=modified,
+            offering_user=offering_user,
+            offering_user_uuid=offering_user_uuid,
+            offering_name=offering_name,
+            offering_uuid=offering_uuid,
+            customer_provider_uuid=customer_provider_uuid,
+            customer_provider_name=customer_provider_name,
+            completion_percentage=completion_percentage,
+            unanswered_required_questions=unanswered_required_questions,
         )
 
         user_checklist_completion.additional_properties = d

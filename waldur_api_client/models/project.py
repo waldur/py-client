@@ -59,8 +59,6 @@ class Project:
         oecd_fos_2007_label (Union[Unset, str]): Human-readable label for the OECD FOS 2007 classification code
         is_industry (Union[Unset, bool]):
         image (Union[None, Unset, str]):
-        project_metadata (Union[Unset, list['ProjectMetadataAnswer']]): Answers to the customer's project-metadata
-            checklist (read-only): the latest answer per question.
         max_service_accounts (Union[None, Unset, int]): Maximum number of service accounts allowed
         kind (Union[Unset, ProjectKindEnum]):
         is_removed (Union[Unset, bool]):
@@ -94,6 +92,8 @@ class Project:
         science_domain_uuid (Union[Unset, UUID]):
         science_domain_name (Union[Unset, str]):
         science_domain_code (Union[Unset, str]): Domain code (e.g. '1'). Auto-derived if left blank.
+        project_metadata (Union[Unset, list['ProjectMetadataAnswer']]): Answers to the customer's project-metadata
+            checklist (read-only): the latest answer per question.
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
         project_credit (Union[None, Unset, float]):
         marketplace_resource_count (Union[Unset, ProjectMarketplaceResourceCount]):
@@ -128,7 +128,6 @@ class Project:
     oecd_fos_2007_label: Union[Unset, str] = UNSET
     is_industry: Union[Unset, bool] = UNSET
     image: Union[None, Unset, str] = UNSET
-    project_metadata: Union[Unset, list["ProjectMetadataAnswer"]] = UNSET
     max_service_accounts: Union[None, Unset, int] = UNSET
     kind: Union[Unset, ProjectKindEnum] = UNSET
     is_removed: Union[Unset, bool] = UNSET
@@ -154,6 +153,7 @@ class Project:
     science_domain_uuid: Union[Unset, UUID] = UNSET
     science_domain_name: Union[Unset, str] = UNSET
     science_domain_code: Union[Unset, str] = UNSET
+    project_metadata: Union[Unset, list["ProjectMetadataAnswer"]] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
     project_credit: Union[None, Unset, float] = UNSET
     marketplace_resource_count: Union[Unset, "ProjectMarketplaceResourceCount"] = UNSET
@@ -275,13 +275,6 @@ class Project:
         else:
             image = self.image
 
-        project_metadata: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.project_metadata, Unset):
-            project_metadata = []
-            for project_metadata_item_data in self.project_metadata:
-                project_metadata_item = project_metadata_item_data.to_dict()
-                project_metadata.append(project_metadata_item)
-
         max_service_accounts: Union[None, Unset, int]
         if isinstance(self.max_service_accounts, Unset):
             max_service_accounts = UNSET
@@ -390,6 +383,13 @@ class Project:
 
         science_domain_code = self.science_domain_code
 
+        project_metadata: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.project_metadata, Unset):
+            project_metadata = []
+            for project_metadata_item_data in self.project_metadata:
+                project_metadata_item = project_metadata_item_data.to_dict()
+                project_metadata.append(project_metadata_item)
+
         billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.billing_price_estimate, Unset):
             billing_price_estimate = self.billing_price_estimate.to_dict()
@@ -471,8 +471,6 @@ class Project:
             field_dict["is_industry"] = is_industry
         if image is not UNSET:
             field_dict["image"] = image
-        if project_metadata is not UNSET:
-            field_dict["project_metadata"] = project_metadata
         if max_service_accounts is not UNSET:
             field_dict["max_service_accounts"] = max_service_accounts
         if kind is not UNSET:
@@ -523,6 +521,8 @@ class Project:
             field_dict["science_domain_name"] = science_domain_name
         if science_domain_code is not UNSET:
             field_dict["science_domain_code"] = science_domain_code
+        if project_metadata is not UNSET:
+            field_dict["project_metadata"] = project_metadata
         if billing_price_estimate is not UNSET:
             field_dict["billing_price_estimate"] = billing_price_estimate
         if project_credit is not UNSET:
@@ -731,13 +731,6 @@ class Project:
 
         image = _parse_image(d.pop("image", UNSET))
 
-        project_metadata = []
-        _project_metadata = d.pop("project_metadata", UNSET)
-        for project_metadata_item_data in _project_metadata or []:
-            project_metadata_item = ProjectMetadataAnswer.from_dict(project_metadata_item_data)
-
-            project_metadata.append(project_metadata_item)
-
         def _parse_max_service_accounts(data: object) -> Union[None, Unset, int]:
             if data is None:
                 return data
@@ -894,6 +887,13 @@ class Project:
 
         science_domain_code = d.pop("science_domain_code", UNSET)
 
+        project_metadata = []
+        _project_metadata = d.pop("project_metadata", UNSET)
+        for project_metadata_item_data in _project_metadata or []:
+            project_metadata_item = ProjectMetadataAnswer.from_dict(project_metadata_item_data)
+
+            project_metadata.append(project_metadata_item)
+
         _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
         billing_price_estimate: Union[Unset, NestedPriceEstimate]
         if isinstance(_billing_price_estimate, Unset):
@@ -965,7 +965,6 @@ class Project:
             oecd_fos_2007_label=oecd_fos_2007_label,
             is_industry=is_industry,
             image=image,
-            project_metadata=project_metadata,
             max_service_accounts=max_service_accounts,
             kind=kind,
             is_removed=is_removed,
@@ -991,6 +990,7 @@ class Project:
             science_domain_uuid=science_domain_uuid,
             science_domain_name=science_domain_name,
             science_domain_code=science_domain_code,
+            project_metadata=project_metadata,
             billing_price_estimate=billing_price_estimate,
             project_credit=project_credit,
             marketplace_resource_count=marketplace_resource_count,

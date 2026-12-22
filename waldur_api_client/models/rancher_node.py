@@ -39,7 +39,6 @@ class RancherNode:
         instance (str):
         instance_name (str):
         instance_uuid (UUID):
-        instance_marketplace_uuid (UUID):
         role (RancherNodeRoleEnum):
         k8s_version (str):
         docker_version (str):
@@ -52,6 +51,7 @@ class RancherNode:
         labels (RancherNodeLabels):
         annotations (RancherNodeAnnotations):
         runtime_state (str):
+        instance_marketplace_uuid (UUID):
     """
 
     uuid: UUID
@@ -71,7 +71,6 @@ class RancherNode:
     instance: str
     instance_name: str
     instance_uuid: UUID
-    instance_marketplace_uuid: UUID
     role: RancherNodeRoleEnum
     k8s_version: str
     docker_version: str
@@ -84,6 +83,7 @@ class RancherNode:
     labels: "RancherNodeLabels"
     annotations: "RancherNodeAnnotations"
     runtime_state: str
+    instance_marketplace_uuid: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -121,8 +121,6 @@ class RancherNode:
 
         instance_uuid = str(self.instance_uuid)
 
-        instance_marketplace_uuid = str(self.instance_marketplace_uuid)
-
         role = self.role.value
 
         k8s_version = self.k8s_version
@@ -153,6 +151,8 @@ class RancherNode:
 
         runtime_state = self.runtime_state
 
+        instance_marketplace_uuid = str(self.instance_marketplace_uuid)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -174,7 +174,6 @@ class RancherNode:
                 "instance": instance,
                 "instance_name": instance_name,
                 "instance_uuid": instance_uuid,
-                "instance_marketplace_uuid": instance_marketplace_uuid,
                 "role": role,
                 "k8s_version": k8s_version,
                 "docker_version": docker_version,
@@ -187,6 +186,7 @@ class RancherNode:
                 "labels": labels,
                 "annotations": annotations,
                 "runtime_state": runtime_state,
+                "instance_marketplace_uuid": instance_marketplace_uuid,
             }
         )
 
@@ -231,8 +231,6 @@ class RancherNode:
         instance_name = d.pop("instance_name")
 
         instance_uuid = UUID(d.pop("instance_uuid"))
-
-        instance_marketplace_uuid = UUID(d.pop("instance_marketplace_uuid"))
 
         role = RancherNodeRoleEnum(d.pop("role"))
 
@@ -288,6 +286,8 @@ class RancherNode:
 
         runtime_state = d.pop("runtime_state")
 
+        instance_marketplace_uuid = UUID(d.pop("instance_marketplace_uuid"))
+
         rancher_node = cls(
             uuid=uuid,
             url=url,
@@ -306,7 +306,6 @@ class RancherNode:
             instance=instance,
             instance_name=instance_name,
             instance_uuid=instance_uuid,
-            instance_marketplace_uuid=instance_marketplace_uuid,
             role=role,
             k8s_version=k8s_version,
             docker_version=docker_version,
@@ -319,6 +318,7 @@ class RancherNode:
             labels=labels,
             annotations=annotations,
             runtime_state=runtime_state,
+            instance_marketplace_uuid=instance_marketplace_uuid,
         )
 
         rancher_node.additional_properties = d

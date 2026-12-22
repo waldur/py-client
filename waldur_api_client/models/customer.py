@@ -45,7 +45,6 @@ class Customer:
         vat_code_verified (Union[Unset, bool]): Whether the EU VIES service confirmed the current VAT number.
         accounting_start_date (Union[Unset, datetime.datetime]):
         projects_count (Union[Unset, int]): Number of projects in this organization
-        users_count (Union[Unset, int]): Number of users with access to this organization
         sponsor_number (Union[None, Unset, int]): External ID of the sponsor covering the costs
         country_name (Union[Unset, str]): Human-readable country name
         max_service_accounts (Union[None, Unset, int]): Maximum number of service accounts allowed
@@ -102,6 +101,7 @@ class Customer:
         household (Union[Unset, str]):
         project_slug_template (Union[None, Unset, str]): Template for project slugs. Supports: {customer_slug},
             {project_name}, {year}, {month}, {counter}, {counter_padded}. Default: slugified project name
+        users_count (Union[Unset, int]): Number of users with access to this organization
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
         is_service_provider (Union[Unset, bool]):
         service_provider_uuid (Union[None, UUID, Unset]):
@@ -132,7 +132,6 @@ class Customer:
     vat_code_verified: Union[Unset, bool] = UNSET
     accounting_start_date: Union[Unset, datetime.datetime] = UNSET
     projects_count: Union[Unset, int] = UNSET
-    users_count: Union[Unset, int] = UNSET
     sponsor_number: Union[None, Unset, int] = UNSET
     country_name: Union[Unset, str] = UNSET
     max_service_accounts: Union[None, Unset, int] = UNSET
@@ -178,6 +177,7 @@ class Customer:
     apartment_nr: Union[Unset, str] = UNSET
     household: Union[Unset, str] = UNSET
     project_slug_template: Union[None, Unset, str] = UNSET
+    users_count: Union[Unset, int] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
     is_service_provider: Union[Unset, bool] = UNSET
     service_provider_uuid: Union[None, UUID, Unset] = UNSET
@@ -241,8 +241,6 @@ class Customer:
             accounting_start_date = self.accounting_start_date.isoformat()
 
         projects_count = self.projects_count
-
-        users_count = self.users_count
 
         sponsor_number: Union[None, Unset, int]
         if isinstance(self.sponsor_number, Unset):
@@ -387,6 +385,8 @@ class Customer:
         else:
             project_slug_template = self.project_slug_template
 
+        users_count = self.users_count
+
         billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.billing_price_estimate, Unset):
             billing_price_estimate = self.billing_price_estimate.to_dict()
@@ -488,8 +488,6 @@ class Customer:
             field_dict["accounting_start_date"] = accounting_start_date
         if projects_count is not UNSET:
             field_dict["projects_count"] = projects_count
-        if users_count is not UNSET:
-            field_dict["users_count"] = users_count
         if sponsor_number is not UNSET:
             field_dict["sponsor_number"] = sponsor_number
         if country_name is not UNSET:
@@ -580,6 +578,8 @@ class Customer:
             field_dict["household"] = household
         if project_slug_template is not UNSET:
             field_dict["project_slug_template"] = project_slug_template
+        if users_count is not UNSET:
+            field_dict["users_count"] = users_count
         if billing_price_estimate is not UNSET:
             field_dict["billing_price_estimate"] = billing_price_estimate
         if is_service_provider is not UNSET:
@@ -678,8 +678,6 @@ class Customer:
             accounting_start_date = isoparse(_accounting_start_date)
 
         projects_count = d.pop("projects_count", UNSET)
-
-        users_count = d.pop("users_count", UNSET)
 
         def _parse_sponsor_number(data: object) -> Union[None, Unset, int]:
             if data is None:
@@ -850,6 +848,8 @@ class Customer:
 
         project_slug_template = _parse_project_slug_template(d.pop("project_slug_template", UNSET))
 
+        users_count = d.pop("users_count", UNSET)
+
         _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
         billing_price_estimate: Union[Unset, NestedPriceEstimate]
         if isinstance(_billing_price_estimate, Unset):
@@ -975,7 +975,6 @@ class Customer:
             vat_code_verified=vat_code_verified,
             accounting_start_date=accounting_start_date,
             projects_count=projects_count,
-            users_count=users_count,
             sponsor_number=sponsor_number,
             country_name=country_name,
             max_service_accounts=max_service_accounts,
@@ -1021,6 +1020,7 @@ class Customer:
             apartment_nr=apartment_nr,
             household=household,
             project_slug_template=project_slug_template,
+            users_count=users_count,
             billing_price_estimate=billing_price_estimate,
             is_service_provider=is_service_provider,
             service_provider_uuid=service_provider_uuid,

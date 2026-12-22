@@ -3980,6 +3980,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_activate` POST `/api/proposal-protected-calls/{uuid}/activate/` — Activate a call (path: uuid)
 - `proposal_protected_calls_add_user` POST `/api/proposal-protected-calls/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
 - `proposal_protected_calls_affinity_matrix_retrieve` GET `/api/proposal-protected-calls/{uuid}/affinity-matrix/` — Get affinity matrix for reviewer-proposal matching (path: uuid | 1 query param)
+- `proposal_protected_calls_apply_template` POST `/api/proposal-protected-calls/{uuid}/apply_template/` — Replace the call's workflow with a template's (path: uuid | request body)
 - `proposal_protected_calls_archive` POST `/api/proposal-protected-calls/{uuid}/archive/` — Archive a call (path: uuid | request body)
 - `proposal_protected_calls_assignment_configuration_retrieve` GET `/api/proposal-protected-calls/{uuid}/assignment-configuration/` — Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment (path: uuid)
 - `proposal_protected_calls_assignment_configuration_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/assignment-configuration/` — Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment (path: uuid | request body)

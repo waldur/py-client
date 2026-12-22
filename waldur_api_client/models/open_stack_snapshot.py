@@ -57,7 +57,6 @@ class OpenStackSnapshot:
         metadata (Union[Unset, OpenStackSnapshotMetadata]):
         runtime_state (Union[Unset, str]):
         source_volume_name (Union[Unset, str]):
-        source_volume_marketplace_uuid (Union[Unset, UUID]):
         action (Union[Unset, str]):
         action_details (Union[Unset, OpenStackSnapshotActionDetails]):
         restorations (Union[Unset, list['OpenStackSnapshotRestoration']]):
@@ -76,6 +75,7 @@ class OpenStackSnapshot:
         marketplace_resource_state (Union[None, Unset, str]):
         is_usage_based (Union[None, Unset, bool]):
         is_limit_based (Union[None, Unset, bool]):
+        source_volume_marketplace_uuid (Union[Unset, UUID]):
     """
 
     url: Union[Unset, str] = UNSET
@@ -108,7 +108,6 @@ class OpenStackSnapshot:
     metadata: Union[Unset, "OpenStackSnapshotMetadata"] = UNSET
     runtime_state: Union[Unset, str] = UNSET
     source_volume_name: Union[Unset, str] = UNSET
-    source_volume_marketplace_uuid: Union[Unset, UUID] = UNSET
     action: Union[Unset, str] = UNSET
     action_details: Union[Unset, "OpenStackSnapshotActionDetails"] = UNSET
     restorations: Union[Unset, list["OpenStackSnapshotRestoration"]] = UNSET
@@ -127,6 +126,7 @@ class OpenStackSnapshot:
     marketplace_resource_state: Union[None, Unset, str] = UNSET
     is_usage_based: Union[None, Unset, bool] = UNSET
     is_limit_based: Union[None, Unset, bool] = UNSET
+    source_volume_marketplace_uuid: Union[Unset, UUID] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -224,10 +224,6 @@ class OpenStackSnapshot:
         runtime_state = self.runtime_state
 
         source_volume_name = self.source_volume_name
-
-        source_volume_marketplace_uuid: Union[Unset, str] = UNSET
-        if not isinstance(self.source_volume_marketplace_uuid, Unset):
-            source_volume_marketplace_uuid = str(self.source_volume_marketplace_uuid)
 
         action = self.action
 
@@ -327,6 +323,10 @@ class OpenStackSnapshot:
         else:
             is_limit_based = self.is_limit_based
 
+        source_volume_marketplace_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.source_volume_marketplace_uuid, Unset):
+            source_volume_marketplace_uuid = str(self.source_volume_marketplace_uuid)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -390,8 +390,6 @@ class OpenStackSnapshot:
             field_dict["runtime_state"] = runtime_state
         if source_volume_name is not UNSET:
             field_dict["source_volume_name"] = source_volume_name
-        if source_volume_marketplace_uuid is not UNSET:
-            field_dict["source_volume_marketplace_uuid"] = source_volume_marketplace_uuid
         if action is not UNSET:
             field_dict["action"] = action
         if action_details is not UNSET:
@@ -424,6 +422,8 @@ class OpenStackSnapshot:
             field_dict["is_usage_based"] = is_usage_based
         if is_limit_based is not UNSET:
             field_dict["is_limit_based"] = is_limit_based
+        if source_volume_marketplace_uuid is not UNSET:
+            field_dict["source_volume_marketplace_uuid"] = source_volume_marketplace_uuid
 
         return field_dict
 
@@ -566,13 +566,6 @@ class OpenStackSnapshot:
         runtime_state = d.pop("runtime_state", UNSET)
 
         source_volume_name = d.pop("source_volume_name", UNSET)
-
-        _source_volume_marketplace_uuid = d.pop("source_volume_marketplace_uuid", UNSET)
-        source_volume_marketplace_uuid: Union[Unset, UUID]
-        if isinstance(_source_volume_marketplace_uuid, Unset):
-            source_volume_marketplace_uuid = UNSET
-        else:
-            source_volume_marketplace_uuid = UUID(_source_volume_marketplace_uuid)
 
         action = d.pop("action", UNSET)
 
@@ -727,6 +720,13 @@ class OpenStackSnapshot:
 
         is_limit_based = _parse_is_limit_based(d.pop("is_limit_based", UNSET))
 
+        _source_volume_marketplace_uuid = d.pop("source_volume_marketplace_uuid", UNSET)
+        source_volume_marketplace_uuid: Union[Unset, UUID]
+        if isinstance(_source_volume_marketplace_uuid, Unset):
+            source_volume_marketplace_uuid = UNSET
+        else:
+            source_volume_marketplace_uuid = UUID(_source_volume_marketplace_uuid)
+
         open_stack_snapshot = cls(
             url=url,
             uuid=uuid,
@@ -758,7 +758,6 @@ class OpenStackSnapshot:
             metadata=metadata,
             runtime_state=runtime_state,
             source_volume_name=source_volume_name,
-            source_volume_marketplace_uuid=source_volume_marketplace_uuid,
             action=action,
             action_details=action_details,
             restorations=restorations,
@@ -775,6 +774,7 @@ class OpenStackSnapshot:
             marketplace_resource_state=marketplace_resource_state,
             is_usage_based=is_usage_based,
             is_limit_based=is_limit_based,
+            source_volume_marketplace_uuid=source_volume_marketplace_uuid,
         )
 
         open_stack_snapshot.additional_properties = d

@@ -39,7 +39,6 @@ class PublishRoundResultsResponse:
         closed_at (Union[None, datetime.datetime]):
         adopted_at (Union[None, datetime.date]): When the round's results were adopted.
         url (str):
-        proposals (list['ProtectedProposalList']):
         panel_chair_uuid (Union[None, UUID]):
         panel_chair_name (Union[None, str]):
         panel_vice_chair_uuid (Union[None, UUID]):
@@ -50,14 +49,15 @@ class PublishRoundResultsResponse:
             them. Null for anyone who may not see held decisions.
         has_proposals (bool): Whether the round holds any proposal, in any state. A round with proposals cannot be
             deleted. Unlike the proposals list, which leaves out what the viewer may not see, this counts every one.
-        round_steps (list['RoundStep']): The call's enabled steps in this round: the due date of each there, how many
-            proposals stand before, at and parked on it, and for a step run once per round its opening and round reports.
         results_forced_reason (Union[None, str]): Why results were published while some proposals of the round still had
             no decision.
         adoption_note (Union[None, str]):
         adoption_document (Union[None, str]):
         failed_proposals (list['PublishRoundResultsFailure']): Proposals whose held decision could not be carried out.
             They stay held; publishing the round's results again retries them.
+        round_steps (list['RoundStep']): The call's enabled steps in this round: the due date of each there, how many
+            proposals stand before, at and parked on it, and for a step run once per round its opening and round reports.
+        proposals (list['ProtectedProposalList']):
         cutoff_time (Union[None, Unset, datetime.datetime]): When submission closes. Empty: the round stays open until a
             call manager closes it.
         allocation_date (Union[None, Unset, datetime.datetime]):
@@ -80,7 +80,6 @@ class PublishRoundResultsResponse:
     closed_at: Union[None, datetime.datetime]
     adopted_at: Union[None, datetime.date]
     url: str
-    proposals: list["ProtectedProposalList"]
     panel_chair_uuid: Union[None, UUID]
     panel_chair_name: Union[None, str]
     panel_vice_chair_uuid: Union[None, UUID]
@@ -88,11 +87,12 @@ class PublishRoundResultsResponse:
     results_published_by_name: Union[None, str]
     held_decisions_count: Union[None, int]
     has_proposals: bool
-    round_steps: list["RoundStep"]
     results_forced_reason: Union[None, str]
     adoption_note: Union[None, str]
     adoption_document: Union[None, str]
     failed_proposals: list["PublishRoundResultsFailure"]
+    round_steps: list["RoundStep"]
+    proposals: list["ProtectedProposalList"]
     cutoff_time: Union[None, Unset, datetime.datetime] = UNSET
     allocation_date: Union[None, Unset, datetime.datetime] = UNSET
     review_duration_in_days: Union[None, Unset, int] = UNSET
@@ -148,11 +148,6 @@ class PublishRoundResultsResponse:
 
         url = self.url
 
-        proposals = []
-        for proposals_item_data in self.proposals:
-            proposals_item = proposals_item_data.to_dict()
-            proposals.append(proposals_item)
-
         panel_chair_uuid: Union[None, str]
         if isinstance(self.panel_chair_uuid, UUID):
             panel_chair_uuid = str(self.panel_chair_uuid)
@@ -179,11 +174,6 @@ class PublishRoundResultsResponse:
 
         has_proposals = self.has_proposals
 
-        round_steps = []
-        for round_steps_item_data in self.round_steps:
-            round_steps_item = round_steps_item_data.to_dict()
-            round_steps.append(round_steps_item)
-
         results_forced_reason: Union[None, str]
         results_forced_reason = self.results_forced_reason
 
@@ -197,6 +187,16 @@ class PublishRoundResultsResponse:
         for failed_proposals_item_data in self.failed_proposals:
             failed_proposals_item = failed_proposals_item_data.to_dict()
             failed_proposals.append(failed_proposals_item)
+
+        round_steps = []
+        for round_steps_item_data in self.round_steps:
+            round_steps_item = round_steps_item_data.to_dict()
+            round_steps.append(round_steps_item)
+
+        proposals = []
+        for proposals_item_data in self.proposals:
+            proposals_item = proposals_item_data.to_dict()
+            proposals.append(proposals_item)
 
         cutoff_time: Union[None, Unset, str]
         if isinstance(self.cutoff_time, Unset):
@@ -246,7 +246,6 @@ class PublishRoundResultsResponse:
                 "closed_at": closed_at,
                 "adopted_at": adopted_at,
                 "url": url,
-                "proposals": proposals,
                 "panel_chair_uuid": panel_chair_uuid,
                 "panel_chair_name": panel_chair_name,
                 "panel_vice_chair_uuid": panel_vice_chair_uuid,
@@ -254,11 +253,12 @@ class PublishRoundResultsResponse:
                 "results_published_by_name": results_published_by_name,
                 "held_decisions_count": held_decisions_count,
                 "has_proposals": has_proposals,
-                "round_steps": round_steps,
                 "results_forced_reason": results_forced_reason,
                 "adoption_note": adoption_note,
                 "adoption_document": adoption_document,
                 "failed_proposals": failed_proposals,
+                "round_steps": round_steps,
+                "proposals": proposals,
             }
         )
         if cutoff_time is not UNSET:
@@ -381,13 +381,6 @@ class PublishRoundResultsResponse:
 
         url = d.pop("url")
 
-        proposals = []
-        _proposals = d.pop("proposals")
-        for proposals_item_data in _proposals:
-            proposals_item = ProtectedProposalList.from_dict(proposals_item_data)
-
-            proposals.append(proposals_item)
-
         def _parse_panel_chair_uuid(data: object) -> Union[None, UUID]:
             if data is None:
                 return data
@@ -448,13 +441,6 @@ class PublishRoundResultsResponse:
 
         has_proposals = d.pop("has_proposals")
 
-        round_steps = []
-        _round_steps = d.pop("round_steps")
-        for round_steps_item_data in _round_steps:
-            round_steps_item = RoundStep.from_dict(round_steps_item_data)
-
-            round_steps.append(round_steps_item)
-
         def _parse_results_forced_reason(data: object) -> Union[None, str]:
             if data is None:
                 return data
@@ -482,6 +468,20 @@ class PublishRoundResultsResponse:
             failed_proposals_item = PublishRoundResultsFailure.from_dict(failed_proposals_item_data)
 
             failed_proposals.append(failed_proposals_item)
+
+        round_steps = []
+        _round_steps = d.pop("round_steps")
+        for round_steps_item_data in _round_steps:
+            round_steps_item = RoundStep.from_dict(round_steps_item_data)
+
+            round_steps.append(round_steps_item)
+
+        proposals = []
+        _proposals = d.pop("proposals")
+        for proposals_item_data in _proposals:
+            proposals_item = ProtectedProposalList.from_dict(proposals_item_data)
+
+            proposals.append(proposals_item)
 
         def _parse_cutoff_time(data: object) -> Union[None, Unset, datetime.datetime]:
             if data is None:
@@ -568,7 +568,6 @@ class PublishRoundResultsResponse:
             closed_at=closed_at,
             adopted_at=adopted_at,
             url=url,
-            proposals=proposals,
             panel_chair_uuid=panel_chair_uuid,
             panel_chair_name=panel_chair_name,
             panel_vice_chair_uuid=panel_vice_chair_uuid,
@@ -576,11 +575,12 @@ class PublishRoundResultsResponse:
             results_published_by_name=results_published_by_name,
             held_decisions_count=held_decisions_count,
             has_proposals=has_proposals,
-            round_steps=round_steps,
             results_forced_reason=results_forced_reason,
             adoption_note=adoption_note,
             adoption_document=adoption_document,
             failed_proposals=failed_proposals,
+            round_steps=round_steps,
+            proposals=proposals,
             cutoff_time=cutoff_time,
             allocation_date=allocation_date,
             review_duration_in_days=review_duration_in_days,

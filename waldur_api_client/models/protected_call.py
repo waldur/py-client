@@ -169,7 +169,7 @@ class ProtectedCall:
             with a proposal whose workflow has started. team_scope can no longer be changed.
         template_uuid (Union[None, UUID, Unset]):
         template_name (Union[None, Unset, str]):
-        template_version (Union[None, Unset, int]): Version of the template the call was created from.
+        template_version (Union[None, Unset, int]): Version of the template the call was created from, or last given.
         template_latest_version (Union[None, Unset, int]): The template's current version.
     """
 

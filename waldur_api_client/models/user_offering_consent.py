@@ -30,8 +30,8 @@ class UserOfferingConsent:
         offering_url (str):
         modified (datetime.datetime):
         has_consent (bool):
-        requires_reconsent (bool):
         collected_attributes (list[str]): List of user attributes that will be shared with service provider
+        requires_reconsent (bool):
         version (Union[Unset, str]):
     """
 
@@ -49,8 +49,8 @@ class UserOfferingConsent:
     offering_url: str
     modified: datetime.datetime
     has_consent: bool
-    requires_reconsent: bool
     collected_attributes: list[str]
+    requires_reconsent: bool
     version: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -87,9 +87,9 @@ class UserOfferingConsent:
 
         has_consent = self.has_consent
 
-        requires_reconsent = self.requires_reconsent
-
         collected_attributes = self.collected_attributes
+
+        requires_reconsent = self.requires_reconsent
 
         version = self.version
 
@@ -111,8 +111,8 @@ class UserOfferingConsent:
                 "offering_url": offering_url,
                 "modified": modified,
                 "has_consent": has_consent,
-                "requires_reconsent": requires_reconsent,
                 "collected_attributes": collected_attributes,
+                "requires_reconsent": requires_reconsent,
             }
         )
         if version is not UNSET:
@@ -164,9 +164,9 @@ class UserOfferingConsent:
 
         has_consent = d.pop("has_consent")
 
-        requires_reconsent = d.pop("requires_reconsent")
-
         collected_attributes = cast(list[str], d.pop("collected_attributes"))
+
+        requires_reconsent = d.pop("requires_reconsent")
 
         version = d.pop("version", UNSET)
 
@@ -185,8 +185,8 @@ class UserOfferingConsent:
             offering_url=offering_url,
             modified=modified,
             has_consent=has_consent,
-            requires_reconsent=requires_reconsent,
             collected_attributes=collected_attributes,
+            requires_reconsent=requires_reconsent,
             version=version,
         )
 

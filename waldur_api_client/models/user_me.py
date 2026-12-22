@@ -56,7 +56,6 @@ class UserMe:
         notifications_enabled (Union[Unset, bool]): Designates whether the user is allowed to receive email
             notifications.
         preferred_language (Union[Unset, str]):
-        permissions (Union[Unset, list['MePermission']]):
         requested_email (Union[None, Unset, str]):
         affiliations (Union[Unset, list[str]]):
         first_name (Union[Unset, str]):
@@ -113,6 +112,7 @@ class UserMe:
         micro_app_config (Union[Unset, UserMeMicroAppConfig]): The operator's values for the settings of each micro-app
             this user may open, by app; a setting left out takes the app's default.
         micro_app_feedback (Union[Unset, list[str]]): The micro-apps this user may open that collect feedback.
+        permissions (Union[Unset, list['MePermission']]):
         has_passkey (Union[Unset, bool]):
         passkey_count (Union[Unset, int]):
         call_positions (Union[Unset, list[CallPositionsEnum]]): The kinds of expert position the user holds on a call
@@ -144,7 +144,6 @@ class UserMe:
     agreement_date: Union[None, Unset, datetime.datetime] = UNSET
     notifications_enabled: Union[Unset, bool] = UNSET
     preferred_language: Union[Unset, str] = UNSET
-    permissions: Union[Unset, list["MePermission"]] = UNSET
     requested_email: Union[None, Unset, str] = UNSET
     affiliations: Union[Unset, list[str]] = UNSET
     first_name: Union[Unset, str] = UNSET
@@ -190,6 +189,7 @@ class UserMe:
     micro_apps: Union[Unset, "UserMeMicroApps"] = UNSET
     micro_app_config: Union[Unset, "UserMeMicroAppConfig"] = UNSET
     micro_app_feedback: Union[Unset, list[str]] = UNSET
+    permissions: Union[Unset, list["MePermission"]] = UNSET
     has_passkey: Union[Unset, bool] = UNSET
     passkey_count: Union[Unset, int] = UNSET
     call_positions: Union[Unset, list[CallPositionsEnum]] = UNSET
@@ -265,13 +265,6 @@ class UserMe:
         notifications_enabled = self.notifications_enabled
 
         preferred_language = self.preferred_language
-
-        permissions: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.permissions, Unset):
-            permissions = []
-            for permissions_item_data in self.permissions:
-                permissions_item = permissions_item_data.to_dict()
-                permissions.append(permissions_item)
 
         requested_email: Union[None, Unset, str]
         if isinstance(self.requested_email, Unset):
@@ -421,6 +414,13 @@ class UserMe:
         if not isinstance(self.micro_app_feedback, Unset):
             micro_app_feedback = self.micro_app_feedback
 
+        permissions: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.permissions, Unset):
+            permissions = []
+            for permissions_item_data in self.permissions:
+                permissions_item = permissions_item_data.to_dict()
+                permissions.append(permissions_item)
+
         has_passkey = self.has_passkey
 
         passkey_count = self.passkey_count
@@ -481,8 +481,6 @@ class UserMe:
             field_dict["notifications_enabled"] = notifications_enabled
         if preferred_language is not UNSET:
             field_dict["preferred_language"] = preferred_language
-        if permissions is not UNSET:
-            field_dict["permissions"] = permissions
         if requested_email is not UNSET:
             field_dict["requested_email"] = requested_email
         if affiliations is not UNSET:
@@ -573,6 +571,8 @@ class UserMe:
             field_dict["micro_app_config"] = micro_app_config
         if micro_app_feedback is not UNSET:
             field_dict["micro_app_feedback"] = micro_app_feedback
+        if permissions is not UNSET:
+            field_dict["permissions"] = permissions
         if has_passkey is not UNSET:
             field_dict["has_passkey"] = has_passkey
         if passkey_count is not UNSET:
@@ -693,13 +693,6 @@ class UserMe:
         notifications_enabled = d.pop("notifications_enabled", UNSET)
 
         preferred_language = d.pop("preferred_language", UNSET)
-
-        permissions = []
-        _permissions = d.pop("permissions", UNSET)
-        for permissions_item_data in _permissions or []:
-            permissions_item = MePermission.from_dict(permissions_item_data)
-
-            permissions.append(permissions_item)
 
         def _parse_requested_email(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -892,6 +885,13 @@ class UserMe:
 
         micro_app_feedback = cast(list[str], d.pop("micro_app_feedback", UNSET))
 
+        permissions = []
+        _permissions = d.pop("permissions", UNSET)
+        for permissions_item_data in _permissions or []:
+            permissions_item = MePermission.from_dict(permissions_item_data)
+
+            permissions.append(permissions_item)
+
         has_passkey = d.pop("has_passkey", UNSET)
 
         passkey_count = d.pop("passkey_count", UNSET)
@@ -927,7 +927,6 @@ class UserMe:
             agreement_date=agreement_date,
             notifications_enabled=notifications_enabled,
             preferred_language=preferred_language,
-            permissions=permissions,
             requested_email=requested_email,
             affiliations=affiliations,
             first_name=first_name,
@@ -973,6 +972,7 @@ class UserMe:
             micro_apps=micro_apps,
             micro_app_config=micro_app_config,
             micro_app_feedback=micro_app_feedback,
+            permissions=permissions,
             has_passkey=has_passkey,
             passkey_count=passkey_count,
             call_positions=call_positions,

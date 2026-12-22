@@ -26,16 +26,16 @@ class NotificationDelivery:
         body_text (str):
         body_html (str):
         seen_at (Union[None, datetime.datetime]):
-        scope_type (Union[None, str]): The type of the object the notification is about, as
-            ``app_label.model``; null unless the caller may see the object.
-        scope_uuid (UUID): The uuid of the object the notification is about; null unless the
-            caller may see the object.
         redacted (bool): Whether a secret the notification carried (a password, a token, a link with one) was removed
             from the subject or a body stored here: the mail itself has it.
         user_uuid (Union[None, UUID]):
         user_username (Union[None, str]):
         email_log_uuid (Union[None, UUID]):
         message_id (str):
+        scope_type (Union[None, str]): The type of the object the notification is about, as ``app_label.model``; null
+            unless the caller may see the object.
+        scope_uuid (Union[None, UUID]): The uuid of the object the notification is about; null unless the caller may see
+            the object.
     """
 
     uuid: UUID
@@ -48,13 +48,13 @@ class NotificationDelivery:
     body_text: str
     body_html: str
     seen_at: Union[None, datetime.datetime]
-    scope_type: Union[None, str]
-    scope_uuid: UUID
     redacted: bool
     user_uuid: Union[None, UUID]
     user_username: Union[None, str]
     email_log_uuid: Union[None, UUID]
     message_id: str
+    scope_type: Union[None, str]
+    scope_uuid: Union[None, UUID]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -82,11 +82,6 @@ class NotificationDelivery:
         else:
             seen_at = self.seen_at
 
-        scope_type: Union[None, str]
-        scope_type = self.scope_type
-
-        scope_uuid = str(self.scope_uuid)
-
         redacted = self.redacted
 
         user_uuid: Union[None, str]
@@ -106,6 +101,15 @@ class NotificationDelivery:
 
         message_id = self.message_id
 
+        scope_type: Union[None, str]
+        scope_type = self.scope_type
+
+        scope_uuid: Union[None, str]
+        if isinstance(self.scope_uuid, UUID):
+            scope_uuid = str(self.scope_uuid)
+        else:
+            scope_uuid = self.scope_uuid
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -120,13 +124,13 @@ class NotificationDelivery:
                 "body_text": body_text,
                 "body_html": body_html,
                 "seen_at": seen_at,
-                "scope_type": scope_type,
-                "scope_uuid": scope_uuid,
                 "redacted": redacted,
                 "user_uuid": user_uuid,
                 "user_username": user_username,
                 "email_log_uuid": email_log_uuid,
                 "message_id": message_id,
+                "scope_type": scope_type,
+                "scope_uuid": scope_uuid,
             }
         )
 
@@ -167,15 +171,6 @@ class NotificationDelivery:
             return cast(Union[None, datetime.datetime], data)
 
         seen_at = _parse_seen_at(d.pop("seen_at"))
-
-        def _parse_scope_type(data: object) -> Union[None, str]:
-            if data is None:
-                return data
-            return cast(Union[None, str], data)
-
-        scope_type = _parse_scope_type(d.pop("scope_type"))
-
-        scope_uuid = UUID(d.pop("scope_uuid"))
 
         redacted = d.pop("redacted")
 
@@ -218,6 +213,28 @@ class NotificationDelivery:
 
         message_id = d.pop("message_id")
 
+        def _parse_scope_type(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        scope_type = _parse_scope_type(d.pop("scope_type"))
+
+        def _parse_scope_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                scope_uuid_type_0 = UUID(data)
+
+                return scope_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        scope_uuid = _parse_scope_uuid(d.pop("scope_uuid"))
+
         notification_delivery = cls(
             uuid=uuid,
             url=url,
@@ -229,13 +246,13 @@ class NotificationDelivery:
             body_text=body_text,
             body_html=body_html,
             seen_at=seen_at,
-            scope_type=scope_type,
-            scope_uuid=scope_uuid,
             redacted=redacted,
             user_uuid=user_uuid,
             user_username=user_username,
             email_log_uuid=email_log_uuid,
             message_id=message_id,
+            scope_type=scope_type,
+            scope_uuid=scope_uuid,
         )
 
         notification_delivery.additional_properties = d

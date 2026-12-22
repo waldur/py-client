@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.14.dev.20261221213059
+# Version: 8.1.5-rc.15.dev.20261222144822
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -25947,6 +25947,14 @@ Path parameters:
   - uuid
 Query parameters (1):
   - scope — Filter by reviewer source: 'pool' (accepted reviewers), 'suggestions' (suggested reviewers), or 'all' (both). Default: 'pool'
+
+### proposal_protected_calls_apply_template
+POST /api/proposal-protected-calls/{uuid}/apply_template/
+Summary: Replace the call's workflow with a template's
+Description: Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are lis...
+Path parameters:
+  - uuid
+Request body: yes
 
 ### proposal_protected_calls_archive
 POST /api/proposal-protected-calls/{uuid}/archive/
