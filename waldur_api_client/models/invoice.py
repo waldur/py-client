@@ -45,8 +45,7 @@ class Invoice:
         compensations (Union[Unset, float]):
         incurred_costs (Union[Unset, float]):
         volume_discounts (Union[Unset, float]): What the volume discount lines take off, as a negative amount like
-            `compensations`. Already part of `price` and `incurred_costs`; on an
-            open invoice the lines are estimates.
+            `compensations`. Already part of `price` and `incurred_costs`; on an open invoice the lines are estimates.
     """
 
     url: Union[Unset, str] = UNSET

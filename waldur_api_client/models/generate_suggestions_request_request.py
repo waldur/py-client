@@ -5,8 +5,8 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.generate_suggestions_request_source_enum import GenerateSuggestionsRequestSourceEnum
 from ..models.keyword_search_mode_enum import KeywordSearchModeEnum
+from ..models.source_type_enum import SourceTypeEnum
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="GenerateSuggestionsRequestRequest")
@@ -16,8 +16,7 @@ T = TypeVar("T", bound="GenerateSuggestionsRequestRequest")
 class GenerateSuggestionsRequestRequest:
     """
     Attributes:
-        source (Union[Unset, GenerateSuggestionsRequestSourceEnum]):  Default:
-            GenerateSuggestionsRequestSourceEnum.ALL_PROPOSALS.
+        source (Union[Unset, SourceTypeEnum]):  Default: SourceTypeEnum.ALL_PROPOSALS.
         proposal_uuids (Union[Unset, list[UUID]]): Specific proposal UUIDs to match against (for selected_proposals
             source)
         keywords (Union[Unset, list[str]]): Custom keywords to search for (for custom_keywords source)
@@ -25,7 +24,7 @@ class GenerateSuggestionsRequestRequest:
         min_affinity_threshold (Union[Unset, float]): Minimum affinity score for suggestions (0.0-1.0)
     """
 
-    source: Union[Unset, GenerateSuggestionsRequestSourceEnum] = GenerateSuggestionsRequestSourceEnum.ALL_PROPOSALS
+    source: Union[Unset, SourceTypeEnum] = SourceTypeEnum.ALL_PROPOSALS
     proposal_uuids: Union[Unset, list[UUID]] = UNSET
     keywords: Union[Unset, list[str]] = UNSET
     keyword_search_mode: Union[Unset, KeywordSearchModeEnum] = KeywordSearchModeEnum.EXPERTISE_ONLY
@@ -74,11 +73,11 @@ class GenerateSuggestionsRequestRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _source = d.pop("source", UNSET)
-        source: Union[Unset, GenerateSuggestionsRequestSourceEnum]
+        source: Union[Unset, SourceTypeEnum]
         if isinstance(_source, Unset):
             source = UNSET
         else:
-            source = GenerateSuggestionsRequestSourceEnum(_source)
+            source = SourceTypeEnum(_source)
 
         proposal_uuids = []
         _proposal_uuids = d.pop("proposal_uuids", UNSET)

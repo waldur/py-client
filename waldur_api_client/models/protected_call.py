@@ -58,8 +58,6 @@ class ProtectedCall:
         rounds (Union[Unset, list['NestedRound']]):
         documents (Union[Unset, list['CallDocument']]):
         resource_templates (Union[Unset, list['CallResourceTemplate']]):
-        component_rules (Union[Unset, list['CallOfferingComponentBounds']]): What a proposal may request of each
-            component of the call's accepted offerings, in the component's unit and per its limit period.
         fixed_duration_in_days (Union[None, Unset, int]):
         allowed_duration_months (Union[Unset, list[int]]): Durations, in months, the applicant chooses the project's
             length from. Empty offers no choice. Cannot be combined with fixed_duration_in_days. Proposals already submitted
@@ -171,6 +169,8 @@ class ProtectedCall:
         template_name (Union[None, Unset, str]):
         template_version (Union[None, Unset, int]): Version of the template the call was created from, or last given.
         template_latest_version (Union[None, Unset, int]): The template's current version.
+        component_rules (Union[Unset, list['CallOfferingComponentBounds']]): What a proposal may request of each
+            component of the call's accepted offerings, in the component's unit and per its limit period.
     """
 
     url: Union[Unset, str] = UNSET
@@ -191,7 +191,6 @@ class ProtectedCall:
     rounds: Union[Unset, list["NestedRound"]] = UNSET
     documents: Union[Unset, list["CallDocument"]] = UNSET
     resource_templates: Union[Unset, list["CallResourceTemplate"]] = UNSET
-    component_rules: Union[Unset, list["CallOfferingComponentBounds"]] = UNSET
     fixed_duration_in_days: Union[None, Unset, int] = UNSET
     allowed_duration_months: Union[Unset, list[int]] = UNSET
     max_prepaid_duration_months: Union[None, Unset, int] = UNSET
@@ -256,6 +255,7 @@ class ProtectedCall:
     template_name: Union[None, Unset, str] = UNSET
     template_version: Union[None, Unset, int] = UNSET
     template_latest_version: Union[None, Unset, int] = UNSET
+    component_rules: Union[Unset, list["CallOfferingComponentBounds"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -339,13 +339,6 @@ class ProtectedCall:
             for resource_templates_item_data in self.resource_templates:
                 resource_templates_item = resource_templates_item_data.to_dict()
                 resource_templates.append(resource_templates_item)
-
-        component_rules: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.component_rules, Unset):
-            component_rules = []
-            for component_rules_item_data in self.component_rules:
-                component_rules_item = component_rules_item_data.to_dict()
-                component_rules.append(component_rules_item)
 
         fixed_duration_in_days: Union[None, Unset, int]
         if isinstance(self.fixed_duration_in_days, Unset):
@@ -632,6 +625,13 @@ class ProtectedCall:
         else:
             template_latest_version = self.template_latest_version
 
+        component_rules: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.component_rules, Unset):
+            component_rules = []
+            for component_rules_item_data in self.component_rules:
+                component_rules_item = component_rules_item_data.to_dict()
+                component_rules.append(component_rules_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -671,8 +671,6 @@ class ProtectedCall:
             field_dict["documents"] = documents
         if resource_templates is not UNSET:
             field_dict["resource_templates"] = resource_templates
-        if component_rules is not UNSET:
-            field_dict["component_rules"] = component_rules
         if fixed_duration_in_days is not UNSET:
             field_dict["fixed_duration_in_days"] = fixed_duration_in_days
         if allowed_duration_months is not UNSET:
@@ -801,6 +799,8 @@ class ProtectedCall:
             field_dict["template_version"] = template_version
         if template_latest_version is not UNSET:
             field_dict["template_latest_version"] = template_latest_version
+        if component_rules is not UNSET:
+            field_dict["component_rules"] = component_rules
 
         return field_dict
 
@@ -926,13 +926,6 @@ class ProtectedCall:
             resource_templates_item = CallResourceTemplate.from_dict(resource_templates_item_data)
 
             resource_templates.append(resource_templates_item)
-
-        component_rules = []
-        _component_rules = d.pop("component_rules", UNSET)
-        for component_rules_item_data in _component_rules or []:
-            component_rules_item = CallOfferingComponentBounds.from_dict(component_rules_item_data)
-
-            component_rules.append(component_rules_item)
 
         def _parse_fixed_duration_in_days(data: object) -> Union[None, Unset, int]:
             if data is None:
@@ -1350,6 +1343,13 @@ class ProtectedCall:
 
         template_latest_version = _parse_template_latest_version(d.pop("template_latest_version", UNSET))
 
+        component_rules = []
+        _component_rules = d.pop("component_rules", UNSET)
+        for component_rules_item_data in _component_rules or []:
+            component_rules_item = CallOfferingComponentBounds.from_dict(component_rules_item_data)
+
+            component_rules.append(component_rules_item)
+
         protected_call = cls(
             url=url,
             uuid=uuid,
@@ -1369,7 +1369,6 @@ class ProtectedCall:
             rounds=rounds,
             documents=documents,
             resource_templates=resource_templates,
-            component_rules=component_rules,
             fixed_duration_in_days=fixed_duration_in_days,
             allowed_duration_months=allowed_duration_months,
             max_prepaid_duration_months=max_prepaid_duration_months,
@@ -1434,6 +1433,7 @@ class ProtectedCall:
             template_name=template_name,
             template_version=template_version,
             template_latest_version=template_latest_version,
+            component_rules=component_rules,
         )
 
         protected_call.additional_properties = d

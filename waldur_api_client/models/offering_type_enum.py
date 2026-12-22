@@ -2,8 +2,11 @@ from enum import Enum
 
 
 class OfferingTypeEnum(str, Enum):
+    LEXIS = "LEXIS"
     MARKETPLACE_BASIC = "Marketplace.Basic"
     MARKETPLACE_BOOKING = "Marketplace.Booking"
+    MARKETPLACE_OPENPORTAL = "Marketplace.OpenPortal"
+    MARKETPLACE_OPENPORTALREMOTE = "Marketplace.OpenPortalRemote"
     MARKETPLACE_RANCHER = "Marketplace.Rancher"
     MARKETPLACE_SCRIPT = "Marketplace.Script"
     MARKETPLACE_SITEAGENT = "Marketplace.SiteAgent"

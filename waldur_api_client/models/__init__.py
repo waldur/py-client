@@ -1458,7 +1458,6 @@ from .gender_enum import GenderEnum
 from .generate_assignments_request import GenerateAssignmentsRequest
 from .generate_assignments_response import GenerateAssignmentsResponse
 from .generate_suggestions_request_request import GenerateSuggestionsRequestRequest
-from .generate_suggestions_request_source_enum import GenerateSuggestionsRequestSourceEnum
 from .generate_suggestions_response import GenerateSuggestionsResponse
 from .generic_order_attributes import GenericOrderAttributes
 from .glauth_group_kind import GlauthGroupKind
@@ -6047,7 +6046,6 @@ __all__ = (
     "GenerateAssignmentsRequest",
     "GenerateAssignmentsResponse",
     "GenerateSuggestionsRequestRequest",
-    "GenerateSuggestionsRequestSourceEnum",
     "GenerateSuggestionsResponse",
     "GenericOrderAttributes",
     "GlauthGroupKind",

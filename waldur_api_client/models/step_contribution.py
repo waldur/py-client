@@ -26,6 +26,8 @@ class StepContribution:
         call_step_uuid (UUID):
         step_name (str):
         is_per_offering (bool):
+        is_additional (bool): Whether this is a further assessment of an offering whose own slot holds another: shown
+            with its author, it decides nothing.
         requested_offering_uuid (Union[None, UUID]):
         offering_uuid (Union[None, UUID]):
         offering_name (Union[None, str]):
@@ -72,6 +74,7 @@ class StepContribution:
     call_step_uuid: UUID
     step_name: str
     is_per_offering: bool
+    is_additional: bool
     requested_offering_uuid: Union[None, UUID]
     offering_uuid: Union[None, UUID]
     offering_name: Union[None, str]
@@ -113,6 +116,8 @@ class StepContribution:
         step_name = self.step_name
 
         is_per_offering = self.is_per_offering
+
+        is_additional = self.is_additional
 
         requested_offering_uuid: Union[None, str]
         if isinstance(self.requested_offering_uuid, UUID):
@@ -228,6 +233,7 @@ class StepContribution:
                 "call_step_uuid": call_step_uuid,
                 "step_name": step_name,
                 "is_per_offering": is_per_offering,
+                "is_additional": is_additional,
                 "requested_offering_uuid": requested_offering_uuid,
                 "offering_uuid": offering_uuid,
                 "offering_name": offering_name,
@@ -275,6 +281,8 @@ class StepContribution:
         step_name = d.pop("step_name")
 
         is_per_offering = d.pop("is_per_offering")
+
+        is_additional = d.pop("is_additional")
 
         def _parse_requested_offering_uuid(data: object) -> Union[None, UUID]:
             if data is None:
@@ -499,6 +507,7 @@ class StepContribution:
             call_step_uuid=call_step_uuid,
             step_name=step_name,
             is_per_offering=is_per_offering,
+            is_additional=is_additional,
             requested_offering_uuid=requested_offering_uuid,
             offering_uuid=offering_uuid,
             offering_name=offering_name,

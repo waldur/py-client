@@ -46,7 +46,8 @@ def sync_detailed(
     """Role hygiene report
 
      Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is
-    wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+    wrong, that are silently global, that carry permissions inert for their scope, or that can add
+    people to a project but not grant the member role. Read-only.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -72,7 +73,8 @@ def sync(
     """Role hygiene report
 
      Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is
-    wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+    wrong, that are silently global, that carry permissions inert for their scope, or that can add
+    people to a project but not grant the member role. Read-only.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -94,7 +96,8 @@ async def asyncio_detailed(
     """Role hygiene report
 
      Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is
-    wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+    wrong, that are silently global, that carry permissions inert for their scope, or that can add
+    people to a project but not grant the member role. Read-only.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -118,7 +121,8 @@ async def asyncio(
     """Role hygiene report
 
      Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is
-    wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+    wrong, that are silently global, that carry permissions inert for their scope, or that can add
+    people to a project but not grant the member role. Read-only.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.

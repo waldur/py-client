@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.15.dev.20261222155636
+# Version: 8.1.5-rc.15.dev.20261222200205
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -29893,7 +29893,7 @@ Request body: yes
 ### roles_hygiene_report_retrieve
 GET /api/roles/hygiene_report/
 Summary: Role hygiene report
-Description: Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+Description: Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, that carry permissions inert for their scope, or that can add people to a project but not grant the member role. Read-only.
 
 ### roles_hygiene_report_count
 HEAD /api/roles/hygiene_report/

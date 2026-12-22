@@ -47,8 +47,6 @@ class PublicCall:
         rounds (Union[Unset, list['NestedRound']]):
         documents (Union[Unset, list['CallDocument']]):
         resource_templates (Union[Unset, list['CallResourceTemplate']]):
-        component_rules (Union[Unset, list['CallOfferingComponentBounds']]): What a proposal may request of each
-            component of the call's accepted offerings, in the component's unit and per its limit period.
         fixed_duration_in_days (Union[None, Unset, int]): Fixed duration in days that applies to all proposals in this
             call
         allowed_duration_months (Union[Unset, list[int]]): Durations, in months, the applicant chooses the project's
@@ -70,6 +68,8 @@ class PublicCall:
         project_name_template (Union[None, Unset, str]): Name given to the project an accepted proposal creates.
             Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start},
             {round_slug}, {org_slug}, {year}. Empty means {call_prefix} - {round_start} - {proposal_name}.
+        component_rules (Union[Unset, list['CallOfferingComponentBounds']]): What a proposal may request of each
+            component of the call's accepted offerings, in the component's unit and per its limit period.
     """
 
     url: Union[Unset, str] = UNSET
@@ -90,7 +90,6 @@ class PublicCall:
     rounds: Union[Unset, list["NestedRound"]] = UNSET
     documents: Union[Unset, list["CallDocument"]] = UNSET
     resource_templates: Union[Unset, list["CallResourceTemplate"]] = UNSET
-    component_rules: Union[Unset, list["CallOfferingComponentBounds"]] = UNSET
     fixed_duration_in_days: Union[None, Unset, int] = UNSET
     allowed_duration_months: Union[Unset, list[int]] = UNSET
     max_prepaid_duration_months: Union[None, Unset, int] = UNSET
@@ -104,6 +103,7 @@ class PublicCall:
     publish_results: Union[Unset, PublishResultsEnum] = UNSET
     resource_template_selection_mode: Union[Unset, ResourceTemplateSelectionModeEnum] = UNSET
     project_name_template: Union[None, Unset, str] = UNSET
+    component_rules: Union[Unset, list["CallOfferingComponentBounds"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -185,13 +185,6 @@ class PublicCall:
                 resource_templates_item = resource_templates_item_data.to_dict()
                 resource_templates.append(resource_templates_item)
 
-        component_rules: Union[Unset, list[dict[str, Any]]] = UNSET
-        if not isinstance(self.component_rules, Unset):
-            component_rules = []
-            for component_rules_item_data in self.component_rules:
-                component_rules_item = component_rules_item_data.to_dict()
-                component_rules.append(component_rules_item)
-
         fixed_duration_in_days: Union[None, Unset, int]
         if isinstance(self.fixed_duration_in_days, Unset):
             fixed_duration_in_days = UNSET
@@ -244,6 +237,13 @@ class PublicCall:
         else:
             project_name_template = self.project_name_template
 
+        component_rules: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.component_rules, Unset):
+            component_rules = []
+            for component_rules_item_data in self.component_rules:
+                component_rules_item = component_rules_item_data.to_dict()
+                component_rules.append(component_rules_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -283,8 +283,6 @@ class PublicCall:
             field_dict["documents"] = documents
         if resource_templates is not UNSET:
             field_dict["resource_templates"] = resource_templates
-        if component_rules is not UNSET:
-            field_dict["component_rules"] = component_rules
         if fixed_duration_in_days is not UNSET:
             field_dict["fixed_duration_in_days"] = fixed_duration_in_days
         if allowed_duration_months is not UNSET:
@@ -311,6 +309,8 @@ class PublicCall:
             field_dict["resource_template_selection_mode"] = resource_template_selection_mode
         if project_name_template is not UNSET:
             field_dict["project_name_template"] = project_name_template
+        if component_rules is not UNSET:
+            field_dict["component_rules"] = component_rules
 
         return field_dict
 
@@ -432,13 +432,6 @@ class PublicCall:
 
             resource_templates.append(resource_templates_item)
 
-        component_rules = []
-        _component_rules = d.pop("component_rules", UNSET)
-        for component_rules_item_data in _component_rules or []:
-            component_rules_item = CallOfferingComponentBounds.from_dict(component_rules_item_data)
-
-            component_rules.append(component_rules_item)
-
         def _parse_fixed_duration_in_days(data: object) -> Union[None, Unset, int]:
             if data is None:
                 return data
@@ -513,6 +506,13 @@ class PublicCall:
 
         project_name_template = _parse_project_name_template(d.pop("project_name_template", UNSET))
 
+        component_rules = []
+        _component_rules = d.pop("component_rules", UNSET)
+        for component_rules_item_data in _component_rules or []:
+            component_rules_item = CallOfferingComponentBounds.from_dict(component_rules_item_data)
+
+            component_rules.append(component_rules_item)
+
         public_call = cls(
             url=url,
             uuid=uuid,
@@ -532,7 +532,6 @@ class PublicCall:
             rounds=rounds,
             documents=documents,
             resource_templates=resource_templates,
-            component_rules=component_rules,
             fixed_duration_in_days=fixed_duration_in_days,
             allowed_duration_months=allowed_duration_months,
             max_prepaid_duration_months=max_prepaid_duration_months,
@@ -546,6 +545,7 @@ class PublicCall:
             publish_results=publish_results,
             resource_template_selection_mode=resource_template_selection_mode,
             project_name_template=project_name_template,
+            component_rules=component_rules,
         )
 
         public_call.additional_properties = d

@@ -28,6 +28,9 @@ class OfferingAssessment:
         requested_offering_uuid (UUID):
         offering_uuid (UUID):
         offering_name (str):
+        is_additional (bool): Whether this is a further assessment of an offering whose own slot holds another.
+        contributor_full_name (Union[None, str]): Who wrote the assessment. Null while nobody has, and for a reader who
+            may not know who contributed.
         status (StepContributionStatus):
         outcome (Union[BlankEnum, ContributionOutcomeEnum]):
         conditions (str):
@@ -45,6 +48,8 @@ class OfferingAssessment:
     requested_offering_uuid: UUID
     offering_uuid: UUID
     offering_name: str
+    is_additional: bool
+    contributor_full_name: Union[None, str]
     status: StepContributionStatus
     outcome: Union[BlankEnum, ContributionOutcomeEnum]
     conditions: str
@@ -67,6 +72,11 @@ class OfferingAssessment:
         offering_uuid = str(self.offering_uuid)
 
         offering_name = self.offering_name
+
+        is_additional = self.is_additional
+
+        contributor_full_name: Union[None, str]
+        contributor_full_name = self.contributor_full_name
 
         status = self.status.value
 
@@ -102,6 +112,8 @@ class OfferingAssessment:
                 "requested_offering_uuid": requested_offering_uuid,
                 "offering_uuid": offering_uuid,
                 "offering_name": offering_name,
+                "is_additional": is_additional,
+                "contributor_full_name": contributor_full_name,
                 "status": status,
                 "outcome": outcome,
                 "conditions": conditions,
@@ -129,6 +141,15 @@ class OfferingAssessment:
         offering_uuid = UUID(d.pop("offering_uuid"))
 
         offering_name = d.pop("offering_name")
+
+        is_additional = d.pop("is_additional")
+
+        def _parse_contributor_full_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        contributor_full_name = _parse_contributor_full_name(d.pop("contributor_full_name"))
 
         status = StepContributionStatus(d.pop("status"))
 
@@ -190,6 +211,8 @@ class OfferingAssessment:
             requested_offering_uuid=requested_offering_uuid,
             offering_uuid=offering_uuid,
             offering_name=offering_name,
+            is_additional=is_additional,
+            contributor_full_name=contributor_full_name,
             status=status,
             outcome=outcome,
             conditions=conditions,
