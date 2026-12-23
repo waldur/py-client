@@ -3737,6 +3737,8 @@ from .resource_suggest_name_request import ResourceSuggestNameRequest
 from .resource_suggest_name_request_attributes import ResourceSuggestNameRequestAttributes
 from .resource_switch_plan_request import ResourceSwitchPlanRequest
 from .resource_switch_release_request import ResourceSwitchReleaseRequest
+from .resource_sync_progress import ResourceSyncProgress
+from .resource_sync_progress_status_enum import ResourceSyncProgressStatusEnum
 from .resource_team_member import ResourceTeamMember
 from .resource_team_member_field_enum import ResourceTeamMemberFieldEnum
 from .resource_template_selection_mode_enum import ResourceTemplateSelectionModeEnum
@@ -8190,6 +8192,8 @@ __all__ = (
     "ResourceSuggestNameRequestAttributes",
     "ResourceSwitchPlanRequest",
     "ResourceSwitchReleaseRequest",
+    "ResourceSyncProgress",
+    "ResourceSyncProgressStatusEnum",
     "ResourceTeamMember",
     "ResourceTeamMemberFieldEnum",
     "ResourceTemplateSelectionModeEnum",

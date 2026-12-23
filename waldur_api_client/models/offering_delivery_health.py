@@ -6,6 +6,7 @@ from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.agent_health import AgentHealth
+    from ..models.resource_sync_progress import ResourceSyncProgress
 
 
 T = TypeVar("T", bound="OfferingDeliveryHealth")
@@ -28,6 +29,7 @@ class OfferingDeliveryHealth:
             so that a pull of one of its resources is heard.
         takes_sync_requests (bool): Whether a site agent of the offering receives requests to synchronize all of its
             resources.
+        sync (ResourceSyncProgress):
     """
 
     offering_uuid: str
@@ -40,6 +42,7 @@ class OfferingDeliveryHealth:
     has_problems: bool
     takes_resource_messages: bool
     takes_sync_requests: bool
+    sync: "ResourceSyncProgress"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -66,6 +69,8 @@ class OfferingDeliveryHealth:
 
         takes_sync_requests = self.takes_sync_requests
 
+        sync = self.sync.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -80,6 +85,7 @@ class OfferingDeliveryHealth:
                 "has_problems": has_problems,
                 "takes_resource_messages": takes_resource_messages,
                 "takes_sync_requests": takes_sync_requests,
+                "sync": sync,
             }
         )
 
@@ -88,6 +94,7 @@ class OfferingDeliveryHealth:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.agent_health import AgentHealth
+        from ..models.resource_sync_progress import ResourceSyncProgress
 
         d = dict(src_dict)
         offering_uuid = d.pop("offering_uuid")
@@ -115,6 +122,8 @@ class OfferingDeliveryHealth:
 
         takes_sync_requests = d.pop("takes_sync_requests")
 
+        sync = ResourceSyncProgress.from_dict(d.pop("sync"))
+
         offering_delivery_health = cls(
             offering_uuid=offering_uuid,
             offering_name=offering_name,
@@ -126,6 +135,7 @@ class OfferingDeliveryHealth:
             has_problems=has_problems,
             takes_resource_messages=takes_resource_messages,
             takes_sync_requests=takes_sync_requests,
+            sync=sync,
         )
 
         offering_delivery_health.additional_properties = d

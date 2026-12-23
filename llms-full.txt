@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.15.dev.20261223102814
+# Version: 8.1.5-rc.15.dev.20261223105625
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -16721,7 +16721,7 @@ The RMQ connection data inc...
 ### marketplace_site_agent_delivery_health_list
 GET /api/marketplace-site-agent-delivery-health/
 Summary: Site agent delivery health per offering
-Description: For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is...
+Description: For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, the progress of the periodic resync, and its agents with their version and last run. Rea...
 Query parameters (1):
   - offering_uuid — Only this offering.
 
