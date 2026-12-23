@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from ..models.answer import Answer
     from ..models.column_total import ColumnTotal
     from ..models.question_dependency_info import QuestionDependencyInfo
+    from ..models.question_prefill import QuestionPrefill
     from ..models.question_with_answer_reviewer_allowed_file_types import QuestionWithAnswerReviewerAllowedFileTypes
     from ..models.question_with_answer_reviewer_allowed_mime_types import QuestionWithAnswerReviewerAllowedMimeTypes
     from ..models.repeating_group_child import RepeatingGroupChild
@@ -88,6 +89,8 @@ class QuestionWithAnswerReviewer:
         autofill_source (AutofillSourceEnum):
         autofill_value (Union[None, str]): The requesting user's profile value the question's autofill source names, to
             suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
+        prefill (Union['QuestionPrefill', None]): The answer an earlier step gave, to start this question from. Null
+            unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.
         hidden_from_applicant (bool): Keep the question's answers from the applicant team, such as a confidential note
             to the call team in an evaluation form. On a section it applies to every question in it.
         dependencies_info (Union['QuestionDependencyInfo', None]):
@@ -137,6 +140,7 @@ class QuestionWithAnswerReviewer:
     export_alias: str
     autofill_source: AutofillSourceEnum
     autofill_value: Union[None, str]
+    prefill: Union["QuestionPrefill", None]
     hidden_from_applicant: bool
     dependencies_info: Union["QuestionDependencyInfo", None]
     operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
@@ -147,6 +151,7 @@ class QuestionWithAnswerReviewer:
     def to_dict(self) -> dict[str, Any]:
         from ..models.answer import Answer
         from ..models.question_dependency_info import QuestionDependencyInfo
+        from ..models.question_prefill import QuestionPrefill
 
         uuid = str(self.uuid)
 
@@ -276,6 +281,12 @@ class QuestionWithAnswerReviewer:
         autofill_value: Union[None, str]
         autofill_value = self.autofill_value
 
+        prefill: Union[None, dict[str, Any]]
+        if isinstance(self.prefill, QuestionPrefill):
+            prefill = self.prefill.to_dict()
+        else:
+            prefill = self.prefill
+
         hidden_from_applicant = self.hidden_from_applicant
 
         dependencies_info: Union[None, dict[str, Any]]
@@ -341,6 +352,7 @@ class QuestionWithAnswerReviewer:
                 "export_alias": export_alias,
                 "autofill_source": autofill_source,
                 "autofill_value": autofill_value,
+                "prefill": prefill,
                 "hidden_from_applicant": hidden_from_applicant,
                 "dependencies_info": dependencies_info,
             }
@@ -359,6 +371,7 @@ class QuestionWithAnswerReviewer:
         from ..models.answer import Answer
         from ..models.column_total import ColumnTotal
         from ..models.question_dependency_info import QuestionDependencyInfo
+        from ..models.question_prefill import QuestionPrefill
         from ..models.question_with_answer_reviewer_allowed_file_types import QuestionWithAnswerReviewerAllowedFileTypes
         from ..models.question_with_answer_reviewer_allowed_mime_types import QuestionWithAnswerReviewerAllowedMimeTypes
         from ..models.repeating_group_child import RepeatingGroupChild
@@ -606,6 +619,21 @@ class QuestionWithAnswerReviewer:
 
         autofill_value = _parse_autofill_value(d.pop("autofill_value"))
 
+        def _parse_prefill(data: object) -> Union["QuestionPrefill", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                prefill_type_1 = QuestionPrefill.from_dict(data)
+
+                return prefill_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["QuestionPrefill", None], data)
+
+        prefill = _parse_prefill(d.pop("prefill"))
+
         hidden_from_applicant = d.pop("hidden_from_applicant")
 
         def _parse_dependencies_info(data: object) -> Union["QuestionDependencyInfo", None]:
@@ -688,6 +716,7 @@ class QuestionWithAnswerReviewer:
             export_alias=export_alias,
             autofill_source=autofill_source,
             autofill_value=autofill_value,
+            prefill=prefill,
             hidden_from_applicant=hidden_from_applicant,
             dependencies_info=dependencies_info,
             operator=operator,

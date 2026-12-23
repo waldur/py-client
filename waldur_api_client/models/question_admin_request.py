@@ -39,6 +39,8 @@ class QuestionAdminRequest:
         sum_of (Union[Unset, list[UUID]]): Questions of the same checklist whose answers this NUMBER question adds up:
             NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one
             of them is saved, and cannot be given directly. Empty for a question answered as usual.
+        prefill_from (Union[None, UUID, Unset]): Question of an earlier step's form whose answer this question starts
+            from while it has none. The step must be among the inputs of the step this question is asked at.
         description (Union[Unset, str]):
         user_guidance (Union[Unset, str]): Additional guidance text visible to users when answering and reviewing
         question_type (Union[Unset, QuestionTypeEnum]):
@@ -110,6 +112,7 @@ class QuestionAdminRequest:
     required_when_operator: Union[BlankEnum, ChecklistOperators, Unset] = UNSET
     required_when_value: Union[Unset, Any] = UNSET
     sum_of: Union[Unset, list[UUID]] = UNSET
+    prefill_from: Union[None, UUID, Unset] = UNSET
     description: Union[Unset, str] = UNSET
     user_guidance: Union[Unset, str] = UNSET
     question_type: Union[Unset, QuestionTypeEnum] = UNSET
@@ -185,6 +188,14 @@ class QuestionAdminRequest:
             for sum_of_item_data in self.sum_of:
                 sum_of_item = str(sum_of_item_data)
                 sum_of.append(sum_of_item)
+
+        prefill_from: Union[None, Unset, str]
+        if isinstance(self.prefill_from, Unset):
+            prefill_from = UNSET
+        elif isinstance(self.prefill_from, UUID):
+            prefill_from = str(self.prefill_from)
+        else:
+            prefill_from = self.prefill_from
 
         description = self.description
 
@@ -402,6 +413,8 @@ class QuestionAdminRequest:
             field_dict["required_when_value"] = required_when_value
         if sum_of is not UNSET:
             field_dict["sum_of"] = sum_of
+        if prefill_from is not UNSET:
+            field_dict["prefill_from"] = prefill_from
         if description is not UNSET:
             field_dict["description"] = description
         if user_guidance is not UNSET:
@@ -541,6 +554,23 @@ class QuestionAdminRequest:
             sum_of_item = UUID(sum_of_item_data)
 
             sum_of.append(sum_of_item)
+
+        def _parse_prefill_from(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                prefill_from_type_0 = UUID(data)
+
+                return prefill_from_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        prefill_from = _parse_prefill_from(d.pop("prefill_from", UNSET))
 
         description = d.pop("description", UNSET)
 
@@ -872,6 +902,7 @@ class QuestionAdminRequest:
             required_when_operator=required_when_operator,
             required_when_value=required_when_value,
             sum_of=sum_of,
+            prefill_from=prefill_from,
             description=description,
             user_guidance=user_guidance,
             question_type=question_type,

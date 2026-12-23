@@ -3372,6 +3372,8 @@ from .question_options import QuestionOptions
 from .question_options_admin import QuestionOptionsAdmin
 from .question_options_admin_request import QuestionOptionsAdminRequest
 from .question_placement_request import QuestionPlacementRequest
+from .question_prefill import QuestionPrefill
+from .question_prefill_answer_data import QuestionPrefillAnswerData
 from .question_type_enum import QuestionTypeEnum
 from .question_with_answer import QuestionWithAnswer
 from .question_with_answer_allowed_file_types import QuestionWithAnswerAllowedFileTypes
@@ -7845,6 +7847,8 @@ __all__ = (
     "QuestionOptionsAdmin",
     "QuestionOptionsAdminRequest",
     "QuestionPlacementRequest",
+    "QuestionPrefill",
+    "QuestionPrefillAnswerData",
     "QuestionTypeEnum",
     "QuestionWithAnswer",
     "QuestionWithAnswerAllowedFileTypes",

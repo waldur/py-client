@@ -9,7 +9,7 @@ T = TypeVar("T", bound="QuestionConditionRequiredValue")
 
 @_attrs_define
 class QuestionConditionRequiredValue:
-    """ """
+    """Null for a condition on a question of another form."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
