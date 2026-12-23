@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class FONTFAMILYEnum(str, Enum):
+class FontFamilyEnum(str, Enum):
     INTER = "Inter"
     MAVEN_PRO = "Maven Pro"
 

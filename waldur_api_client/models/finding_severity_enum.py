@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class WorkflowCheckSeverity(str, Enum):
+class FindingSeverityEnum(str, Enum):
     ERROR = "error"
     INFO = "info"
     WARNING = "warning"

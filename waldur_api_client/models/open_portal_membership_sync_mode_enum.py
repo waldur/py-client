@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class OPENPORTALMEMBERSHIPSYNCMODEEnum(str, Enum):
+class OpenPortalMembershipSyncModeEnum(str, Enum):
     DIRECT = "direct"
     INVITATION = "invitation"
 

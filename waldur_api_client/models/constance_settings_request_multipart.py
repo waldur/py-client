@@ -7,31 +7,31 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
-from ..models.aiassistantenabledroles_enum import AIASSISTANTENABLEDROLESEnum
+from ..models.ai_assistant_enabled_roles_enum import AiAssistantEnabledRolesEnum
 from ..models.blank_enum import BlankEnum
-from ..models.defaultidp_enum import DEFAULTIDPEnum
-from ..models.enabledreportingscreens_enum import ENABLEDREPORTINGSCREENSEnum
-from ..models.federatedidentitydeactivationpolicy_enum import FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum
-from ..models.fontfamily_enum import FONTFAMILYEnum
-from ..models.loginpagelayout_enum import LOGINPAGELAYOUTEnum
-from ..models.marketplacecardstyle_enum import MARKETPLACECARDSTYLEEnum
-from ..models.marketplacelayoutmode_enum import MARKETPLACELAYOUTMODEEnum
+from ..models.default_idp_enum import DefaultIdpEnum
+from ..models.font_family_enum import FontFamilyEnum
+from ..models.identity_deactivation_policy_enum import IdentityDeactivationPolicyEnum
+from ..models.login_page_layout_enum import LoginPageLayoutEnum
+from ..models.marketplace_card_style_enum import MarketplaceCardStyleEnum
+from ..models.marketplace_layout_mode_enum import MarketplaceLayoutModeEnum
 from ..models.matrix_external_login_method_enum import MatrixExternalLoginMethodEnum
 from ..models.notify_system_enum import NotifySystemEnum
 from ..models.offering_type_enum import OfferingTypeEnum
+from ..models.offering_visibility_mode_enum import OfferingVisibilityModeEnum
 from ..models.onboarding_validation_enum import OnboardingValidationEnum
-from ..models.openportalmembershipsyncmode_enum import OPENPORTALMEMBERSHIPSYNCMODEEnum
-from ..models.operatorreportdayofweek_enum import OPERATORREPORTDAYOFWEEKEnum
+from ..models.open_portal_membership_sync_mode_enum import OpenPortalMembershipSyncModeEnum
+from ..models.operator_report_day_of_week_enum import OperatorReportDayOfWeekEnum
 from ..models.proposal_configurable_field_enum import ProposalConfigurableFieldEnum
-from ..models.restrictedofferingvisibilitymode_enum import RESTRICTEDOFFERINGVISIBILITYMODEEnum
-from ..models.scimusermatchwaldurattribute_enum import SCIMUSERMATCHWALDURATTRIBUTEEnum
-from ..models.scriptrunmode_enum import SCRIPTRUNMODEEnum
-from ..models.serviceaccessmode_enum import SERVICEACCESSMODEEnum
-from ..models.sidebarstyle_enum import SIDEBARSTYLEEnum
-from ..models.sshkeyallowedtypes_enum import SSHKEYALLOWEDTYPESEnum
+from ..models.reporting_screen_enum import ReportingScreenEnum
+from ..models.scim_user_match_attribute_enum import ScimUserMatchAttributeEnum
+from ..models.script_run_mode_enum import ScriptRunModeEnum
+from ..models.service_access_mode_enum import ServiceAccessModeEnum
+from ..models.sidebar_style_enum import SidebarStyleEnum
+from ..models.ssh_key_type_enum import SshKeyTypeEnum
+from ..models.support_backend_type_enum import SupportBackendTypeEnum
 from ..models.user_attribute_enum import UserAttributeEnum
-from ..models.waldursupportactivebackendtype_enum import WALDURSUPPORTACTIVEBACKENDTYPEEnum
-from ..models.zammadarticletype_enum import ZAMMADARTICLETYPEEnum
+from ..models.zammad_article_type_enum import ZammadArticleTypeEnum
 from ..types import UNSET, File, Unset
 
 if TYPE_CHECKING:
@@ -64,16 +64,16 @@ class ConstanceSettingsRequestMultipart:
         anonymous_user_can_view_offerings (Union[Unset, bool]):
         show_offering_cover_image (Union[Unset, bool]):
         anonymous_user_can_view_plans (Union[Unset, bool]):
-        restricted_offering_visibility_mode (Union[Unset, RESTRICTEDOFFERINGVISIBILITYMODEEnum]):
-        service_access_mode (Union[Unset, SERVICEACCESSMODEEnum]):
-        openportal_membership_sync_mode (Union[Unset, OPENPORTALMEMBERSHIPSYNCMODEEnum]):
+        restricted_offering_visibility_mode (Union[Unset, OfferingVisibilityModeEnum]):
+        service_access_mode (Union[Unset, ServiceAccessModeEnum]):
+        openportal_membership_sync_mode (Union[Unset, OpenPortalMembershipSyncModeEnum]):
         allow_service_provider_offering_management (Union[Unset, bool]):
         notify_staff_about_approvals (Union[Unset, bool]):
         notify_about_resource_change (Union[Unset, bool]):
         disable_sending_notifications_about_resource_update (Union[Unset, bool]):
         marketplace_landing_page (Union[Unset, str]):
-        marketplace_layout_mode (Union[Unset, MARKETPLACELAYOUTMODEEnum]):
-        marketplace_card_style (Union[Unset, MARKETPLACECARDSTYLEEnum]):
+        marketplace_layout_mode (Union[Unset, MarketplaceLayoutModeEnum]):
+        marketplace_card_style (Union[Unset, MarketplaceCardStyleEnum]):
         resource_ending_email_reminders (Union[Unset, list[str]]):
         enable_stale_resource_notifications (Union[Unset, bool]):
         send_invoices_on_finalization (Union[Unset, bool]):
@@ -83,7 +83,7 @@ class ConstanceSettingsRequestMultipart:
         telemetry_deployment_id (Union[Unset, str]):
         check_for_updates (Union[Unset, bool]):
         version_update_notification_emails (Union[Unset, str]):
-        script_run_mode (Union[Unset, SCRIPTRUNMODEEnum]):
+        script_run_mode (Union[Unset, ScriptRunModeEnum]):
         docker_client (Union[Unset, str]):
         docker_run_options (Union[Unset, str]):
         docker_script_dir (Union[Unset, str]):
@@ -99,7 +99,7 @@ class ConstanceSettingsRequestMultipart:
         invitation_disable_multiple_roles (Union[Unset, bool]):
         invitation_reminder_hours_before_expiration (Union[Unset, int]):
         only_one_project_manager (Union[Unset, bool]):
-        default_idp (Union[BlankEnum, DEFAULTIDPEnum, Unset]):
+        default_idp (Union[BlankEnum, DefaultIdpEnum, Unset]):
         docs_url (Union[Unset, str]):
         docs_search_enabled (Union[Unset, bool]):
         short_page_title (Union[Unset, str]):
@@ -124,12 +124,12 @@ class ConstanceSettingsRequestMultipart:
         sidebar_logo (Union[File, None, Unset]):
         sidebar_logo_dark (Union[File, None, Unset]):
         sidebar_logo_mobile (Union[File, None, Unset]):
-        sidebar_style (Union[Unset, SIDEBARSTYLEEnum]):
-        font_family (Union[Unset, FONTFAMILYEnum]):
+        sidebar_style (Union[Unset, SidebarStyleEnum]):
+        font_family (Union[Unset, FontFamilyEnum]):
         login_logo (Union[File, None, Unset]):
         login_logo_dark (Union[File, None, Unset]):
         login_logo_multilingual (Union[Unset, ConstanceSettingsRequestMultipartLOGINLOGOMULTILINGUAL]):
-        login_page_layout (Union[Unset, LOGINPAGELAYOUTEnum]):
+        login_page_layout (Union[Unset, LoginPageLayoutEnum]):
         login_page_video_url (Union[Unset, str]):
         login_page_stats (Union[Unset, list[Any]]):
         login_page_carousel_slides (Union[Unset, list[Any]]):
@@ -138,7 +138,7 @@ class ConstanceSettingsRequestMultipart:
         offering_logo_placeholder (Union[File, None, Unset]):
         disclaimer_area_logo (Union[File, None, Unset]):
         waldur_support_enabled (Union[Unset, bool]):
-        waldur_support_active_backend_type (Union[Unset, WALDURSUPPORTACTIVEBACKENDTYPEEnum]):
+        waldur_support_active_backend_type (Union[Unset, SupportBackendTypeEnum]):
         waldur_support_display_request_type (Union[Unset, bool]):
         waldur_support_issue_key_prefix (Union[Unset, str]):
         waldur_support_provider_routing_enabled (Union[Unset, bool]):
@@ -184,7 +184,7 @@ class ConstanceSettingsRequestMultipart:
         zammad_api_url (Union[Unset, str]):
         zammad_token (Union[Unset, str]):
         zammad_group (Union[Unset, str]):
-        zammad_article_type (Union[Unset, ZAMMADARTICLETYPEEnum]):
+        zammad_article_type (Union[Unset, ZammadArticleTypeEnum]):
         zammad_comment_marker (Union[Unset, str]):
         zammad_comment_prefix (Union[Unset, str]):
         zammad_comment_cooldown_duration (Union[Unset, int]):
@@ -245,7 +245,7 @@ class ConstanceSettingsRequestMultipart:
         scim_inbound_source_name (Union[Unset, str]):
         scim_inbound_allowed_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
         scim_inbound_ssh_keys_enabled (Union[Unset, bool]):
-        scim_user_match_waldur_attribute (Union[Unset, SCIMUSERMATCHWALDURATTRIBUTEEnum]):
+        scim_user_match_waldur_attribute (Union[Unset, ScimUserMatchAttributeEnum]):
         scim_user_match_scim_attribute (Union[Unset, str]):
         sram_integration_enabled (Union[Unset, bool]):
         sram_placeholder_role_template (Union[Unset, str]):
@@ -290,7 +290,7 @@ class ConstanceSettingsRequestMultipart:
         onboarding_validation_methods (Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]]):
         onboarding_verification_expiry_hours (Union[Unset, int]):
         operator_report_emails (Union[Unset, str]):
-        operator_report_day_of_week (Union[Unset, OPERATORREPORTDAYOFWEEKEnum]):
+        operator_report_day_of_week (Union[Unset, OperatorReportDayOfWeekEnum]):
         operator_report_max_email_size_mb (Union[Unset, int]):
         onboarding_notification_emails (Union[Unset, str]):
         onboarding_ariregister_base_url (Union[Unset, str]):
@@ -310,7 +310,7 @@ class ConstanceSettingsRequestMultipart:
         onboarding_dnb_client_id (Union[Unset, str]):
         onboarding_dnb_client_secret (Union[Unset, str]):
         ai_assistant_enabled (Union[Unset, bool]):
-        ai_assistant_enabled_roles (Union[Unset, AIASSISTANTENABLEDROLESEnum]):
+        ai_assistant_enabled_roles (Union[Unset, AiAssistantEnabledRolesEnum]):
         ai_assistant_backend_type (Union[Unset, str]):
         ai_assistant_api_url (Union[Unset, str]):
         ai_assistant_api_token (Union[Unset, str]):
@@ -388,11 +388,11 @@ class ConstanceSettingsRequestMultipart:
         federated_identity_sync_allowed_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
         federated_identity_authoritative_isd (Union[Unset, str]):
         federated_identity_locked_fields (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
-        federated_identity_deactivation_policy (Union[Unset, FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum]):
+        federated_identity_deactivation_policy (Union[Unset, IdentityDeactivationPolicyEnum]):
         enable_project_digest (Union[Unset, bool]):
-        ssh_key_allowed_types (Union[Unset, list[Union[BlankEnum, SSHKEYALLOWEDTYPESEnum]]]):
+        ssh_key_allowed_types (Union[Unset, list[Union[BlankEnum, SshKeyTypeEnum]]]):
         ssh_key_min_rsa_key_size (Union[Unset, int]):
-        enabled_reporting_screens (Union[Unset, list[Union[BlankEnum, ENABLEDREPORTINGSCREENSEnum]]]):
+        enabled_reporting_screens (Union[Unset, list[Union[BlankEnum, ReportingScreenEnum]]]):
         posix_id_pool_utilization_threshold (Union[Unset, int]):
         affiliates_enabled (Union[Unset, bool]):
         vat_taxation_enabled (Union[Unset, bool]):
@@ -456,16 +456,16 @@ class ConstanceSettingsRequestMultipart:
     anonymous_user_can_view_offerings: Union[Unset, bool] = UNSET
     show_offering_cover_image: Union[Unset, bool] = UNSET
     anonymous_user_can_view_plans: Union[Unset, bool] = UNSET
-    restricted_offering_visibility_mode: Union[Unset, RESTRICTEDOFFERINGVISIBILITYMODEEnum] = UNSET
-    service_access_mode: Union[Unset, SERVICEACCESSMODEEnum] = UNSET
-    openportal_membership_sync_mode: Union[Unset, OPENPORTALMEMBERSHIPSYNCMODEEnum] = UNSET
+    restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum] = UNSET
+    service_access_mode: Union[Unset, ServiceAccessModeEnum] = UNSET
+    openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum] = UNSET
     allow_service_provider_offering_management: Union[Unset, bool] = UNSET
     notify_staff_about_approvals: Union[Unset, bool] = UNSET
     notify_about_resource_change: Union[Unset, bool] = UNSET
     disable_sending_notifications_about_resource_update: Union[Unset, bool] = UNSET
     marketplace_landing_page: Union[Unset, str] = UNSET
-    marketplace_layout_mode: Union[Unset, MARKETPLACELAYOUTMODEEnum] = UNSET
-    marketplace_card_style: Union[Unset, MARKETPLACECARDSTYLEEnum] = UNSET
+    marketplace_layout_mode: Union[Unset, MarketplaceLayoutModeEnum] = UNSET
+    marketplace_card_style: Union[Unset, MarketplaceCardStyleEnum] = UNSET
     resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
     enable_stale_resource_notifications: Union[Unset, bool] = UNSET
     send_invoices_on_finalization: Union[Unset, bool] = UNSET
@@ -475,7 +475,7 @@ class ConstanceSettingsRequestMultipart:
     telemetry_deployment_id: Union[Unset, str] = UNSET
     check_for_updates: Union[Unset, bool] = UNSET
     version_update_notification_emails: Union[Unset, str] = UNSET
-    script_run_mode: Union[Unset, SCRIPTRUNMODEEnum] = UNSET
+    script_run_mode: Union[Unset, ScriptRunModeEnum] = UNSET
     docker_client: Union[Unset, str] = UNSET
     docker_run_options: Union[Unset, str] = UNSET
     docker_script_dir: Union[Unset, str] = UNSET
@@ -491,7 +491,7 @@ class ConstanceSettingsRequestMultipart:
     invitation_disable_multiple_roles: Union[Unset, bool] = UNSET
     invitation_reminder_hours_before_expiration: Union[Unset, int] = UNSET
     only_one_project_manager: Union[Unset, bool] = UNSET
-    default_idp: Union[BlankEnum, DEFAULTIDPEnum, Unset] = UNSET
+    default_idp: Union[BlankEnum, DefaultIdpEnum, Unset] = UNSET
     docs_url: Union[Unset, str] = UNSET
     docs_search_enabled: Union[Unset, bool] = UNSET
     short_page_title: Union[Unset, str] = UNSET
@@ -516,12 +516,12 @@ class ConstanceSettingsRequestMultipart:
     sidebar_logo: Union[File, None, Unset] = UNSET
     sidebar_logo_dark: Union[File, None, Unset] = UNSET
     sidebar_logo_mobile: Union[File, None, Unset] = UNSET
-    sidebar_style: Union[Unset, SIDEBARSTYLEEnum] = UNSET
-    font_family: Union[Unset, FONTFAMILYEnum] = UNSET
+    sidebar_style: Union[Unset, SidebarStyleEnum] = UNSET
+    font_family: Union[Unset, FontFamilyEnum] = UNSET
     login_logo: Union[File, None, Unset] = UNSET
     login_logo_dark: Union[File, None, Unset] = UNSET
     login_logo_multilingual: Union[Unset, "ConstanceSettingsRequestMultipartLOGINLOGOMULTILINGUAL"] = UNSET
-    login_page_layout: Union[Unset, LOGINPAGELAYOUTEnum] = UNSET
+    login_page_layout: Union[Unset, LoginPageLayoutEnum] = UNSET
     login_page_video_url: Union[Unset, str] = UNSET
     login_page_stats: Union[Unset, list[Any]] = UNSET
     login_page_carousel_slides: Union[Unset, list[Any]] = UNSET
@@ -530,7 +530,7 @@ class ConstanceSettingsRequestMultipart:
     offering_logo_placeholder: Union[File, None, Unset] = UNSET
     disclaimer_area_logo: Union[File, None, Unset] = UNSET
     waldur_support_enabled: Union[Unset, bool] = UNSET
-    waldur_support_active_backend_type: Union[Unset, WALDURSUPPORTACTIVEBACKENDTYPEEnum] = UNSET
+    waldur_support_active_backend_type: Union[Unset, SupportBackendTypeEnum] = UNSET
     waldur_support_display_request_type: Union[Unset, bool] = UNSET
     waldur_support_issue_key_prefix: Union[Unset, str] = UNSET
     waldur_support_provider_routing_enabled: Union[Unset, bool] = UNSET
@@ -576,7 +576,7 @@ class ConstanceSettingsRequestMultipart:
     zammad_api_url: Union[Unset, str] = UNSET
     zammad_token: Union[Unset, str] = UNSET
     zammad_group: Union[Unset, str] = UNSET
-    zammad_article_type: Union[Unset, ZAMMADARTICLETYPEEnum] = UNSET
+    zammad_article_type: Union[Unset, ZammadArticleTypeEnum] = UNSET
     zammad_comment_marker: Union[Unset, str] = UNSET
     zammad_comment_prefix: Union[Unset, str] = UNSET
     zammad_comment_cooldown_duration: Union[Unset, int] = UNSET
@@ -637,7 +637,7 @@ class ConstanceSettingsRequestMultipart:
     scim_inbound_source_name: Union[Unset, str] = UNSET
     scim_inbound_allowed_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
     scim_inbound_ssh_keys_enabled: Union[Unset, bool] = UNSET
-    scim_user_match_waldur_attribute: Union[Unset, SCIMUSERMATCHWALDURATTRIBUTEEnum] = UNSET
+    scim_user_match_waldur_attribute: Union[Unset, ScimUserMatchAttributeEnum] = UNSET
     scim_user_match_scim_attribute: Union[Unset, str] = UNSET
     sram_integration_enabled: Union[Unset, bool] = UNSET
     sram_placeholder_role_template: Union[Unset, str] = UNSET
@@ -682,7 +682,7 @@ class ConstanceSettingsRequestMultipart:
     onboarding_validation_methods: Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]] = UNSET
     onboarding_verification_expiry_hours: Union[Unset, int] = UNSET
     operator_report_emails: Union[Unset, str] = UNSET
-    operator_report_day_of_week: Union[Unset, OPERATORREPORTDAYOFWEEKEnum] = UNSET
+    operator_report_day_of_week: Union[Unset, OperatorReportDayOfWeekEnum] = UNSET
     operator_report_max_email_size_mb: Union[Unset, int] = UNSET
     onboarding_notification_emails: Union[Unset, str] = UNSET
     onboarding_ariregister_base_url: Union[Unset, str] = UNSET
@@ -702,7 +702,7 @@ class ConstanceSettingsRequestMultipart:
     onboarding_dnb_client_id: Union[Unset, str] = UNSET
     onboarding_dnb_client_secret: Union[Unset, str] = UNSET
     ai_assistant_enabled: Union[Unset, bool] = UNSET
-    ai_assistant_enabled_roles: Union[Unset, AIASSISTANTENABLEDROLESEnum] = UNSET
+    ai_assistant_enabled_roles: Union[Unset, AiAssistantEnabledRolesEnum] = UNSET
     ai_assistant_backend_type: Union[Unset, str] = UNSET
     ai_assistant_api_url: Union[Unset, str] = UNSET
     ai_assistant_api_token: Union[Unset, str] = UNSET
@@ -780,11 +780,11 @@ class ConstanceSettingsRequestMultipart:
     federated_identity_sync_allowed_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
     federated_identity_authoritative_isd: Union[Unset, str] = UNSET
     federated_identity_locked_fields: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
-    federated_identity_deactivation_policy: Union[Unset, FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum] = UNSET
+    federated_identity_deactivation_policy: Union[Unset, IdentityDeactivationPolicyEnum] = UNSET
     enable_project_digest: Union[Unset, bool] = UNSET
-    ssh_key_allowed_types: Union[Unset, list[Union[BlankEnum, SSHKEYALLOWEDTYPESEnum]]] = UNSET
+    ssh_key_allowed_types: Union[Unset, list[Union[BlankEnum, SshKeyTypeEnum]]] = UNSET
     ssh_key_min_rsa_key_size: Union[Unset, int] = UNSET
-    enabled_reporting_screens: Union[Unset, list[Union[BlankEnum, ENABLEDREPORTINGSCREENSEnum]]] = UNSET
+    enabled_reporting_screens: Union[Unset, list[Union[BlankEnum, ReportingScreenEnum]]] = UNSET
     posix_id_pool_utilization_threshold: Union[Unset, int] = UNSET
     affiliates_enabled: Union[Unset, bool] = UNSET
     vat_taxation_enabled: Union[Unset, bool] = UNSET
@@ -953,7 +953,7 @@ class ConstanceSettingsRequestMultipart:
         default_idp: Union[Unset, str]
         if isinstance(self.default_idp, Unset):
             default_idp = UNSET
-        elif isinstance(self.default_idp, DEFAULTIDPEnum):
+        elif isinstance(self.default_idp, DefaultIdpEnum):
             default_idp = self.default_idp.value
         else:
             default_idp = self.default_idp.value
@@ -1804,7 +1804,7 @@ class ConstanceSettingsRequestMultipart:
             ssh_key_allowed_types = []
             for ssh_key_allowed_types_item_data in self.ssh_key_allowed_types:
                 ssh_key_allowed_types_item: str
-                if isinstance(ssh_key_allowed_types_item_data, SSHKEYALLOWEDTYPESEnum):
+                if isinstance(ssh_key_allowed_types_item_data, SshKeyTypeEnum):
                     ssh_key_allowed_types_item = ssh_key_allowed_types_item_data.value
                 else:
                     ssh_key_allowed_types_item = ssh_key_allowed_types_item_data.value
@@ -1818,7 +1818,7 @@ class ConstanceSettingsRequestMultipart:
             enabled_reporting_screens = []
             for enabled_reporting_screens_item_data in self.enabled_reporting_screens:
                 enabled_reporting_screens_item: str
-                if isinstance(enabled_reporting_screens_item_data, ENABLEDREPORTINGSCREENSEnum):
+                if isinstance(enabled_reporting_screens_item_data, ReportingScreenEnum):
                     enabled_reporting_screens_item = enabled_reporting_screens_item_data.value
                 else:
                     enabled_reporting_screens_item = enabled_reporting_screens_item_data.value
@@ -2971,7 +2971,7 @@ class ConstanceSettingsRequestMultipart:
             )
 
         if not isinstance(self.default_idp, Unset):
-            if isinstance(self.default_idp, DEFAULTIDPEnum):
+            if isinstance(self.default_idp, DefaultIdpEnum):
                 files.append(("DEFAULT_IDP", (None, str(self.default_idp.value).encode(), "text/plain")))
             else:
                 files.append(("DEFAULT_IDP", (None, str(self.default_idp.value).encode(), "text/plain")))
@@ -4793,7 +4793,7 @@ class ConstanceSettingsRequestMultipart:
 
         if not isinstance(self.ssh_key_allowed_types, Unset):
             for ssh_key_allowed_types_item_element in self.ssh_key_allowed_types:
-                if isinstance(ssh_key_allowed_types_item_element, SSHKEYALLOWEDTYPESEnum):
+                if isinstance(ssh_key_allowed_types_item_element, SshKeyTypeEnum):
                     files.append(
                         (
                             "SSH_KEY_ALLOWED_TYPES",
@@ -4815,7 +4815,7 @@ class ConstanceSettingsRequestMultipart:
 
         if not isinstance(self.enabled_reporting_screens, Unset):
             for enabled_reporting_screens_item_element in self.enabled_reporting_screens:
-                if isinstance(enabled_reporting_screens_item_element, ENABLEDREPORTINGSCREENSEnum):
+                if isinstance(enabled_reporting_screens_item_element, ReportingScreenEnum):
                     files.append(
                         (
                             "ENABLED_REPORTING_SCREENS",
@@ -5131,27 +5131,25 @@ class ConstanceSettingsRequestMultipart:
         anonymous_user_can_view_plans = d.pop("ANONYMOUS_USER_CAN_VIEW_PLANS", UNSET)
 
         _restricted_offering_visibility_mode = d.pop("RESTRICTED_OFFERING_VISIBILITY_MODE", UNSET)
-        restricted_offering_visibility_mode: Union[Unset, RESTRICTEDOFFERINGVISIBILITYMODEEnum]
+        restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum]
         if isinstance(_restricted_offering_visibility_mode, Unset):
             restricted_offering_visibility_mode = UNSET
         else:
-            restricted_offering_visibility_mode = RESTRICTEDOFFERINGVISIBILITYMODEEnum(
-                _restricted_offering_visibility_mode
-            )
+            restricted_offering_visibility_mode = OfferingVisibilityModeEnum(_restricted_offering_visibility_mode)
 
         _service_access_mode = d.pop("SERVICE_ACCESS_MODE", UNSET)
-        service_access_mode: Union[Unset, SERVICEACCESSMODEEnum]
+        service_access_mode: Union[Unset, ServiceAccessModeEnum]
         if isinstance(_service_access_mode, Unset):
             service_access_mode = UNSET
         else:
-            service_access_mode = SERVICEACCESSMODEEnum(_service_access_mode)
+            service_access_mode = ServiceAccessModeEnum(_service_access_mode)
 
         _openportal_membership_sync_mode = d.pop("OPENPORTAL_MEMBERSHIP_SYNC_MODE", UNSET)
-        openportal_membership_sync_mode: Union[Unset, OPENPORTALMEMBERSHIPSYNCMODEEnum]
+        openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum]
         if isinstance(_openportal_membership_sync_mode, Unset):
             openportal_membership_sync_mode = UNSET
         else:
-            openportal_membership_sync_mode = OPENPORTALMEMBERSHIPSYNCMODEEnum(_openportal_membership_sync_mode)
+            openportal_membership_sync_mode = OpenPortalMembershipSyncModeEnum(_openportal_membership_sync_mode)
 
         allow_service_provider_offering_management = d.pop("ALLOW_SERVICE_PROVIDER_OFFERING_MANAGEMENT", UNSET)
 
@@ -5166,18 +5164,18 @@ class ConstanceSettingsRequestMultipart:
         marketplace_landing_page = d.pop("MARKETPLACE_LANDING_PAGE", UNSET)
 
         _marketplace_layout_mode = d.pop("MARKETPLACE_LAYOUT_MODE", UNSET)
-        marketplace_layout_mode: Union[Unset, MARKETPLACELAYOUTMODEEnum]
+        marketplace_layout_mode: Union[Unset, MarketplaceLayoutModeEnum]
         if isinstance(_marketplace_layout_mode, Unset):
             marketplace_layout_mode = UNSET
         else:
-            marketplace_layout_mode = MARKETPLACELAYOUTMODEEnum(_marketplace_layout_mode)
+            marketplace_layout_mode = MarketplaceLayoutModeEnum(_marketplace_layout_mode)
 
         _marketplace_card_style = d.pop("MARKETPLACE_CARD_STYLE", UNSET)
-        marketplace_card_style: Union[Unset, MARKETPLACECARDSTYLEEnum]
+        marketplace_card_style: Union[Unset, MarketplaceCardStyleEnum]
         if isinstance(_marketplace_card_style, Unset):
             marketplace_card_style = UNSET
         else:
-            marketplace_card_style = MARKETPLACECARDSTYLEEnum(_marketplace_card_style)
+            marketplace_card_style = MarketplaceCardStyleEnum(_marketplace_card_style)
 
         resource_ending_email_reminders = cast(list[str], d.pop("RESOURCE_ENDING_EMAIL_REMINDERS", UNSET))
 
@@ -5198,11 +5196,11 @@ class ConstanceSettingsRequestMultipart:
         version_update_notification_emails = d.pop("VERSION_UPDATE_NOTIFICATION_EMAILS", UNSET)
 
         _script_run_mode = d.pop("SCRIPT_RUN_MODE", UNSET)
-        script_run_mode: Union[Unset, SCRIPTRUNMODEEnum]
+        script_run_mode: Union[Unset, ScriptRunModeEnum]
         if isinstance(_script_run_mode, Unset):
             script_run_mode = UNSET
         else:
-            script_run_mode = SCRIPTRUNMODEEnum(_script_run_mode)
+            script_run_mode = ScriptRunModeEnum(_script_run_mode)
 
         docker_client = d.pop("DOCKER_CLIENT", UNSET)
 
@@ -5234,13 +5232,13 @@ class ConstanceSettingsRequestMultipart:
 
         only_one_project_manager = d.pop("ONLY_ONE_PROJECT_MANAGER", UNSET)
 
-        def _parse_default_idp(data: object) -> Union[BlankEnum, DEFAULTIDPEnum, Unset]:
+        def _parse_default_idp(data: object) -> Union[BlankEnum, DefaultIdpEnum, Unset]:
             if isinstance(data, Unset):
                 return data
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                default_idp_type_0 = DEFAULTIDPEnum(data)
+                default_idp_type_0 = DefaultIdpEnum(data)
 
                 return default_idp_type_0
             except:  # noqa: E722
@@ -5407,18 +5405,18 @@ class ConstanceSettingsRequestMultipart:
         sidebar_logo_mobile = _parse_sidebar_logo_mobile(d.pop("SIDEBAR_LOGO_MOBILE", UNSET))
 
         _sidebar_style = d.pop("SIDEBAR_STYLE", UNSET)
-        sidebar_style: Union[Unset, SIDEBARSTYLEEnum]
+        sidebar_style: Union[Unset, SidebarStyleEnum]
         if isinstance(_sidebar_style, Unset):
             sidebar_style = UNSET
         else:
-            sidebar_style = SIDEBARSTYLEEnum(_sidebar_style)
+            sidebar_style = SidebarStyleEnum(_sidebar_style)
 
         _font_family = d.pop("FONT_FAMILY", UNSET)
-        font_family: Union[Unset, FONTFAMILYEnum]
+        font_family: Union[Unset, FontFamilyEnum]
         if isinstance(_font_family, Unset):
             font_family = UNSET
         else:
-            font_family = FONTFAMILYEnum(_font_family)
+            font_family = FontFamilyEnum(_font_family)
 
         def _parse_login_logo(data: object) -> Union[File, None, Unset]:
             if data is None:
@@ -5464,11 +5462,11 @@ class ConstanceSettingsRequestMultipart:
             )
 
         _login_page_layout = d.pop("LOGIN_PAGE_LAYOUT", UNSET)
-        login_page_layout: Union[Unset, LOGINPAGELAYOUTEnum]
+        login_page_layout: Union[Unset, LoginPageLayoutEnum]
         if isinstance(_login_page_layout, Unset):
             login_page_layout = UNSET
         else:
-            login_page_layout = LOGINPAGELAYOUTEnum(_login_page_layout)
+            login_page_layout = LoginPageLayoutEnum(_login_page_layout)
 
         login_page_video_url = d.pop("LOGIN_PAGE_VIDEO_URL", UNSET)
 
@@ -5532,11 +5530,11 @@ class ConstanceSettingsRequestMultipart:
         waldur_support_enabled = d.pop("WALDUR_SUPPORT_ENABLED", UNSET)
 
         _waldur_support_active_backend_type = d.pop("WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE", UNSET)
-        waldur_support_active_backend_type: Union[Unset, WALDURSUPPORTACTIVEBACKENDTYPEEnum]
+        waldur_support_active_backend_type: Union[Unset, SupportBackendTypeEnum]
         if isinstance(_waldur_support_active_backend_type, Unset):
             waldur_support_active_backend_type = UNSET
         else:
-            waldur_support_active_backend_type = WALDURSUPPORTACTIVEBACKENDTYPEEnum(_waldur_support_active_backend_type)
+            waldur_support_active_backend_type = SupportBackendTypeEnum(_waldur_support_active_backend_type)
 
         waldur_support_display_request_type = d.pop("WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE", UNSET)
 
@@ -5631,11 +5629,11 @@ class ConstanceSettingsRequestMultipart:
         zammad_group = d.pop("ZAMMAD_GROUP", UNSET)
 
         _zammad_article_type = d.pop("ZAMMAD_ARTICLE_TYPE", UNSET)
-        zammad_article_type: Union[Unset, ZAMMADARTICLETYPEEnum]
+        zammad_article_type: Union[Unset, ZammadArticleTypeEnum]
         if isinstance(_zammad_article_type, Unset):
             zammad_article_type = UNSET
         else:
-            zammad_article_type = ZAMMADARTICLETYPEEnum(_zammad_article_type)
+            zammad_article_type = ZammadArticleTypeEnum(_zammad_article_type)
 
         zammad_comment_marker = d.pop("ZAMMAD_COMMENT_MARKER", UNSET)
 
@@ -5781,11 +5779,11 @@ class ConstanceSettingsRequestMultipart:
         scim_inbound_ssh_keys_enabled = d.pop("SCIM_INBOUND_SSH_KEYS_ENABLED", UNSET)
 
         _scim_user_match_waldur_attribute = d.pop("SCIM_USER_MATCH_WALDUR_ATTRIBUTE", UNSET)
-        scim_user_match_waldur_attribute: Union[Unset, SCIMUSERMATCHWALDURATTRIBUTEEnum]
+        scim_user_match_waldur_attribute: Union[Unset, ScimUserMatchAttributeEnum]
         if isinstance(_scim_user_match_waldur_attribute, Unset):
             scim_user_match_waldur_attribute = UNSET
         else:
-            scim_user_match_waldur_attribute = SCIMUSERMATCHWALDURATTRIBUTEEnum(_scim_user_match_waldur_attribute)
+            scim_user_match_waldur_attribute = ScimUserMatchAttributeEnum(_scim_user_match_waldur_attribute)
 
         scim_user_match_scim_attribute = d.pop("SCIM_USER_MATCH_SCIM_ATTRIBUTE", UNSET)
 
@@ -6123,11 +6121,11 @@ class ConstanceSettingsRequestMultipart:
         operator_report_emails = d.pop("OPERATOR_REPORT_EMAILS", UNSET)
 
         _operator_report_day_of_week = d.pop("OPERATOR_REPORT_DAY_OF_WEEK", UNSET)
-        operator_report_day_of_week: Union[Unset, OPERATORREPORTDAYOFWEEKEnum]
+        operator_report_day_of_week: Union[Unset, OperatorReportDayOfWeekEnum]
         if isinstance(_operator_report_day_of_week, Unset):
             operator_report_day_of_week = UNSET
         else:
-            operator_report_day_of_week = OPERATORREPORTDAYOFWEEKEnum(_operator_report_day_of_week)
+            operator_report_day_of_week = OperatorReportDayOfWeekEnum(_operator_report_day_of_week)
 
         operator_report_max_email_size_mb = d.pop("OPERATOR_REPORT_MAX_EMAIL_SIZE_MB", UNSET)
 
@@ -6168,11 +6166,11 @@ class ConstanceSettingsRequestMultipart:
         ai_assistant_enabled = d.pop("AI_ASSISTANT_ENABLED", UNSET)
 
         _ai_assistant_enabled_roles = d.pop("AI_ASSISTANT_ENABLED_ROLES", UNSET)
-        ai_assistant_enabled_roles: Union[Unset, AIASSISTANTENABLEDROLESEnum]
+        ai_assistant_enabled_roles: Union[Unset, AiAssistantEnabledRolesEnum]
         if isinstance(_ai_assistant_enabled_roles, Unset):
             ai_assistant_enabled_roles = UNSET
         else:
-            ai_assistant_enabled_roles = AIASSISTANTENABLEDROLESEnum(_ai_assistant_enabled_roles)
+            ai_assistant_enabled_roles = AiAssistantEnabledRolesEnum(_ai_assistant_enabled_roles)
 
         ai_assistant_backend_type = d.pop("AI_ASSISTANT_BACKEND_TYPE", UNSET)
 
@@ -6379,11 +6377,11 @@ class ConstanceSettingsRequestMultipart:
             federated_identity_locked_fields.append(federated_identity_locked_fields_item)
 
         _federated_identity_deactivation_policy = d.pop("FEDERATED_IDENTITY_DEACTIVATION_POLICY", UNSET)
-        federated_identity_deactivation_policy: Union[Unset, FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum]
+        federated_identity_deactivation_policy: Union[Unset, IdentityDeactivationPolicyEnum]
         if isinstance(_federated_identity_deactivation_policy, Unset):
             federated_identity_deactivation_policy = UNSET
         else:
-            federated_identity_deactivation_policy = FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum(
+            federated_identity_deactivation_policy = IdentityDeactivationPolicyEnum(
                 _federated_identity_deactivation_policy
             )
 
@@ -6393,11 +6391,11 @@ class ConstanceSettingsRequestMultipart:
         _ssh_key_allowed_types = d.pop("SSH_KEY_ALLOWED_TYPES", UNSET)
         for ssh_key_allowed_types_item_data in _ssh_key_allowed_types or []:
 
-            def _parse_ssh_key_allowed_types_item(data: object) -> Union[BlankEnum, SSHKEYALLOWEDTYPESEnum]:
+            def _parse_ssh_key_allowed_types_item(data: object) -> Union[BlankEnum, SshKeyTypeEnum]:
                 try:
                     if not isinstance(data, str):
                         raise TypeError()
-                    ssh_key_allowed_types_item_type_0 = SSHKEYALLOWEDTYPESEnum(data)
+                    ssh_key_allowed_types_item_type_0 = SshKeyTypeEnum(data)
 
                     return ssh_key_allowed_types_item_type_0
                 except:  # noqa: E722
@@ -6418,11 +6416,11 @@ class ConstanceSettingsRequestMultipart:
         _enabled_reporting_screens = d.pop("ENABLED_REPORTING_SCREENS", UNSET)
         for enabled_reporting_screens_item_data in _enabled_reporting_screens or []:
 
-            def _parse_enabled_reporting_screens_item(data: object) -> Union[BlankEnum, ENABLEDREPORTINGSCREENSEnum]:
+            def _parse_enabled_reporting_screens_item(data: object) -> Union[BlankEnum, ReportingScreenEnum]:
                 try:
                     if not isinstance(data, str):
                         raise TypeError()
-                    enabled_reporting_screens_item_type_0 = ENABLEDREPORTINGSCREENSEnum(data)
+                    enabled_reporting_screens_item_type_0 = ReportingScreenEnum(data)
 
                     return enabled_reporting_screens_item_type_0
                 except:  # noqa: E722

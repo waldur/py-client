@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class SCRIPTRUNMODEEnum(str, Enum):
+class ScriptRunModeEnum(str, Enum):
     DOCKER = "docker"
     K8S = "k8s"
 

@@ -5,7 +5,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.dr_plan_finding_code_enum import DRPlanFindingCodeEnum
-from ..models.role_hygiene_finding_severity_enum import RoleHygieneFindingSeverityEnum
+from ..models.finding_severity_enum import FindingSeverityEnum
 
 T = TypeVar("T", bound="DRPlanFinding")
 
@@ -15,13 +15,13 @@ class DRPlanFinding:
     """
     Attributes:
         code (DRPlanFindingCodeEnum):
-        severity (RoleHygieneFindingSeverityEnum):
+        severity (FindingSeverityEnum):
         message (str):
         gate (Union[None, str]): The uuid of the gate it is about, if any.
     """
 
     code: DRPlanFindingCodeEnum
-    severity: RoleHygieneFindingSeverityEnum
+    severity: FindingSeverityEnum
     message: str
     gate: Union[None, str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -54,7 +54,7 @@ class DRPlanFinding:
         d = dict(src_dict)
         code = DRPlanFindingCodeEnum(d.pop("code"))
 
-        severity = RoleHygieneFindingSeverityEnum(d.pop("severity"))
+        severity = FindingSeverityEnum(d.pop("severity"))
 
         message = d.pop("message")
 

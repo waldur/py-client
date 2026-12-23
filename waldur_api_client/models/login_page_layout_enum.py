@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class LOGINPAGELAYOUTEnum(str, Enum):
+class LoginPageLayoutEnum(str, Enum):
     ANIMATED_GRADIENT = "animated-gradient"
     BOTTOM_SHEET = "bottom-sheet"
     BRAND_PATTERN = "brand-pattern"

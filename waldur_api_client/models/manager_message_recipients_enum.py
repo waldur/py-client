@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class RecipientsEnum(str, Enum):
+class ManagerMessageRecipientsEnum(str, Enum):
     APPLICANT = "applicant"
     REVIEWERS = "reviewers"
     TEAM = "team"

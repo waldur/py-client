@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class ENABLEDREPORTINGSCREENSEnum(str, Enum):
+class ReportingScreenEnum(str, Enum):
     CALL_REPORTS = "call-reports"
     CAPACITY = "capacity"
     GROWTH = "growth"

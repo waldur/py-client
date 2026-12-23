@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.role_hygiene_finding_severity_enum import RoleHygieneFindingSeverityEnum
+from ..models.finding_severity_enum import FindingSeverityEnum
 from ..models.role_type import RoleType
 
 if TYPE_CHECKING:
@@ -19,7 +19,7 @@ class RoleHygieneFinding:
     """
     Attributes:
         check (str):
-        severity (RoleHygieneFindingSeverityEnum):
+        severity (FindingSeverityEnum):
         role_uuid (str):
         role_name (str):
         role_description (str):
@@ -30,7 +30,7 @@ class RoleHygieneFinding:
     """
 
     check: str
-    severity: RoleHygieneFindingSeverityEnum
+    severity: FindingSeverityEnum
     role_uuid: str
     role_name: str
     role_description: str
@@ -88,7 +88,7 @@ class RoleHygieneFinding:
         d = dict(src_dict)
         check = d.pop("check")
 
-        severity = RoleHygieneFindingSeverityEnum(d.pop("severity"))
+        severity = FindingSeverityEnum(d.pop("severity"))
 
         role_uuid = d.pop("role_uuid")
 

@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class SSHKEYALLOWEDTYPESEnum(str, Enum):
+class SshKeyTypeEnum(str, Enum):
     ECDSA_SHA2_NISTP256 = "ecdsa-sha2-nistp256"
     ECDSA_SHA2_NISTP384 = "ecdsa-sha2-nistp384"
     ECDSA_SHA2_NISTP521 = "ecdsa-sha2-nistp521"

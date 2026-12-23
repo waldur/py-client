@@ -5,7 +5,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.recipients_enum import RecipientsEnum
+from ..models.manager_message_recipients_enum import ManagerMessageRecipientsEnum
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="NotifyProposalsRequest")
@@ -18,13 +18,13 @@ class NotifyProposalsRequest:
         proposal_uuids (list[UUID]): Proposals of this call whose applicants or reviewers receive the message
         subject (str):
         body (str):
-        recipients (Union[Unset, RecipientsEnum]):  Default: RecipientsEnum.APPLICANT.
+        recipients (Union[Unset, ManagerMessageRecipientsEnum]):  Default: ManagerMessageRecipientsEnum.APPLICANT.
     """
 
     proposal_uuids: list[UUID]
     subject: str
     body: str
-    recipients: Union[Unset, RecipientsEnum] = RecipientsEnum.APPLICANT
+    recipients: Union[Unset, ManagerMessageRecipientsEnum] = ManagerMessageRecipientsEnum.APPLICANT
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,11 +70,11 @@ class NotifyProposalsRequest:
         body = d.pop("body")
 
         _recipients = d.pop("recipients", UNSET)
-        recipients: Union[Unset, RecipientsEnum]
+        recipients: Union[Unset, ManagerMessageRecipientsEnum]
         if isinstance(_recipients, Unset):
             recipients = UNSET
         else:
-            recipients = RecipientsEnum(_recipients)
+            recipients = ManagerMessageRecipientsEnum(_recipients)
 
         notify_proposals_request = cls(
             proposal_uuids=proposal_uuids,

@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class OPERATORREPORTDAYOFWEEKEnum(str, Enum):
+class OperatorReportDayOfWeekEnum(str, Enum):
     FRIDAY = "friday"
     MONDAY = "monday"
     SATURDAY = "saturday"

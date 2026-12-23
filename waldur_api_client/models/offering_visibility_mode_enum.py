@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class RESTRICTEDOFFERINGVISIBILITYMODEEnum(str, Enum):
+class OfferingVisibilityModeEnum(str, Enum):
     HIDE_INACCESSIBLE = "hide_inaccessible"
     REQUIRE_MEMBERSHIP = "require_membership"
     SHOW_ALL = "show_all"

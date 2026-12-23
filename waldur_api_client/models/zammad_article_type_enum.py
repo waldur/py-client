@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class ZAMMADARTICLETYPEEnum(str, Enum):
+class ZammadArticleTypeEnum(str, Enum):
     CHAT = "chat"
     EMAIL = "email"
     FACEBOOK_FEED_COMMENT = "facebook feed comment"

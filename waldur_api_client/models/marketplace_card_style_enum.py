@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class MARKETPLACECARDSTYLEEnum(str, Enum):
+class MarketplaceCardStyleEnum(str, Enum):
     COMPACT = "compact"
     DETAILED = "detailed"
     LIST = "list"

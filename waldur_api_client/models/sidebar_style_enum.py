@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class SIDEBARSTYLEEnum(str, Enum):
+class SidebarStyleEnum(str, Enum):
     ACCENT = "accent"
     ACCENT_LIGHT = "accent-light"
     AUTO = "auto"

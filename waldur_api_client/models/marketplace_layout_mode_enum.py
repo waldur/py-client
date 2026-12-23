@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class MARKETPLACELAYOUTMODEEnum(str, Enum):
+class MarketplaceLayoutModeEnum(str, Enum):
     CAROUSEL = "carousel"
     CLASSIC = "classic"
     SIDEBAR = "sidebar"

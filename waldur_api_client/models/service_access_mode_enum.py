@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class SERVICEACCESSMODEEnum(str, Enum):
+class ServiceAccessModeEnum(str, Enum):
     BOTH = "both"
     CALLS = "calls"
     MARKETPLACE = "marketplace"

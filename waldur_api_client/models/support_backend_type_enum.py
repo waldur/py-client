@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class WALDURSUPPORTACTIVEBACKENDTYPEEnum(str, Enum):
+class SupportBackendTypeEnum(str, Enum):
     ATLASSIAN = "atlassian"
     BASIC = "basic"
     SMAX = "smax"

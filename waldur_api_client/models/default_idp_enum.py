@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class DEFAULTIDPEnum(str, Enum):
+class DefaultIdpEnum(str, Enum):
     EDUTEAMS = "eduteams"
     KEYCLOAK = "keycloak"
     TARA = "tara"

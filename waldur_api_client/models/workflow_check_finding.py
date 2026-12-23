@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.workflow_check_severity import WorkflowCheckSeverity
+from ..models.finding_severity_enum import FindingSeverityEnum
 
 if TYPE_CHECKING:
     from ..models.workflow_description_ref import WorkflowDescriptionRef
@@ -19,7 +19,7 @@ class WorkflowCheckFinding:
     Attributes:
         code (str): Stable identifier of the rule.
         title (str): The rule's name in a few words, for a list of findings.
-        severity (WorkflowCheckSeverity):
+        severity (FindingSeverityEnum):
         step (Union[None, str]): Key of the step; null for the call.
         step_name (Union[None, str]):
         field (Union[None, str]): The setting that fixes it: a step field, or a call-level section such as rounds,
@@ -35,7 +35,7 @@ class WorkflowCheckFinding:
 
     code: str
     title: str
-    severity: WorkflowCheckSeverity
+    severity: FindingSeverityEnum
     step: Union[None, str]
     step_name: Union[None, str]
     field: Union[None, str]
@@ -112,7 +112,7 @@ class WorkflowCheckFinding:
 
         title = d.pop("title")
 
-        severity = WorkflowCheckSeverity(d.pop("severity"))
+        severity = FindingSeverityEnum(d.pop("severity"))
 
         def _parse_step(data: object) -> Union[None, str]:
             if data is None:

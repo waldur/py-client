@@ -140,7 +140,7 @@ from .agent_type_enum import AgentTypeEnum
 from .aggregated_access_subnets import AggregatedAccessSubnets
 from .aggregated_usage_trend import AggregatedUsageTrend
 from .agreement_type_enum import AgreementTypeEnum
-from .aiassistantenabledroles_enum import AIASSISTANTENABLEDROLESEnum
+from .ai_assistant_enabled_roles_enum import AiAssistantEnabledRolesEnum
 from .allocate_in_submission_order_request import AllocateInSubmissionOrderRequest
 from .allocate_in_submission_order_response import AllocateInSubmissionOrderResponse
 from .allocation import Allocation
@@ -958,8 +958,8 @@ from .dedicated_user_target_request import DedicatedUserTargetRequest
 from .dedicated_user_token_create_request import DedicatedUserTokenCreateRequest
 from .dedicated_user_token_created import DedicatedUserTokenCreated
 from .default_external_network_source_enum import DefaultExternalNetworkSourceEnum
+from .default_idp_enum import DefaultIdpEnum
 from .default_permission_enum import DefaultPermissionEnum
-from .defaultidp_enum import DEFAULTIDPEnum
 from .delegate_step_contribution_request import DelegateStepContributionRequest
 from .delegate_team_slots_request import DelegateTeamSlotsRequest
 from .delegate_team_slots_result import DelegateTeamSlotsResult
@@ -1230,7 +1230,6 @@ from .email_log_o_enum import EmailLogOEnum
 from .email_probe import EmailProbe
 from .email_test_send_request_request import EmailTestSendRequestRequest
 from .email_test_send_result import EmailTestSendResult
-from .enabledreportingscreens_enum import ENABLEDREPORTINGSCREENSEnum
 from .endpoint_uuid import EndpointUUID
 from .endpoint_uuid_request import EndpointUUIDRequest
 from .entity_type_enum import EntityTypeEnum
@@ -1376,7 +1375,6 @@ from .feature_rule_user_claims import FeatureRuleUserClaims
 from .feature_scope_enum import FeatureScopeEnum
 from .feature_section import FeatureSection
 from .feature_values_body import FeatureValuesBody
-from .federatedidentitydeactivationpolicy_enum import FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum
 from .feedback import Feedback
 from .feedback_audience_check import FeedbackAudienceCheck
 from .feedback_audience_draft_request import FeedbackAudienceDraftRequest
@@ -1446,9 +1444,10 @@ from .filter_check_result_user_value_type_0 import FilterCheckResultUserValueTyp
 from .financial_report import FinancialReport
 from .financial_report_email_request import FinancialReportEmailRequest
 from .financial_report_o_enum import FinancialReportOEnum
+from .finding_severity_enum import FindingSeverityEnum
 from .fingerprint import Fingerprint
 from .flavor_response import FlavorResponse
-from .fontfamily_enum import FONTFAMILYEnum
+from .font_family_enum import FontFamilyEnum
 from .force_accept_pool_request import ForceAcceptPoolRequest
 from .force_unblock_request import ForceUnblockRequest
 from .freeipa_profile import FreeipaProfile
@@ -1538,6 +1537,7 @@ from .identity_bridge_result import IdentityBridgeResult
 from .identity_bridge_stats import IdentityBridgeStats
 from .identity_bridge_user_status import IdentityBridgeUserStatus
 from .identity_bridge_user_status_attribute_sources import IdentityBridgeUserStatusAttributeSources
+from .identity_deactivation_policy_enum import IdentityDeactivationPolicyEnum
 from .identity_manager import IdentityManager
 from .identity_provider import IdentityProvider
 from .identity_provider_attribute_mapping import IdentityProviderAttributeMapping
@@ -1744,7 +1744,7 @@ from .load_offering_template_preset_response import LoadOfferingTemplatePresetRe
 from .load_science_domain_preset_request import LoadScienceDomainPresetRequest
 from .load_science_domain_preset_response import LoadScienceDomainPresetResponse
 from .lock_stats import LockStats
-from .loginpagelayout_enum import LOGINPAGELAYOUTEnum
+from .login_page_layout_enum import LoginPageLayoutEnum
 from .logout import Logout
 from .maintenance_action_response import MaintenanceActionResponse
 from .maintenance_announcement import MaintenanceAnnouncement
@@ -1775,12 +1775,14 @@ from .managed_project_approve_request import ManagedProjectApproveRequest
 from .managed_project_audit_entry import ManagedProjectAuditEntry
 from .managed_project_audit_entry_event_type_enum import ManagedProjectAuditEntryEventTypeEnum
 from .managed_rancher_create_node_request import ManagedRancherCreateNodeRequest
+from .manager_message_recipients_enum import ManagerMessageRecipientsEnum
 from .mapping import Mapping
 from .mapping_request import MappingRequest
 from .markdown_image_upload_request import MarkdownImageUploadRequest
 from .markdown_image_upload_request_form import MarkdownImageUploadRequestForm
 from .markdown_image_upload_request_multipart import MarkdownImageUploadRequestMultipart
 from .markdown_image_upload_response import MarkdownImageUploadResponse
+from .marketplace_card_style_enum import MarketplaceCardStyleEnum
 from .marketplace_category import MarketplaceCategory
 from .marketplace_category_field_enum import MarketplaceCategoryFieldEnum
 from .marketplace_category_request import MarketplaceCategoryRequest
@@ -1794,6 +1796,7 @@ from .marketplace_customer_estimated_cost_policies_history_at_retrieve_response_
 )
 from .marketplace_customer_stats import MarketplaceCustomerStats
 from .marketplace_global_categories_retrieve_response_200 import MarketplaceGlobalCategoriesRetrieveResponse200
+from .marketplace_layout_mode_enum import MarketplaceLayoutModeEnum
 from .marketplace_offering_estimated_cost_policies_history_at_retrieve_response_400 import (
     MarketplaceOfferingEstimatedCostPoliciesHistoryAtRetrieveResponse400,
 )
@@ -1849,8 +1852,6 @@ from .marketplace_resources_suggest_name_response_200 import MarketplaceResource
 from .marketplace_service_provider_user import MarketplaceServiceProviderUser
 from .marketplace_service_provider_user_field_enum import MarketplaceServiceProviderUserFieldEnum
 from .marketplace_service_provider_user_o_enum import MarketplaceServiceProviderUserOEnum
-from .marketplacecardstyle_enum import MARKETPLACECARDSTYLEEnum
-from .marketplacelayoutmode_enum import MARKETPLACELAYOUTMODEEnum
 from .matching_algorithm import MatchingAlgorithm
 from .matching_configuration import MatchingConfiguration
 from .matrix_appservice_setup_request import MatrixAppserviceSetupRequest
@@ -2328,6 +2329,7 @@ from .offering_user_update_restriction_request import OfferingUserUpdateRestrict
 from .offering_user_update_runtime_state_request import OfferingUserUpdateRuntimeStateRequest
 from .offering_user_warning_counts import OfferingUserWarningCounts
 from .offering_user_warnings import OfferingUserWarnings
+from .offering_visibility_mode_enum import OfferingVisibilityModeEnum
 from .oidc_endpoints import OidcEndpoints
 from .on_deadline_enum import OnDeadlineEnum
 from .on_depleted_enum import OnDepletedEnum
@@ -2362,6 +2364,7 @@ from .onboarding_verification_user_submitted_customer_data import OnboardingVeri
 from .onboarding_verification_validation_method_enum import OnboardingVerificationValidationMethodEnum
 from .onboarding_verification_verified_company_data import OnboardingVerificationVerifiedCompanyData
 from .onboarding_verification_verified_user_roles import OnboardingVerificationVerifiedUserRoles
+from .open_portal_membership_sync_mode_enum import OpenPortalMembershipSyncModeEnum
 from .open_portal_quota import OpenPortalQuota
 from .open_round_workflow_step_request import OpenRoundWorkflowStepRequest
 from .open_round_workflow_step_response import OpenRoundWorkflowStepResponse
@@ -2557,11 +2560,10 @@ from .openportal_unmanaged_projects_history_at_retrieve_response_400 import (
 from .openportal_unmanaged_projects_history_at_retrieve_response_404 import (
     OpenportalUnmanagedProjectsHistoryAtRetrieveResponse404,
 )
-from .openportalmembershipsyncmode_enum import OPENPORTALMEMBERSHIPSYNCMODEEnum
 from .openstack_flavors_usage_stats_retrieve_response_200 import OpenstackFlavorsUsageStatsRetrieveResponse200
 from .openstack_tenants_set_quotas_body import OpenstackTenantsSetQuotasBody
 from .operation_enum import OperationEnum
-from .operatorreportdayofweek_enum import OPERATORREPORTDAYOFWEEKEnum
+from .operator_report_day_of_week_enum import OperatorReportDayOfWeekEnum
 from .option_default_configs import OptionDefaultConfigs
 from .option_default_configs_fixed_openstack_offerings import OptionDefaultConfigsFixedOpenstackOfferings
 from .option_default_configs_request import OptionDefaultConfigsRequest
@@ -3492,7 +3494,6 @@ from .reauthentication_password_request import ReauthenticationPasswordRequest
 from .reauthentication_throttled import ReauthenticationThrottled
 from .recent_ticket import RecentTicket
 from .recipient_enum import RecipientEnum
-from .recipients_enum import RecipientsEnum
 from .recommended_component import RecommendedComponent
 from .recommended_offering import RecommendedOffering
 from .reconcile_request_request import ReconcileRequestRequest
@@ -3563,6 +3564,7 @@ from .report_key_enum import ReportKeyEnum
 from .report_section import ReportSection
 from .report_section_request import ReportSectionRequest
 from .report_state_enum import ReportStateEnum
+from .reporting_screen_enum import ReportingScreenEnum
 from .request_changes_request import RequestChangesRequest
 from .request_checklist_form import RequestChecklistForm
 from .request_checklist_request import RequestChecklistRequest
@@ -3755,7 +3757,6 @@ from .resource_warning import ResourceWarning_
 from .resources_geography_summary import ResourcesGeographySummary
 from .resources_limits import ResourcesLimits
 from .responsible_role_enum import ResponsibleRoleEnum
-from .restrictedofferingvisibilitymode_enum import RESTRICTEDOFFERINGVISIBILITYMODEEnum
 from .result_notice_enum import ResultNoticeEnum
 from .retention_policy import RetentionPolicy
 from .retention_policy_request import RetentionPolicyRequest
@@ -3842,7 +3843,6 @@ from .role_details_field_enum import RoleDetailsFieldEnum
 from .role_details_o_enum import RoleDetailsOEnum
 from .role_hygiene_finding import RoleHygieneFinding
 from .role_hygiene_finding_details import RoleHygieneFindingDetails
-from .role_hygiene_finding_severity_enum import RoleHygieneFindingSeverityEnum
 from .role_hygiene_report import RoleHygieneReport
 from .role_modify_request import RoleModifyRequest
 from .role_modify_request_permissions import RoleModifyRequestPermissions
@@ -3955,7 +3955,7 @@ from .science_sub_domain_o_enum import ScienceSubDomainOEnum
 from .science_sub_domain_request import ScienceSubDomainRequest
 from .scim_pull_attributes_response import ScimPullAttributesResponse
 from .scim_sync_all_response import ScimSyncAllResponse
-from .scimusermatchwaldurattribute_enum import SCIMUSERMATCHWALDURATTRIBUTEEnum
+from .scim_user_match_attribute_enum import ScimUserMatchAttributeEnum
 from .scoped_offering import ScopedOffering
 from .screenshot import Screenshot
 from .screenshot_request import ScreenshotRequest
@@ -3965,7 +3965,7 @@ from .script_async_dry_run_response import ScriptAsyncDryRunResponse
 from .script_dry_run_response import ScriptDryRunResponse
 from .script_env_var import ScriptEnvVar
 from .script_env_var_request import ScriptEnvVarRequest
-from .scriptrunmode_enum import SCRIPTRUNMODEEnum
+from .script_run_mode_enum import ScriptRunModeEnum
 from .secret import Secret
 from .secret_format_enum import SecretFormatEnum
 from .section import Section
@@ -3986,6 +3986,7 @@ from .send_invitations_response import SendInvitationsResponse
 from .send_notification_response import SendNotificationResponse
 from .sentiment_enum import SentimentEnum
 from .server_info import ServerInfo
+from .service_access_mode_enum import ServiceAccessModeEnum
 from .service_account_state import ServiceAccountState
 from .service_account_token import ServiceAccountToken
 from .service_attributes_preview import ServiceAttributesPreview
@@ -4026,7 +4027,6 @@ from .service_settings import ServiceSettings
 from .service_settings_field_enum import ServiceSettingsFieldEnum
 from .service_settings_options import ServiceSettingsOptions
 from .service_settings_state_enum import ServiceSettingsStateEnum
-from .serviceaccessmode_enum import SERVICEACCESSMODEEnum
 from .set_allowed_address_pairs_request import SetAllowedAddressPairsRequest
 from .set_allowed_domains_request import SetAllowedDomainsRequest
 from .set_default_delegate import SetDefaultDelegate
@@ -4064,7 +4064,7 @@ from .settings_metadata_response import SettingsMetadataResponse
 from .settings_section import SettingsSection
 from .severity_by_day import SeverityByDay
 from .severity_by_day_series import SeverityByDaySeries
-from .sidebarstyle_enum import SIDEBARSTYLEEnum
+from .sidebar_style_enum import SidebarStyleEnum
 from .silence_action_request import SilenceActionRequest
 from .silence_action_response import SilenceActionResponse
 from .single_point_of_failure import SinglePointOfFailure
@@ -4171,7 +4171,7 @@ from .ssh_key import SshKey
 from .ssh_key_field_enum import SshKeyFieldEnum
 from .ssh_key_o_enum import SshKeyOEnum
 from .ssh_key_request import SshKeyRequest
-from .sshkeyallowedtypes_enum import SSHKEYALLOWEDTYPESEnum
+from .ssh_key_type_enum import SshKeyTypeEnum
 from .start_application_form_request import StartApplicationFormRequest
 from .start_application_form_source_enum import StartApplicationFormSourceEnum
 from .start_step_form_request import StartStepFormRequest
@@ -4232,6 +4232,7 @@ from .suggestion_change import SuggestionChange
 from .suggestion_change_limits import SuggestionChangeLimits
 from .suggestion_reject_request import SuggestionRejectRequest
 from .supplier_details import SupplierDetails
+from .support_backend_type_enum import SupportBackendTypeEnum
 from .support_enum import SupportEnum
 from .support_feedback_report_retrieve_response_200 import SupportFeedbackReportRetrieveResponse200
 from .support_stats import SupportStats
@@ -4512,7 +4513,6 @@ from .volume_type_response import VolumeTypeResponse
 from .waldur_customer_brief import WaldurCustomerBrief
 from .waldur_field_suggestion import WaldurFieldSuggestion
 from .waldur_resource_for_linking import WaldurResourceForLinking
-from .waldursupportactivebackendtype_enum import WALDURSUPPORTACTIVEBACKENDTYPEEnum
 from .warning_project import WarningProject
 from .warnings_enum import WarningsEnum
 from .web_hook import WebHook
@@ -4532,7 +4532,6 @@ from .workflow_change_type import WorkflowChangeType
 from .workflow_changes import WorkflowChanges
 from .workflow_check import WorkflowCheck
 from .workflow_check_finding import WorkflowCheckFinding
-from .workflow_check_severity import WorkflowCheckSeverity
 from .workflow_check_summary import WorkflowCheckSummary
 from .workflow_criterion import WorkflowCriterion
 from .workflow_criterion_request import WorkflowCriterionRequest
@@ -4607,7 +4606,7 @@ from .workflow_version_reason import WorkflowVersionReason
 from .workflow_version_summary import WorkflowVersionSummary
 from .working_calendar import WorkingCalendar
 from .y_axis_enum import YAxisEnum
-from .zammadarticletype_enum import ZAMMADARTICLETYPEEnum
+from .zammad_article_type_enum import ZammadArticleTypeEnum
 
 __all__ = (
     "AcceptStepContributionRequest",
@@ -4744,7 +4743,7 @@ __all__ = (
     "AggregatedAccessSubnets",
     "AggregatedUsageTrend",
     "AgreementTypeEnum",
-    "AIASSISTANTENABLEDROLESEnum",
+    "AiAssistantEnabledRolesEnum",
     "AllocateInSubmissionOrderRequest",
     "AllocateInSubmissionOrderResponse",
     "Allocation",
@@ -5552,7 +5551,7 @@ __all__ = (
     "DedicatedUserTokenCreated",
     "DedicatedUserTokenCreateRequest",
     "DefaultExternalNetworkSourceEnum",
-    "DEFAULTIDPEnum",
+    "DefaultIdpEnum",
     "DefaultPermissionEnum",
     "DelegateStepContributionRequest",
     "DelegateTeamSlotsRequest",
@@ -5822,7 +5821,6 @@ __all__ = (
     "EmailProbe",
     "EmailTestSendRequestRequest",
     "EmailTestSendResult",
-    "ENABLEDREPORTINGSCREENSEnum",
     "EndpointUUID",
     "EndpointUUIDRequest",
     "EntityTypeEnum",
@@ -5964,7 +5962,6 @@ __all__ = (
     "FeatureScopeEnum",
     "FeatureSection",
     "FeatureValuesBody",
-    "FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum",
     "Feedback",
     "FeedbackAudienceCheck",
     "FeedbackAudienceDraftRequest",
@@ -6034,9 +6031,10 @@ __all__ = (
     "FinancialReport",
     "FinancialReportEmailRequest",
     "FinancialReportOEnum",
+    "FindingSeverityEnum",
     "Fingerprint",
     "FlavorResponse",
-    "FONTFAMILYEnum",
+    "FontFamilyEnum",
     "ForceAcceptPoolRequest",
     "ForceUnblockRequest",
     "FreeipaProfile",
@@ -6124,6 +6122,7 @@ __all__ = (
     "IdentityBridgeStats",
     "IdentityBridgeUserStatus",
     "IdentityBridgeUserStatusAttributeSources",
+    "IdentityDeactivationPolicyEnum",
     "IdentityManager",
     "IdentityProvider",
     "IdentityProviderAttributeMapping",
@@ -6330,7 +6329,7 @@ __all__ = (
     "LoadScienceDomainPresetRequest",
     "LoadScienceDomainPresetResponse",
     "LockStats",
-    "LOGINPAGELAYOUTEnum",
+    "LoginPageLayoutEnum",
     "Logout",
     "MaintenanceActionResponse",
     "MaintenanceAnnouncement",
@@ -6361,13 +6360,14 @@ __all__ = (
     "ManagedProjectAuditEntry",
     "ManagedProjectAuditEntryEventTypeEnum",
     "ManagedRancherCreateNodeRequest",
+    "ManagerMessageRecipientsEnum",
     "Mapping",
     "MappingRequest",
     "MarkdownImageUploadRequest",
     "MarkdownImageUploadRequestForm",
     "MarkdownImageUploadRequestMultipart",
     "MarkdownImageUploadResponse",
-    "MARKETPLACECARDSTYLEEnum",
+    "MarketplaceCardStyleEnum",
     "MarketplaceCategory",
     "MarketplaceCategoryFieldEnum",
     "MarketplaceCategoryRequest",
@@ -6377,7 +6377,7 @@ __all__ = (
     "MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveResponse404",
     "MarketplaceCustomerStats",
     "MarketplaceGlobalCategoriesRetrieveResponse200",
-    "MARKETPLACELAYOUTMODEEnum",
+    "MarketplaceLayoutModeEnum",
     "MarketplaceOfferingEstimatedCostPoliciesHistoryAtRetrieveResponse400",
     "MarketplaceOfferingEstimatedCostPoliciesHistoryAtRetrieveResponse404",
     "MarketplaceOfferingUsersProfileFieldWarningsRetrieveResponse200",
@@ -6878,6 +6878,7 @@ __all__ = (
     "OfferingUserUpdateRuntimeStateRequest",
     "OfferingUserWarningCounts",
     "OfferingUserWarnings",
+    "OfferingVisibilityModeEnum",
     "OidcEndpoints",
     "OnboardingCompanyValidationRequestRequest",
     "OnboardingJustification",
@@ -6910,7 +6911,7 @@ __all__ = (
     "OnDeadlineEnum",
     "OnDepletedEnum",
     "OnNegativeEnum",
-    "OPENPORTALMEMBERSHIPSYNCMODEEnum",
+    "OpenPortalMembershipSyncModeEnum",
     "OpenPortalQuota",
     "OpenportalRemoteProjectsTotalUsageRetrieveResponse200",
     "OpenportalUnmanagedProjectsHistoryAtRetrieveResponse400",
@@ -7069,7 +7070,7 @@ __all__ = (
     "OpenStackVolumeType",
     "OpenStepDiscussionRequest",
     "OperationEnum",
-    "OPERATORREPORTDAYOFWEEKEnum",
+    "OperatorReportDayOfWeekEnum",
     "OptionDefaultConfigs",
     "OptionDefaultConfigsFixedOpenstackOfferings",
     "OptionDefaultConfigsRequest",
@@ -7956,7 +7957,6 @@ __all__ = (
     "ReauthenticationThrottled",
     "RecentTicket",
     "RecipientEnum",
-    "RecipientsEnum",
     "RecommendedComponent",
     "RecommendedOffering",
     "ReconcileRequestRequest",
@@ -8021,6 +8021,7 @@ __all__ = (
     "RepeatingGroupChild",
     "ReplicationStats",
     "ReportConflictRequest",
+    "ReportingScreenEnum",
     "ReportKeyEnum",
     "ReportSection",
     "ReportSectionRequest",
@@ -8205,7 +8206,6 @@ __all__ = (
     "ResourceUsageByOrgType",
     "ResourceWarning_",
     "ResponsibleRoleEnum",
-    "RESTRICTEDOFFERINGVISIBILITYMODEEnum",
     "ResultNoticeEnum",
     "RetentionPolicy",
     "RetentionPolicyRequest",
@@ -8292,7 +8292,6 @@ __all__ = (
     "RoleDetailsOEnum",
     "RoleHygieneFinding",
     "RoleHygieneFindingDetails",
-    "RoleHygieneFindingSeverityEnum",
     "RoleHygieneReport",
     "RoleModifyRequest",
     "RoleModifyRequestPermissions",
@@ -8405,7 +8404,7 @@ __all__ = (
     "ScienceSubDomainRequest",
     "ScimPullAttributesResponse",
     "ScimSyncAllResponse",
-    "SCIMUSERMATCHWALDURATTRIBUTEEnum",
+    "ScimUserMatchAttributeEnum",
     "ScopedOffering",
     "Screenshot",
     "ScreenshotRequest",
@@ -8415,7 +8414,7 @@ __all__ = (
     "ScriptDryRunResponse",
     "ScriptEnvVar",
     "ScriptEnvVarRequest",
-    "SCRIPTRUNMODEEnum",
+    "ScriptRunModeEnum",
     "Secret",
     "SecretFormatEnum",
     "Section",
@@ -8436,7 +8435,7 @@ __all__ = (
     "SendNotificationResponse",
     "SentimentEnum",
     "ServerInfo",
-    "SERVICEACCESSMODEEnum",
+    "ServiceAccessModeEnum",
     "ServiceAccountState",
     "ServiceAccountToken",
     "ServiceAttributesPreview",
@@ -8510,7 +8509,7 @@ __all__ = (
     "SetUserShortnameRequest",
     "SeverityByDay",
     "SeverityByDaySeries",
-    "SIDEBARSTYLEEnum",
+    "SidebarStyleEnum",
     "SilenceActionRequest",
     "SilenceActionResponse",
     "SinglePointOfFailure",
@@ -8612,10 +8611,10 @@ __all__ = (
     "SramRulePreviewProject",
     "SramRulePreviewUser",
     "SshKey",
-    "SSHKEYALLOWEDTYPESEnum",
     "SshKeyFieldEnum",
     "SshKeyOEnum",
     "SshKeyRequest",
+    "SshKeyTypeEnum",
     "StartableStepDiscussion",
     "StartApplicationFormRequest",
     "StartApplicationFormSourceEnum",
@@ -8676,6 +8675,7 @@ __all__ = (
     "SuggestionChangeLimits",
     "SuggestionRejectRequest",
     "SupplierDetails",
+    "SupportBackendTypeEnum",
     "SupportedCountriesResponse",
     "SupportEnum",
     "SupportFeedbackReportRetrieveResponse200",
@@ -8948,7 +8948,6 @@ __all__ = (
     "WaldurCustomerBrief",
     "WaldurFieldSuggestion",
     "WaldurResourceForLinking",
-    "WALDURSUPPORTACTIVEBACKENDTYPEEnum",
     "WarningProject",
     "WarningsEnum",
     "WebHook",
@@ -8968,7 +8967,6 @@ __all__ = (
     "WorkflowChangeType",
     "WorkflowCheck",
     "WorkflowCheckFinding",
-    "WorkflowCheckSeverity",
     "WorkflowCheckSummary",
     "WorkflowCriterion",
     "WorkflowCriterionRequest",
@@ -9043,5 +9041,5 @@ __all__ = (
     "WorkflowVersionSummary",
     "WorkingCalendar",
     "YAxisEnum",
-    "ZAMMADARTICLETYPEEnum",
+    "ZammadArticleTypeEnum",
 )

@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class AIASSISTANTENABLEDROLESEnum(str, Enum):
+class AiAssistantEnabledRolesEnum(str, Enum):
     ALL = "all"
     ANONYMOUS = "anonymous"
     DISABLED = "disabled"
