@@ -53,6 +53,10 @@ class ProjectEstimatedCostPolicy:
         eta_date (Union[None, Unset, datetime.date]): eta_days as a calendar date, so clients do not each re-derive it.
             Null whenever eta_days is null; today when eta_days is 0.
         trigger_status (Union[Unset, PolicyTriggerStatus]):
+        unsupported_resources_count (Union[Unset, int]): How many resources the policy covers but cannot pause,
+            downscale or restrict, because their offering supports none of the policy's actions. Counted whether or not the
+            policy has fired, among the resources the user may see. 0 for a policy whose actions do not depend on the
+            offering, such as notifications, and for one that also terminates resources.
         resource (Union[None, UUID, Unset]):
         resource_name (Union[Unset, str]):
         use_credit (Union[Unset, bool]):
@@ -82,6 +86,7 @@ class ProjectEstimatedCostPolicy:
     eta_days: Union[None, Unset, int] = UNSET
     eta_date: Union[None, Unset, datetime.date] = UNSET
     trigger_status: Union[Unset, "PolicyTriggerStatus"] = UNSET
+    unsupported_resources_count: Union[Unset, int] = UNSET
     resource: Union[None, UUID, Unset] = UNSET
     resource_name: Union[Unset, str] = UNSET
     use_credit: Union[Unset, bool] = UNSET
@@ -159,6 +164,8 @@ class ProjectEstimatedCostPolicy:
         if not isinstance(self.trigger_status, Unset):
             trigger_status = self.trigger_status.to_dict()
 
+        unsupported_resources_count = self.unsupported_resources_count
+
         resource: Union[None, Unset, str]
         if isinstance(self.resource, Unset):
             resource = UNSET
@@ -232,6 +239,8 @@ class ProjectEstimatedCostPolicy:
             field_dict["eta_date"] = eta_date
         if trigger_status is not UNSET:
             field_dict["trigger_status"] = trigger_status
+        if unsupported_resources_count is not UNSET:
+            field_dict["unsupported_resources_count"] = unsupported_resources_count
         if resource is not UNSET:
             field_dict["resource"] = resource
         if resource_name is not UNSET:
@@ -359,6 +368,8 @@ class ProjectEstimatedCostPolicy:
         else:
             trigger_status = PolicyTriggerStatus.from_dict(_trigger_status)
 
+        unsupported_resources_count = d.pop("unsupported_resources_count", UNSET)
+
         def _parse_resource(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -427,6 +438,7 @@ class ProjectEstimatedCostPolicy:
             eta_days=eta_days,
             eta_date=eta_date,
             trigger_status=trigger_status,
+            unsupported_resources_count=unsupported_resources_count,
             resource=resource,
             resource_name=resource_name,
             use_credit=use_credit,

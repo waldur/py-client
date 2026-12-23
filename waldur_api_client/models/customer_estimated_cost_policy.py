@@ -53,6 +53,10 @@ class CustomerEstimatedCostPolicy:
         eta_date (Union[None, Unset, datetime.date]): eta_days as a calendar date, so clients do not each re-derive it.
             Null whenever eta_days is null; today when eta_days is 0.
         trigger_status (Union[Unset, PolicyTriggerStatus]):
+        unsupported_resources_count (Union[Unset, int]): How many resources the policy covers but cannot pause,
+            downscale or restrict, because their offering supports none of the policy's actions. Counted whether or not the
+            policy has fired, among the resources the user may see. 0 for a policy whose actions do not depend on the
+            offering, such as notifications, and for one that also terminates resources.
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
         customer_credit (Union[None, Unset, str]):
     """
@@ -78,6 +82,7 @@ class CustomerEstimatedCostPolicy:
     eta_days: Union[None, Unset, int] = UNSET
     eta_date: Union[None, Unset, datetime.date] = UNSET
     trigger_status: Union[Unset, "PolicyTriggerStatus"] = UNSET
+    unsupported_resources_count: Union[Unset, int] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
     customer_credit: Union[None, Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -151,6 +156,8 @@ class CustomerEstimatedCostPolicy:
         if not isinstance(self.trigger_status, Unset):
             trigger_status = self.trigger_status.to_dict()
 
+        unsupported_resources_count = self.unsupported_resources_count
+
         billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.billing_price_estimate, Unset):
             billing_price_estimate = self.billing_price_estimate.to_dict()
@@ -206,6 +213,8 @@ class CustomerEstimatedCostPolicy:
             field_dict["eta_date"] = eta_date
         if trigger_status is not UNSET:
             field_dict["trigger_status"] = trigger_status
+        if unsupported_resources_count is not UNSET:
+            field_dict["unsupported_resources_count"] = unsupported_resources_count
         if billing_price_estimate is not UNSET:
             field_dict["billing_price_estimate"] = billing_price_estimate
         if customer_credit is not UNSET:
@@ -325,6 +334,8 @@ class CustomerEstimatedCostPolicy:
         else:
             trigger_status = PolicyTriggerStatus.from_dict(_trigger_status)
 
+        unsupported_resources_count = d.pop("unsupported_resources_count", UNSET)
+
         _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
         billing_price_estimate: Union[Unset, NestedPriceEstimate]
         if isinstance(_billing_price_estimate, Unset):
@@ -363,6 +374,7 @@ class CustomerEstimatedCostPolicy:
             eta_days=eta_days,
             eta_date=eta_date,
             trigger_status=trigger_status,
+            unsupported_resources_count=unsupported_resources_count,
             billing_price_estimate=billing_price_estimate,
             customer_credit=customer_credit,
         )

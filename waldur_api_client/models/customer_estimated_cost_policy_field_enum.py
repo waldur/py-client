@@ -23,6 +23,7 @@ class CustomerEstimatedCostPolicyFieldEnum(str, Enum):
     SCOPE_NAME = "scope_name"
     SCOPE_UUID = "scope_uuid"
     TRIGGER_STATUS = "trigger_status"
+    UNSUPPORTED_RESOURCES_COUNT = "unsupported_resources_count"
     URL = "url"
     UUID = "uuid"
 

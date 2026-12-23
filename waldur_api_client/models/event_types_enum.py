@@ -318,6 +318,7 @@ class EventTypesEnum(str, Enum):
     PAYMENT_ADDED = "payment_added"
     PAYMENT_CREATED = "payment_created"
     PAYMENT_REMOVED = "payment_removed"
+    POLICY_ACTION_UNSUPPORTED = "policy_action_unsupported"
     POLICY_CREATED = "policy_created"
     POLICY_DELETED = "policy_deleted"
     POLICY_NOTIFICATION = "policy_notification"

@@ -52,6 +52,10 @@ class OfferingEstimatedCostPolicy:
         eta_date (Union[None, Unset, datetime.date]): eta_days as a calendar date, so clients do not each re-derive it.
             Null whenever eta_days is null; today when eta_days is 0.
         trigger_status (Union[Unset, PolicyTriggerStatus]):
+        unsupported_resources_count (Union[Unset, int]): How many resources the policy covers but cannot pause,
+            downscale or restrict, because their offering supports none of the policy's actions. Counted whether or not the
+            policy has fired, among the resources the user may see. 0 for a policy whose actions do not depend on the
+            offering, such as notifications, and for one that also terminates resources.
         organization_groups (Union[Unset, list[str]]):
         apply_to_all (Union[Unset, bool]): If True, policy applies to all customers. Mutually exclusive with
             organization_groups.
@@ -78,6 +82,7 @@ class OfferingEstimatedCostPolicy:
     eta_days: Union[None, Unset, int] = UNSET
     eta_date: Union[None, Unset, datetime.date] = UNSET
     trigger_status: Union[Unset, "PolicyTriggerStatus"] = UNSET
+    unsupported_resources_count: Union[Unset, int] = UNSET
     organization_groups: Union[Unset, list[str]] = UNSET
     apply_to_all: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -151,6 +156,8 @@ class OfferingEstimatedCostPolicy:
         if not isinstance(self.trigger_status, Unset):
             trigger_status = self.trigger_status.to_dict()
 
+        unsupported_resources_count = self.unsupported_resources_count
+
         organization_groups: Union[Unset, list[str]] = UNSET
         if not isinstance(self.organization_groups, Unset):
             organization_groups = self.organization_groups
@@ -202,6 +209,8 @@ class OfferingEstimatedCostPolicy:
             field_dict["eta_date"] = eta_date
         if trigger_status is not UNSET:
             field_dict["trigger_status"] = trigger_status
+        if unsupported_resources_count is not UNSET:
+            field_dict["unsupported_resources_count"] = unsupported_resources_count
         if organization_groups is not UNSET:
             field_dict["organization_groups"] = organization_groups
         if apply_to_all is not UNSET:
@@ -320,6 +329,8 @@ class OfferingEstimatedCostPolicy:
         else:
             trigger_status = PolicyTriggerStatus.from_dict(_trigger_status)
 
+        unsupported_resources_count = d.pop("unsupported_resources_count", UNSET)
+
         organization_groups = cast(list[str], d.pop("organization_groups", UNSET))
 
         apply_to_all = d.pop("apply_to_all", UNSET)
@@ -346,6 +357,7 @@ class OfferingEstimatedCostPolicy:
             eta_days=eta_days,
             eta_date=eta_date,
             trigger_status=trigger_status,
+            unsupported_resources_count=unsupported_resources_count,
             organization_groups=organization_groups,
             apply_to_all=apply_to_all,
         )
