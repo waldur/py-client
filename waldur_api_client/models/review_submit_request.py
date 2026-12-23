@@ -17,7 +17,8 @@ T = TypeVar("T", bound="ReviewSubmitRequest")
 class ReviewSubmitRequest:
     """
     Attributes:
-        summary_score (Union[None, Unset, float]): The review's overall score, on the review's score_scale.
+        summary_score (Union[None, Unset, float]): The review's overall score, on the review's score_scale. Worked out
+            from criteria_scores when the step has criteria.
         criteria_scores (Union[Unset, ReviewSubmitRequestCriteriaScores]): Score per criterion, keyed by criterion UUID;
             the review's saved scores when left out. Every criterion of the step must be scored.
         summary_public_comment (Union[Unset, str]):

@@ -27,8 +27,8 @@ class ProposalChangeRequest:
             contribution.
         unlocked_parts (Union[Unset, list[str]]): The parts the applicant may edit while the request is open:
             field:<name>, documents, resources, team, compliance.
-        due_at (Union[None, Unset, datetime.datetime]): When the changes are due. Past it, the request lapses and the
-            step returns to its actor.
+        due_at (Union[None, Unset, datetime.datetime]): When the changes are due. Past it, a request to the applicant
+            lapses and the step returns to its actor; a reopened contribution stays open.
         is_open (Union[Unset, bool]):
         closed_at (Union[None, Unset, datetime.datetime]):
         resolution (Union[Unset, ResolutionEnum]):

@@ -364,6 +364,7 @@ class EventMetadataResponseEventGroupsAdditionalPropertyItem(str, Enum):
     PROPOSAL_RUN_OPENED = "proposal_run_opened"
     PROPOSAL_STEPS_DECIDED_IN_BULK = "proposal_steps_decided_in_bulk"
     PROPOSAL_STEP_COMPLETED = "proposal_step_completed"
+    PROPOSAL_STEP_REVISED = "proposal_step_revised"
     PROPOSAL_STEP_SKIPPED = "proposal_step_skipped"
     PROPOSAL_STEP_STARTED = "proposal_step_started"
     PROPOSAL_STEP_WITHDRAWN = "proposal_step_withdrawn"

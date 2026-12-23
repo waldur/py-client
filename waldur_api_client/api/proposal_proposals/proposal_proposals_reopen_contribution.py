@@ -59,10 +59,14 @@ def sync_detailed(
     body: ReopenContributionRequest,
 ) -> Response[ProposalChangeRequest]:
     """Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor
-    to revise and submit again. While its step is active, or completed with the proposal waiting to be
-    advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome
-    counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff.
-    The applicant is not told.
+    to revise and submit again, by due_at. While its step is active, or completed with the proposal
+    waiting to be advanced by hand, in which case the step becomes active again; or completed with the
+    proposal past it, until the allocation decision is made: the step then stays completed and the
+    proposal where it is, and a change of the step's outcome is recorded once the contribution is
+    resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the
+    decision is made, it stands as it was submitted. A review is named by review_uuid, or by its
+    contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it
+    as before. For the call's managers and organizers, and staff. The applicant is not told.
 
     Args:
         uuid (UUID):
@@ -95,10 +99,14 @@ def sync(
     body: ReopenContributionRequest,
 ) -> ProposalChangeRequest:
     """Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor
-    to revise and submit again. While its step is active, or completed with the proposal waiting to be
-    advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome
-    counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff.
-    The applicant is not told.
+    to revise and submit again, by due_at. While its step is active, or completed with the proposal
+    waiting to be advanced by hand, in which case the step becomes active again; or completed with the
+    proposal past it, until the allocation decision is made: the step then stays completed and the
+    proposal where it is, and a change of the step's outcome is recorded once the contribution is
+    resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the
+    decision is made, it stands as it was submitted. A review is named by review_uuid, or by its
+    contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it
+    as before. For the call's managers and organizers, and staff. The applicant is not told.
 
     Args:
         uuid (UUID):
@@ -126,10 +134,14 @@ async def asyncio_detailed(
     body: ReopenContributionRequest,
 ) -> Response[ProposalChangeRequest]:
     """Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor
-    to revise and submit again. While its step is active, or completed with the proposal waiting to be
-    advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome
-    counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff.
-    The applicant is not told.
+    to revise and submit again, by due_at. While its step is active, or completed with the proposal
+    waiting to be advanced by hand, in which case the step becomes active again; or completed with the
+    proposal past it, until the allocation decision is made: the step then stays completed and the
+    proposal where it is, and a change of the step's outcome is recorded once the contribution is
+    resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the
+    decision is made, it stands as it was submitted. A review is named by review_uuid, or by its
+    contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it
+    as before. For the call's managers and organizers, and staff. The applicant is not told.
 
     Args:
         uuid (UUID):
@@ -160,10 +172,14 @@ async def asyncio(
     body: ReopenContributionRequest,
 ) -> ProposalChangeRequest:
     """Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor
-    to revise and submit again. While its step is active, or completed with the proposal waiting to be
-    advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome
-    counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff.
-    The applicant is not told.
+    to revise and submit again, by due_at. While its step is active, or completed with the proposal
+    waiting to be advanced by hand, in which case the step becomes active again; or completed with the
+    proposal past it, until the allocation decision is made: the step then stays completed and the
+    proposal where it is, and a change of the step's outcome is recorded once the contribution is
+    resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the
+    decision is made, it stands as it was submitted. A review is named by review_uuid, or by its
+    contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it
+    as before. For the call's managers and organizers, and staff. The applicant is not told.
 
     Args:
         uuid (UUID):

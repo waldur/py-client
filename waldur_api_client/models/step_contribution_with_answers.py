@@ -11,6 +11,7 @@ from ..models.step_contribution_status import StepContributionStatus
 
 if TYPE_CHECKING:
     from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
+    from ..models.step_contribution_reopening import StepContributionReopening
     from ..models.step_contribution_with_answers_recommended_limits_type_0 import (
         StepContributionWithAnswersRecommendedLimitsType0,
     )
@@ -70,6 +71,9 @@ class StepContributionWithAnswers:
             or when none is asked for.
         delegation_candidates (list['ContributionDelegationCandidate']): Who the caller may hand the slot to, when they
             may hand it on; empty otherwise.
+        reopening (Union['StepContributionReopening', None]): The latest time the call's managers reopened the
+            contribution. Null when they never did, and for a reader not told of it: the applicant team, and its
+            contributor's peers unless they work from it.
         user_uuid (Union[None, UUID]):
         user_full_name (Union[None, str]):
         user_image (Union[None, str]):
@@ -109,6 +113,7 @@ class StepContributionWithAnswers:
     can_accept: bool
     coi_declaration_text: str
     delegation_candidates: list["ContributionDelegationCandidate"]
+    reopening: Union["StepContributionReopening", None]
     user_uuid: Union[None, UUID]
     user_full_name: Union[None, str]
     user_image: Union[None, str]
@@ -116,6 +121,7 @@ class StepContributionWithAnswers:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.step_contribution_reopening import StepContributionReopening
         from ..models.step_contribution_with_answers_recommended_limits_type_0 import (
             StepContributionWithAnswersRecommendedLimitsType0,
         )
@@ -237,6 +243,12 @@ class StepContributionWithAnswers:
             delegation_candidates_item = delegation_candidates_item_data.to_dict()
             delegation_candidates.append(delegation_candidates_item)
 
+        reopening: Union[None, dict[str, Any]]
+        if isinstance(self.reopening, StepContributionReopening):
+            reopening = self.reopening.to_dict()
+        else:
+            reopening = self.reopening
+
         user_uuid: Union[None, str]
         if isinstance(self.user_uuid, UUID):
             user_uuid = str(self.user_uuid)
@@ -291,6 +303,7 @@ class StepContributionWithAnswers:
                 "can_accept": can_accept,
                 "coi_declaration_text": coi_declaration_text,
                 "delegation_candidates": delegation_candidates,
+                "reopening": reopening,
                 "user_uuid": user_uuid,
                 "user_full_name": user_full_name,
                 "user_image": user_image,
@@ -303,6 +316,7 @@ class StepContributionWithAnswers:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
+        from ..models.step_contribution_reopening import StepContributionReopening
         from ..models.step_contribution_with_answers_recommended_limits_type_0 import (
             StepContributionWithAnswersRecommendedLimitsType0,
         )
@@ -538,6 +552,21 @@ class StepContributionWithAnswers:
 
             delegation_candidates.append(delegation_candidates_item)
 
+        def _parse_reopening(data: object) -> Union["StepContributionReopening", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reopening_type_1 = StepContributionReopening.from_dict(data)
+
+                return reopening_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["StepContributionReopening", None], data)
+
+        reopening = _parse_reopening(d.pop("reopening"))
+
         def _parse_user_uuid(data: object) -> Union[None, UUID]:
             if data is None:
                 return data
@@ -608,6 +637,7 @@ class StepContributionWithAnswers:
             can_accept=can_accept,
             coi_declaration_text=coi_declaration_text,
             delegation_candidates=delegation_candidates,
+            reopening=reopening,
             user_uuid=user_uuid,
             user_full_name=user_full_name,
             user_image=user_image,

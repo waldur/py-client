@@ -43,6 +43,7 @@ class ReviewerReportRow:
             reviews whose submission time is recorded.
         mean_score (Union[None, float]): Mean overall score of the submitted reviews, in points. Null when the report
             covers calls with different scales.
+        mean_score_max (Union[None, float]): The highest mean_score could be; null when it is null.
         mean_score_percent (Union[None, float]): Mean overall score of the submitted reviews, as a percentage of each
             review's call scale: 0 for the lowest score, 100 for the highest.
         last_submitted_at (Union[None, datetime.datetime]):
@@ -72,6 +73,7 @@ class ReviewerReportRow:
     median_response_days: Union[None, float]
     median_turnaround_days: Union[None, float]
     mean_score: Union[None, float]
+    mean_score_max: Union[None, float]
     mean_score_percent: Union[None, float]
     last_submitted_at: Union[None, datetime.datetime]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -133,6 +135,9 @@ class ReviewerReportRow:
         mean_score: Union[None, float]
         mean_score = self.mean_score
 
+        mean_score_max: Union[None, float]
+        mean_score_max = self.mean_score_max
+
         mean_score_percent: Union[None, float]
         mean_score_percent = self.mean_score_percent
 
@@ -170,6 +175,7 @@ class ReviewerReportRow:
                 "median_response_days": median_response_days,
                 "median_turnaround_days": median_turnaround_days,
                 "mean_score": mean_score,
+                "mean_score_max": mean_score_max,
                 "mean_score_percent": mean_score_percent,
                 "last_submitted_at": last_submitted_at,
             }
@@ -261,6 +267,13 @@ class ReviewerReportRow:
 
         mean_score = _parse_mean_score(d.pop("mean_score"))
 
+        def _parse_mean_score_max(data: object) -> Union[None, float]:
+            if data is None:
+                return data
+            return cast(Union[None, float], data)
+
+        mean_score_max = _parse_mean_score_max(d.pop("mean_score_max"))
+
         def _parse_mean_score_percent(data: object) -> Union[None, float]:
             if data is None:
                 return data
@@ -308,6 +321,7 @@ class ReviewerReportRow:
             median_response_days=median_response_days,
             median_turnaround_days=median_turnaround_days,
             mean_score=mean_score,
+            mean_score_max=mean_score_max,
             mean_score_percent=mean_score_percent,
             last_submitted_at=last_submitted_at,
         )

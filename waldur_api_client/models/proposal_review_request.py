@@ -20,10 +20,11 @@ class ProposalReviewRequest:
         proposal (str):
         reviewer (Union[Unset, str]):
         summary_score (Union[None, Unset, float]): The review's overall score, on score_scale; null until rated. When
-            the step has criteria, it is their weighted average.
+            the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to
+            summary_score_max.
         criteria_scores (Union[Unset, ProposalReviewRequestCriteriaScores]): Score per criterion, on score_scale, keyed
             by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded
-            half up to the nearest score of the scale.
+            half up to the nearest score of the scale, or their weighted sum on a call that sums them.
         summary_public_comment (Union[Unset, str]):
         summary_private_comment (Union[Unset, str]):
         comment_project_title (Union[None, Unset, str]):

@@ -10,7 +10,8 @@ T = TypeVar("T", bound="ProposalReviewCriteriaScores")
 @_attrs_define
 class ProposalReviewCriteriaScores:
     """Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score
-    becomes their weighted average, rounded half up to the nearest score of the scale.
+    becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call
+    that sums them.
 
     """
 

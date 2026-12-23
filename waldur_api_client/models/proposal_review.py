@@ -11,12 +11,14 @@ from ..models.blank_enum import BlankEnum
 from ..models.call_states import CallStates
 from ..models.proposal_review_state_enum import ProposalReviewStateEnum
 from ..models.rejection_cause_enum import RejectionCauseEnum
+from ..models.review_score_aggregation_enum import ReviewScoreAggregationEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.proposal_review_criteria_scores import ProposalReviewCriteriaScores
     from ..models.review_criterion import ReviewCriterion
     from ..models.review_scale import ReviewScale
+    from ..models.step_contribution_reopening import StepContributionReopening
 
 
 T = TypeVar("T", bound="ProposalReview")
@@ -54,15 +56,22 @@ class ProposalReview:
             deadlines. A review created by accepting an assignment is also due no
             earlier than its assignment batch's deadline, so extending the batch
             deadline moves the deadline of the reviews accepted from it.
+
+            A review reopened for its reviewer is due when it was reopened for,
+            whatever its step's deadline was.
         summary_score (Union[None, Unset, float]): The review's overall score, on score_scale; null until rated. When
-            the step has criteria, it is their weighted average.
+            the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to
+            summary_score_max.
+        summary_score_max (Union[Unset, float]): The highest summary_score the review can have: the scale's highest
+            score, times the number of criteria where they are summed.
         score_scale (Union[Unset, ReviewScale]):
+        score_aggregation (Union[Unset, ReviewScoreAggregationEnum]):
         criteria (Union[Unset, list['ReviewCriterion']]): The criteria of the step the review is given in, each rated on
             score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review
             is then rated by its summary_score alone.
         criteria_scores (Union[Unset, ProposalReviewCriteriaScores]): Score per criterion, on score_scale, keyed by
             criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half
-            up to the nearest score of the scale.
+            up to the nearest score of the scale, or their weighted sum on a call that sums them.
         summary_public_comment (Union[Unset, str]):
         summary_private_comment (Union[Unset, str]):
         decline_reason (Union[Unset, str]): Why the reviewer sent the review back, as they gave it. For the call team
@@ -91,6 +100,10 @@ class ProposalReview:
             confirmed once they did, else as worded now. Empty for the platform's standard declaration.
         submitted_at (Union[None, Unset, datetime.datetime]): When the reviewer submitted the review. Empty while it is
             not submitted, and for reviews submitted before this was recorded.
+        reopening (Union['StepContributionReopening', None, Unset]): The latest time the call's managers reopened the
+            review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the
+            applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own
+            step reads no scores or comments.
         created (Union[Unset, datetime.datetime]):
         modified (Union[Unset, datetime.datetime]):
     """
@@ -112,7 +125,9 @@ class ProposalReview:
     rejection_cause: Union[BlankEnum, RejectionCauseEnum, Unset] = UNSET
     review_end_date: Union[None, Unset, datetime.datetime] = UNSET
     summary_score: Union[None, Unset, float] = UNSET
+    summary_score_max: Union[Unset, float] = UNSET
     score_scale: Union[Unset, "ReviewScale"] = UNSET
+    score_aggregation: Union[Unset, ReviewScoreAggregationEnum] = UNSET
     criteria: Union[Unset, list["ReviewCriterion"]] = UNSET
     criteria_scores: Union[Unset, "ProposalReviewCriteriaScores"] = UNSET
     summary_public_comment: Union[Unset, str] = UNSET
@@ -139,11 +154,14 @@ class ProposalReview:
     coi_confirmation_required: Union[Unset, bool] = UNSET
     coi_declaration_text: Union[Unset, str] = UNSET
     submitted_at: Union[None, Unset, datetime.datetime] = UNSET
+    reopening: Union["StepContributionReopening", None, Unset] = UNSET
     created: Union[Unset, datetime.datetime] = UNSET
     modified: Union[Unset, datetime.datetime] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.step_contribution_reopening import StepContributionReopening
+
         url = self.url
 
         uuid: Union[Unset, str] = UNSET
@@ -206,9 +224,15 @@ class ProposalReview:
         else:
             summary_score = self.summary_score
 
+        summary_score_max = self.summary_score_max
+
         score_scale: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.score_scale, Unset):
             score_scale = self.score_scale.to_dict()
+
+        score_aggregation: Union[Unset, str] = UNSET
+        if not isinstance(self.score_aggregation, Unset):
+            score_aggregation = self.score_aggregation.value
 
         criteria: Union[Unset, list[dict[str, Any]]] = UNSET
         if not isinstance(self.criteria, Unset):
@@ -321,6 +345,14 @@ class ProposalReview:
         else:
             submitted_at = self.submitted_at
 
+        reopening: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.reopening, Unset):
+            reopening = UNSET
+        elif isinstance(self.reopening, StepContributionReopening):
+            reopening = self.reopening.to_dict()
+        else:
+            reopening = self.reopening
+
         created: Union[Unset, str] = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
@@ -366,8 +398,12 @@ class ProposalReview:
             field_dict["review_end_date"] = review_end_date
         if summary_score is not UNSET:
             field_dict["summary_score"] = summary_score
+        if summary_score_max is not UNSET:
+            field_dict["summary_score_max"] = summary_score_max
         if score_scale is not UNSET:
             field_dict["score_scale"] = score_scale
+        if score_aggregation is not UNSET:
+            field_dict["score_aggregation"] = score_aggregation
         if criteria is not UNSET:
             field_dict["criteria"] = criteria
         if criteria_scores is not UNSET:
@@ -420,6 +456,8 @@ class ProposalReview:
             field_dict["coi_declaration_text"] = coi_declaration_text
         if submitted_at is not UNSET:
             field_dict["submitted_at"] = submitted_at
+        if reopening is not UNSET:
+            field_dict["reopening"] = reopening
         if created is not UNSET:
             field_dict["created"] = created
         if modified is not UNSET:
@@ -432,6 +470,7 @@ class ProposalReview:
         from ..models.proposal_review_criteria_scores import ProposalReviewCriteriaScores
         from ..models.review_criterion import ReviewCriterion
         from ..models.review_scale import ReviewScale
+        from ..models.step_contribution_reopening import StepContributionReopening
 
         d = dict(src_dict)
         url = d.pop("url", UNSET)
@@ -534,12 +573,21 @@ class ProposalReview:
 
         summary_score = _parse_summary_score(d.pop("summary_score", UNSET))
 
+        summary_score_max = d.pop("summary_score_max", UNSET)
+
         _score_scale = d.pop("score_scale", UNSET)
         score_scale: Union[Unset, ReviewScale]
         if isinstance(_score_scale, Unset):
             score_scale = UNSET
         else:
             score_scale = ReviewScale.from_dict(_score_scale)
+
+        _score_aggregation = d.pop("score_aggregation", UNSET)
+        score_aggregation: Union[Unset, ReviewScoreAggregationEnum]
+        if isinstance(_score_aggregation, Unset):
+            score_aggregation = UNSET
+        else:
+            score_aggregation = ReviewScoreAggregationEnum(_score_aggregation)
 
         criteria = []
         _criteria = d.pop("criteria", UNSET)
@@ -717,6 +765,23 @@ class ProposalReview:
 
         submitted_at = _parse_submitted_at(d.pop("submitted_at", UNSET))
 
+        def _parse_reopening(data: object) -> Union["StepContributionReopening", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reopening_type_1 = StepContributionReopening.from_dict(data)
+
+                return reopening_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["StepContributionReopening", None, Unset], data)
+
+        reopening = _parse_reopening(d.pop("reopening", UNSET))
+
         _created = d.pop("created", UNSET)
         created: Union[Unset, datetime.datetime]
         if isinstance(_created, Unset):
@@ -749,7 +814,9 @@ class ProposalReview:
             rejection_cause=rejection_cause,
             review_end_date=review_end_date,
             summary_score=summary_score,
+            summary_score_max=summary_score_max,
             score_scale=score_scale,
+            score_aggregation=score_aggregation,
             criteria=criteria,
             criteria_scores=criteria_scores,
             summary_public_comment=summary_public_comment,
@@ -776,6 +843,7 @@ class ProposalReview:
             coi_confirmation_required=coi_confirmation_required,
             coi_declaration_text=coi_declaration_text,
             submitted_at=submitted_at,
+            reopening=reopening,
             created=created,
             modified=modified,
         )

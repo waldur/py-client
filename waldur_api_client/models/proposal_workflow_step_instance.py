@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from ..models.step_checklist_status import StepChecklistStatus
     from ..models.step_discussion_viewer import StepDiscussionViewer
     from ..models.step_run_condition import StepRunCondition
+    from ..models.step_score import StepScore
     from ..models.step_score_gate import StepScoreGate
 
 
@@ -107,6 +108,10 @@ class ProposalWorkflowStepInstance:
         score_gate (Union['StepScoreGate', None]): The active step's score against its minimum score threshold, before
             anyone decides: below it, only declining is possible. Null without a threshold, once the step is no longer
             active, and for readers outside the call team, the step's own evaluators included.
+        step_score (Union['StepScore', None]): What the assessment step's submitted work scored the proposal, out of
+            what, and whether it is below the step's passing line. On a call that sums its criteria, and on a step with a
+            passing line; null otherwise, while nothing is scored, and for readers outside the call team, the step's own
+            evaluators included.
         decided_automatically (bool): Whether the system took this allocation decision itself, on a call whose decision
             decides automatically.
         discussion (Union['StepDiscussionViewer', None]): The step's discussion, for a step that has one, as the viewer
@@ -173,6 +178,7 @@ class ProposalWorkflowStepInstance:
     can_suggest_reviewers: bool
     ready_to_complete: bool
     score_gate: Union["StepScoreGate", None]
+    step_score: Union["StepScore", None]
     decided_automatically: bool
     discussion: Union["StepDiscussionViewer", None]
     administrative_checks: Union[None, list["ProposalAdministrativeCheckResult"]]
@@ -181,6 +187,7 @@ class ProposalWorkflowStepInstance:
     def to_dict(self) -> dict[str, Any]:
         from ..models.step_checklist_status import StepChecklistStatus
         from ..models.step_discussion_viewer import StepDiscussionViewer
+        from ..models.step_score import StepScore
         from ..models.step_score_gate import StepScoreGate
 
         uuid = str(self.uuid)
@@ -351,6 +358,12 @@ class ProposalWorkflowStepInstance:
         else:
             score_gate = self.score_gate
 
+        step_score: Union[None, dict[str, Any]]
+        if isinstance(self.step_score, StepScore):
+            step_score = self.step_score.to_dict()
+        else:
+            step_score = self.step_score
+
         decided_automatically = self.decided_automatically
 
         discussion: Union[None, dict[str, Any]]
@@ -428,6 +441,7 @@ class ProposalWorkflowStepInstance:
                 "can_suggest_reviewers": can_suggest_reviewers,
                 "ready_to_complete": ready_to_complete,
                 "score_gate": score_gate,
+                "step_score": step_score,
                 "decided_automatically": decided_automatically,
                 "discussion": discussion,
                 "administrative_checks": administrative_checks,
@@ -442,6 +456,7 @@ class ProposalWorkflowStepInstance:
         from ..models.step_checklist_status import StepChecklistStatus
         from ..models.step_discussion_viewer import StepDiscussionViewer
         from ..models.step_run_condition import StepRunCondition
+        from ..models.step_score import StepScore
         from ..models.step_score_gate import StepScoreGate
 
         d = dict(src_dict)
@@ -758,6 +773,21 @@ class ProposalWorkflowStepInstance:
 
         score_gate = _parse_score_gate(d.pop("score_gate"))
 
+        def _parse_step_score(data: object) -> Union["StepScore", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                step_score_type_1 = StepScore.from_dict(data)
+
+                return step_score_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["StepScore", None], data)
+
+        step_score = _parse_step_score(d.pop("step_score"))
+
         decided_automatically = d.pop("decided_automatically")
 
         def _parse_discussion(data: object) -> Union["StepDiscussionViewer", None]:
@@ -853,6 +883,7 @@ class ProposalWorkflowStepInstance:
             can_suggest_reviewers=can_suggest_reviewers,
             ready_to_complete=ready_to_complete,
             score_gate=score_gate,
+            step_score=step_score,
             decided_automatically=decided_automatically,
             discussion=discussion,
             administrative_checks=administrative_checks,

@@ -12,6 +12,8 @@ class StepScoreGate:
     """
     Attributes:
         score (Union[None, float]): The score the threshold is checked against; null while there is none.
+        max_score (Union[None, float]): The highest the score could be; null while there is no score, or when it
+            averages scores with different maximums.
         threshold (float): The step's minimum score.
         source_step_name (Union[None, str]): The input step the score comes from; null when it is the average of the
             proposal's (or this step's) reviews.
@@ -19,6 +21,7 @@ class StepScoreGate:
     """
 
     score: Union[None, float]
+    max_score: Union[None, float]
     threshold: float
     source_step_name: Union[None, str]
     passes: bool
@@ -27,6 +30,9 @@ class StepScoreGate:
     def to_dict(self) -> dict[str, Any]:
         score: Union[None, float]
         score = self.score
+
+        max_score: Union[None, float]
+        max_score = self.max_score
 
         threshold = self.threshold
 
@@ -40,6 +46,7 @@ class StepScoreGate:
         field_dict.update(
             {
                 "score": score,
+                "max_score": max_score,
                 "threshold": threshold,
                 "source_step_name": source_step_name,
                 "passes": passes,
@@ -59,6 +66,13 @@ class StepScoreGate:
 
         score = _parse_score(d.pop("score"))
 
+        def _parse_max_score(data: object) -> Union[None, float]:
+            if data is None:
+                return data
+            return cast(Union[None, float], data)
+
+        max_score = _parse_max_score(d.pop("max_score"))
+
         threshold = d.pop("threshold")
 
         def _parse_source_step_name(data: object) -> Union[None, str]:
@@ -72,6 +86,7 @@ class StepScoreGate:
 
         step_score_gate = cls(
             score=score,
+            max_score=max_score,
             threshold=threshold,
             source_step_name=source_step_name,
             passes=passes,

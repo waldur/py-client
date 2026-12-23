@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.15.dev.20261223105625
+# Version: 8.1.5-rc.15.dev.20261223181004
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -25211,8 +25211,8 @@ Query parameters (22):
 
 ### proposal_proposals_reopen_contribution
 POST /api/proposal-proposals/{uuid}/reopen_contribution/
-Summary: Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again
-Description: Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome co...
+Summary: Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at
+Description: Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the pro...
 Path parameters:
   - uuid
 Request body: yes
@@ -27210,7 +27210,7 @@ Path parameters:
 ### proposal_protected_calls_workflow_steps_list
 GET /api/proposal-protected-calls/{uuid}/workflow_steps/
 Summary: List workflow steps for a call
-Description: List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score threshold are the call team's: anyone else with a role on the call reads them empty.
+Description: List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score thresholds are the call team's: anyone else with a role on the call reads them empty.
 Path parameters:
   - uuid
 

@@ -69,6 +69,8 @@ class WorkflowDescriptionStep:
         release_to_applicant (bool):
         collects_reviewer_suggestions (bool):
         min_score_threshold (Union[None, str]):
+        passing_score_total (Union[None, str]):
+        passing_score_per_criterion (Union[None, str]):
         checklist (Union['WorkflowDescriptionChecklist', None]):
         criteria (int): How many criteria the step scores.
         status_labels (StepStatusLabels):
@@ -115,6 +117,8 @@ class WorkflowDescriptionStep:
     release_to_applicant: bool
     collects_reviewer_suggestions: bool
     min_score_threshold: Union[None, str]
+    passing_score_total: Union[None, str]
+    passing_score_per_criterion: Union[None, str]
     checklist: Union["WorkflowDescriptionChecklist", None]
     criteria: int
     status_labels: "StepStatusLabels"
@@ -233,6 +237,12 @@ class WorkflowDescriptionStep:
         min_score_threshold: Union[None, str]
         min_score_threshold = self.min_score_threshold
 
+        passing_score_total: Union[None, str]
+        passing_score_total = self.passing_score_total
+
+        passing_score_per_criterion: Union[None, str]
+        passing_score_per_criterion = self.passing_score_per_criterion
+
         checklist: Union[None, dict[str, Any]]
         if isinstance(self.checklist, WorkflowDescriptionChecklist):
             checklist = self.checklist.to_dict()
@@ -298,6 +308,8 @@ class WorkflowDescriptionStep:
                 "release_to_applicant": release_to_applicant,
                 "collects_reviewer_suggestions": collects_reviewer_suggestions,
                 "min_score_threshold": min_score_threshold,
+                "passing_score_total": passing_score_total,
+                "passing_score_per_criterion": passing_score_per_criterion,
                 "checklist": checklist,
                 "criteria": criteria,
                 "status_labels": status_labels,
@@ -506,6 +518,20 @@ class WorkflowDescriptionStep:
 
         min_score_threshold = _parse_min_score_threshold(d.pop("min_score_threshold"))
 
+        def _parse_passing_score_total(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        passing_score_total = _parse_passing_score_total(d.pop("passing_score_total"))
+
+        def _parse_passing_score_per_criterion(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        passing_score_per_criterion = _parse_passing_score_per_criterion(d.pop("passing_score_per_criterion"))
+
         def _parse_checklist(data: object) -> Union["WorkflowDescriptionChecklist", None]:
             if data is None:
                 return data
@@ -581,6 +607,8 @@ class WorkflowDescriptionStep:
             release_to_applicant=release_to_applicant,
             collects_reviewer_suggestions=collects_reviewer_suggestions,
             min_score_threshold=min_score_threshold,
+            passing_score_total=passing_score_total,
+            passing_score_per_criterion=passing_score_per_criterion,
             checklist=checklist,
             criteria=criteria,
             status_labels=status_labels,

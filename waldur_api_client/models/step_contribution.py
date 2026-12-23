@@ -12,6 +12,7 @@ from ..models.step_contribution_status import StepContributionStatus
 if TYPE_CHECKING:
     from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
     from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
+    from ..models.step_contribution_reopening import StepContributionReopening
 
 
 T = TypeVar("T", bound="StepContribution")
@@ -67,6 +68,9 @@ class StepContribution:
             or when none is asked for.
         delegation_candidates (list['ContributionDelegationCandidate']): Who the caller may hand the slot to, when they
             may hand it on; empty otherwise.
+        reopening (Union['StepContributionReopening', None]): The latest time the call's managers reopened the
+            contribution. Null when they never did, and for a reader not told of it: the applicant team, and its
+            contributor's peers unless they work from it.
     """
 
     uuid: UUID
@@ -102,10 +106,12 @@ class StepContribution:
     can_accept: bool
     coi_declaration_text: str
     delegation_candidates: list["ContributionDelegationCandidate"]
+    reopening: Union["StepContributionReopening", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
+        from ..models.step_contribution_reopening import StepContributionReopening
 
         uuid = str(self.uuid)
 
@@ -224,6 +230,12 @@ class StepContribution:
             delegation_candidates_item = delegation_candidates_item_data.to_dict()
             delegation_candidates.append(delegation_candidates_item)
 
+        reopening: Union[None, dict[str, Any]]
+        if isinstance(self.reopening, StepContributionReopening):
+            reopening = self.reopening.to_dict()
+        else:
+            reopening = self.reopening
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -261,6 +273,7 @@ class StepContribution:
                 "can_accept": can_accept,
                 "coi_declaration_text": coi_declaration_text,
                 "delegation_candidates": delegation_candidates,
+                "reopening": reopening,
             }
         )
 
@@ -270,6 +283,7 @@ class StepContribution:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
         from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
+        from ..models.step_contribution_reopening import StepContributionReopening
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
@@ -501,6 +515,21 @@ class StepContribution:
 
             delegation_candidates.append(delegation_candidates_item)
 
+        def _parse_reopening(data: object) -> Union["StepContributionReopening", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reopening_type_1 = StepContributionReopening.from_dict(data)
+
+                return reopening_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["StepContributionReopening", None], data)
+
+        reopening = _parse_reopening(d.pop("reopening"))
+
         step_contribution = cls(
             uuid=uuid,
             proposal_step_uuid=proposal_step_uuid,
@@ -535,6 +564,7 @@ class StepContribution:
             can_accept=can_accept,
             coi_declaration_text=coi_declaration_text,
             delegation_candidates=delegation_candidates,
+            reopening=reopening,
         )
 
         step_contribution.additional_properties = d

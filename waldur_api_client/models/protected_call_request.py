@@ -13,6 +13,7 @@ from ..models.order_author_enum import OrderAuthorEnum
 from ..models.panel_reads_enum import PanelReadsEnum
 from ..models.publish_results_enum import PublishResultsEnum
 from ..models.resource_template_selection_mode_enum import ResourceTemplateSelectionModeEnum
+from ..models.review_score_aggregation_enum import ReviewScoreAggregationEnum
 from ..models.team_scope_enum import TeamScopeEnum
 from ..models.undecided_at_round_completion_enum import UndecidedAtRoundCompletionEnum
 from ..types import UNSET, File, Unset
@@ -128,6 +129,7 @@ class ProtectedCallRequest:
         review_score_step (Union[Unset, float]): The step between two scores of the call's review scale: 1 for whole
             points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once
             the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
+        review_score_aggregation (Union[Unset, ReviewScoreAggregationEnum]):
     """
 
     name: str
@@ -182,6 +184,7 @@ class ProtectedCallRequest:
     review_score_min: Union[Unset, float] = UNSET
     review_score_max: Union[Unset, float] = UNSET
     review_score_step: Union[Unset, float] = UNSET
+    review_score_aggregation: Union[Unset, ReviewScoreAggregationEnum] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -416,6 +419,10 @@ class ProtectedCallRequest:
 
         review_score_step = self.review_score_step
 
+        review_score_aggregation: Union[Unset, str] = UNSET
+        if not isinstance(self.review_score_aggregation, Unset):
+            review_score_aggregation = self.review_score_aggregation.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -524,6 +531,8 @@ class ProtectedCallRequest:
             field_dict["review_score_max"] = review_score_max
         if review_score_step is not UNSET:
             field_dict["review_score_step"] = review_score_step
+        if review_score_aggregation is not UNSET:
+            field_dict["review_score_aggregation"] = review_score_aggregation
 
         return field_dict
 
@@ -863,6 +872,13 @@ class ProtectedCallRequest:
 
         review_score_step = d.pop("review_score_step", UNSET)
 
+        _review_score_aggregation = d.pop("review_score_aggregation", UNSET)
+        review_score_aggregation: Union[Unset, ReviewScoreAggregationEnum]
+        if isinstance(_review_score_aggregation, Unset):
+            review_score_aggregation = UNSET
+        else:
+            review_score_aggregation = ReviewScoreAggregationEnum(_review_score_aggregation)
+
         protected_call_request = cls(
             name=name,
             manager=manager,
@@ -916,6 +932,7 @@ class ProtectedCallRequest:
             review_score_min=review_score_min,
             review_score_max=review_score_max,
             review_score_step=review_score_step,
+            review_score_aggregation=review_score_aggregation,
         )
 
         protected_call_request.additional_properties = d

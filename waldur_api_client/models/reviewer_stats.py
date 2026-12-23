@@ -20,6 +20,7 @@ class ReviewerStats:
         average_review_time_days (Union[None, float]): Mean days from a review's creation to its submission.
         average_score_given (Union[None, float]): Mean overall score of the submitted reviews, in points. Null when they
             were scored on calls with different scales.
+        average_score_given_max (Union[None, float]): The highest average_score_given could be; null when it is null.
         average_score_given_percent (Union[None, float]): Mean overall score of the submitted reviews, as a percentage
             of each review's call scale: 0 for the lowest score, 100 for the highest.
         last_review_date (Union[None, datetime.date]): When the reviewer last submitted a review.
@@ -30,6 +31,7 @@ class ReviewerStats:
     total_reviews_timeout: int
     average_review_time_days: Union[None, float]
     average_score_given: Union[None, float]
+    average_score_given_max: Union[None, float]
     average_score_given_percent: Union[None, float]
     last_review_date: Union[None, datetime.date]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -46,6 +48,9 @@ class ReviewerStats:
 
         average_score_given: Union[None, float]
         average_score_given = self.average_score_given
+
+        average_score_given_max: Union[None, float]
+        average_score_given_max = self.average_score_given_max
 
         average_score_given_percent: Union[None, float]
         average_score_given_percent = self.average_score_given_percent
@@ -65,6 +70,7 @@ class ReviewerStats:
                 "total_reviews_timeout": total_reviews_timeout,
                 "average_review_time_days": average_review_time_days,
                 "average_score_given": average_score_given,
+                "average_score_given_max": average_score_given_max,
                 "average_score_given_percent": average_score_given_percent,
                 "last_review_date": last_review_date,
             }
@@ -95,6 +101,13 @@ class ReviewerStats:
 
         average_score_given = _parse_average_score_given(d.pop("average_score_given"))
 
+        def _parse_average_score_given_max(data: object) -> Union[None, float]:
+            if data is None:
+                return data
+            return cast(Union[None, float], data)
+
+        average_score_given_max = _parse_average_score_given_max(d.pop("average_score_given_max"))
+
         def _parse_average_score_given_percent(data: object) -> Union[None, float]:
             if data is None:
                 return data
@@ -123,6 +136,7 @@ class ReviewerStats:
             total_reviews_timeout=total_reviews_timeout,
             average_review_time_days=average_review_time_days,
             average_score_given=average_score_given,
+            average_score_given_max=average_score_given_max,
             average_score_given_percent=average_score_given_percent,
             last_review_date=last_review_date,
         )

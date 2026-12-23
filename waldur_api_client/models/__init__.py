@@ -2679,6 +2679,7 @@ from .panel_reads_enum import PanelReadsEnum
 from .partition_qo_s_item_request import PartitionQoSItemRequest
 from .partition_summary import PartitionSummary
 from .partition_summary_request import PartitionSummaryRequest
+from .passing_line_failure import PassingLineFailure
 from .passkey_assertion_finish_request import PasskeyAssertionFinishRequest
 from .passkey_assertion_finish_request_credential import PasskeyAssertionFinishRequestCredential
 from .passkey_ceremony_options import PasskeyCeremonyOptions
@@ -3768,6 +3769,7 @@ from .review_comment_request import ReviewCommentRequest
 from .review_criterion import ReviewCriterion
 from .review_reject_request import ReviewRejectRequest
 from .review_scale import ReviewScale
+from .review_score_aggregation_enum import ReviewScoreAggregationEnum
 from .review_submit_request import ReviewSubmitRequest
 from .review_submit_request_criteria_scores import ReviewSubmitRequestCriteriaScores
 from .reviewer_affiliation import ReviewerAffiliation
@@ -4192,6 +4194,7 @@ from .step_checklist import StepChecklist
 from .step_checklist_status import StepChecklistStatus
 from .step_contribution import StepContribution
 from .step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
+from .step_contribution_reopening import StepContributionReopening
 from .step_contribution_status import StepContributionStatus
 from .step_contribution_with_answers import StepContributionWithAnswers
 from .step_contribution_with_answers_recommended_limits_type_0 import StepContributionWithAnswersRecommendedLimitsType0
@@ -4207,6 +4210,7 @@ from .step_kind_notification_rule import StepKindNotificationRule
 from .step_outcome_set import StepOutcomeSet
 from .step_run_condition import StepRunCondition
 from .step_run_condition_request import StepRunConditionRequest
+from .step_score import StepScore
 from .step_score_gate import StepScoreGate
 from .step_status_labels import StepStatusLabels
 from .step_status_labels_request import StepStatusLabelsRequest
@@ -7188,6 +7192,7 @@ __all__ = (
     "PartitionQoSItemRequest",
     "PartitionSummary",
     "PartitionSummaryRequest",
+    "PassingLineFailure",
     "PasskeyAssertionFinishRequest",
     "PasskeyAssertionFinishRequestCredential",
     "PasskeyCeremonyOptions",
@@ -8264,6 +8269,7 @@ __all__ = (
     "ReviewerSuggestionTopMatchingProposalRequest",
     "ReviewRejectRequest",
     "ReviewScale",
+    "ReviewScoreAggregationEnum",
     "ReviewSubmitRequest",
     "ReviewSubmitRequestCriteriaScores",
     "RichTextToolbarLevelEnum",
@@ -8639,6 +8645,7 @@ __all__ = (
     "StepChecklistStatus",
     "StepContribution",
     "StepContributionRecommendedLimitsType0",
+    "StepContributionReopening",
     "StepContributionStatus",
     "StepContributionWithAnswers",
     "StepContributionWithAnswersRecommendedLimitsType0",
@@ -8654,6 +8661,7 @@ __all__ = (
     "StepOutcomeSet",
     "StepRunCondition",
     "StepRunConditionRequest",
+    "StepScore",
     "StepScoreGate",
     "StepStatusLabels",
     "StepStatusLabelsRequest",

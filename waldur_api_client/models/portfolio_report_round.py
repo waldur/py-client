@@ -28,6 +28,7 @@ class PortfolioReportRound:
         scored_reviews (int): Submitted reviews with an overall score.
         mean_score (Union[None, float]): Mean overall score of the submitted reviews, in points. Null when they were
             scored on calls with different scales.
+        mean_score_max (Union[None, float]): The highest mean_score could be; null when it is null.
         mean_score_percent (Union[None, float]): Mean overall score of the submitted reviews, as a percentage of each
             review's call scale: 0 for the lowest score, 100 for the highest.
         active_rounds (int): Rounds open for submissions now: within their submission window, of an active call.
@@ -50,6 +51,7 @@ class PortfolioReportRound:
     success_rate: Union[None, float]
     scored_reviews: int
     mean_score: Union[None, float]
+    mean_score_max: Union[None, float]
     mean_score_percent: Union[None, float]
     active_rounds: int
     round_uuid: UUID
@@ -86,6 +88,9 @@ class PortfolioReportRound:
         mean_score: Union[None, float]
         mean_score = self.mean_score
 
+        mean_score_max: Union[None, float]
+        mean_score_max = self.mean_score_max
+
         mean_score_percent: Union[None, float]
         mean_score_percent = self.mean_score_percent
 
@@ -121,6 +126,7 @@ class PortfolioReportRound:
                 "success_rate": success_rate,
                 "scored_reviews": scored_reviews,
                 "mean_score": mean_score,
+                "mean_score_max": mean_score_max,
                 "mean_score_percent": mean_score_percent,
                 "active_rounds": active_rounds,
                 "round_uuid": round_uuid,
@@ -170,6 +176,13 @@ class PortfolioReportRound:
 
         mean_score = _parse_mean_score(d.pop("mean_score"))
 
+        def _parse_mean_score_max(data: object) -> Union[None, float]:
+            if data is None:
+                return data
+            return cast(Union[None, float], data)
+
+        mean_score_max = _parse_mean_score_max(d.pop("mean_score_max"))
+
         def _parse_mean_score_percent(data: object) -> Union[None, float]:
             if data is None:
                 return data
@@ -215,6 +228,7 @@ class PortfolioReportRound:
             success_rate=success_rate,
             scored_reviews=scored_reviews,
             mean_score=mean_score,
+            mean_score_max=mean_score_max,
             mean_score_percent=mean_score_percent,
             active_rounds=active_rounds,
             round_uuid=round_uuid,

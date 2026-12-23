@@ -75,6 +75,11 @@ class CallWorkflowStepRequest:
             scores its own submitted reviews. A step without contributors that reads input steps takes the score of the
             latest completed input step that has one: the average of its reviews, else of the rating answers in its
             checklists. Otherwise all the proposal's submitted reviews count.
+        passing_score_total (Union[None, Unset, str]): Passing line: the lowest score the step may give a proposal. A
+            proposal below it is marked for the call team; nothing is blocked or rejected.
+        passing_score_per_criterion (Union[None, Unset, str]): Passing line: the lowest score each criterion of the
+            step, or each rating question of its form, may have, averaged over the step's submitted work. A proposal below
+            it is marked for the call team; nothing is blocked or rejected.
         applicant_visible (Union[Unset, bool]): Whether the applicant can see step details (not just status).
         applicant_visibility_timing (Union[Unset, ApplicantVisibilityTimingEnum]):
         completer (Union[BlankEnum, None, ResponsibleRoleEnum, Unset]): Role expected to complete this step.
@@ -159,6 +164,8 @@ class CallWorkflowStepRequest:
     on_deadline: Union[Unset, OnDeadlineEnum] = UNSET
     min_reviewers: Union[None, Unset, int] = UNSET
     min_score_threshold: Union[None, Unset, str] = UNSET
+    passing_score_total: Union[None, Unset, str] = UNSET
+    passing_score_per_criterion: Union[None, Unset, str] = UNSET
     applicant_visible: Union[Unset, bool] = UNSET
     applicant_visibility_timing: Union[Unset, ApplicantVisibilityTimingEnum] = UNSET
     completer: Union[BlankEnum, None, ResponsibleRoleEnum, Unset] = UNSET
@@ -278,6 +285,18 @@ class CallWorkflowStepRequest:
             min_score_threshold = UNSET
         else:
             min_score_threshold = self.min_score_threshold
+
+        passing_score_total: Union[None, Unset, str]
+        if isinstance(self.passing_score_total, Unset):
+            passing_score_total = UNSET
+        else:
+            passing_score_total = self.passing_score_total
+
+        passing_score_per_criterion: Union[None, Unset, str]
+        if isinstance(self.passing_score_per_criterion, Unset):
+            passing_score_per_criterion = UNSET
+        else:
+            passing_score_per_criterion = self.passing_score_per_criterion
 
         applicant_visible = self.applicant_visible
 
@@ -455,6 +474,10 @@ class CallWorkflowStepRequest:
             field_dict["min_reviewers"] = min_reviewers
         if min_score_threshold is not UNSET:
             field_dict["min_score_threshold"] = min_score_threshold
+        if passing_score_total is not UNSET:
+            field_dict["passing_score_total"] = passing_score_total
+        if passing_score_per_criterion is not UNSET:
+            field_dict["passing_score_per_criterion"] = passing_score_per_criterion
         if applicant_visible is not UNSET:
             field_dict["applicant_visible"] = applicant_visible
         if applicant_visibility_timing is not UNSET:
@@ -642,6 +665,24 @@ class CallWorkflowStepRequest:
             return cast(Union[None, Unset, str], data)
 
         min_score_threshold = _parse_min_score_threshold(d.pop("min_score_threshold", UNSET))
+
+        def _parse_passing_score_total(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        passing_score_total = _parse_passing_score_total(d.pop("passing_score_total", UNSET))
+
+        def _parse_passing_score_per_criterion(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        passing_score_per_criterion = _parse_passing_score_per_criterion(d.pop("passing_score_per_criterion", UNSET))
 
         applicant_visible = d.pop("applicant_visible", UNSET)
 
@@ -863,6 +904,8 @@ class CallWorkflowStepRequest:
             on_deadline=on_deadline,
             min_reviewers=min_reviewers,
             min_score_threshold=min_score_threshold,
+            passing_score_total=passing_score_total,
+            passing_score_per_criterion=passing_score_per_criterion,
             applicant_visible=applicant_visible,
             applicant_visibility_timing=applicant_visibility_timing,
             completer=completer,

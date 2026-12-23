@@ -62,6 +62,7 @@ class ProtectedCallFieldEnum(str, Enum):
     REVIEWER_ELIGIBILITY = "reviewer_eligibility"
     REVIEWER_IDENTITY_VISIBLE_TO_SUBMITTERS = "reviewer_identity_visible_to_submitters"
     REVIEWS_VISIBLE_TO_SUBMITTERS = "reviews_visible_to_submitters"
+    REVIEW_SCORE_AGGREGATION = "review_score_aggregation"
     REVIEW_SCORE_MAX = "review_score_max"
     REVIEW_SCORE_MIN = "review_score_min"
     REVIEW_SCORE_STEP = "review_score_step"

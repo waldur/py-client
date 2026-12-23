@@ -13,6 +13,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.proposal_ranking_recommended_resources import ProposalRankingRecommendedResources
     from ..models.recommended_offering import RecommendedOffering
+    from ..models.step_score import StepScore
 
 
 T = TypeVar("T", bound="ProposalRanking")
@@ -39,6 +40,9 @@ class ProposalRanking:
         rank (int):
         recommended_resources_detail (list['RecommendedOffering']): The recommendation named for reading: per requested
             offering, its name and each recommended component's name, unit and amount.
+        step_scores (list['StepScore']): What the call's assessment steps scored the proposal, and whether it is below a
+            step's passing line. Listed on a call that sums its criteria, and for steps with a passing line; empty
+            otherwise, and for readers outside the call team.
         created_by_name (Union[None, str]):
         is_locked (bool):
         created (datetime.datetime):
@@ -71,6 +75,7 @@ class ProposalRanking:
     meeting_note_title: Union[None, str]
     rank: int
     recommended_resources_detail: list["RecommendedOffering"]
+    step_scores: list["StepScore"]
     created_by_name: Union[None, str]
     is_locked: bool
     created: datetime.datetime
@@ -123,6 +128,11 @@ class ProposalRanking:
             recommended_resources_detail_item = recommended_resources_detail_item_data.to_dict()
             recommended_resources_detail.append(recommended_resources_detail_item)
 
+        step_scores = []
+        for step_scores_item_data in self.step_scores:
+            step_scores_item = step_scores_item_data.to_dict()
+            step_scores.append(step_scores_item)
+
         created_by_name: Union[None, str]
         created_by_name = self.created_by_name
 
@@ -172,6 +182,7 @@ class ProposalRanking:
                 "meeting_note_title": meeting_note_title,
                 "rank": rank,
                 "recommended_resources_detail": recommended_resources_detail,
+                "step_scores": step_scores,
                 "created_by_name": created_by_name,
                 "is_locked": is_locked,
                 "created": created,
@@ -193,6 +204,7 @@ class ProposalRanking:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.proposal_ranking_recommended_resources import ProposalRankingRecommendedResources
         from ..models.recommended_offering import RecommendedOffering
+        from ..models.step_score import StepScore
 
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
@@ -254,6 +266,13 @@ class ProposalRanking:
             recommended_resources_detail_item = RecommendedOffering.from_dict(recommended_resources_detail_item_data)
 
             recommended_resources_detail.append(recommended_resources_detail_item)
+
+        step_scores = []
+        _step_scores = d.pop("step_scores")
+        for step_scores_item_data in _step_scores:
+            step_scores_item = StepScore.from_dict(step_scores_item_data)
+
+            step_scores.append(step_scores_item)
 
         def _parse_created_by_name(data: object) -> Union[None, str]:
             if data is None:
@@ -320,6 +339,7 @@ class ProposalRanking:
             meeting_note_title=meeting_note_title,
             rank=rank,
             recommended_resources_detail=recommended_resources_detail,
+            step_scores=step_scores,
             created_by_name=created_by_name,
             is_locked=is_locked,
             created=created,

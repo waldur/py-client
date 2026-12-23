@@ -70,7 +70,7 @@ def sync_detailed(
     page_size: Union[Unset, int] = UNSET,
 ) -> Response[list["CallWorkflowStep"]]:
     """List workflow steps for a call. Who holds each step's completer role, its notification rules, status
-    labels, run condition and score threshold are the call team's: anyone else with a role on the call
+    labels, run condition and score thresholds are the call team's: anyone else with a role on the call
     reads them empty.
 
     Args:
@@ -107,7 +107,7 @@ def sync(
     page_size: Union[Unset, int] = UNSET,
 ) -> list["CallWorkflowStep"]:
     """List workflow steps for a call. Who holds each step's completer role, its notification rules, status
-    labels, run condition and score threshold are the call team's: anyone else with a role on the call
+    labels, run condition and score thresholds are the call team's: anyone else with a role on the call
     reads them empty.
 
     Args:
@@ -139,7 +139,7 @@ async def asyncio_detailed(
     page_size: Union[Unset, int] = UNSET,
 ) -> Response[list["CallWorkflowStep"]]:
     """List workflow steps for a call. Who holds each step's completer role, its notification rules, status
-    labels, run condition and score threshold are the call team's: anyone else with a role on the call
+    labels, run condition and score thresholds are the call team's: anyone else with a role on the call
     reads them empty.
 
     Args:
@@ -174,7 +174,7 @@ async def asyncio(
     page_size: Union[Unset, int] = UNSET,
 ) -> list["CallWorkflowStep"]:
     """List workflow steps for a call. Who holds each step's completer role, its notification rules, status
-    labels, run condition and score threshold are the call team's: anyone else with a role on the call
+    labels, run condition and score thresholds are the call team's: anyone else with a role on the call
     reads them empty.
 
     Args:
