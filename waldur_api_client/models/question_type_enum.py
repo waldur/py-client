@@ -3,6 +3,7 @@ from enum import Enum
 
 class QuestionTypeEnum(str, Enum):
     BOOLEAN = "boolean"
+    CONFIRMATION = "confirmation"
     COUNTRY = "country"
     DATE = "date"
     DATETIME = "datetime"

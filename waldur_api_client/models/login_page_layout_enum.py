@@ -7,6 +7,7 @@ class LoginPageLayoutEnum(str, Enum):
     BRAND_PATTERN = "brand-pattern"
     CAROUSEL = "carousel"
     CENTERED_CARD = "centered-card"
+    CHRISTMAS = "christmas"
     DIAGONAL = "diagonal"
     DUOTONE = "duotone"
     FULL_HERO = "full-hero"
