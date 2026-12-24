@@ -101,6 +101,10 @@ Build Python SDK:
     - rm -rf gen-client
     - echo "Compiling generated Python module..."
     - python -m py_compile $(find generated/waldur_api_client -name "*.py")
+    # py_compile only checks syntax: file downloads that passed text to BytesIO
+    # reached PyPI. Fix type errors in the generator, never in the generated code.
+    - uv pip install --system ty==1.5.0
+    - ty check --python "$(which python)" generated/waldur_api_client
     # Defining and resolving every TypedDict catches invalid annotations that py_compile misses.
     - |
       python - << 'EOF'
