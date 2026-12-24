@@ -1,8 +1,10 @@
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ResourceSwitchPlanRequest")
 
@@ -12,13 +14,19 @@ class ResourceSwitchPlanRequest:
     """
     Attributes:
         plan (str):
+        accepting_terms_of_service (Union[Unset, bool]): Records the caller's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the action does not need it. Default: False.
     """
 
     plan: str
+    accepting_terms_of_service: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         plan = self.plan
+
+        accepting_terms_of_service = self.accepting_terms_of_service
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -27,6 +35,8 @@ class ResourceSwitchPlanRequest:
                 "plan": plan,
             }
         )
+        if accepting_terms_of_service is not UNSET:
+            field_dict["accepting_terms_of_service"] = accepting_terms_of_service
 
         return field_dict
 
@@ -35,8 +45,11 @@ class ResourceSwitchPlanRequest:
         d = dict(src_dict)
         plan = d.pop("plan")
 
+        accepting_terms_of_service = d.pop("accepting_terms_of_service", UNSET)
+
         resource_switch_plan_request = cls(
             plan=plan,
+            accepting_terms_of_service=accepting_terms_of_service,
         )
 
         resource_switch_plan_request.additional_properties = d

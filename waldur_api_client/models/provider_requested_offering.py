@@ -67,6 +67,8 @@ class ProviderRequestedOffering:
         pools (list['CallPoolSummary']): How much of each component the call awards, overall or per round.
         default_delegate_uuid (Union[None, UUID]):
         default_delegate_name (Union[None, str]):
+        contact_email (str): Where the provider is reached about awards on this offering, such as the conditions it
+            accepted a proposal under. The offering's managers when empty.
         attributes (Union[Unset, ProviderRequestedOfferingAttributes]):
         require_purchase_order (Union[Unset, bool]): Whether a purchase order must accompany a resource request for this
             offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and
@@ -110,6 +112,7 @@ class ProviderRequestedOffering:
     pools: list["CallPoolSummary"]
     default_delegate_uuid: Union[None, UUID]
     default_delegate_name: Union[None, str]
+    contact_email: str
     attributes: Union[Unset, "ProviderRequestedOfferingAttributes"] = UNSET
     require_purchase_order: Union[Unset, bool] = UNSET
     optional_to_accept: Union[Unset, bool] = UNSET
@@ -214,6 +217,8 @@ class ProviderRequestedOffering:
         default_delegate_name: Union[None, str]
         default_delegate_name = self.default_delegate_name
 
+        contact_email = self.contact_email
+
         attributes: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.attributes, Unset):
             attributes = self.attributes.to_dict()
@@ -262,6 +267,7 @@ class ProviderRequestedOffering:
                 "pools": pools,
                 "default_delegate_uuid": default_delegate_uuid,
                 "default_delegate_name": default_delegate_name,
+                "contact_email": contact_email,
             }
         )
         if attributes is not UNSET:
@@ -428,6 +434,8 @@ class ProviderRequestedOffering:
 
         default_delegate_name = _parse_default_delegate_name(d.pop("default_delegate_name"))
 
+        contact_email = d.pop("contact_email")
+
         _attributes = d.pop("attributes", UNSET)
         attributes: Union[Unset, ProviderRequestedOfferingAttributes]
         if isinstance(_attributes, Unset):
@@ -476,6 +484,7 @@ class ProviderRequestedOffering:
             pools=pools,
             default_delegate_uuid=default_delegate_uuid,
             default_delegate_name=default_delegate_name,
+            contact_email=contact_email,
             attributes=attributes,
             require_purchase_order=require_purchase_order,
             optional_to_accept=optional_to_accept,

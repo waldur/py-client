@@ -7,7 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.order_uuid import OrderUUID
-from ...models.resource_options_request import ResourceOptionsRequest
+from ...models.resource_update_options_request import ResourceUpdateOptionsRequest
 from ...models.status import Status
 from ...types import Response
 
@@ -15,7 +15,7 @@ from ...types import Response
 def _get_kwargs(
     uuid: UUID,
     *,
-    body: ResourceOptionsRequest,
+    body: ResourceUpdateOptionsRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -66,7 +66,7 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceOptionsRequest,
+    body: ResourceUpdateOptionsRequest,
 ) -> Response[Union[Any, OrderUUID, Status]]:
     """Update resource options
 
@@ -75,7 +75,7 @@ def sync_detailed(
 
     Args:
         uuid (UUID):
-        body (ResourceOptionsRequest):
+        body (ResourceUpdateOptionsRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -101,7 +101,7 @@ def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceOptionsRequest,
+    body: ResourceUpdateOptionsRequest,
 ) -> Union[Any, OrderUUID, Status]:
     """Update resource options
 
@@ -110,7 +110,7 @@ def sync(
 
     Args:
         uuid (UUID):
-        body (ResourceOptionsRequest):
+        body (ResourceUpdateOptionsRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -131,7 +131,7 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceOptionsRequest,
+    body: ResourceUpdateOptionsRequest,
 ) -> Response[Union[Any, OrderUUID, Status]]:
     """Update resource options
 
@@ -140,7 +140,7 @@ async def asyncio_detailed(
 
     Args:
         uuid (UUID):
-        body (ResourceOptionsRequest):
+        body (ResourceUpdateOptionsRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -164,7 +164,7 @@ async def asyncio(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceOptionsRequest,
+    body: ResourceUpdateOptionsRequest,
 ) -> Union[Any, OrderUUID, Status]:
     """Update resource options
 
@@ -173,7 +173,7 @@ async def asyncio(
 
     Args:
         uuid (UUID):
-        body (ResourceOptionsRequest):
+        body (ResourceUpdateOptionsRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.

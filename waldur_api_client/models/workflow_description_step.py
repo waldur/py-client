@@ -8,6 +8,7 @@ from ..models.automatic_decision_guard_enum import AutomaticDecisionGuardEnum
 from ..models.workflow_phase_enum import WorkflowPhaseEnum
 
 if TYPE_CHECKING:
+    from ..models.evaluation_track import EvaluationTrack
     from ..models.step_status_labels import StepStatusLabels
     from ..models.workflow_description_applicant import WorkflowDescriptionApplicant
     from ..models.workflow_description_checklist import WorkflowDescriptionChecklist
@@ -45,6 +46,7 @@ class WorkflowDescriptionStep:
         transition_mode (Union[None, str]):
         duration_in_days (Union[None, int]):
         run_condition (Union['WorkflowDescriptionRunCondition', None]):
+        evaluation_tracks (list['EvaluationTrack']): The evaluation tracks the step gives proposals.
         input_steps (list[str]):
         approved_by_step (Union[None, str]): The input step whose contributors approve this step's contribution before
             it completes; null when nobody does.
@@ -71,6 +73,8 @@ class WorkflowDescriptionStep:
         coi_declaration (Union['WorkflowDescriptionCoiDeclaration', None]): The conflict-of-interest declaration the
             step's evaluators confirm; null on a step asking for none.
         release_to_applicant (bool):
+        starts_from_resubmission (bool): Whether the step's report on a resubmission starts from the one on the earlier
+            proposal.
         collects_reviewer_suggestions (bool):
         min_score_threshold (Union[None, str]):
         passing_score_total (Union[None, str]):
@@ -100,6 +104,7 @@ class WorkflowDescriptionStep:
     transition_mode: Union[None, str]
     duration_in_days: Union[None, int]
     run_condition: Union["WorkflowDescriptionRunCondition", None]
+    evaluation_tracks: list["EvaluationTrack"]
     input_steps: list[str]
     approved_by_step: Union[None, str]
     is_allocation_decision: bool
@@ -121,6 +126,7 @@ class WorkflowDescriptionStep:
     requires_coi_confirmation: bool
     coi_declaration: Union["WorkflowDescriptionCoiDeclaration", None]
     release_to_applicant: bool
+    starts_from_resubmission: bool
     collects_reviewer_suggestions: bool
     min_score_threshold: Union[None, str]
     passing_score_total: Union[None, str]
@@ -185,6 +191,11 @@ class WorkflowDescriptionStep:
         else:
             run_condition = self.run_condition
 
+        evaluation_tracks = []
+        for evaluation_tracks_item_data in self.evaluation_tracks:
+            evaluation_tracks_item = evaluation_tracks_item_data.to_dict()
+            evaluation_tracks.append(evaluation_tracks_item)
+
         input_steps = self.input_steps
 
         approved_by_step: Union[None, str]
@@ -243,6 +254,8 @@ class WorkflowDescriptionStep:
 
         release_to_applicant = self.release_to_applicant
 
+        starts_from_resubmission = self.starts_from_resubmission
+
         collects_reviewer_suggestions = self.collects_reviewer_suggestions
 
         min_score_threshold: Union[None, str]
@@ -298,6 +311,7 @@ class WorkflowDescriptionStep:
                 "transition_mode": transition_mode,
                 "duration_in_days": duration_in_days,
                 "run_condition": run_condition,
+                "evaluation_tracks": evaluation_tracks,
                 "input_steps": input_steps,
                 "approved_by_step": approved_by_step,
                 "is_allocation_decision": is_allocation_decision,
@@ -319,6 +333,7 @@ class WorkflowDescriptionStep:
                 "requires_coi_confirmation": requires_coi_confirmation,
                 "coi_declaration": coi_declaration,
                 "release_to_applicant": release_to_applicant,
+                "starts_from_resubmission": starts_from_resubmission,
                 "collects_reviewer_suggestions": collects_reviewer_suggestions,
                 "min_score_threshold": min_score_threshold,
                 "passing_score_total": passing_score_total,
@@ -337,6 +352,7 @@ class WorkflowDescriptionStep:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.evaluation_track import EvaluationTrack
         from ..models.step_status_labels import StepStatusLabels
         from ..models.workflow_description_applicant import WorkflowDescriptionApplicant
         from ..models.workflow_description_checklist import WorkflowDescriptionChecklist
@@ -429,6 +445,13 @@ class WorkflowDescriptionStep:
             return cast(Union["WorkflowDescriptionRunCondition", None], data)
 
         run_condition = _parse_run_condition(d.pop("run_condition"))
+
+        evaluation_tracks = []
+        _evaluation_tracks = d.pop("evaluation_tracks")
+        for evaluation_tracks_item_data in _evaluation_tracks:
+            evaluation_tracks_item = EvaluationTrack.from_dict(evaluation_tracks_item_data)
+
+            evaluation_tracks.append(evaluation_tracks_item)
 
         input_steps = cast(list[str], d.pop("input_steps"))
 
@@ -531,6 +554,8 @@ class WorkflowDescriptionStep:
 
         release_to_applicant = d.pop("release_to_applicant")
 
+        starts_from_resubmission = d.pop("starts_from_resubmission")
+
         collects_reviewer_suggestions = d.pop("collects_reviewer_suggestions")
 
         def _parse_min_score_threshold(data: object) -> Union[None, str]:
@@ -608,6 +633,7 @@ class WorkflowDescriptionStep:
             transition_mode=transition_mode,
             duration_in_days=duration_in_days,
             run_condition=run_condition,
+            evaluation_tracks=evaluation_tracks,
             input_steps=input_steps,
             approved_by_step=approved_by_step,
             is_allocation_decision=is_allocation_decision,
@@ -629,6 +655,7 @@ class WorkflowDescriptionStep:
             requires_coi_confirmation=requires_coi_confirmation,
             coi_declaration=coi_declaration,
             release_to_applicant=release_to_applicant,
+            starts_from_resubmission=starts_from_resubmission,
             collects_reviewer_suggestions=collects_reviewer_suggestions,
             min_score_threshold=min_score_threshold,
             passing_score_total=passing_score_total,

@@ -16,6 +16,7 @@ class WorkflowDescriptionAlwaysSent:
         audience (list[str]):
         mail_types (list[str]): Keys of the mail types a call may word for this mail.
         customised (bool): Whether the call words one of them itself.
+        switched_off (list[str]): Those of the mail types the call switched off.
     """
 
     task: str
@@ -23,6 +24,7 @@ class WorkflowDescriptionAlwaysSent:
     audience: list[str]
     mail_types: list[str]
     customised: bool
+    switched_off: list[str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,6 +38,8 @@ class WorkflowDescriptionAlwaysSent:
 
         customised = self.customised
 
+        switched_off = self.switched_off
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -45,6 +49,7 @@ class WorkflowDescriptionAlwaysSent:
                 "audience": audience,
                 "mail_types": mail_types,
                 "customised": customised,
+                "switched_off": switched_off,
             }
         )
 
@@ -63,12 +68,15 @@ class WorkflowDescriptionAlwaysSent:
 
         customised = d.pop("customised")
 
+        switched_off = cast(list[str], d.pop("switched_off"))
+
         workflow_description_always_sent = cls(
             task=task,
             event=event,
             audience=audience,
             mail_types=mail_types,
             customised=customised,
+            switched_off=switched_off,
         )
 
         workflow_description_always_sent.additional_properties = d

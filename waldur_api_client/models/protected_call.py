@@ -151,6 +151,12 @@ class ProtectedCall:
         applicant_cc_roles (Union[Unset, list[str]]): Names of the proposal roles whose holders are copied (Cc) on every
             mail to the applicant about a proposal: PROPOSAL.MANAGER for the principal investigator, PROPOSAL.ADMIN for the
             proposal administrators. Only the proposal's current team is copied. Empty copies nobody.
+        contact_email (Union[Unset, str]): The mailbox of the office running the call, copied (Cc) on the mail about the
+            conditions of an award. Empty copies nobody.
+        predecessor_calls (Union[Unset, list[UUID]]): Earlier calls whose proposals can be resubmitted to this one,
+            besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone
+            else.
+        predecessor_call_names (Union[Unset, list[str]]): The names of predecessor_calls, in the same order.
         target_decision_days (Union[None, Unset, int]): Days from a round's cut-off to its decision the workflow is
             planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
         extra_non_working_days (Union[Unset, list['NonWorkingPeriod']]): Days not worked in this call besides its
@@ -246,6 +252,9 @@ class ProtectedCall:
     adoption_required: Union[Unset, bool] = UNSET
     budget_enforcement: Union[Unset, BudgetEnforcementEnum] = UNSET
     applicant_cc_roles: Union[Unset, list[str]] = UNSET
+    contact_email: Union[Unset, str] = UNSET
+    predecessor_calls: Union[Unset, list[UUID]] = UNSET
+    predecessor_call_names: Union[Unset, list[str]] = UNSET
     target_decision_days: Union[None, Unset, int] = UNSET
     extra_non_working_days: Union[Unset, list["NonWorkingPeriod"]] = UNSET
     review_score_min: Union[Unset, float] = UNSET
@@ -579,6 +588,19 @@ class ProtectedCall:
         if not isinstance(self.applicant_cc_roles, Unset):
             applicant_cc_roles = self.applicant_cc_roles
 
+        contact_email = self.contact_email
+
+        predecessor_calls: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.predecessor_calls, Unset):
+            predecessor_calls = []
+            for predecessor_calls_item_data in self.predecessor_calls:
+                predecessor_calls_item = str(predecessor_calls_item_data)
+                predecessor_calls.append(predecessor_calls_item)
+
+        predecessor_call_names: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.predecessor_call_names, Unset):
+            predecessor_call_names = self.predecessor_call_names
+
         target_decision_days: Union[None, Unset, int]
         if isinstance(self.target_decision_days, Unset):
             target_decision_days = UNSET
@@ -784,6 +806,12 @@ class ProtectedCall:
             field_dict["budget_enforcement"] = budget_enforcement
         if applicant_cc_roles is not UNSET:
             field_dict["applicant_cc_roles"] = applicant_cc_roles
+        if contact_email is not UNSET:
+            field_dict["contact_email"] = contact_email
+        if predecessor_calls is not UNSET:
+            field_dict["predecessor_calls"] = predecessor_calls
+        if predecessor_call_names is not UNSET:
+            field_dict["predecessor_call_names"] = predecessor_call_names
         if target_decision_days is not UNSET:
             field_dict["target_decision_days"] = target_decision_days
         if extra_non_working_days is not UNSET:
@@ -1282,6 +1310,17 @@ class ProtectedCall:
 
         applicant_cc_roles = cast(list[str], d.pop("applicant_cc_roles", UNSET))
 
+        contact_email = d.pop("contact_email", UNSET)
+
+        predecessor_calls = []
+        _predecessor_calls = d.pop("predecessor_calls", UNSET)
+        for predecessor_calls_item_data in _predecessor_calls or []:
+            predecessor_calls_item = UUID(predecessor_calls_item_data)
+
+            predecessor_calls.append(predecessor_calls_item)
+
+        predecessor_call_names = cast(list[str], d.pop("predecessor_call_names", UNSET))
+
         def _parse_target_decision_days(data: object) -> Union[None, Unset, int]:
             if data is None:
                 return data
@@ -1438,6 +1477,9 @@ class ProtectedCall:
             adoption_required=adoption_required,
             budget_enforcement=budget_enforcement,
             applicant_cc_roles=applicant_cc_roles,
+            contact_email=contact_email,
+            predecessor_calls=predecessor_calls,
+            predecessor_call_names=predecessor_call_names,
             target_decision_days=target_decision_days,
             extra_non_working_days=extra_non_working_days,
             review_score_min=review_score_min,

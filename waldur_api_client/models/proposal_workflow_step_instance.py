@@ -16,6 +16,7 @@ from ..models.skipped_reason_enum import SkippedReasonEnum
 from ..models.workflow_phase_enum import WorkflowPhaseEnum
 
 if TYPE_CHECKING:
+    from ..models.evaluation_track import EvaluationTrack
     from ..models.proposal_administrative_check_result import ProposalAdministrativeCheckResult
     from ..models.step_checklist_status import StepChecklistStatus
     from ..models.step_discussion_viewer import StepDiscussionViewer
@@ -46,6 +47,13 @@ class ProposalWorkflowStepInstance:
         run_condition (StepRunCondition):
         skipped_reason (Union[None, SkippedReasonEnum]): Why a skipped step did not run: 'condition_not_met' when its
             run condition did not hold. Null otherwise.
+        evaluation_tracks (list['EvaluationTrack']): The evaluation tracks the step gives proposals, for whoever may
+            complete it or oversees the call; empty for everyone else, and on a step that assigns none.
+        suggested_evaluation_track (Union[None, str]): The one of evaluation_tracks the proposal takes when nobody picks
+            one: the track it has, the one for resubmissions when it is confirmed to resubmit a proposal with a report to
+            start from, else the default. Null once the step has ended, and where evaluation_tracks is empty.
+        evaluation_track_changeable (bool): On the completed step that assigned the proposal's evaluation track: whether
+            the caller may still change it.
         status_label (Union[None, str]): What the call configured the caller's dashboard to call the step in its state:
             the applicant team's labels on a step visible to them and on the allocation decision, else the evaluators'. Null
             to fall back to the computed label.
@@ -97,6 +105,9 @@ class ProposalWorkflowStepInstance:
         released_at (Union[None, datetime.datetime]): When the step's report was released to the applicant.
         can_release (bool): Whether the caller may release the step's report to the applicant now: its completer or
             those overseeing the call, once the step is completed and not yet released.
+        starts_from_resubmission (bool): Whether the step's report starts from the one on the earlier proposal
+            (earlier_reports): the call sets it so, and the proposal is confirmed to resubmit one. False for whoever does
+            not read the step's inputs.
         collects_reviewer_suggestions (bool): Whether the step's contributors suggest reviewers for the proposal.
         allows_change_requests (bool): Whether whoever acts on the step may send the proposal back to its applicant for
             changes.
@@ -142,6 +153,9 @@ class ProposalWorkflowStepInstance:
     is_overdue: bool
     run_condition: "StepRunCondition"
     skipped_reason: Union[None, SkippedReasonEnum]
+    evaluation_tracks: list["EvaluationTrack"]
+    suggested_evaluation_track: Union[None, str]
+    evaluation_track_changeable: bool
     status_label: Union[None, str]
     outcome_set: OutcomeSetEnum
     allowed_outcomes: list[str]
@@ -181,6 +195,7 @@ class ProposalWorkflowStepInstance:
     release_to_applicant: bool
     released_at: Union[None, datetime.datetime]
     can_release: bool
+    starts_from_resubmission: bool
     collects_reviewer_suggestions: bool
     allows_change_requests: bool
     can_suggest_reviewers: bool
@@ -231,6 +246,16 @@ class ProposalWorkflowStepInstance:
             skipped_reason = self.skipped_reason.value
         else:
             skipped_reason = self.skipped_reason
+
+        evaluation_tracks = []
+        for evaluation_tracks_item_data in self.evaluation_tracks:
+            evaluation_tracks_item = evaluation_tracks_item_data.to_dict()
+            evaluation_tracks.append(evaluation_tracks_item)
+
+        suggested_evaluation_track: Union[None, str]
+        suggested_evaluation_track = self.suggested_evaluation_track
+
+        evaluation_track_changeable = self.evaluation_track_changeable
 
         status_label: Union[None, str]
         status_label = self.status_label
@@ -356,6 +381,8 @@ class ProposalWorkflowStepInstance:
 
         can_release = self.can_release
 
+        starts_from_resubmission = self.starts_from_resubmission
+
         collects_reviewer_suggestions = self.collects_reviewer_suggestions
 
         allows_change_requests = self.allows_change_requests
@@ -424,6 +451,9 @@ class ProposalWorkflowStepInstance:
                 "is_overdue": is_overdue,
                 "run_condition": run_condition,
                 "skipped_reason": skipped_reason,
+                "evaluation_tracks": evaluation_tracks,
+                "suggested_evaluation_track": suggested_evaluation_track,
+                "evaluation_track_changeable": evaluation_track_changeable,
                 "status_label": status_label,
                 "outcome_set": outcome_set,
                 "allowed_outcomes": allowed_outcomes,
@@ -463,6 +493,7 @@ class ProposalWorkflowStepInstance:
                 "release_to_applicant": release_to_applicant,
                 "released_at": released_at,
                 "can_release": can_release,
+                "starts_from_resubmission": starts_from_resubmission,
                 "collects_reviewer_suggestions": collects_reviewer_suggestions,
                 "allows_change_requests": allows_change_requests,
                 "can_suggest_reviewers": can_suggest_reviewers,
@@ -483,6 +514,7 @@ class ProposalWorkflowStepInstance:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.evaluation_track import EvaluationTrack
         from ..models.proposal_administrative_check_result import ProposalAdministrativeCheckResult
         from ..models.step_checklist_status import StepChecklistStatus
         from ..models.step_discussion_viewer import StepDiscussionViewer
@@ -538,6 +570,22 @@ class ProposalWorkflowStepInstance:
             return cast(Union[None, SkippedReasonEnum], data)
 
         skipped_reason = _parse_skipped_reason(d.pop("skipped_reason"))
+
+        evaluation_tracks = []
+        _evaluation_tracks = d.pop("evaluation_tracks")
+        for evaluation_tracks_item_data in _evaluation_tracks:
+            evaluation_tracks_item = EvaluationTrack.from_dict(evaluation_tracks_item_data)
+
+            evaluation_tracks.append(evaluation_tracks_item)
+
+        def _parse_suggested_evaluation_track(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        suggested_evaluation_track = _parse_suggested_evaluation_track(d.pop("suggested_evaluation_track"))
+
+        evaluation_track_changeable = d.pop("evaluation_track_changeable")
 
         def _parse_status_label(data: object) -> Union[None, str]:
             if data is None:
@@ -781,6 +829,8 @@ class ProposalWorkflowStepInstance:
 
         can_release = d.pop("can_release")
 
+        starts_from_resubmission = d.pop("starts_from_resubmission")
+
         collects_reviewer_suggestions = d.pop("collects_reviewer_suggestions")
 
         allows_change_requests = d.pop("allows_change_requests")
@@ -906,6 +956,9 @@ class ProposalWorkflowStepInstance:
             is_overdue=is_overdue,
             run_condition=run_condition,
             skipped_reason=skipped_reason,
+            evaluation_tracks=evaluation_tracks,
+            suggested_evaluation_track=suggested_evaluation_track,
+            evaluation_track_changeable=evaluation_track_changeable,
             status_label=status_label,
             outcome_set=outcome_set,
             allowed_outcomes=allowed_outcomes,
@@ -945,6 +998,7 @@ class ProposalWorkflowStepInstance:
             release_to_applicant=release_to_applicant,
             released_at=released_at,
             can_release=can_release,
+            starts_from_resubmission=starts_from_resubmission,
             collects_reviewer_suggestions=collects_reviewer_suggestions,
             allows_change_requests=allows_change_requests,
             can_suggest_reviewers=can_suggest_reviewers,

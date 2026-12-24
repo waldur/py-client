@@ -14,15 +14,21 @@ class ResourceSwitchReleaseRequest:
     """
     Attributes:
         release_version (str): Version of the release to move the resource to.
+        accepting_terms_of_service (Union[Unset, bool]): Records the caller's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the action does not need it. Default: False.
         request_comment (Union[Unset, str]):
     """
 
     release_version: str
+    accepting_terms_of_service: Union[Unset, bool] = False
     request_comment: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         release_version = self.release_version
+
+        accepting_terms_of_service = self.accepting_terms_of_service
 
         request_comment = self.request_comment
 
@@ -33,6 +39,8 @@ class ResourceSwitchReleaseRequest:
                 "release_version": release_version,
             }
         )
+        if accepting_terms_of_service is not UNSET:
+            field_dict["accepting_terms_of_service"] = accepting_terms_of_service
         if request_comment is not UNSET:
             field_dict["request_comment"] = request_comment
 
@@ -43,10 +51,13 @@ class ResourceSwitchReleaseRequest:
         d = dict(src_dict)
         release_version = d.pop("release_version")
 
+        accepting_terms_of_service = d.pop("accepting_terms_of_service", UNSET)
+
         request_comment = d.pop("request_comment", UNSET)
 
         resource_switch_release_request = cls(
             release_version=release_version,
+            accepting_terms_of_service=accepting_terms_of_service,
             request_comment=request_comment,
         )
 

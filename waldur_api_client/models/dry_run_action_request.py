@@ -38,6 +38,8 @@ class DryRunActionRequest:
         final_report (Union[Unset, bool]): Open the accepted proposal's final report.
         exhaust_budget (Union[Unset, bool]): Take the budgets the proposal draws on as spent, so its award no longer
             fits.
+        track (Union[Unset, str]): With an outcome of a step that assigns evaluation tracks: key of the one the proposal
+            takes, the default when left out.
         override_budget (Union[Unset, str]): With an outcome: approve past the budget, for this reason.
         scores (Union[Unset, list[int]]): With an outcome on a step its assigned reviewers review: the score of each
             review, in order, one review per score; each passes the step's threshold by default.
@@ -67,6 +69,7 @@ class DryRunActionRequest:
     extend: Union[Unset, bool] = UNSET
     final_report: Union[Unset, bool] = UNSET
     exhaust_budget: Union[Unset, bool] = UNSET
+    track: Union[Unset, str] = UNSET
     override_budget: Union[Unset, str] = UNSET
     scores: Union[Unset, list[int]] = UNSET
     override_gates: Union[Unset, str] = UNSET
@@ -118,6 +121,8 @@ class DryRunActionRequest:
         final_report = self.final_report
 
         exhaust_budget = self.exhaust_budget
+
+        track = self.track
 
         override_budget = self.override_budget
 
@@ -176,6 +181,8 @@ class DryRunActionRequest:
             field_dict["final_report"] = final_report
         if exhaust_budget is not UNSET:
             field_dict["exhaust_budget"] = exhaust_budget
+        if track is not UNSET:
+            field_dict["track"] = track
         if override_budget is not UNSET:
             field_dict["override_budget"] = override_budget
         if scores is not UNSET:
@@ -238,6 +245,8 @@ class DryRunActionRequest:
 
         exhaust_budget = d.pop("exhaust_budget", UNSET)
 
+        track = d.pop("track", UNSET)
+
         override_budget = d.pop("override_budget", UNSET)
 
         scores = cast(list[int], d.pop("scores", UNSET))
@@ -279,6 +288,7 @@ class DryRunActionRequest:
             extend=extend,
             final_report=final_report,
             exhaust_budget=exhaust_budget,
+            track=track,
             override_budget=override_budget,
             scores=scores,
             override_gates=override_gates,

@@ -7,14 +7,14 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.order_uuid import OrderUUID
-from ...models.resource_request import ResourceRequest
+from ...models.resource_restore_request import ResourceRestoreRequest
 from ...types import Response
 
 
 def _get_kwargs(
     uuid: UUID,
     *,
-    body: ResourceRequest,
+    body: ResourceRestoreRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -54,12 +54,12 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceRequest,
+    body: ResourceRestoreRequest,
 ) -> Response[OrderUUID]:
     """
     Args:
         uuid (UUID):
-        body (ResourceRequest):
+        body (ResourceRestoreRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -85,12 +85,12 @@ def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceRequest,
+    body: ResourceRestoreRequest,
 ) -> OrderUUID:
     """
     Args:
         uuid (UUID):
-        body (ResourceRequest):
+        body (ResourceRestoreRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -111,12 +111,12 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceRequest,
+    body: ResourceRestoreRequest,
 ) -> Response[OrderUUID]:
     """
     Args:
         uuid (UUID):
-        body (ResourceRequest):
+        body (ResourceRestoreRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -140,12 +140,12 @@ async def asyncio(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: ResourceRequest,
+    body: ResourceRestoreRequest,
 ) -> OrderUUID:
     """
     Args:
         uuid (UUID):
-        body (ResourceRequest):
+        body (ResourceRestoreRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.

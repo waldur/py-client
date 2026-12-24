@@ -8,19 +8,30 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.protected_round import ProtectedRound
 from ...models.protected_round_request import ProtectedRoundRequest
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     uuid: UUID,
     *,
     body: ProtectedRoundRequest,
+    count: Union[Unset, int] = 1,
+    repeat: Union[Unset, bool] = False,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["count"] = count
+
+    params["repeat"] = repeat
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": f"/api/proposal-protected-calls/{uuid}/rounds/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -57,11 +68,15 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ProtectedRoundRequest,
+    count: Union[Unset, int] = 1,
+    repeat: Union[Unset, bool] = False,
 ) -> Response[ProtectedRound]:
     """Create a round for a call.
 
     Args:
         uuid (UUID):
+        count (Union[Unset, int]):  Default: 1.
+        repeat (Union[Unset, bool]):  Default: False.
         body (ProtectedRoundRequest):
 
     Raises:
@@ -75,6 +90,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         uuid=uuid,
         body=body,
+        count=count,
+        repeat=repeat,
     )
 
     response = client.get_httpx_client().request(
@@ -89,11 +106,15 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: ProtectedRoundRequest,
+    count: Union[Unset, int] = 1,
+    repeat: Union[Unset, bool] = False,
 ) -> ProtectedRound:
     """Create a round for a call.
 
     Args:
         uuid (UUID):
+        count (Union[Unset, int]):  Default: 1.
+        repeat (Union[Unset, bool]):  Default: False.
         body (ProtectedRoundRequest):
 
     Raises:
@@ -108,6 +129,8 @@ def sync(
         uuid=uuid,
         client=client,
         body=body,
+        count=count,
+        repeat=repeat,
     ).parsed
 
 
@@ -116,11 +139,15 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: ProtectedRoundRequest,
+    count: Union[Unset, int] = 1,
+    repeat: Union[Unset, bool] = False,
 ) -> Response[ProtectedRound]:
     """Create a round for a call.
 
     Args:
         uuid (UUID):
+        count (Union[Unset, int]):  Default: 1.
+        repeat (Union[Unset, bool]):  Default: False.
         body (ProtectedRoundRequest):
 
     Raises:
@@ -134,6 +161,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         uuid=uuid,
         body=body,
+        count=count,
+        repeat=repeat,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -146,11 +175,15 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: ProtectedRoundRequest,
+    count: Union[Unset, int] = 1,
+    repeat: Union[Unset, bool] = False,
 ) -> ProtectedRound:
     """Create a round for a call.
 
     Args:
         uuid (UUID):
+        count (Union[Unset, int]):  Default: 1.
+        repeat (Union[Unset, bool]):  Default: False.
         body (ProtectedRoundRequest):
 
     Raises:
@@ -166,5 +199,7 @@ async def asyncio(
             uuid=uuid,
             client=client,
             body=body,
+            count=count,
+            repeat=repeat,
         )
     ).parsed

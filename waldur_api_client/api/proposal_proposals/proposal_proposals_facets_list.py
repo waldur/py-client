@@ -23,6 +23,7 @@ def _get_kwargs(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -64,6 +65,8 @@ def _get_kwargs(
     if not isinstance(created_by_uuid, Unset):
         json_created_by_uuid = str(created_by_uuid)
     params["created_by_uuid"] = json_created_by_uuid
+
+    params["evaluation_track"] = evaluation_track
 
     params["facet"] = facet
 
@@ -200,6 +203,7 @@ def sync_detailed(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -232,6 +236,7 @@ def sync_detailed(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         facet (Union[Unset, str]):
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
@@ -267,6 +272,7 @@ def sync_detailed(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         facet=facet,
         facet_limit=facet_limit,
         facet_q=facet_q,
@@ -304,6 +310,7 @@ def sync(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -336,6 +343,7 @@ def sync(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         facet (Union[Unset, str]):
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
@@ -372,6 +380,7 @@ def sync(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         facet=facet,
         facet_limit=facet_limit,
         facet_q=facet_q,
@@ -403,6 +412,7 @@ async def asyncio_detailed(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -435,6 +445,7 @@ async def asyncio_detailed(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         facet (Union[Unset, str]):
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
@@ -470,6 +481,7 @@ async def asyncio_detailed(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         facet=facet,
         facet_limit=facet_limit,
         facet_q=facet_q,
@@ -505,6 +517,7 @@ async def asyncio(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -537,6 +550,7 @@ async def asyncio(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         facet (Union[Unset, str]):
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
@@ -574,6 +588,7 @@ async def asyncio(
             call_uuid=call_uuid,
             changes_requested=changes_requested,
             created_by_uuid=created_by_uuid,
+            evaluation_track=evaluation_track,
             facet=facet,
             facet_limit=facet_limit,
             facet_q=facet_q,
@@ -606,6 +621,7 @@ def sync_all(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -640,6 +656,7 @@ def sync_all(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         facet (Union[Unset, str]):
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
@@ -679,6 +696,7 @@ def sync_all(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         facet=facet,
         facet_limit=facet_limit,
         facet_q=facet_q,
@@ -751,6 +769,7 @@ async def asyncio_all(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     facet: Union[Unset, str] = UNSET,
     facet_limit: Union[Unset, int] = UNSET,
     facet_q: Union[Unset, str] = UNSET,
@@ -785,6 +804,7 @@ async def asyncio_all(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         facet (Union[Unset, str]):
         facet_limit (Union[Unset, int]):
         facet_q (Union[Unset, str]):
@@ -824,6 +844,7 @@ async def asyncio_all(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         facet=facet,
         facet_limit=facet_limit,
         facet_q=facet_q,

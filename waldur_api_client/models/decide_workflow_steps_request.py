@@ -20,6 +20,8 @@ class DecideWorkflowStepsRequest:
         outcome (OutcomeEnum):
         proposal_uuids (list[UUID]): The proposals of the call to decide the step for.
         outcome_reason (Union[Unset, str]): Explanation for the outcome, recorded on each proposal. Default: ''.
+        evaluation_track (Union[Unset, str]): On a step that assigns evaluation tracks: key of the one every proposal
+            takes. The default track when left out. Default: ''.
         dry_run (Union[Unset, bool]): Check every proposal as the run would, and write nothing: the result tells which
             would be decided and why the others would be refused. Default: False.
     """
@@ -28,6 +30,7 @@ class DecideWorkflowStepsRequest:
     outcome: OutcomeEnum
     proposal_uuids: list[UUID]
     outcome_reason: Union[Unset, str] = ""
+    evaluation_track: Union[Unset, str] = ""
     dry_run: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,6 +46,8 @@ class DecideWorkflowStepsRequest:
 
         outcome_reason = self.outcome_reason
 
+        evaluation_track = self.evaluation_track
+
         dry_run = self.dry_run
 
         field_dict: dict[str, Any] = {}
@@ -56,6 +61,8 @@ class DecideWorkflowStepsRequest:
         )
         if outcome_reason is not UNSET:
             field_dict["outcome_reason"] = outcome_reason
+        if evaluation_track is not UNSET:
+            field_dict["evaluation_track"] = evaluation_track
         if dry_run is not UNSET:
             field_dict["dry_run"] = dry_run
 
@@ -77,6 +84,8 @@ class DecideWorkflowStepsRequest:
 
         outcome_reason = d.pop("outcome_reason", UNSET)
 
+        evaluation_track = d.pop("evaluation_track", UNSET)
+
         dry_run = d.pop("dry_run", UNSET)
 
         decide_workflow_steps_request = cls(
@@ -84,6 +93,7 @@ class DecideWorkflowStepsRequest:
             outcome=outcome,
             proposal_uuids=proposal_uuids,
             outcome_reason=outcome_reason,
+            evaluation_track=evaluation_track,
             dry_run=dry_run,
         )
 

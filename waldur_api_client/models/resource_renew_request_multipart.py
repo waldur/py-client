@@ -21,6 +21,9 @@ class ResourceRenewRequestMultipart:
     """
     Attributes:
         extension_months (int): Number of months to extend the subscription by.
+        accepting_terms_of_service (Union[Unset, bool]): Records the caller's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the action does not need it. Default: False.
         limits (Union[Unset, ResourceRenewRequestMultipartLimits]): Optional new limits for the resource; components
             left out keep their current limits. A raised prepaid limit is also charged for the rest of the current term. A
             renewal that only lowers limits gets no credit; if the offering's renewal_limit_decrease_policy is
@@ -31,6 +34,7 @@ class ResourceRenewRequestMultipart:
     """
 
     extension_months: int
+    accepting_terms_of_service: Union[Unset, bool] = False
     limits: Union[Unset, "ResourceRenewRequestMultipartLimits"] = UNSET
     request_comment: Union[Unset, str] = UNSET
     attachment: Union[Unset, File] = UNSET
@@ -38,6 +42,8 @@ class ResourceRenewRequestMultipart:
 
     def to_dict(self) -> dict[str, Any]:
         extension_months = self.extension_months
+
+        accepting_terms_of_service = self.accepting_terms_of_service
 
         limits: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.limits, Unset):
@@ -56,6 +62,8 @@ class ResourceRenewRequestMultipart:
                 "extension_months": extension_months,
             }
         )
+        if accepting_terms_of_service is not UNSET:
+            field_dict["accepting_terms_of_service"] = accepting_terms_of_service
         if limits is not UNSET:
             field_dict["limits"] = limits
         if request_comment is not UNSET:
@@ -69,6 +77,11 @@ class ResourceRenewRequestMultipart:
         files: types.RequestFiles = []
 
         files.append(("extension_months", (None, str(self.extension_months).encode(), "text/plain")))
+
+        if not isinstance(self.accepting_terms_of_service, Unset):
+            files.append(
+                ("accepting_terms_of_service", (None, str(self.accepting_terms_of_service).encode(), "text/plain"))
+            )
 
         if not isinstance(self.limits, Unset):
             files.append(("limits", (None, json.dumps(self.limits.to_dict()).encode(), "application/json")))
@@ -91,6 +104,8 @@ class ResourceRenewRequestMultipart:
         d = dict(src_dict)
         extension_months = d.pop("extension_months")
 
+        accepting_terms_of_service = d.pop("accepting_terms_of_service", UNSET)
+
         _limits = d.pop("limits", UNSET)
         limits: Union[Unset, ResourceRenewRequestMultipartLimits]
         if isinstance(_limits, Unset):
@@ -109,6 +124,7 @@ class ResourceRenewRequestMultipart:
 
         resource_renew_request_multipart = cls(
             extension_months=extension_months,
+            accepting_terms_of_service=accepting_terms_of_service,
             limits=limits,
             request_comment=request_comment,
             attachment=attachment,

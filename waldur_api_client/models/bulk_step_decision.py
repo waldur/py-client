@@ -29,6 +29,7 @@ class BulkStepDecision:
         step_name (str):
         outcome (str):
         outcome_reason (str):
+        evaluation_track (str): The evaluation track the proposals take; empty for the default.
         created_by_uuid (Union[None, UUID]):
         created_by_name (Union[None, str]):
         total (int):
@@ -52,6 +53,7 @@ class BulkStepDecision:
     step_name: str
     outcome: str
     outcome_reason: str
+    evaluation_track: str
     created_by_uuid: Union[None, UUID]
     created_by_name: Union[None, str]
     total: int
@@ -92,6 +94,8 @@ class BulkStepDecision:
         outcome = self.outcome
 
         outcome_reason = self.outcome_reason
+
+        evaluation_track = self.evaluation_track
 
         created_by_uuid: Union[None, str]
         if isinstance(self.created_by_uuid, UUID):
@@ -154,6 +158,7 @@ class BulkStepDecision:
                 "step_name": step_name,
                 "outcome": outcome,
                 "outcome_reason": outcome_reason,
+                "evaluation_track": evaluation_track,
                 "created_by_uuid": created_by_uuid,
                 "created_by_name": created_by_name,
                 "total": total,
@@ -220,6 +225,8 @@ class BulkStepDecision:
         outcome = d.pop("outcome")
 
         outcome_reason = d.pop("outcome_reason")
+
+        evaluation_track = d.pop("evaluation_track")
 
         def _parse_created_by_uuid(data: object) -> Union[None, UUID]:
             if data is None:
@@ -330,6 +337,7 @@ class BulkStepDecision:
             step_name=step_name,
             outcome=outcome,
             outcome_reason=outcome_reason,
+            evaluation_track=evaluation_track,
             created_by_uuid=created_by_uuid,
             created_by_name=created_by_name,
             total=total,

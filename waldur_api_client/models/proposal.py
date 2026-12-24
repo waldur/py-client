@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from ..models.proposal_documentation import ProposalDocumentation
     from ..models.proposal_science_field import ProposalScienceField
     from ..models.proposal_status_label import ProposalStatusLabel
+    from ..models.resubmitted_proposal import ResubmittedProposal
 
 
 T = TypeVar("T", bound="Proposal")
@@ -93,6 +94,15 @@ class Proposal:
         panel_uuid (Union[None, UUID, Unset]): The call panel evaluating the proposal. Null for whoever may not see who
             evaluates it, the applicant team always.
         panel_name (Union[None, Unset, str]): The name of the call panel, as panel_uuid is shown.
+        evaluation_track (Union[None, Unset, str]): Key of the evaluation track the proposal takes; null before it has
+            one, and for whoever may not know it, the applicant team always.
+        evaluation_track_name (Union[None, Unset, str]): The name of the evaluation track, as evaluation_track is shown.
+        resubmission_of (Union['ResubmittedProposal', None, Unset]): The earlier proposal the applicant says this one
+            resubmits. For the applicant team and those managing the call; null for its evaluators.
+        resubmission_confirmed_at (Union[None, Unset, datetime.datetime]): When the call's managers confirmed the
+            resubmission; null before, and for whoever does not read resubmission_of.
+        resubmission_reviewable (Union[Unset, bool]): Whether the caller may confirm or clear the resubmission now.
+            False in a list.
         allocation_comment (Union[None, Unset, str]):
         created (Union[Unset, datetime.datetime]):
         submitted_at (Union[None, Unset, datetime.datetime]): When the proposal left draft. Null for proposals submitted
@@ -189,6 +199,11 @@ class Proposal:
     science_fields: Union[Unset, list["ProposalScienceField"]] = UNSET
     panel_uuid: Union[None, UUID, Unset] = UNSET
     panel_name: Union[None, Unset, str] = UNSET
+    evaluation_track: Union[None, Unset, str] = UNSET
+    evaluation_track_name: Union[None, Unset, str] = UNSET
+    resubmission_of: Union["ResubmittedProposal", None, Unset] = UNSET
+    resubmission_confirmed_at: Union[None, Unset, datetime.datetime] = UNSET
+    resubmission_reviewable: Union[Unset, bool] = UNSET
     allocation_comment: Union[None, Unset, str] = UNSET
     created: Union[Unset, datetime.datetime] = UNSET
     submitted_at: Union[None, Unset, datetime.datetime] = UNSET
@@ -214,6 +229,7 @@ class Proposal:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.proposal_compliance_status import ProposalComplianceStatus
+        from ..models.resubmitted_proposal import ResubmittedProposal
 
         uuid: Union[Unset, str] = UNSET
         if not isinstance(self.uuid, Unset):
@@ -404,6 +420,36 @@ class Proposal:
             panel_name = UNSET
         else:
             panel_name = self.panel_name
+
+        evaluation_track: Union[None, Unset, str]
+        if isinstance(self.evaluation_track, Unset):
+            evaluation_track = UNSET
+        else:
+            evaluation_track = self.evaluation_track
+
+        evaluation_track_name: Union[None, Unset, str]
+        if isinstance(self.evaluation_track_name, Unset):
+            evaluation_track_name = UNSET
+        else:
+            evaluation_track_name = self.evaluation_track_name
+
+        resubmission_of: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.resubmission_of, Unset):
+            resubmission_of = UNSET
+        elif isinstance(self.resubmission_of, ResubmittedProposal):
+            resubmission_of = self.resubmission_of.to_dict()
+        else:
+            resubmission_of = self.resubmission_of
+
+        resubmission_confirmed_at: Union[None, Unset, str]
+        if isinstance(self.resubmission_confirmed_at, Unset):
+            resubmission_confirmed_at = UNSET
+        elif isinstance(self.resubmission_confirmed_at, datetime.datetime):
+            resubmission_confirmed_at = self.resubmission_confirmed_at.isoformat()
+        else:
+            resubmission_confirmed_at = self.resubmission_confirmed_at
+
+        resubmission_reviewable = self.resubmission_reviewable
 
         allocation_comment: Union[None, Unset, str]
         if isinstance(self.allocation_comment, Unset):
@@ -642,6 +688,16 @@ class Proposal:
             field_dict["panel_uuid"] = panel_uuid
         if panel_name is not UNSET:
             field_dict["panel_name"] = panel_name
+        if evaluation_track is not UNSET:
+            field_dict["evaluation_track"] = evaluation_track
+        if evaluation_track_name is not UNSET:
+            field_dict["evaluation_track_name"] = evaluation_track_name
+        if resubmission_of is not UNSET:
+            field_dict["resubmission_of"] = resubmission_of
+        if resubmission_confirmed_at is not UNSET:
+            field_dict["resubmission_confirmed_at"] = resubmission_confirmed_at
+        if resubmission_reviewable is not UNSET:
+            field_dict["resubmission_reviewable"] = resubmission_reviewable
         if allocation_comment is not UNSET:
             field_dict["allocation_comment"] = allocation_comment
         if created is not UNSET:
@@ -697,6 +753,7 @@ class Proposal:
         from ..models.proposal_documentation import ProposalDocumentation
         from ..models.proposal_science_field import ProposalScienceField
         from ..models.proposal_status_label import ProposalStatusLabel
+        from ..models.resubmitted_proposal import ResubmittedProposal
 
         d = dict(src_dict)
         _uuid = d.pop("uuid", UNSET)
@@ -970,6 +1027,60 @@ class Proposal:
 
         panel_name = _parse_panel_name(d.pop("panel_name", UNSET))
 
+        def _parse_evaluation_track(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        evaluation_track = _parse_evaluation_track(d.pop("evaluation_track", UNSET))
+
+        def _parse_evaluation_track_name(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        evaluation_track_name = _parse_evaluation_track_name(d.pop("evaluation_track_name", UNSET))
+
+        def _parse_resubmission_of(data: object) -> Union["ResubmittedProposal", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                resubmission_of_type_1 = ResubmittedProposal.from_dict(data)
+
+                return resubmission_of_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["ResubmittedProposal", None, Unset], data)
+
+        resubmission_of = _parse_resubmission_of(d.pop("resubmission_of", UNSET))
+
+        def _parse_resubmission_confirmed_at(data: object) -> Union[None, Unset, datetime.datetime]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                resubmission_confirmed_at_type_0 = isoparse(data)
+
+                return resubmission_confirmed_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, datetime.datetime], data)
+
+        resubmission_confirmed_at = _parse_resubmission_confirmed_at(d.pop("resubmission_confirmed_at", UNSET))
+
+        resubmission_reviewable = d.pop("resubmission_reviewable", UNSET)
+
         def _parse_allocation_comment(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1236,6 +1347,11 @@ class Proposal:
             science_fields=science_fields,
             panel_uuid=panel_uuid,
             panel_name=panel_name,
+            evaluation_track=evaluation_track,
+            evaluation_track_name=evaluation_track_name,
+            resubmission_of=resubmission_of,
+            resubmission_confirmed_at=resubmission_confirmed_at,
+            resubmission_reviewable=resubmission_reviewable,
             allocation_comment=allocation_comment,
             created=created,
             submitted_at=submitted_at,

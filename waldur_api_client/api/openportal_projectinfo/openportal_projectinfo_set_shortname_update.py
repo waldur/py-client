@@ -7,14 +7,14 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.project_info import ProjectInfo
-from ...models.project_info_request import ProjectInfoRequest
+from ...models.set_project_shortname_request import SetProjectShortnameRequest
 from ...types import Response
 
 
 def _get_kwargs(
     project: UUID,
     *,
-    body: ProjectInfoRequest,
+    body: SetProjectShortnameRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -54,13 +54,13 @@ def sync_detailed(
     project: UUID,
     *,
     client: AuthenticatedClient,
-    body: ProjectInfoRequest,
+    body: SetProjectShortnameRequest,
 ) -> Response[ProjectInfo]:
     """Set shortname for project
 
     Args:
         project (UUID):
-        body (ProjectInfoRequest):
+        body (SetProjectShortnameRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -86,13 +86,13 @@ def sync(
     project: UUID,
     *,
     client: AuthenticatedClient,
-    body: ProjectInfoRequest,
+    body: SetProjectShortnameRequest,
 ) -> ProjectInfo:
     """Set shortname for project
 
     Args:
         project (UUID):
-        body (ProjectInfoRequest):
+        body (SetProjectShortnameRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -113,13 +113,13 @@ async def asyncio_detailed(
     project: UUID,
     *,
     client: AuthenticatedClient,
-    body: ProjectInfoRequest,
+    body: SetProjectShortnameRequest,
 ) -> Response[ProjectInfo]:
     """Set shortname for project
 
     Args:
         project (UUID):
-        body (ProjectInfoRequest):
+        body (SetProjectShortnameRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -143,13 +143,13 @@ async def asyncio(
     project: UUID,
     *,
     client: AuthenticatedClient,
-    body: ProjectInfoRequest,
+    body: SetProjectShortnameRequest,
 ) -> ProjectInfo:
     """Set shortname for project
 
     Args:
         project (UUID):
-        body (ProjectInfoRequest):
+        body (SetProjectShortnameRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.

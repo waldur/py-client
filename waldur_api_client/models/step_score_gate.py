@@ -18,6 +18,8 @@ class StepScoreGate:
         source_step_name (Union[None, str]): The input step the score comes from; null when it is the average of the
             proposal's (or this step's) reviews.
         passes (bool): Whether the step may be completed with an outcome other than declined.
+        waived (bool): Whether the minimum does not apply: the proposal's evaluation track skipped every step that would
+            have scored it.
     """
 
     score: Union[None, float]
@@ -25,6 +27,7 @@ class StepScoreGate:
     threshold: float
     source_step_name: Union[None, str]
     passes: bool
+    waived: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,6 +44,8 @@ class StepScoreGate:
 
         passes = self.passes
 
+        waived = self.waived
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -50,6 +55,7 @@ class StepScoreGate:
                 "threshold": threshold,
                 "source_step_name": source_step_name,
                 "passes": passes,
+                "waived": waived,
             }
         )
 
@@ -84,12 +90,15 @@ class StepScoreGate:
 
         passes = d.pop("passes")
 
+        waived = d.pop("waived")
+
         step_score_gate = cls(
             score=score,
             max_score=max_score,
             threshold=threshold,
             source_step_name=source_step_name,
             passes=passes,
+            waived=waived,
         )
 
         step_score_gate.additional_properties = d

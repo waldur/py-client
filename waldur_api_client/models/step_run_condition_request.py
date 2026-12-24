@@ -18,11 +18,14 @@ class StepRunConditionRequest:
             'expired' when it lapsed or was skipped.
         score_spread_above (Union[Unset, float]): In place of outcomes: the step runs only when the highest and the
             lowest score that step's contributions gave the proposal differ by more than this many points.
+        tracks (Union[Unset, list[str]]): In place of outcomes: keys of the evaluation tracks that step assigns on which
+            this step runs.
     """
 
     step: Union[Unset, str] = UNSET
     outcomes: Union[Unset, list[str]] = UNSET
     score_spread_above: Union[Unset, float] = UNSET
+    tracks: Union[Unset, list[str]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +37,10 @@ class StepRunConditionRequest:
 
         score_spread_above = self.score_spread_above
 
+        tracks: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.tracks, Unset):
+            tracks = self.tracks
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -43,6 +50,8 @@ class StepRunConditionRequest:
             field_dict["outcomes"] = outcomes
         if score_spread_above is not UNSET:
             field_dict["score_spread_above"] = score_spread_above
+        if tracks is not UNSET:
+            field_dict["tracks"] = tracks
 
         return field_dict
 
@@ -55,10 +64,13 @@ class StepRunConditionRequest:
 
         score_spread_above = d.pop("score_spread_above", UNSET)
 
+        tracks = cast(list[str], d.pop("tracks", UNSET))
+
         step_run_condition_request = cls(
             step=step,
             outcomes=outcomes,
             score_spread_above=score_spread_above,
+            tracks=tracks,
         )
 
         step_run_condition_request.additional_properties = d

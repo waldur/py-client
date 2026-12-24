@@ -1,8 +1,10 @@
 from collections.abc import Mapping as _Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, Union
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.resource_reallocate_limits_request_limits import ResourceReallocateLimitsRequestLimits
@@ -18,10 +20,14 @@ class ResourceReallocateLimitsRequest:
     Attributes:
         limits (ResourceReallocateLimitsRequestLimits):
         targets (list['ResourceReallocateTargetRequest']):
+        accepting_terms_of_service (Union[Unset, bool]): Records the caller's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the action does not need it. Default: False.
     """
 
     limits: "ResourceReallocateLimitsRequestLimits"
     targets: list["ResourceReallocateTargetRequest"]
+    accepting_terms_of_service: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,6 +38,8 @@ class ResourceReallocateLimitsRequest:
             targets_item = targets_item_data.to_dict()
             targets.append(targets_item)
 
+        accepting_terms_of_service = self.accepting_terms_of_service
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -40,6 +48,8 @@ class ResourceReallocateLimitsRequest:
                 "targets": targets,
             }
         )
+        if accepting_terms_of_service is not UNSET:
+            field_dict["accepting_terms_of_service"] = accepting_terms_of_service
 
         return field_dict
 
@@ -58,9 +68,12 @@ class ResourceReallocateLimitsRequest:
 
             targets.append(targets_item)
 
+        accepting_terms_of_service = d.pop("accepting_terms_of_service", UNSET)
+
         resource_reallocate_limits_request = cls(
             limits=limits,
             targets=targets,
+            accepting_terms_of_service=accepting_terms_of_service,
         )
 
         resource_reallocate_limits_request.additional_properties = d

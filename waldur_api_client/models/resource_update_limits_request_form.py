@@ -22,11 +22,15 @@ class ResourceUpdateLimitsRequestForm:
         limits (ResourceUpdateLimitsRequestFormLimits):
         request_comment (Union[None, Unset, str]):
         attachment (Union[Unset, File]): Optional PDF attachment for the limit update request.
+        accepting_terms_of_service (Union[Unset, bool]): Records the caller's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the action does not need it. Default: False.
     """
 
     limits: "ResourceUpdateLimitsRequestFormLimits"
     request_comment: Union[None, Unset, str] = UNSET
     attachment: Union[Unset, File] = UNSET
+    accepting_terms_of_service: Union[Unset, bool] = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,6 +46,8 @@ class ResourceUpdateLimitsRequestForm:
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_tuple()
 
+        accepting_terms_of_service = self.accepting_terms_of_service
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -53,6 +59,8 @@ class ResourceUpdateLimitsRequestForm:
             field_dict["request_comment"] = request_comment
         if attachment is not UNSET:
             field_dict["attachment"] = attachment
+        if accepting_terms_of_service is not UNSET:
+            field_dict["accepting_terms_of_service"] = accepting_terms_of_service
 
         return field_dict
 
@@ -79,10 +87,13 @@ class ResourceUpdateLimitsRequestForm:
         else:
             attachment = File(payload=BytesIO(_attachment))
 
+        accepting_terms_of_service = d.pop("accepting_terms_of_service", UNSET)
+
         resource_update_limits_request_form = cls(
             limits=limits,
             request_comment=request_comment,
             attachment=attachment,
+            accepting_terms_of_service=accepting_terms_of_service,
         )
 
         resource_update_limits_request_form.additional_properties = d

@@ -1,8 +1,12 @@
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+if TYPE_CHECKING:
+    from ..models.evaluation_track import EvaluationTrack
+
 
 T = TypeVar("T", bound="DryRunNextStep")
 
@@ -22,6 +26,8 @@ class DryRunNextStep:
         can_cancel_changes (bool):
         can_delegate (bool):
         can_reopen (list[int]):
+        continues_on_negative (bool): Whether the proposal goes on after a negative outcome.
+        evaluation_tracks (list['EvaluationTrack']): The evaluation tracks the step gives proposals.
         can_release (bool):
         round_step (bool): Run once per round: taken with a round_step action.
     """
@@ -37,6 +43,8 @@ class DryRunNextStep:
     can_cancel_changes: bool
     can_delegate: bool
     can_reopen: list[int]
+    continues_on_negative: bool
+    evaluation_tracks: list["EvaluationTrack"]
     can_release: bool
     round_step: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -64,6 +72,13 @@ class DryRunNextStep:
 
         can_reopen = self.can_reopen
 
+        continues_on_negative = self.continues_on_negative
+
+        evaluation_tracks = []
+        for evaluation_tracks_item_data in self.evaluation_tracks:
+            evaluation_tracks_item = evaluation_tracks_item_data.to_dict()
+            evaluation_tracks.append(evaluation_tracks_item)
+
         can_release = self.can_release
 
         round_step = self.round_step
@@ -83,6 +98,8 @@ class DryRunNextStep:
                 "can_cancel_changes": can_cancel_changes,
                 "can_delegate": can_delegate,
                 "can_reopen": can_reopen,
+                "continues_on_negative": continues_on_negative,
+                "evaluation_tracks": evaluation_tracks,
                 "can_release": can_release,
                 "round_step": round_step,
             }
@@ -92,6 +109,8 @@ class DryRunNextStep:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.evaluation_track import EvaluationTrack
+
         d = dict(src_dict)
         step = d.pop("step")
 
@@ -115,6 +134,15 @@ class DryRunNextStep:
 
         can_reopen = cast(list[int], d.pop("can_reopen"))
 
+        continues_on_negative = d.pop("continues_on_negative")
+
+        evaluation_tracks = []
+        _evaluation_tracks = d.pop("evaluation_tracks")
+        for evaluation_tracks_item_data in _evaluation_tracks:
+            evaluation_tracks_item = EvaluationTrack.from_dict(evaluation_tracks_item_data)
+
+            evaluation_tracks.append(evaluation_tracks_item)
+
         can_release = d.pop("can_release")
 
         round_step = d.pop("round_step")
@@ -131,6 +159,8 @@ class DryRunNextStep:
             can_cancel_changes=can_cancel_changes,
             can_delegate=can_delegate,
             can_reopen=can_reopen,
+            continues_on_negative=continues_on_negative,
+            evaluation_tracks=evaluation_tracks,
             can_release=can_release,
             round_step=round_step,
         )

@@ -1,0 +1,41 @@
+from enum import Enum
+
+
+class MailTypeEnum(str, Enum):
+    ASSIGNMENT_BATCH_EXPIRED = "assignment_batch_expired"
+    ASSIGNMENT_EXPIRY_REMINDER = "assignment_expiry_reminder"
+    AWARD_CONDITIONS = "award_conditions"
+    AWARD_ITEMS_DECLINED = "award_items_declined"
+    AWARD_PROVISION_FAILED = "award_provision_failed"
+    CALL_OFFERING_TERMS_CHANGED = "call_offering_terms_changed"
+    CONFLICT_REPORTED = "conflict_reported"
+    CONTRIBUTION_DELEGATED = "contribution_delegated"
+    EXPERT_ASSIGNMENTS_ACTIVATED = "expert_assignments_activated"
+    NEW_PROPOSAL_SUBMITTED = "new_proposal_submitted"
+    NEW_REVIEW_SUBMITTED = "new_review_submitted"
+    OFFERING_ROUND_OPENED = "offering_round_opened"
+    PROPOSAL_CANCELLED = "proposal_cancelled"
+    PROPOSAL_DECISION_FOR_REVIEWER = "proposal_decision_for_reviewer"
+    PROPOSAL_DRAFT_CARRIED_OVER = "proposal_draft_carried_over"
+    PROPOSAL_ROLE_ASSIGNED = "proposal_role_assigned"
+    PROPOSAL_ROLE_REVOKED = "proposal_role_revoked"
+    PROPOSAL_STATE_CHANGED = "proposal_state_changed"
+    PROPOSAL_SUBMISSION_DEADLINE_APPROACHING = "proposal_submission_deadline_approaching"
+    PROPOSAL_WITHDRAWN = "proposal_withdrawn"
+    REQUESTED_OFFERING_CREATED = "requested_offering_created"
+    REQUESTED_OFFERING_DECISION = "requested_offering_decision"
+    REVIEWER_ASSIGNMENT_INVITATION = "reviewer_assignment_invitation"
+    REVIEWER_INVITATION = "reviewer_invitation"
+    REVIEWER_POOL_INVITATION_EXPIRED = "reviewer_pool_invitation_expired"
+    REVIEWS_COMPLETE = "reviews_complete"
+    REVIEW_ASSIGNED = "review_assigned"
+    REVIEW_DEADLINE_APPROACHING = "review_deadline_approaching"
+    REVIEW_REJECTED = "review_rejected"
+    ROUND_CLOSING_FOR_MANAGERS = "round_closing_for_managers"
+    ROUND_OPENING_FOR_REVIEWERS = "round_opening_for_reviewers"
+    ROUND_REPORT_REQUESTED = "round_report_requested"
+    ROUND_RESULTS_ADOPTED = "round_results_adopted"
+    ROUND_STEP_OPENED = "round_step_opened"
+
+    def __str__(self) -> str:
+        return str(self.value)

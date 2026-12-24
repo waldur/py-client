@@ -88,7 +88,8 @@ class QuestionWithAnswer:
         autofill_value (Union[None, str]): The requesting user's profile value the question's autofill source names, to
             suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
         prefill (Union['QuestionPrefill', None]): The answer an earlier step gave, to start this question from. Null
-            unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.
+            unless an earlier answer is set to start the question, it has no answer yet and the requesting user fills in the
+            form.
         hidden_from_applicant (bool): Keep the question's answers from the applicant team, such as a confidential note
             to the call team in an evaluation form. On a section it applies to every question in it.
         dependencies_info (Union['QuestionDependencyInfo', None]):

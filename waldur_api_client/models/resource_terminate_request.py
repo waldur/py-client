@@ -17,14 +17,20 @@ T = TypeVar("T", bound="ResourceTerminateRequest")
 class ResourceTerminateRequest:
     """
     Attributes:
+        accepting_terms_of_service (Union[Unset, bool]): Records the caller's consent to the offering's active Terms of
+            Service. Send true only when the user has seen and accepted them, never as a default of a client or integration:
+            the action does not need it. Default: False.
         attributes (Union[Unset, ResourceTerminateRequestTerminationAttributes]): Optional attributes/parameters to pass
             to the termination operation
     """
 
+    accepting_terms_of_service: Union[Unset, bool] = False
     attributes: Union[Unset, "ResourceTerminateRequestTerminationAttributes"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        accepting_terms_of_service = self.accepting_terms_of_service
+
         attributes: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.attributes, Unset):
             attributes = self.attributes.to_dict()
@@ -32,6 +38,8 @@ class ResourceTerminateRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if accepting_terms_of_service is not UNSET:
+            field_dict["accepting_terms_of_service"] = accepting_terms_of_service
         if attributes is not UNSET:
             field_dict["attributes"] = attributes
 
@@ -44,6 +52,8 @@ class ResourceTerminateRequest:
         )
 
         d = dict(src_dict)
+        accepting_terms_of_service = d.pop("accepting_terms_of_service", UNSET)
+
         _attributes = d.pop("attributes", UNSET)
         attributes: Union[Unset, ResourceTerminateRequestTerminationAttributes]
         if isinstance(_attributes, Unset):
@@ -52,6 +62,7 @@ class ResourceTerminateRequest:
             attributes = ResourceTerminateRequestTerminationAttributes.from_dict(_attributes)
 
         resource_terminate_request = cls(
+            accepting_terms_of_service=accepting_terms_of_service,
             attributes=attributes,
         )
 

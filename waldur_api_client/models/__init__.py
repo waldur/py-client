@@ -473,6 +473,8 @@ from .call_managing_organisation_stat import CallManagingOrganisationStat
 from .call_notification_mail_type import CallNotificationMailType
 from .call_notification_override import CallNotificationOverride
 from .call_notification_override_request import CallNotificationOverrideRequest
+from .call_notification_setting import CallNotificationSetting
+from .call_notification_setting_request import CallNotificationSettingRequest
 from .call_offering_component import CallOfferingComponent
 from .call_offering_component_bounds import CallOfferingComponentBounds
 from .call_offering_component_request import CallOfferingComponentRequest
@@ -1215,6 +1217,7 @@ from .duplicate_offering_candidate import DuplicateOfferingCandidate
 from .duplicate_offering_group import DuplicateOfferingGroup
 from .earlier_invoice_month import EarlierInvoiceMonth
 from .earlier_invoice_payment import EarlierInvoicePayment
+from .earlier_report import EarlierReport
 from .effective_route import EffectiveRoute
 from .effective_route_source_enum import EffectiveRouteSourceEnum
 from .effective_routes_response import EffectiveRoutesResponse
@@ -1263,6 +1266,8 @@ from .estimate_total import EstimateTotal
 from .estimate_usage_component import EstimateUsageComponent
 from .ethertype_enum import EthertypeEnum
 from .evaluation_start_enum import EvaluationStartEnum
+from .evaluation_track import EvaluationTrack
+from .evaluation_track_request import EvaluationTrackRequest
 from .event import Event
 from .event_consumer import EventConsumer
 from .event_consumer_payload_filters import EventConsumerPayloadFilters
@@ -1383,6 +1388,7 @@ from .feature_rule_user_claims import FeatureRuleUserClaims
 from .feature_scope_enum import FeatureScopeEnum
 from .feature_section import FeatureSection
 from .feature_values_body import FeatureValuesBody
+from .feature_values_body_additional_property import FeatureValuesBodyAdditionalProperty
 from .feedback import Feedback
 from .feedback_audience_check import FeedbackAudienceCheck
 from .feedback_audience_draft_request import FeedbackAudienceDraftRequest
@@ -1761,6 +1767,7 @@ from .load_science_domain_preset_response import LoadScienceDomainPresetResponse
 from .lock_stats import LockStats
 from .login_page_layout_enum import LoginPageLayoutEnum
 from .logout import Logout
+from .mail_type_enum import MailTypeEnum
 from .maintenance_action_response import MaintenanceActionResponse
 from .maintenance_announcement import MaintenanceAnnouncement
 from .maintenance_announcement_o_enum import MaintenanceAnnouncementOEnum
@@ -3239,6 +3246,7 @@ from .proposal_review_field_enum import ProposalReviewFieldEnum
 from .proposal_review_o_enum import ProposalReviewOEnum
 from .proposal_review_request import ProposalReviewRequest
 from .proposal_review_request_criteria_scores import ProposalReviewRequestCriteriaScores
+from .proposal_review_resubmission_request import ProposalReviewResubmissionRequest
 from .proposal_review_state_enum import ProposalReviewStateEnum
 from .proposal_reviewer_suggestion import ProposalReviewerSuggestion
 from .proposal_reviewer_suggestion_create_request import ProposalReviewerSuggestionCreateRequest
@@ -3258,7 +3266,9 @@ from .proposal_run_requested_limits import ProposalRunRequestedLimits
 from .proposal_run_state_enum import ProposalRunStateEnum
 from .proposal_science_field import ProposalScienceField
 from .proposal_science_field_request import ProposalScienceFieldRequest
+from .proposal_set_evaluation_track_request import ProposalSetEvaluationTrackRequest
 from .proposal_set_panel_request import ProposalSetPanelRequest
+from .proposal_set_resubmission_request import ProposalSetResubmissionRequest
 from .proposal_states import ProposalStates
 from .proposal_status_label import ProposalStatusLabel
 from .proposal_update_project_details_request import ProposalUpdateProjectDetailsRequest
@@ -3597,6 +3607,7 @@ from .request_types import RequestTypes
 from .requestable_component import RequestableComponent
 from .requested_offering import RequestedOffering
 from .requested_offering_attributes import RequestedOfferingAttributes
+from .requested_offering_contact_email_request import RequestedOfferingContactEmailRequest
 from .requested_offering_optional_to_accept_request import RequestedOfferingOptionalToAcceptRequest
 from .requested_offering_request import RequestedOfferingRequest
 from .requested_offering_request_attributes import RequestedOfferingRequestAttributes
@@ -3740,7 +3751,7 @@ from .resource_renew_request_multipart import ResourceRenewRequestMultipart
 from .resource_renew_request_multipart_limits import ResourceRenewRequestMultipartLimits
 from .resource_renewal_date_type_0 import ResourceRenewalDateType0
 from .resource_report_request import ResourceReportRequest
-from .resource_request import ResourceRequest
+from .resource_restore_request import ResourceRestoreRequest
 from .resource_restrict_member_access_request import ResourceRestrictMemberAccessRequest
 from .resource_set_limits_request import ResourceSetLimitsRequest
 from .resource_set_limits_request_limits import ResourceSetLimitsRequestLimits
@@ -3767,6 +3778,8 @@ from .resource_update_limits_request_form_limits import ResourceUpdateLimitsRequ
 from .resource_update_limits_request_limits import ResourceUpdateLimitsRequestLimits
 from .resource_update_limits_request_multipart import ResourceUpdateLimitsRequestMultipart
 from .resource_update_limits_request_multipart_limits import ResourceUpdateLimitsRequestMultipartLimits
+from .resource_update_options_request import ResourceUpdateOptionsRequest
+from .resource_update_options_request_options_type_0 import ResourceUpdateOptionsRequestOptionsType0
 from .resource_update_request import ResourceUpdateRequest
 from .resource_usage_by_affiliation import ResourceUsageByAffiliation
 from .resource_usage_by_customer import ResourceUsageByCustomer
@@ -3777,6 +3790,7 @@ from .resource_warning import ResourceWarning_
 from .resources_geography_summary import ResourcesGeographySummary
 from .resources_limits import ResourcesLimits
 from .responsible_role_enum import ResponsibleRoleEnum
+from .resubmitted_proposal import ResubmittedProposal
 from .result_notice_enum import ResultNoticeEnum
 from .retention_policy import RetentionPolicy
 from .retention_policy_request import RetentionPolicyRequest
@@ -4050,6 +4064,7 @@ from .service_settings_field_enum import ServiceSettingsFieldEnum
 from .service_settings_options import ServiceSettingsOptions
 from .service_settings_state_enum import ServiceSettingsStateEnum
 from .set_allowed_address_pairs_request import SetAllowedAddressPairsRequest
+from .set_allowed_destinations_request import SetAllowedDestinationsRequest
 from .set_allowed_domains_request import SetAllowedDomainsRequest
 from .set_default_delegate import SetDefaultDelegate
 from .set_default_delegate_request import SetDefaultDelegateRequest
@@ -4064,6 +4079,7 @@ from .set_mtu import SetMtu
 from .set_mtu_request import SetMtuRequest
 from .set_offerings_username_request import SetOfferingsUsernameRequest
 from .set_partition_qo_s_request import SetPartitionQoSRequest
+from .set_project_shortname_request import SetProjectShortnameRequest
 from .set_resource_spending_limits import SetResourceSpendingLimits
 from .set_resource_spending_limits_request import SetResourceSpendingLimitsRequest
 from .set_resource_spending_limits_request_spending_limits import SetResourceSpendingLimitsRequestSpendingLimits
@@ -4631,6 +4647,10 @@ from .workflow_version_summary import WorkflowVersionSummary
 from .working_calendar import WorkingCalendar
 from .y_axis_enum import YAxisEnum
 from .zammad_article_type_enum import ZammadArticleTypeEnum
+from .zammad_ticket_reference import ZammadTicketReference
+from .zammad_ticket_reference_request import ZammadTicketReferenceRequest
+from .zammad_web_hook_receiver import ZammadWebHookReceiver
+from .zammad_web_hook_receiver_request import ZammadWebHookReceiverRequest
 
 __all__ = (
     "AcceptStepContributionRequest",
@@ -5097,6 +5117,8 @@ __all__ = (
     "CallNotificationMailType",
     "CallNotificationOverride",
     "CallNotificationOverrideRequest",
+    "CallNotificationSetting",
+    "CallNotificationSettingRequest",
     "CallOfferingComponent",
     "CallOfferingComponentBounds",
     "CallOfferingComponentRequest",
@@ -5830,6 +5852,7 @@ __all__ = (
     "DuplicateOfferingGroup",
     "EarlierInvoiceMonth",
     "EarlierInvoicePayment",
+    "EarlierReport",
     "EffectiveRoute",
     "EffectiveRouteSourceEnum",
     "EffectiveRoutesResponse",
@@ -5878,6 +5901,8 @@ __all__ = (
     "EstimateUsageComponent",
     "EthertypeEnum",
     "EvaluationStartEnum",
+    "EvaluationTrack",
+    "EvaluationTrackRequest",
     "Event",
     "EventConsumer",
     "EventConsumerPayloadFilters",
@@ -5994,6 +6019,7 @@ __all__ = (
     "FeatureScopeEnum",
     "FeatureSection",
     "FeatureValuesBody",
+    "FeatureValuesBodyAdditionalProperty",
     "Feedback",
     "FeedbackAudienceCheck",
     "FeedbackAudienceDraftRequest",
@@ -6370,6 +6396,7 @@ __all__ = (
     "LockStats",
     "LoginPageLayoutEnum",
     "Logout",
+    "MailTypeEnum",
     "MaintenanceActionResponse",
     "MaintenanceAnnouncement",
     "MaintenanceAnnouncementOEnum",
@@ -7740,6 +7767,7 @@ __all__ = (
     "ProposalReviewOEnum",
     "ProposalReviewRequest",
     "ProposalReviewRequestCriteriaScores",
+    "ProposalReviewResubmissionRequest",
     "ProposalReviewStateEnum",
     "ProposalRoleAssignment",
     "ProposalRoleAssignmentActionRequest",
@@ -7755,7 +7783,9 @@ __all__ = (
     "ProposalRunStateEnum",
     "ProposalScienceField",
     "ProposalScienceFieldRequest",
+    "ProposalSetEvaluationTrackRequest",
     "ProposalSetPanelRequest",
+    "ProposalSetResubmissionRequest",
     "ProposalStates",
     "ProposalStatusLabel",
     "ProposalUpdateProjectDetailsRequest",
@@ -8074,6 +8104,7 @@ __all__ = (
     "RequestChecklistRequest",
     "RequestedOffering",
     "RequestedOfferingAttributes",
+    "RequestedOfferingContactEmailRequest",
     "RequestedOfferingOptionalToAcceptRequest",
     "RequestedOfferingRequest",
     "RequestedOfferingRequestAttributes",
@@ -8213,7 +8244,7 @@ __all__ = (
     "ResourceRenewRequestMultipart",
     "ResourceRenewRequestMultipartLimits",
     "ResourceReportRequest",
-    "ResourceRequest",
+    "ResourceRestoreRequest",
     "ResourceRestrictMemberAccessRequest",
     "ResourceSetLimitsRequest",
     "ResourceSetLimitsRequestLimits",
@@ -8242,6 +8273,8 @@ __all__ = (
     "ResourceUpdateLimitsRequestLimits",
     "ResourceUpdateLimitsRequestMultipart",
     "ResourceUpdateLimitsRequestMultipartLimits",
+    "ResourceUpdateOptionsRequest",
+    "ResourceUpdateOptionsRequestOptionsType0",
     "ResourceUpdateRequest",
     "ResourceUsageByAffiliation",
     "ResourceUsageByCustomer",
@@ -8250,6 +8283,7 @@ __all__ = (
     "ResourceUsageByOrgType",
     "ResourceWarning_",
     "ResponsibleRoleEnum",
+    "ResubmittedProposal",
     "ResultNoticeEnum",
     "RetentionPolicy",
     "RetentionPolicyRequest",
@@ -8523,6 +8557,7 @@ __all__ = (
     "ServiceSettingsOptions",
     "ServiceSettingsStateEnum",
     "SetAllowedAddressPairsRequest",
+    "SetAllowedDestinationsRequest",
     "SetAllowedDomainsRequest",
     "SetDefaultDelegate",
     "SetDefaultDelegateRequest",
@@ -8537,6 +8572,7 @@ __all__ = (
     "SetMtuRequest",
     "SetOfferingsUsernameRequest",
     "SetPartitionQoSRequest",
+    "SetProjectShortnameRequest",
     "SetResourceSpendingLimits",
     "SetResourceSpendingLimitsRequest",
     "SetResourceSpendingLimitsRequestSpendingLimits",
@@ -9090,4 +9126,8 @@ __all__ = (
     "WorkingCalendar",
     "YAxisEnum",
     "ZammadArticleTypeEnum",
+    "ZammadTicketReference",
+    "ZammadTicketReferenceRequest",
+    "ZammadWebHookReceiver",
+    "ZammadWebHookReceiverRequest",
 )

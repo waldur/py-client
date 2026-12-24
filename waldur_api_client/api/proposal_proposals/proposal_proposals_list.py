@@ -24,6 +24,7 @@ def _get_kwargs(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -65,6 +66,8 @@ def _get_kwargs(
     if not isinstance(created_by_uuid, Unset):
         json_created_by_uuid = str(created_by_uuid)
     params["created_by_uuid"] = json_created_by_uuid
+
+    params["evaluation_track"] = evaluation_track
 
     json_field: Union[Unset, list[str]] = UNSET
     if not isinstance(field, Unset):
@@ -210,6 +213,7 @@ def sync_detailed(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -238,6 +242,7 @@ def sync_detailed(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         field (Union[Unset, list[ProposalFieldEnum]]):
         final_report_overdue (Union[Unset, bool]):
         involved (Union[Unset, bool]):
@@ -273,6 +278,7 @@ def sync_detailed(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         field=field,
         final_report_overdue=final_report_overdue,
         involved=involved,
@@ -310,6 +316,7 @@ def sync(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -338,6 +345,7 @@ def sync(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         field (Union[Unset, list[ProposalFieldEnum]]):
         final_report_overdue (Union[Unset, bool]):
         involved (Union[Unset, bool]):
@@ -374,6 +382,7 @@ def sync(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         field=field,
         final_report_overdue=final_report_overdue,
         involved=involved,
@@ -405,6 +414,7 @@ async def asyncio_detailed(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -433,6 +443,7 @@ async def asyncio_detailed(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         field (Union[Unset, list[ProposalFieldEnum]]):
         final_report_overdue (Union[Unset, bool]):
         involved (Union[Unset, bool]):
@@ -468,6 +479,7 @@ async def asyncio_detailed(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         field=field,
         final_report_overdue=final_report_overdue,
         involved=involved,
@@ -503,6 +515,7 @@ async def asyncio(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -531,6 +544,7 @@ async def asyncio(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         field (Union[Unset, list[ProposalFieldEnum]]):
         final_report_overdue (Union[Unset, bool]):
         involved (Union[Unset, bool]):
@@ -568,6 +582,7 @@ async def asyncio(
             call_uuid=call_uuid,
             changes_requested=changes_requested,
             created_by_uuid=created_by_uuid,
+            evaluation_track=evaluation_track,
             field=field,
             final_report_overdue=final_report_overdue,
             involved=involved,
@@ -600,6 +615,7 @@ def sync_all(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -632,6 +648,7 @@ def sync_all(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         field (Union[Unset, list[ProposalFieldEnum]]):
         final_report_overdue (Union[Unset, bool]):
         involved (Union[Unset, bool]):
@@ -669,6 +686,7 @@ def sync_all(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         field=field,
         final_report_overdue=final_report_overdue,
         involved=involved,
@@ -739,6 +757,7 @@ async def asyncio_all(
     call_uuid: Union[Unset, UUID] = UNSET,
     changes_requested: Union[Unset, bool] = UNSET,
     created_by_uuid: Union[Unset, UUID] = UNSET,
+    evaluation_track: Union[Unset, str] = UNSET,
     field: Union[Unset, list[ProposalFieldEnum]] = UNSET,
     final_report_overdue: Union[Unset, bool] = UNSET,
     involved: Union[Unset, bool] = UNSET,
@@ -771,6 +790,7 @@ async def asyncio_all(
         call_uuid (Union[Unset, UUID]):
         changes_requested (Union[Unset, bool]):
         created_by_uuid (Union[Unset, UUID]):
+        evaluation_track (Union[Unset, str]):
         field (Union[Unset, list[ProposalFieldEnum]]):
         final_report_overdue (Union[Unset, bool]):
         involved (Union[Unset, bool]):
@@ -808,6 +828,7 @@ async def asyncio_all(
         call_uuid=call_uuid,
         changes_requested=changes_requested,
         created_by_uuid=created_by_uuid,
+        evaluation_track=evaluation_track,
         field=field,
         final_report_overdue=final_report_overdue,
         involved=involved,

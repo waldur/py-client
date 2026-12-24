@@ -15,11 +15,13 @@ class WorkflowDescriptionRunCondition:
         outcomes (list[str]): The outcomes of the step it runs on; empty on a score spread.
         score_spread_above (Union[None, float]): Runs only when the scores the step's contributions gave lie more than
             this many points apart; null on an outcome condition.
+        tracks (list[str]): The evaluation tracks it runs on; empty on another condition.
     """
 
     step: str
     outcomes: list[str]
     score_spread_above: Union[None, float]
+    tracks: list[str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,6 +32,8 @@ class WorkflowDescriptionRunCondition:
         score_spread_above: Union[None, float]
         score_spread_above = self.score_spread_above
 
+        tracks = self.tracks
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -37,6 +41,7 @@ class WorkflowDescriptionRunCondition:
                 "step": step,
                 "outcomes": outcomes,
                 "score_spread_above": score_spread_above,
+                "tracks": tracks,
             }
         )
 
@@ -56,10 +61,13 @@ class WorkflowDescriptionRunCondition:
 
         score_spread_above = _parse_score_spread_above(d.pop("score_spread_above"))
 
+        tracks = cast(list[str], d.pop("tracks"))
+
         workflow_description_run_condition = cls(
             step=step,
             outcomes=outcomes,
             score_spread_above=score_spread_above,
+            tracks=tracks,
         )
 
         workflow_description_run_condition.additional_properties = d

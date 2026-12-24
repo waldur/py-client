@@ -26,6 +26,8 @@ class RequestedOfferingRequest:
         request_checklist (Union[None, UUID, Unset]): The form asked on each resource request for this offering, a
             resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the
             offering.
+        contact_email (Union[Unset, str]): Where the provider is reached about awards on this offering, such as the
+            conditions it accepted a proposal under. The offering's managers when empty.
         rounds (Union[Unset, list[UUID]]): The rounds whose proposals may request the offering, by UUID. Empty: every
             round of the call, as for an offering added before rounds could be chosen.
         description (Union[Unset, str]):
@@ -36,6 +38,7 @@ class RequestedOfferingRequest:
     plan: Union[None, Unset, str] = UNSET
     optional_to_accept: Union[Unset, bool] = UNSET
     request_checklist: Union[None, UUID, Unset] = UNSET
+    contact_email: Union[Unset, str] = UNSET
     rounds: Union[Unset, list[UUID]] = UNSET
     description: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -63,6 +66,8 @@ class RequestedOfferingRequest:
         else:
             request_checklist = self.request_checklist
 
+        contact_email = self.contact_email
+
         rounds: Union[Unset, list[str]] = UNSET
         if not isinstance(self.rounds, Unset):
             rounds = []
@@ -87,6 +92,8 @@ class RequestedOfferingRequest:
             field_dict["optional_to_accept"] = optional_to_accept
         if request_checklist is not UNSET:
             field_dict["request_checklist"] = request_checklist
+        if contact_email is not UNSET:
+            field_dict["contact_email"] = contact_email
         if rounds is not UNSET:
             field_dict["rounds"] = rounds
         if description is not UNSET:
@@ -136,6 +143,8 @@ class RequestedOfferingRequest:
 
         request_checklist = _parse_request_checklist(d.pop("request_checklist", UNSET))
 
+        contact_email = d.pop("contact_email", UNSET)
+
         rounds = []
         _rounds = d.pop("rounds", UNSET)
         for rounds_item_data in _rounds or []:
@@ -151,6 +160,7 @@ class RequestedOfferingRequest:
             plan=plan,
             optional_to_accept=optional_to_accept,
             request_checklist=request_checklist,
+            contact_email=contact_email,
             rounds=rounds,
             description=description,
         )

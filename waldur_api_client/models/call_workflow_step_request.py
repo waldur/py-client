@@ -19,6 +19,7 @@ from ..models.workflow_phase_enum import WorkflowPhaseEnum
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.evaluation_track_request import EvaluationTrackRequest
     from ..models.step_run_condition_request import StepRunConditionRequest
     from ..models.step_status_labels_request import StepStatusLabelsRequest
     from ..models.workflow_criterion_request import WorkflowCriterionRequest
@@ -95,6 +96,9 @@ class CallWorkflowStepRequest:
             contribution, written by a person.
         release_to_applicant (Union[Unset, bool]): Assessment step: once completed, its report can be released to the
             applicant, such as a consolidated report or final feedback.
+        starts_from_resubmission (Union[Unset, bool]): Assessment step with one report: on a proposal confirmed to
+            resubmit an earlier one, its form starts from the report this step gave the earlier proposal. A call with such a
+            step asks its applicants which proposal they resubmit.
         collects_reviewer_suggestions (Union[Unset, bool]): Assessment step of evaluator-role holders: each holder may
             suggest reviewers for the proposal while the step is active. The call's managers turn suggestions into pool
             invitations.
@@ -134,6 +138,9 @@ class CallWorkflowStepRequest:
         status_labels (Union['StepStatusLabelsRequest', None, Unset]): What each audience's dashboard calls the step, as
             entered: per audience, while active, once completed, per outcome and while changes are requested. Left out, the
             computed label stays.
+        evaluation_tracks (Union[None, Unset, list['EvaluationTrackRequest']]): The evaluation tracks this decision step
+            gives proposals: whoever completes it picks one, else the default applies. Later steps run on some of them
+            through their run condition. One step of a call assigns tracks. A track a proposal takes cannot be removed.
         include_award_response (Union[Unset, bool]): Allocation decision: require applicant award response after
             decision.
         decides_automatically (Union[Unset, bool]): Allocation decision: approve on reaching this step, as the system,
@@ -181,6 +188,7 @@ class CallWorkflowStepRequest:
     input_steps: Union[Unset, list[UUID]] = UNSET
     approved_by_step: Union[None, UUID, Unset] = UNSET
     release_to_applicant: Union[Unset, bool] = UNSET
+    starts_from_resubmission: Union[Unset, bool] = UNSET
     collects_reviewer_suggestions: Union[Unset, bool] = UNSET
     allows_change_requests: Union[Unset, bool] = UNSET
     allows_conditional_acceptance: Union[Unset, bool] = UNSET
@@ -196,6 +204,7 @@ class CallWorkflowStepRequest:
     phase: Union[Unset, WorkflowPhaseEnum] = UNSET
     project_end_offset_days: Union[None, Unset, int] = UNSET
     status_labels: Union["StepStatusLabelsRequest", None, Unset] = UNSET
+    evaluation_tracks: Union[None, Unset, list["EvaluationTrackRequest"]] = UNSET
     include_award_response: Union[Unset, bool] = UNSET
     decides_automatically: Union[Unset, bool] = UNSET
     automatic_decision_guard: Union[Unset, AutomaticDecisionGuardEnum] = UNSET
@@ -362,6 +371,8 @@ class CallWorkflowStepRequest:
 
         release_to_applicant = self.release_to_applicant
 
+        starts_from_resubmission = self.starts_from_resubmission
+
         collects_reviewer_suggestions = self.collects_reviewer_suggestions
 
         allows_change_requests = self.allows_change_requests
@@ -411,6 +422,18 @@ class CallWorkflowStepRequest:
             status_labels = self.status_labels.to_dict()
         else:
             status_labels = self.status_labels
+
+        evaluation_tracks: Union[None, Unset, list[dict[str, Any]]]
+        if isinstance(self.evaluation_tracks, Unset):
+            evaluation_tracks = UNSET
+        elif isinstance(self.evaluation_tracks, list):
+            evaluation_tracks = []
+            for evaluation_tracks_type_0_item_data in self.evaluation_tracks:
+                evaluation_tracks_type_0_item = evaluation_tracks_type_0_item_data.to_dict()
+                evaluation_tracks.append(evaluation_tracks_type_0_item)
+
+        else:
+            evaluation_tracks = self.evaluation_tracks
 
         include_award_response = self.include_award_response
 
@@ -514,6 +537,8 @@ class CallWorkflowStepRequest:
             field_dict["approved_by_step"] = approved_by_step
         if release_to_applicant is not UNSET:
             field_dict["release_to_applicant"] = release_to_applicant
+        if starts_from_resubmission is not UNSET:
+            field_dict["starts_from_resubmission"] = starts_from_resubmission
         if collects_reviewer_suggestions is not UNSET:
             field_dict["collects_reviewer_suggestions"] = collects_reviewer_suggestions
         if allows_change_requests is not UNSET:
@@ -544,6 +569,8 @@ class CallWorkflowStepRequest:
             field_dict["project_end_offset_days"] = project_end_offset_days
         if status_labels is not UNSET:
             field_dict["status_labels"] = status_labels
+        if evaluation_tracks is not UNSET:
+            field_dict["evaluation_tracks"] = evaluation_tracks
         if include_award_response is not UNSET:
             field_dict["include_award_response"] = include_award_response
         if decides_automatically is not UNSET:
@@ -561,6 +588,7 @@ class CallWorkflowStepRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.evaluation_track_request import EvaluationTrackRequest
         from ..models.step_run_condition_request import StepRunConditionRequest
         from ..models.step_status_labels_request import StepStatusLabelsRequest
         from ..models.workflow_criterion_request import WorkflowCriterionRequest
@@ -807,6 +835,8 @@ class CallWorkflowStepRequest:
 
         release_to_applicant = d.pop("release_to_applicant", UNSET)
 
+        starts_from_resubmission = d.pop("starts_from_resubmission", UNSET)
+
         collects_reviewer_suggestions = d.pop("collects_reviewer_suggestions", UNSET)
 
         allows_change_requests = d.pop("allows_change_requests", UNSET)
@@ -884,6 +914,28 @@ class CallWorkflowStepRequest:
 
         status_labels = _parse_status_labels(d.pop("status_labels", UNSET))
 
+        def _parse_evaluation_tracks(data: object) -> Union[None, Unset, list["EvaluationTrackRequest"]]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                evaluation_tracks_type_0 = []
+                _evaluation_tracks_type_0 = data
+                for evaluation_tracks_type_0_item_data in _evaluation_tracks_type_0:
+                    evaluation_tracks_type_0_item = EvaluationTrackRequest.from_dict(evaluation_tracks_type_0_item_data)
+
+                    evaluation_tracks_type_0.append(evaluation_tracks_type_0_item)
+
+                return evaluation_tracks_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, list["EvaluationTrackRequest"]], data)
+
+        evaluation_tracks = _parse_evaluation_tracks(d.pop("evaluation_tracks", UNSET))
+
         include_award_response = d.pop("include_award_response", UNSET)
 
         decides_automatically = d.pop("decides_automatically", UNSET)
@@ -956,6 +1008,7 @@ class CallWorkflowStepRequest:
             input_steps=input_steps,
             approved_by_step=approved_by_step,
             release_to_applicant=release_to_applicant,
+            starts_from_resubmission=starts_from_resubmission,
             collects_reviewer_suggestions=collects_reviewer_suggestions,
             allows_change_requests=allows_change_requests,
             allows_conditional_acceptance=allows_conditional_acceptance,
@@ -971,6 +1024,7 @@ class CallWorkflowStepRequest:
             phase=phase,
             project_end_offset_days=project_end_offset_days,
             status_labels=status_labels,
+            evaluation_tracks=evaluation_tracks,
             include_award_response=include_award_response,
             decides_automatically=decides_automatically,
             automatic_decision_guard=automatic_decision_guard,

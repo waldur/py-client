@@ -1,9 +1,13 @@
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+if TYPE_CHECKING:
+    from ..models.evaluation_track import EvaluationTrack
+
 
 T = TypeVar("T", bound="DecidableWorkflowStep")
 
@@ -15,12 +19,16 @@ class DecidableWorkflowStep:
         call_step_uuid (UUID):
         step_name (str):
         allowed_outcomes (list[str]):
+        continues_on_negative (bool): Whether the proposal goes on after a negative outcome.
+        evaluation_tracks (list['EvaluationTrack']): The evaluation tracks the step gives proposals.
         proposal_uuids (list[UUID]): The selected proposals standing on the step.
     """
 
     call_step_uuid: UUID
     step_name: str
     allowed_outcomes: list[str]
+    continues_on_negative: bool
+    evaluation_tracks: list["EvaluationTrack"]
     proposal_uuids: list[UUID]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -30,6 +38,13 @@ class DecidableWorkflowStep:
         step_name = self.step_name
 
         allowed_outcomes = self.allowed_outcomes
+
+        continues_on_negative = self.continues_on_negative
+
+        evaluation_tracks = []
+        for evaluation_tracks_item_data in self.evaluation_tracks:
+            evaluation_tracks_item = evaluation_tracks_item_data.to_dict()
+            evaluation_tracks.append(evaluation_tracks_item)
 
         proposal_uuids = []
         for proposal_uuids_item_data in self.proposal_uuids:
@@ -43,6 +58,8 @@ class DecidableWorkflowStep:
                 "call_step_uuid": call_step_uuid,
                 "step_name": step_name,
                 "allowed_outcomes": allowed_outcomes,
+                "continues_on_negative": continues_on_negative,
+                "evaluation_tracks": evaluation_tracks,
                 "proposal_uuids": proposal_uuids,
             }
         )
@@ -51,12 +68,23 @@ class DecidableWorkflowStep:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.evaluation_track import EvaluationTrack
+
         d = dict(src_dict)
         call_step_uuid = UUID(d.pop("call_step_uuid"))
 
         step_name = d.pop("step_name")
 
         allowed_outcomes = cast(list[str], d.pop("allowed_outcomes"))
+
+        continues_on_negative = d.pop("continues_on_negative")
+
+        evaluation_tracks = []
+        _evaluation_tracks = d.pop("evaluation_tracks")
+        for evaluation_tracks_item_data in _evaluation_tracks:
+            evaluation_tracks_item = EvaluationTrack.from_dict(evaluation_tracks_item_data)
+
+            evaluation_tracks.append(evaluation_tracks_item)
 
         proposal_uuids = []
         _proposal_uuids = d.pop("proposal_uuids")
@@ -69,6 +97,8 @@ class DecidableWorkflowStep:
             call_step_uuid=call_step_uuid,
             step_name=step_name,
             allowed_outcomes=allowed_outcomes,
+            continues_on_negative=continues_on_negative,
+            evaluation_tracks=evaluation_tracks,
             proposal_uuids=proposal_uuids,
         )
 
