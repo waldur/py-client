@@ -21,7 +21,6 @@ def _get_kwargs(
         "url": "/api/marketplace-metric-points/",
     }
 
-    _kwargs["json"]: Union[dict[str, Any], list[dict[str, Any]]]
     if isinstance(body, MetricPointRequest):
         _kwargs["json"] = body.to_dict()
     else:

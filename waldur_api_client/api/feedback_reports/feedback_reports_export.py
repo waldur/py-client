@@ -1,5 +1,6 @@
 import datetime
 from http import HTTPStatus
+from io import BytesIO
 from typing import Any, Union
 from uuid import UUID
 
@@ -11,7 +12,7 @@ from ...models.feedback_report_export_request import FeedbackReportExportRequest
 from ...models.feedback_report_staff_o_enum import FeedbackReportStaffOEnum
 from ...models.feedback_report_state_enum import FeedbackReportStateEnum
 from ...models.sentiment_enum import SentimentEnum
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, File, Response, Unset
 
 
 def _get_kwargs(
@@ -150,13 +151,17 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Any:
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> File:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+    if response.status_code == 200:
+        response_200 = File(payload=BytesIO(response.content))
+
+        return response_200
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -187,7 +192,7 @@ def sync_detailed(
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
-) -> Response[Any]:
+) -> Response[File]:
     """Download an anonymised zip of the reports the list filters match, or of the listed ones, to share
     with vendors. Only screenshots flagged as shareable go into it.
 
@@ -217,7 +222,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[File]
     """
 
     kwargs = _get_kwargs(
@@ -249,7 +254,7 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     *,
     client: AuthenticatedClient,
     body: FeedbackReportExportRequest,
@@ -271,7 +276,7 @@ async def asyncio_detailed(
     state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
     tag: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
-) -> Response[Any]:
+) -> File:
     """Download an anonymised zip of the reports the list filters match, or of the listed ones, to share
     with vendors. Only screenshots flagged as shareable go into it.
 
@@ -301,7 +306,86 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        File
+    """
+
+    return sync_detailed(
+        client=client,
+        body=body,
+        assignee_uuid=assignee_uuid,
+        backend_version=backend_version,
+        collector_uuid=collector_uuid,
+        created_after=created_after,
+        created_before=created_before,
+        customer_uuid=customer_uuid,
+        duplicate_of_uuid=duplicate_of_uuid,
+        frontend_version=frontend_version,
+        has_screenshot=has_screenshot,
+        micro_app=micro_app,
+        o=o,
+        query=query,
+        route_name=route_name,
+        screenshot_shareable=screenshot_shareable,
+        sentiment=sentiment,
+        state=state,
+        tag=tag,
+        user_uuid=user_uuid,
+    ).parsed
+
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    body: FeedbackReportExportRequest,
+    assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
+    collector_uuid: Union[Unset, UUID] = UNSET,
+    created_after: Union[Unset, datetime.date] = UNSET,
+    created_before: Union[Unset, datetime.date] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
+    has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
+    sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
+    state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
+    tag: Union[Unset, str] = UNSET,
+    user_uuid: Union[Unset, UUID] = UNSET,
+) -> Response[File]:
+    """Download an anonymised zip of the reports the list filters match, or of the listed ones, to share
+    with vendors. Only screenshots flagged as shareable go into it.
+
+    Args:
+        assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
+        collector_uuid (Union[Unset, UUID]):
+        created_after (Union[Unset, datetime.date]):
+        created_before (Union[Unset, datetime.date]):
+        customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
+        has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        query (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
+        sentiment (Union[Unset, list[SentimentEnum]]):
+        state (Union[Unset, list[FeedbackReportStateEnum]]):
+        tag (Union[Unset, str]):
+        user_uuid (Union[Unset, UUID]):
+        body (FeedbackReportExportRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[File]
     """
 
     kwargs = _get_kwargs(
@@ -329,3 +413,84 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+    body: FeedbackReportExportRequest,
+    assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_version: Union[Unset, list[str]] = UNSET,
+    collector_uuid: Union[Unset, UUID] = UNSET,
+    created_after: Union[Unset, datetime.date] = UNSET,
+    created_before: Union[Unset, datetime.date] = UNSET,
+    customer_uuid: Union[Unset, UUID] = UNSET,
+    duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
+    frontend_version: Union[Unset, list[str]] = UNSET,
+    has_screenshot: Union[Unset, bool] = UNSET,
+    micro_app: Union[Unset, str] = UNSET,
+    o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
+    query: Union[Unset, str] = UNSET,
+    route_name: Union[Unset, list[str]] = UNSET,
+    screenshot_shareable: Union[Unset, bool] = UNSET,
+    sentiment: Union[Unset, list[SentimentEnum]] = UNSET,
+    state: Union[Unset, list[FeedbackReportStateEnum]] = UNSET,
+    tag: Union[Unset, str] = UNSET,
+    user_uuid: Union[Unset, UUID] = UNSET,
+) -> File:
+    """Download an anonymised zip of the reports the list filters match, or of the listed ones, to share
+    with vendors. Only screenshots flagged as shareable go into it.
+
+    Args:
+        assignee_uuid (Union[Unset, UUID]):
+        backend_version (Union[Unset, list[str]]):
+        collector_uuid (Union[Unset, UUID]):
+        created_after (Union[Unset, datetime.date]):
+        created_before (Union[Unset, datetime.date]):
+        customer_uuid (Union[Unset, UUID]):
+        duplicate_of_uuid (Union[Unset, list[UUID]]):
+        frontend_version (Union[Unset, list[str]]):
+        has_screenshot (Union[Unset, bool]):
+        micro_app (Union[Unset, str]):
+        o (Union[Unset, list[FeedbackReportStaffOEnum]]):
+        query (Union[Unset, str]):
+        route_name (Union[Unset, list[str]]):
+        screenshot_shareable (Union[Unset, bool]):
+        sentiment (Union[Unset, list[SentimentEnum]]):
+        state (Union[Unset, list[FeedbackReportStateEnum]]):
+        tag (Union[Unset, str]):
+        user_uuid (Union[Unset, UUID]):
+        body (FeedbackReportExportRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        File
+    """
+
+    return (
+        await asyncio_detailed(
+            client=client,
+            body=body,
+            assignee_uuid=assignee_uuid,
+            backend_version=backend_version,
+            collector_uuid=collector_uuid,
+            created_after=created_after,
+            created_before=created_before,
+            customer_uuid=customer_uuid,
+            duplicate_of_uuid=duplicate_of_uuid,
+            frontend_version=frontend_version,
+            has_screenshot=has_screenshot,
+            micro_app=micro_app,
+            o=o,
+            query=query,
+            route_name=route_name,
+            screenshot_shareable=screenshot_shareable,
+            sentiment=sentiment,
+            state=state,
+            tag=tag,
+            user_uuid=user_uuid,
+        )
+    ).parsed

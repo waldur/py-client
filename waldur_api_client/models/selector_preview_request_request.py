@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -58,7 +58,7 @@ class SelectorPreviewRequestRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.selector_preview_request_request_selector_type_0 import SelectorPreviewRequestRequestSelectorType0
 
         d = dict(src_dict)

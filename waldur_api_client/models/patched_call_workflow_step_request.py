@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -98,6 +98,9 @@ class PatchedCallWorkflowStepRequest:
         collects_recommended_amounts (Union[Unset, bool]): Per-offering assessment: the offering's team may record, with
             its outcome, the amount it recommends of each component the proposal requests of the offering, in the units of
             the request.
+        allows_additional_assessments (Union[Unset, bool]): Per-offering assessment: while the step is active, any
+            member of an offering's team may add an assessment of their own beside the offering's. Once an offering has
+            several submitted, whoever completes the step picks the one that stands.
         transition_mode (Union[Unset, TransitionModeEnum]):
         run_condition (Union['StepRunConditionRequest', None, Unset]): When the step runs: empty to run on every
             proposal; the key of an earlier step and the outcomes of it, or of its contributions, on which it runs; or the
@@ -170,6 +173,7 @@ class PatchedCallWorkflowStepRequest:
     allows_change_requests: Union[Unset, bool] = UNSET
     allows_conditional_acceptance: Union[Unset, bool] = UNSET
     collects_recommended_amounts: Union[Unset, bool] = UNSET
+    allows_additional_assessments: Union[Unset, bool] = UNSET
     transition_mode: Union[Unset, TransitionModeEnum] = UNSET
     run_condition: Union["StepRunConditionRequest", None, Unset] = UNSET
     parallel_with_previous: Union[Unset, bool] = UNSET
@@ -338,6 +342,8 @@ class PatchedCallWorkflowStepRequest:
 
         collects_recommended_amounts = self.collects_recommended_amounts
 
+        allows_additional_assessments = self.allows_additional_assessments
+
         transition_mode: Union[Unset, str] = UNSET
         if not isinstance(self.transition_mode, Unset):
             transition_mode = self.transition_mode.value
@@ -480,6 +486,8 @@ class PatchedCallWorkflowStepRequest:
             field_dict["allows_conditional_acceptance"] = allows_conditional_acceptance
         if collects_recommended_amounts is not UNSET:
             field_dict["collects_recommended_amounts"] = collects_recommended_amounts
+        if allows_additional_assessments is not UNSET:
+            field_dict["allows_additional_assessments"] = allows_additional_assessments
         if transition_mode is not UNSET:
             field_dict["transition_mode"] = transition_mode
         if run_condition is not UNSET:
@@ -516,7 +524,7 @@ class PatchedCallWorkflowStepRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.step_run_condition_request import StepRunConditionRequest
         from ..models.step_status_labels_request import StepStatusLabelsRequest
         from ..models.workflow_criterion_request import WorkflowCriterionRequest
@@ -743,6 +751,8 @@ class PatchedCallWorkflowStepRequest:
 
         collects_recommended_amounts = d.pop("collects_recommended_amounts", UNSET)
 
+        allows_additional_assessments = d.pop("allows_additional_assessments", UNSET)
+
         _transition_mode = d.pop("transition_mode", UNSET)
         transition_mode: Union[Unset, TransitionModeEnum]
         if isinstance(_transition_mode, Unset):
@@ -882,6 +892,7 @@ class PatchedCallWorkflowStepRequest:
             allows_change_requests=allows_change_requests,
             allows_conditional_acceptance=allows_conditional_acceptance,
             collects_recommended_amounts=collects_recommended_amounts,
+            allows_additional_assessments=allows_additional_assessments,
             transition_mode=transition_mode,
             run_condition=run_condition,
             parallel_with_previous=parallel_with_previous,

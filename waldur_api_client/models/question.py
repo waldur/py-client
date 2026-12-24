@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -503,7 +503,7 @@ class Question:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.column_total import ColumnTotal
         from ..models.question_guidance_answer_value_type_0 import QuestionGuidanceAnswerValueType0
         from ..models.question_options import QuestionOptions

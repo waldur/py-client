@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -94,7 +94,7 @@ class OrderAward:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.order_award_awarded_limits import OrderAwardAwardedLimits
         from ..models.order_award_requested_limits_type_0 import OrderAwardRequestedLimitsType0
 

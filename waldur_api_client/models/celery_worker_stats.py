@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
@@ -73,7 +73,7 @@ class CeleryWorkerStats:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.celery_broker import CeleryBroker
         from ..models.celery_worker_pool import CeleryWorkerPool
         from ..models.celery_worker_stats_rusage import CeleryWorkerStatsRusage

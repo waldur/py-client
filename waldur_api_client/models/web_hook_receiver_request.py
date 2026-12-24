@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union
 
 from attrs import define as _attrs_define
@@ -66,7 +66,7 @@ class WebHookReceiverRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.jira_changelog_request import JiraChangelogRequest
         from ..models.jira_comment_request import JiraCommentRequest
         from ..models.jira_issue_request import JiraIssueRequest

@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -29,6 +29,9 @@ class OfferingAssessment:
         offering_uuid (UUID):
         offering_name (str):
         is_additional (bool): Whether this is a further assessment of an offering whose own slot holds another.
+        is_picked (bool): Whether this one of its offering's several assessments was picked as the one that stands.
+        stands (bool): Whether its verdict is its offering's: of several assessments, the one picked, else the
+            offering's own, or the only other submitted once that one is out of the work.
         contributor_full_name (Union[None, str]): Who wrote the assessment. Null while nobody has, and for a reader who
             may not know who contributed.
         status (StepContributionStatus):
@@ -49,6 +52,8 @@ class OfferingAssessment:
     offering_uuid: UUID
     offering_name: str
     is_additional: bool
+    is_picked: bool
+    stands: bool
     contributor_full_name: Union[None, str]
     status: StepContributionStatus
     outcome: Union[BlankEnum, ContributionOutcomeEnum]
@@ -74,6 +79,10 @@ class OfferingAssessment:
         offering_name = self.offering_name
 
         is_additional = self.is_additional
+
+        is_picked = self.is_picked
+
+        stands = self.stands
 
         contributor_full_name: Union[None, str]
         contributor_full_name = self.contributor_full_name
@@ -113,6 +122,8 @@ class OfferingAssessment:
                 "offering_uuid": offering_uuid,
                 "offering_name": offering_name,
                 "is_additional": is_additional,
+                "is_picked": is_picked,
+                "stands": stands,
                 "contributor_full_name": contributor_full_name,
                 "status": status,
                 "outcome": outcome,
@@ -126,7 +137,7 @@ class OfferingAssessment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.offering_assessment_recommended_limits_type_0 import OfferingAssessmentRecommendedLimitsType0
 
         d = dict(src_dict)
@@ -143,6 +154,10 @@ class OfferingAssessment:
         offering_name = d.pop("offering_name")
 
         is_additional = d.pop("is_additional")
+
+        is_picked = d.pop("is_picked")
+
+        stands = d.pop("stands")
 
         def _parse_contributor_full_name(data: object) -> Union[None, str]:
             if data is None:
@@ -212,6 +227,8 @@ class OfferingAssessment:
             offering_uuid=offering_uuid,
             offering_name=offering_name,
             is_additional=is_additional,
+            is_picked=is_picked,
+            stands=stands,
             contributor_full_name=contributor_full_name,
             status=status,
             outcome=outcome,

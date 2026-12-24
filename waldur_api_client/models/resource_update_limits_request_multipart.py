@@ -1,5 +1,5 @@
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from io import BytesIO
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
@@ -77,7 +77,7 @@ class ResourceUpdateLimitsRequestMultipart:
         return files
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.resource_update_limits_request_multipart_limits import ResourceUpdateLimitsRequestMultipartLimits
 
         d = dict(src_dict)

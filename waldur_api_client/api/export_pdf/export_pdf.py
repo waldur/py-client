@@ -1,4 +1,5 @@
 from http import HTTPStatus
+from io import BytesIO
 from typing import Any, Union
 
 import httpx
@@ -6,7 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.export_pdf_request import ExportPdfRequest
-from ...types import Response
+from ...types import File, Response
 
 
 def _get_kwargs(
@@ -28,13 +29,17 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Any:
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> File:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+    if response.status_code == 200:
+        response_200 = File(payload=BytesIO(response.content))
+
+        return response_200
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +52,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ExportPdfRequest,
-) -> Response[Any]:
+) -> Response[File]:
     """Export a table or chart as PDF
 
      Renders the title with either a table (columns and rows of text) or a chart (a base64-encoded PNG)
@@ -63,7 +68,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[File]
     """
 
     kwargs = _get_kwargs(
@@ -77,11 +82,11 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     *,
     client: AuthenticatedClient,
     body: ExportPdfRequest,
-) -> Response[Any]:
+) -> File:
     """Export a table or chart as PDF
 
      Renders the title with either a table (columns and rows of text) or a chart (a base64-encoded PNG)
@@ -97,7 +102,36 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        File
+    """
+
+    return sync_detailed(
+        client=client,
+        body=body,
+    ).parsed
+
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    body: ExportPdfRequest,
+) -> Response[File]:
+    """Export a table or chart as PDF
+
+     Renders the title with either a table (columns and rows of text) or a chart (a base64-encoded PNG)
+    as a PDF. Nothing is read from the database: the PDF holds only what the request sends. A table may
+    have at most 10000 rows, 100 columns, 50000 cells and 1000000 characters; an image at most 5 MB and
+    25000000 pixels.
+
+    Args:
+        body (ExportPdfRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[File]
     """
 
     kwargs = _get_kwargs(
@@ -107,3 +141,34 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+    body: ExportPdfRequest,
+) -> File:
+    """Export a table or chart as PDF
+
+     Renders the title with either a table (columns and rows of text) or a chart (a base64-encoded PNG)
+    as a PDF. Nothing is read from the database: the PDF holds only what the request sends. A table may
+    have at most 10000 rows, 100 columns, 50000 cells and 1000000 characters; an image at most 5 MB and
+    25000000 pixels.
+
+    Args:
+        body (ExportPdfRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        File
+    """
+
+    return (
+        await asyncio_detailed(
+            client=client,
+            body=body,
+        )
+    ).parsed

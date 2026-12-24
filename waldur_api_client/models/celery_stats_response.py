@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
@@ -102,7 +102,7 @@ class CeleryStatsResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.celery_stats_response_active_type_0 import CeleryStatsResponseActiveType0
         from ..models.celery_stats_response_query_task_type_0 import CeleryStatsResponseQueryTaskType0
         from ..models.celery_stats_response_reserved_type_0 import CeleryStatsResponseReservedType0

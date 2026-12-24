@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -223,7 +223,7 @@ class CustomerEstimatedCostPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.customer_estimated_cost_policy_options import CustomerEstimatedCostPolicyOptions
         from ..models.nested_price_estimate import NestedPriceEstimate
         from ..models.policy_cost_breakdown import PolicyCostBreakdown

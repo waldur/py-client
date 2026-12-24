@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from io import BytesIO
 from typing import Any, TypeVar
 
@@ -50,7 +50,7 @@ class CreateAttachmentsRequestMultipart:
         return files
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         d = dict(src_dict)
         attachments = []
         _attachments = d.pop("attachments")

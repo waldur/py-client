@@ -1,4 +1,5 @@
 from http import HTTPStatus
+from io import BytesIO
 from typing import Any, Union
 from uuid import UUID
 
@@ -7,7 +8,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.cost_plan_request_request import CostPlanRequestRequest
-from ...types import Response
+from ...types import File, Response
 
 
 def _get_kwargs(
@@ -30,13 +31,17 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Any:
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> File:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
+    if response.status_code == 200:
+        response_200 = File(payload=BytesIO(response.content))
+
+        return response_200
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -50,7 +55,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CostPlanRequestRequest,
-) -> Response[Any]:
+) -> Response[File]:
     """The template's cost plan as PDF: each function on the offering chosen for it, priced a month in
     test, staging and production. Every figure is priced again from the request, as quote prices it.
 
@@ -63,7 +68,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[File]
     """
 
     kwargs = _get_kwargs(
@@ -78,12 +83,12 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
     body: CostPlanRequestRequest,
-) -> Response[Any]:
+) -> File:
     """The template's cost plan as PDF: each function on the offering chosen for it, priced a month in
     test, staging and production. Every figure is priced again from the request, as quote prices it.
 
@@ -96,7 +101,35 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        File
+    """
+
+    return sync_detailed(
+        uuid=uuid,
+        client=client,
+        body=body,
+    ).parsed
+
+
+async def asyncio_detailed(
+    uuid: UUID,
+    *,
+    client: AuthenticatedClient,
+    body: CostPlanRequestRequest,
+) -> Response[File]:
+    """The template's cost plan as PDF: each function on the offering chosen for it, priced a month in
+    test, staging and production. Every figure is priced again from the request, as quote prices it.
+
+    Args:
+        uuid (UUID):
+        body (CostPlanRequestRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[File]
     """
 
     kwargs = _get_kwargs(
@@ -107,3 +140,33 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    uuid: UUID,
+    *,
+    client: AuthenticatedClient,
+    body: CostPlanRequestRequest,
+) -> File:
+    """The template's cost plan as PDF: each function on the offering chosen for it, priced a month in
+    test, staging and production. Every figure is priced again from the request, as quote prices it.
+
+    Args:
+        uuid (UUID):
+        body (CostPlanRequestRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        File
+    """
+
+    return (
+        await asyncio_detailed(
+            uuid=uuid,
+            client=client,
+            body=body,
+        )
+    ).parsed

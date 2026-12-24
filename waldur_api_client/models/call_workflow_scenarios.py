@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
@@ -112,7 +112,7 @@ class CallWorkflowScenarios:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.call_scenario_summary import CallScenarioSummary
         from ..models.call_template_reference import CallTemplateReference
         from ..models.scenario_coverage import ScenarioCoverage

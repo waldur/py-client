@@ -1,5 +1,5 @@
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from io import BytesIO
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
@@ -854,7 +854,7 @@ class PatchedProtectedCallRequestMultipart:
         return files
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.administrative_check_config_request import AdministrativeCheckConfigRequest
         from ..models.call_applicant_visibility_config_request import CallApplicantVisibilityConfigRequest
         from ..models.call_proposal_field_config_request import CallProposalFieldConfigRequest

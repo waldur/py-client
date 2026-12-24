@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -131,7 +131,7 @@ class SlurmPolicyEvaluationLog:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.slurm_policy_evaluation_log_new_state import SlurmPolicyEvaluationLogNewState
         from ..models.slurm_policy_evaluation_log_previous_state import SlurmPolicyEvaluationLogPreviousState
         from ..models.slurm_policy_evaluation_log_site_agent_response_type_0 import (

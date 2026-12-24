@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union
 
 from attrs import define as _attrs_define
@@ -82,7 +82,7 @@ class DailyProjectUsageReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.daily_project_usage_report_components import DailyProjectUsageReportComponents
         from ..models.daily_project_usage_report_reports import DailyProjectUsageReportReports
         from ..models.daily_project_usage_report_user_job_counts import DailyProjectUsageReportUserJobCounts

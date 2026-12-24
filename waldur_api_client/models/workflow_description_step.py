@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
@@ -56,6 +56,8 @@ class WorkflowDescriptionStep:
         allows_conditional_acceptance (bool):
         collects_recommended_amounts (bool): Whether the offering's team records the amounts it recommends with its
             assessment.
+        allows_additional_assessments (bool): Whether members of the offering's team may add assessments of their own
+            beside the offering's.
         completer (Union[None, str]):
         completer_proposal_role (Union[None, str]):
         completion_lead_only (bool):
@@ -105,6 +107,7 @@ class WorkflowDescriptionStep:
     allows_change_requests: bool
     allows_conditional_acceptance: bool
     collects_recommended_amounts: bool
+    allows_additional_assessments: bool
     completer: Union[None, str]
     completer_proposal_role: Union[None, str]
     completion_lead_only: bool
@@ -202,6 +205,8 @@ class WorkflowDescriptionStep:
 
         collects_recommended_amounts = self.collects_recommended_amounts
 
+        allows_additional_assessments = self.allows_additional_assessments
+
         completer: Union[None, str]
         completer = self.completer
 
@@ -296,6 +301,7 @@ class WorkflowDescriptionStep:
                 "allows_change_requests": allows_change_requests,
                 "allows_conditional_acceptance": allows_conditional_acceptance,
                 "collects_recommended_amounts": collects_recommended_amounts,
+                "allows_additional_assessments": allows_additional_assessments,
                 "completer": completer,
                 "completer_proposal_role": completer_proposal_role,
                 "completion_lead_only": completion_lead_only,
@@ -323,7 +329,7 @@ class WorkflowDescriptionStep:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.step_status_labels import StepStatusLabels
         from ..models.workflow_description_applicant import WorkflowDescriptionApplicant
         from ..models.workflow_description_checklist import WorkflowDescriptionChecklist
@@ -452,6 +458,8 @@ class WorkflowDescriptionStep:
         allows_conditional_acceptance = d.pop("allows_conditional_acceptance")
 
         collects_recommended_amounts = d.pop("collects_recommended_amounts")
+
+        allows_additional_assessments = d.pop("allows_additional_assessments")
 
         def _parse_completer(data: object) -> Union[None, str]:
             if data is None:
@@ -595,6 +603,7 @@ class WorkflowDescriptionStep:
             allows_change_requests=allows_change_requests,
             allows_conditional_acceptance=allows_conditional_acceptance,
             collects_recommended_amounts=collects_recommended_amounts,
+            allows_additional_assessments=allows_additional_assessments,
             completer=completer,
             completer_proposal_role=completer_proposal_role,
             completion_lead_only=completion_lead_only,

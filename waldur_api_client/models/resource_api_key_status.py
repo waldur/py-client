@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -276,7 +276,7 @@ class ResourceApiKeyStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.resource_api_key_status_current_usages_type_0 import ResourceApiKeyStatusCurrentUsagesType0
         from ..models.resource_api_key_status_limits_type_0 import ResourceApiKeyStatusLimitsType0
         from ..models.resource_api_key_status_resource_spending_limits import ResourceApiKeyStatusResourceSpendingLimits

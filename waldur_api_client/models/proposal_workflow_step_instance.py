@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -451,7 +451,7 @@ class ProposalWorkflowStepInstance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.proposal_administrative_check_result import ProposalAdministrativeCheckResult
         from ..models.step_checklist_status import StepChecklistStatus
         from ..models.step_discussion_viewer import StepDiscussionViewer

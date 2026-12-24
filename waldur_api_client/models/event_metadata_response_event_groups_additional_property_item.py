@@ -336,6 +336,7 @@ class EventMetadataResponseEventGroupsAdditionalPropertyItem(str, Enum):
     PROJECT_UPDATE_REQUEST_REJECTED = "project_update_request_rejected"
     PROJECT_UPDATE_SUCCEEDED = "project_update_succeeded"
     PROPOSAL_APPLICANT_RESPONDED = "proposal_applicant_responded"
+    PROPOSAL_ASSESSMENT_PICKED = "proposal_assessment_picked"
     PROPOSAL_AUTOMATIC_DECISION_DEFERRED = "proposal_automatic_decision_deferred"
     PROPOSAL_AWARD_CHANGED = "proposal_award_changed"
     PROPOSAL_BUDGET_OVERRIDDEN = "proposal_budget_overridden"

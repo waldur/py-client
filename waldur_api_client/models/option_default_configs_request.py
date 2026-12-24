@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
@@ -421,7 +421,7 @@ class OptionDefaultConfigsRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.cidr_policy_request import CidrPolicyRequest
         from ..models.ipsec_phase_1_policy_request import IpsecPhase1PolicyRequest
         from ..models.ipsec_phase_2_policy_request import IpsecPhase2PolicyRequest

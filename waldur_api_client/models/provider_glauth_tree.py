@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
@@ -70,7 +70,7 @@ class ProviderGlauthTree:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.glauth_tree_group import GlauthTreeGroup
         from ..models.glauth_tree_offering import GlauthTreeOffering
         from ..models.glauth_tree_robot_account import GlauthTreeRobotAccount

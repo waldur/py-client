@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
@@ -40,7 +40,7 @@ class PatchedResourceApiKeyUpdateRequestSpendingLimitsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.patched_resource_api_key_update_request_spending_limits_type_0_additional_property_type_0 import (
             PatchedResourceApiKeyUpdateRequestSpendingLimitsType0AdditionalPropertyType0,
         )

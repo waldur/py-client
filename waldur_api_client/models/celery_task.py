@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
@@ -85,7 +85,7 @@ class CeleryTask:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.celery_task_args_item import CeleryTaskArgsItem
         from ..models.celery_task_delivery_info import CeleryTaskDeliveryInfo
         from ..models.celery_task_kwargs import CeleryTaskKwargs

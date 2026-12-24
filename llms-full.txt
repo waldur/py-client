@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261223202032
+# Version: 8.1.5-rc.16.dev.20261224104300
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -24732,6 +24732,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### proposal_proposals_add_assessment
+POST /api/proposal-proposals/{uuid}/add_assessment/
+Summary: Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline
+Description: Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+Path parameters:
+  - uuid
+Request body: yes
+
 ### proposal_proposals_add_user
 POST /api/proposal-proposals/{uuid}/add_user/
 Summary: Grant a role to a user
@@ -25131,6 +25139,14 @@ Summary: Download the proposal as PDF
 Description: The proposal as one document: the application, requested resources, team and attachment names, then the evaluation -- workflow steps, contributions, per-offering assessments, released reports, ranking and award. Each section holds exactly what the endpoint serving it returns to the caller, and is...
 Path parameters:
   - uuid
+
+### proposal_proposals_pick_assessment
+POST /api/proposal-proposals/{uuid}/pick_assessment/
+Summary: Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's
+Description: Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this...
+Path parameters:
+  - uuid
+Request body: yes
 
 ### proposal_proposals_preview_as
 POST /api/proposal-proposals/{uuid}/preview-as/

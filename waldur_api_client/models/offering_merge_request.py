@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union
 from uuid import UUID
 
@@ -83,7 +83,7 @@ class OfferingMergeRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.offering_merge_request_attribute_key_mapping import OfferingMergeRequestAttributeKeyMapping
         from ..models.offering_merge_request_component_mapping import OfferingMergeRequestComponentMapping
         from ..models.offering_merge_request_plan_mapping import OfferingMergeRequestPlanMapping

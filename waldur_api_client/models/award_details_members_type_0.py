@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
@@ -20,7 +20,7 @@ class AwardDetailsMembersType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         d = dict(src_dict)
         award_details_members_type_0 = cls()
 

@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -962,7 +962,7 @@ class BookingResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.backend_metadata import BackendMetadata
         from ..models.booking_resource_api_key_counts import BookingResourceApiKeyCounts
         from ..models.booking_resource_attributes import BookingResourceAttributes

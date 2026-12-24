@@ -32,6 +32,7 @@ from .action_taken_enum import ActionTakenEnum
 from .active_agent_task import ActiveAgentTask
 from .active_queries_stats import ActiveQueriesStats
 from .active_query import ActiveQuery
+from .add_assessment_request import AddAssessmentRequest
 from .add_managed_project_note_request import AddManagedProjectNoteRequest
 from .add_note_request import AddNoteRequest
 from .address_mode_enum import AddressModeEnum
@@ -3027,6 +3028,7 @@ from .personal_access_token_create_request import PersonalAccessTokenCreateReque
 from .personal_access_token_created import PersonalAccessTokenCreated
 from .personal_access_token_network_acl_request import PersonalAccessTokenNetworkAclRequest
 from .pick_approval_state_enum import PickApprovalStateEnum
+from .pick_assessment_request import PickAssessmentRequest
 from .plan_billing_mode import PlanBillingMode
 from .plan_component import PlanComponent
 from .plan_usage_response import PlanUsageResponse
@@ -4649,6 +4651,7 @@ __all__ = (
     "ActiveAgentTask",
     "ActiveQueriesStats",
     "ActiveQuery",
+    "AddAssessmentRequest",
     "AddManagedProjectNoteRequest",
     "AddNoteRequest",
     "AddressModeEnum",
@@ -7518,6 +7521,7 @@ __all__ = (
     "PersonIdentifierFieldsResponse",
     "PersonIdentifierFieldsResponsePersonIdentifierFields",
     "PickApprovalStateEnum",
+    "PickAssessmentRequest",
     "PlanBillingMode",
     "PlanComponent",
     "PlannedOutcomeEnum",

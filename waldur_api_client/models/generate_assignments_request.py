@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import Any, TypeVar, Union
 from uuid import UUID
 
@@ -46,7 +46,7 @@ class GenerateAssignmentsRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         d = dict(src_dict)
         proposal_uuids = []
         _proposal_uuids = d.pop("proposal_uuids", UNSET)

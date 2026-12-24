@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -31,7 +31,17 @@ class StepContributionWithAnswers:
         step_name (str):
         is_per_offering (bool):
         is_additional (bool): Whether this is a further assessment of an offering whose own slot holds another: shown
-            with its author, it decides nothing.
+            with its author, it decides nothing unless it is picked.
+        is_picked (bool): Whether this one of its offering's several assessments was picked as the one that stands.
+        picked_at (Union[None, datetime.datetime]):
+        picked_by_full_name (Union[None, str]): Who picked it, for whoever may pick; null for anyone else.
+        stands (bool): Whether its verdict is its offering's: of several assessments, the one picked, else the
+            offering's own, or the only other submitted once that one is out of the work. True for a contribution of a
+            person.
+        can_pick (bool): Whether the caller may pick this assessment as the one that stands for its offering, which has
+            several submitted.
+        can_add_assessment (bool): On an offering's own slot: whether the caller may add an assessment of their own
+            beside it.
         requested_offering_uuid (Union[None, UUID]):
         offering_uuid (Union[None, UUID]):
         offering_name (Union[None, str]):
@@ -86,6 +96,12 @@ class StepContributionWithAnswers:
     step_name: str
     is_per_offering: bool
     is_additional: bool
+    is_picked: bool
+    picked_at: Union[None, datetime.datetime]
+    picked_by_full_name: Union[None, str]
+    stands: bool
+    can_pick: bool
+    can_add_assessment: bool
     requested_offering_uuid: Union[None, UUID]
     offering_uuid: Union[None, UUID]
     offering_name: Union[None, str]
@@ -137,6 +153,23 @@ class StepContributionWithAnswers:
         is_per_offering = self.is_per_offering
 
         is_additional = self.is_additional
+
+        is_picked = self.is_picked
+
+        picked_at: Union[None, str]
+        if isinstance(self.picked_at, datetime.datetime):
+            picked_at = self.picked_at.isoformat()
+        else:
+            picked_at = self.picked_at
+
+        picked_by_full_name: Union[None, str]
+        picked_by_full_name = self.picked_by_full_name
+
+        stands = self.stands
+
+        can_pick = self.can_pick
+
+        can_add_assessment = self.can_add_assessment
 
         requested_offering_uuid: Union[None, str]
         if isinstance(self.requested_offering_uuid, UUID):
@@ -276,6 +309,12 @@ class StepContributionWithAnswers:
                 "step_name": step_name,
                 "is_per_offering": is_per_offering,
                 "is_additional": is_additional,
+                "is_picked": is_picked,
+                "picked_at": picked_at,
+                "picked_by_full_name": picked_by_full_name,
+                "stands": stands,
+                "can_pick": can_pick,
+                "can_add_assessment": can_add_assessment,
                 "requested_offering_uuid": requested_offering_uuid,
                 "offering_uuid": offering_uuid,
                 "offering_name": offering_name,
@@ -314,7 +353,7 @@ class StepContributionWithAnswers:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
         from ..models.step_contribution_reopening import StepContributionReopening
         from ..models.step_contribution_with_answers_recommended_limits_type_0 import (
@@ -334,6 +373,36 @@ class StepContributionWithAnswers:
         is_per_offering = d.pop("is_per_offering")
 
         is_additional = d.pop("is_additional")
+
+        is_picked = d.pop("is_picked")
+
+        def _parse_picked_at(data: object) -> Union[None, datetime.datetime]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                picked_at_type_0 = isoparse(data)
+
+                return picked_at_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, datetime.datetime], data)
+
+        picked_at = _parse_picked_at(d.pop("picked_at"))
+
+        def _parse_picked_by_full_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        picked_by_full_name = _parse_picked_by_full_name(d.pop("picked_by_full_name"))
+
+        stands = d.pop("stands")
+
+        can_pick = d.pop("can_pick")
+
+        can_add_assessment = d.pop("can_add_assessment")
 
         def _parse_requested_offering_uuid(data: object) -> Union[None, UUID]:
             if data is None:
@@ -610,6 +679,12 @@ class StepContributionWithAnswers:
             step_name=step_name,
             is_per_offering=is_per_offering,
             is_additional=is_additional,
+            is_picked=is_picked,
+            picked_at=picked_at,
+            picked_by_full_name=picked_by_full_name,
+            stands=stands,
+            can_pick=can_pick,
+            can_add_assessment=can_add_assessment,
             requested_offering_uuid=requested_offering_uuid,
             offering_uuid=offering_uuid,
             offering_name=offering_name,

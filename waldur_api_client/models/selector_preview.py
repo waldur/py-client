@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
@@ -65,7 +65,7 @@ class SelectorPreview:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.preview_held_resource import PreviewHeldResource
         from ..models.preview_resource import PreviewResource
         from ..models.preview_unbound_resource import PreviewUnboundResource

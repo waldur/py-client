@@ -1,5 +1,5 @@
 import datetime
-from collections.abc import Mapping
+from collections.abc import Mapping as _Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
@@ -179,7 +179,7 @@ class OfferingMerge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
         from ..models.offering_merge_attribute_key_mapping import OfferingMergeAttributeKeyMapping
         from ..models.offering_merge_component_mapping import OfferingMergeComponentMapping
         from ..models.offering_merge_offering import OfferingMergeOffering
