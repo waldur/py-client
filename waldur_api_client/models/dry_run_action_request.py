@@ -41,6 +41,10 @@ class DryRunActionRequest:
         override_budget (Union[Unset, str]): With an outcome: approve past the budget, for this reason.
         scores (Union[Unset, list[int]]): With an outcome on a step its assigned reviewers review: the score of each
             review, in order, one review per score; each passes the step's threshold by default.
+        override_gates (Union[Unset, str]): With an outcome: complete the step without the last of its required reviews,
+            or without the approvals of its contribution, for this reason.
+        return_contribution (Union[Unset, str]): The step's contribution is submitted, and returned by one of those
+            asked to approve it with this comment.
         delegate (Union[Unset, DryRunSlotRequest]):
         reopen (Union[Unset, DryRunSlotRequest]):
     """
@@ -65,6 +69,8 @@ class DryRunActionRequest:
     exhaust_budget: Union[Unset, bool] = UNSET
     override_budget: Union[Unset, str] = UNSET
     scores: Union[Unset, list[int]] = UNSET
+    override_gates: Union[Unset, str] = UNSET
+    return_contribution: Union[Unset, str] = UNSET
     delegate: Union[Unset, "DryRunSlotRequest"] = UNSET
     reopen: Union[Unset, "DryRunSlotRequest"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -119,6 +125,10 @@ class DryRunActionRequest:
         if not isinstance(self.scores, Unset):
             scores = self.scores
 
+        override_gates = self.override_gates
+
+        return_contribution = self.return_contribution
+
         delegate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.delegate, Unset):
             delegate = self.delegate.to_dict()
@@ -170,6 +180,10 @@ class DryRunActionRequest:
             field_dict["override_budget"] = override_budget
         if scores is not UNSET:
             field_dict["scores"] = scores
+        if override_gates is not UNSET:
+            field_dict["override_gates"] = override_gates
+        if return_contribution is not UNSET:
+            field_dict["return_contribution"] = return_contribution
         if delegate is not UNSET:
             field_dict["delegate"] = delegate
         if reopen is not UNSET:
@@ -228,6 +242,10 @@ class DryRunActionRequest:
 
         scores = cast(list[int], d.pop("scores", UNSET))
 
+        override_gates = d.pop("override_gates", UNSET)
+
+        return_contribution = d.pop("return_contribution", UNSET)
+
         _delegate = d.pop("delegate", UNSET)
         delegate: Union[Unset, DryRunSlotRequest]
         if isinstance(_delegate, Unset):
@@ -263,6 +281,8 @@ class DryRunActionRequest:
             exhaust_budget=exhaust_budget,
             override_budget=override_budget,
             scores=scores,
+            override_gates=override_gates,
+            return_contribution=return_contribution,
             delegate=delegate,
             reopen=reopen,
         )

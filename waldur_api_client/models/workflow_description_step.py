@@ -46,6 +46,8 @@ class WorkflowDescriptionStep:
         duration_in_days (Union[None, int]):
         run_condition (Union['WorkflowDescriptionRunCondition', None]):
         input_steps (list[str]):
+        approved_by_step (Union[None, str]): The input step whose contributors approve this step's contribution before
+            it completes; null when nobody does.
         is_allocation_decision (bool):
         decides_automatically (bool):
         automatic_decision_guard (Union[AutomaticDecisionGuardEnum, None]): What stops an unsuitable proposal before the
@@ -99,6 +101,7 @@ class WorkflowDescriptionStep:
     duration_in_days: Union[None, int]
     run_condition: Union["WorkflowDescriptionRunCondition", None]
     input_steps: list[str]
+    approved_by_step: Union[None, str]
     is_allocation_decision: bool
     decides_automatically: bool
     automatic_decision_guard: Union[AutomaticDecisionGuardEnum, None]
@@ -183,6 +186,9 @@ class WorkflowDescriptionStep:
             run_condition = self.run_condition
 
         input_steps = self.input_steps
+
+        approved_by_step: Union[None, str]
+        approved_by_step = self.approved_by_step
 
         is_allocation_decision = self.is_allocation_decision
 
@@ -293,6 +299,7 @@ class WorkflowDescriptionStep:
                 "duration_in_days": duration_in_days,
                 "run_condition": run_condition,
                 "input_steps": input_steps,
+                "approved_by_step": approved_by_step,
                 "is_allocation_decision": is_allocation_decision,
                 "decides_automatically": decides_automatically,
                 "automatic_decision_guard": automatic_decision_guard,
@@ -424,6 +431,13 @@ class WorkflowDescriptionStep:
         run_condition = _parse_run_condition(d.pop("run_condition"))
 
         input_steps = cast(list[str], d.pop("input_steps"))
+
+        def _parse_approved_by_step(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        approved_by_step = _parse_approved_by_step(d.pop("approved_by_step"))
 
         is_allocation_decision = d.pop("is_allocation_decision")
 
@@ -595,6 +609,7 @@ class WorkflowDescriptionStep:
             duration_in_days=duration_in_days,
             run_condition=run_condition,
             input_steps=input_steps,
+            approved_by_step=approved_by_step,
             is_allocation_decision=is_allocation_decision,
             decides_automatically=decides_automatically,
             automatic_decision_guard=automatic_decision_guard,

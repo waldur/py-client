@@ -30,7 +30,8 @@ class ReviewerReportRow:
         reviews_declined (int):
         reviews_expired (int): Closed at their deadline without being submitted.
         reviews_withdrawn (int): Withdrawn when the reviewer joined the proposal's team.
-        reviews_closed_on_decision (int): Closed unsubmitted when the proposal was accepted, rejected or canceled.
+        reviews_closed_on_decision (int): Closed unsubmitted when the proposal was accepted, rejected or canceled, or
+            when its step was completed without them.
         reviews_overdue (int): In review past their deadline.
         reviewer_uuid (Union[None, UUID]): Empty for a reviewer invited by email who has no account yet: the row is
             their address's invitations.

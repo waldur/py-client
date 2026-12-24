@@ -121,6 +121,14 @@ class ProposalWorkflowStepInstance:
             (administrative check) step of the evaluation: the latest results of the automatic administrative checks the
             call runs, for whoever does the check to weigh. They decide nothing. Null on other steps, and for readers
             outside the call team -- never the applicant team.
+        approved_by_step_uuid (Union[None, UUID]): The call's step whose contributors approve this step's contribution
+            before it completes; null when nobody does.
+        override_needed (Union[None, str]): What the active step lacks that the caller may complete it without by giving
+            gate_override_reason, e.g. '2 of 3 required reviews submitted'. Null when it lacks nothing of the kind, when no
+            work is in yet, and for anyone but the call's managers and organizers, and staff.
+        gate_override_reason (Union[None, str]): Why the call's managers completed the step without all of its work or
+            approvals; null for readers outside the call team.
+        gate_override_detail (Union[None, str]): What was missing when they did; null on the same terms.
     """
 
     uuid: UUID
@@ -182,6 +190,10 @@ class ProposalWorkflowStepInstance:
     decided_automatically: bool
     discussion: Union["StepDiscussionViewer", None]
     administrative_checks: Union[None, list["ProposalAdministrativeCheckResult"]]
+    approved_by_step_uuid: Union[None, UUID]
+    override_needed: Union[None, str]
+    gate_override_reason: Union[None, str]
+    gate_override_detail: Union[None, str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -382,6 +394,21 @@ class ProposalWorkflowStepInstance:
         else:
             administrative_checks = self.administrative_checks
 
+        approved_by_step_uuid: Union[None, str]
+        if isinstance(self.approved_by_step_uuid, UUID):
+            approved_by_step_uuid = str(self.approved_by_step_uuid)
+        else:
+            approved_by_step_uuid = self.approved_by_step_uuid
+
+        override_needed: Union[None, str]
+        override_needed = self.override_needed
+
+        gate_override_reason: Union[None, str]
+        gate_override_reason = self.gate_override_reason
+
+        gate_override_detail: Union[None, str]
+        gate_override_detail = self.gate_override_detail
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -445,6 +472,10 @@ class ProposalWorkflowStepInstance:
                 "decided_automatically": decided_automatically,
                 "discussion": discussion,
                 "administrative_checks": administrative_checks,
+                "approved_by_step_uuid": approved_by_step_uuid,
+                "override_needed": override_needed,
+                "gate_override_reason": gate_override_reason,
+                "gate_override_detail": gate_override_detail,
             }
         )
 
@@ -827,6 +858,42 @@ class ProposalWorkflowStepInstance:
 
         administrative_checks = _parse_administrative_checks(d.pop("administrative_checks"))
 
+        def _parse_approved_by_step_uuid(data: object) -> Union[None, UUID]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                approved_by_step_uuid_type_0 = UUID(data)
+
+                return approved_by_step_uuid_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID], data)
+
+        approved_by_step_uuid = _parse_approved_by_step_uuid(d.pop("approved_by_step_uuid"))
+
+        def _parse_override_needed(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        override_needed = _parse_override_needed(d.pop("override_needed"))
+
+        def _parse_gate_override_reason(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        gate_override_reason = _parse_gate_override_reason(d.pop("gate_override_reason"))
+
+        def _parse_gate_override_detail(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        gate_override_detail = _parse_gate_override_detail(d.pop("gate_override_detail"))
+
         proposal_workflow_step_instance = cls(
             uuid=uuid,
             step=step,
@@ -887,6 +954,10 @@ class ProposalWorkflowStepInstance:
             decided_automatically=decided_automatically,
             discussion=discussion,
             administrative_checks=administrative_checks,
+            approved_by_step_uuid=approved_by_step_uuid,
+            override_needed=override_needed,
+            gate_override_reason=gate_override_reason,
+            gate_override_detail=gate_override_detail,
         )
 
         proposal_workflow_step_instance.additional_properties = d

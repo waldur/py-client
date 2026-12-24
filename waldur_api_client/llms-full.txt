@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261224104300
+# Version: 8.1.5-rc.16.dev.20261224203631
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -5161,8 +5161,9 @@ Query parameters (1):
 
 ### feedback_reports_list
 GET /api/feedback-reports/
-Query parameters (18):
+Query parameters (20):
   - assignee_uuid
+  - backend_id
   - backend_version
   - collector_uuid
   - created_after
@@ -5170,6 +5171,7 @@ Query parameters (18):
   - customer_uuid
   - duplicate_of_uuid — Multiple values may be separated by commas.
   - frontend_version
+  - has_backend_id
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5185,8 +5187,9 @@ Query parameters (18):
 HEAD /api/feedback-reports/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (18):
+Query parameters (20):
   - assignee_uuid
+  - backend_id
   - backend_version
   - collector_uuid
   - created_after
@@ -5194,6 +5197,7 @@ Query parameters (18):
   - customer_uuid
   - duplicate_of_uuid — Multiple values may be separated by commas.
   - frontend_version
+  - has_backend_id
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5219,8 +5223,9 @@ Request body: yes
 POST /api/feedback-reports/export/
 Summary: Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors
 Description: Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
-Query parameters (18):
+Query parameters (20):
   - assignee_uuid
+  - backend_id
   - backend_version
   - collector_uuid
   - created_after
@@ -5228,6 +5233,7 @@ Query parameters (18):
   - customer_uuid
   - duplicate_of_uuid — Multiple values may be separated by commas.
   - frontend_version
+  - has_backend_id
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5244,8 +5250,9 @@ Request body: yes
 GET /api/feedback-reports/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (21):
+Query parameters (23):
   - assignee_uuid
+  - backend_id
   - backend_version
   - collector_uuid
   - created_after
@@ -5256,6 +5263,7 @@ Query parameters (21):
   - facet_limit — Most values returned per facet, by count (default 100, at most 1000).
   - facet_q — Keep only values whose label contains this text (at most 100 characters).
   - frontend_version
+  - has_backend_id
   - has_screenshot
   - micro_app
   - o — Ordering
@@ -5266,6 +5274,12 @@ Query parameters (21):
   - state
   - tag
   - user_uuid
+
+### feedback_reports_import_backend_ids
+POST /api/feedback-reports/import_backend_ids/
+Summary: Set vendor ticket ids from a list of rows
+Description: Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+Request body: yes
 
 ### feedback_reports_retrieve
 GET /api/feedback-reports/{uuid}/
@@ -5289,6 +5303,14 @@ Summary: Create a support request from the report, with the author as caller and
 Description: Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
 Path parameters:
   - uuid
+
+### feedback_reports_set_backend_id
+POST /api/feedback-reports/{uuid}/set_backend_id/
+Summary: Set the id of the ticket a vendor opened for the report
+Description: Set the id of the ticket a vendor opened for the report. A blank id clears it.
+Path parameters:
+  - uuid
+Request body: yes
 
 ============================================================
 ## feedback-requests  (module: waldur_api_client.api.feedback_requests)
@@ -24785,6 +24807,14 @@ Description: Manually advance a workflow that is awaiting call-manager confirmat
 Path parameters:
   - uuid
 
+### proposal_proposals_approve_contribution
+POST /api/proposal-proposals/{uuid}/approve_contribution/
+Summary: Approve the submitted contribution of a step others approve -- the consensus report, say
+Description: Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+Path parameters:
+  - uuid
+Request body: yes
+
 ### proposal_proposals_approve_role_assignment
 POST /api/proposal-proposals/{uuid}/approve_role_assignment/
 Summary: Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers
@@ -25031,6 +25061,14 @@ Request body: yes
 POST /api/proposal-proposals/{uuid}/extend_contribution/
 Summary: Give one open contribution to the proposal a due date later than its step's deadline
 Description: Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it ...
+Path parameters:
+  - uuid
+Request body: yes
+
+### proposal_proposals_extend_contribution_approval
+POST /api/proposal-proposals/{uuid}/extend_contribution_approval/
+Summary: Give one of those asked to approve a contribution another due date
+Description: Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
 Path parameters:
   - uuid
 Request body: yes
@@ -25348,6 +25386,14 @@ Summary: Upload one file for a file question the call offering asks of this reso
 Description: Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
 Path parameters:
   - obj_uuid
+  - uuid
+Request body: yes
+
+### proposal_proposals_return_contribution
+POST /api/proposal-proposals/{uuid}/return_contribution/
+Summary: Return the submitted contribution of a step others approve to its author, saying what to change
+Description: Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+Path parameters:
   - uuid
 Request body: yes
 

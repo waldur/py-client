@@ -15,7 +15,6 @@ from ..models.login_page_layout_enum import LoginPageLayoutEnum
 from ..models.marketplace_card_style_enum import MarketplaceCardStyleEnum
 from ..models.marketplace_layout_mode_enum import MarketplaceLayoutModeEnum
 from ..models.matrix_external_login_method_enum import MatrixExternalLoginMethodEnum
-from ..models.notify_system_enum import NotifySystemEnum
 from ..models.offering_type_enum import OfferingTypeEnum
 from ..models.offering_visibility_mode_enum import OfferingVisibilityModeEnum
 from ..models.onboarding_validation_enum import OnboardingValidationEnum
@@ -53,7 +52,6 @@ class ConstanceSettingsRequestForm:
         disclaimer_area_text (Union[Unset, str]):
         about_us_page_enabled (Union[Unset, bool]):
         about_us_page_content (Union[Unset, str]):
-        site_address (Union[Unset, str]):
         site_email (Union[Unset, str]):
         site_phone (Union[Unset, str]):
         currency_name (Union[Unset, str]):
@@ -62,7 +60,6 @@ class ConstanceSettingsRequestForm:
         markdown_image_max_size_mb (Union[Unset, int]):
         anonymous_user_can_view_offerings (Union[Unset, bool]):
         show_offering_cover_image (Union[Unset, bool]):
-        anonymous_user_can_view_plans (Union[Unset, bool]):
         restricted_offering_visibility_mode (Union[Unset, OfferingVisibilityModeEnum]):
         service_access_mode (Union[Unset, ServiceAccessModeEnum]):
         openportal_membership_sync_mode (Union[Unset, OpenPortalMembershipSyncModeEnum]):
@@ -85,10 +82,8 @@ class ConstanceSettingsRequestForm:
         script_run_mode (Union[Unset, ScriptRunModeEnum]):
         docker_client (Union[Unset, str]):
         docker_run_options (Union[Unset, str]):
-        docker_script_dir (Union[Unset, str]):
         docker_remove_container (Union[Unset, bool]):
         docker_images (Union[Unset, str]):
-        docker_volume_name (Union[Unset, str]):
         k8s_namespace (Union[Unset, str]):
         k8s_config_path (Union[Unset, str]):
         k8s_job_timeout (Union[Unset, int]):
@@ -219,9 +214,6 @@ class ConstanceSettingsRequestForm:
         coi_detection_enabled (Union[Unset, bool]):
         coi_disclosure_required (Union[Unset, bool]):
         automated_matching_enabled (Union[Unset, bool]):
-        coi_coauthorship_lookback_years (Union[Unset, int]):
-        coi_coauthorship_threshold_papers (Union[Unset, int]):
-        coi_institutional_lookback_years (Union[Unset, int]):
         user_table_columns (Union[Unset, str]):
         auto_approve_user_tos (Union[Unset, bool]):
         freeipa_enabled (Union[Unset, bool]):
@@ -253,7 +245,6 @@ class ConstanceSettingsRequestForm:
         scim_pull_source_name (Union[Unset, str]):
         keycloak_icon (Union[File, None, Unset]):
         countries (Union[Unset, list[str]]):
-        oidc_auth_url (Union[Unset, str]):
         oidc_introspection_url (Union[Unset, str]):
         oidc_client_id (Union[Unset, str]):
         oidc_client_secret (Union[Unset, str]):
@@ -280,7 +271,6 @@ class ConstanceSettingsRequestForm:
         enforce_mandatory_user_attributes (Union[Unset, bool]):
         maintenance_announcement_notify_before_minutes (Union[Unset, int]):
         maintenance_announcement_trailing_buffer_minutes (Union[Unset, int]):
-        maintenance_announcement_notify_system (Union[Unset, list[Union[BlankEnum, NotifySystemEnum]]]):
         notifications_match_by_address (Union[Unset, bool]):
         enforce_user_consent_for_offerings (Union[Unset, bool]):
         enforce_offering_user_profile_completeness (Union[Unset, bool]):
@@ -366,10 +356,7 @@ class ConstanceSettingsRequestForm:
         user_data_access_log_retention_days (Union[Unset, int]):
         user_data_access_log_self_access (Union[Unset, bool]):
         arrow_auto_reconciliation (Union[Unset, bool]):
-        arrow_sync_interval_hours (Union[Unset, int]):
         arrow_consumption_sync_enabled (Union[Unset, bool]):
-        arrow_consumption_sync_interval_hours (Union[Unset, int]):
-        arrow_billing_check_interval_hours (Union[Unset, int]):
         metrics_late_data_days (Union[Unset, int]):
         metrics_max_series_per_resource_metric (Union[Unset, int]):
         metrics_max_points_per_request (Union[Unset, int]):
@@ -428,14 +415,14 @@ class ConstanceSettingsRequestForm:
         password_failures_per_address_cooloff_minutes (Union[Unset, int]):
         reauthentication_grant_lifetime_seconds (Union[Unset, int]):
         reauthentication_reveal_reuse_seconds (Union[Unset, int]):
+        mcp_enabled (Union[Unset, bool]):
+        mcp_resource_urls (Union[Unset, str]):
+        event_consumer_ephemeral_idle_hours (Union[Unset, int]):
         pat_enabled (Union[Unset, bool]):
         pat_max_lifetime_days (Union[Unset, int]):
         pat_max_tokens_per_user (Union[Unset, int]):
         pat_max_acl_entries (Union[Unset, int]):
         pat_max_audit_events_per_hour (Union[Unset, int]):
-        mcp_enabled (Union[Unset, bool]):
-        mcp_resource_urls (Union[Unset, str]):
-        event_consumer_ephemeral_idle_hours (Union[Unset, int]):
     """
 
     site_name: Union[Unset, str] = UNSET
@@ -445,7 +432,6 @@ class ConstanceSettingsRequestForm:
     disclaimer_area_text: Union[Unset, str] = UNSET
     about_us_page_enabled: Union[Unset, bool] = UNSET
     about_us_page_content: Union[Unset, str] = UNSET
-    site_address: Union[Unset, str] = UNSET
     site_email: Union[Unset, str] = UNSET
     site_phone: Union[Unset, str] = UNSET
     currency_name: Union[Unset, str] = UNSET
@@ -454,7 +440,6 @@ class ConstanceSettingsRequestForm:
     markdown_image_max_size_mb: Union[Unset, int] = UNSET
     anonymous_user_can_view_offerings: Union[Unset, bool] = UNSET
     show_offering_cover_image: Union[Unset, bool] = UNSET
-    anonymous_user_can_view_plans: Union[Unset, bool] = UNSET
     restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum] = UNSET
     service_access_mode: Union[Unset, ServiceAccessModeEnum] = UNSET
     openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum] = UNSET
@@ -477,10 +462,8 @@ class ConstanceSettingsRequestForm:
     script_run_mode: Union[Unset, ScriptRunModeEnum] = UNSET
     docker_client: Union[Unset, str] = UNSET
     docker_run_options: Union[Unset, str] = UNSET
-    docker_script_dir: Union[Unset, str] = UNSET
     docker_remove_container: Union[Unset, bool] = UNSET
     docker_images: Union[Unset, str] = UNSET
-    docker_volume_name: Union[Unset, str] = UNSET
     k8s_namespace: Union[Unset, str] = UNSET
     k8s_config_path: Union[Unset, str] = UNSET
     k8s_job_timeout: Union[Unset, int] = UNSET
@@ -611,9 +594,6 @@ class ConstanceSettingsRequestForm:
     coi_detection_enabled: Union[Unset, bool] = UNSET
     coi_disclosure_required: Union[Unset, bool] = UNSET
     automated_matching_enabled: Union[Unset, bool] = UNSET
-    coi_coauthorship_lookback_years: Union[Unset, int] = UNSET
-    coi_coauthorship_threshold_papers: Union[Unset, int] = UNSET
-    coi_institutional_lookback_years: Union[Unset, int] = UNSET
     user_table_columns: Union[Unset, str] = UNSET
     auto_approve_user_tos: Union[Unset, bool] = UNSET
     freeipa_enabled: Union[Unset, bool] = UNSET
@@ -645,7 +625,6 @@ class ConstanceSettingsRequestForm:
     scim_pull_source_name: Union[Unset, str] = UNSET
     keycloak_icon: Union[File, None, Unset] = UNSET
     countries: Union[Unset, list[str]] = UNSET
-    oidc_auth_url: Union[Unset, str] = UNSET
     oidc_introspection_url: Union[Unset, str] = UNSET
     oidc_client_id: Union[Unset, str] = UNSET
     oidc_client_secret: Union[Unset, str] = UNSET
@@ -672,7 +651,6 @@ class ConstanceSettingsRequestForm:
     enforce_mandatory_user_attributes: Union[Unset, bool] = UNSET
     maintenance_announcement_notify_before_minutes: Union[Unset, int] = UNSET
     maintenance_announcement_trailing_buffer_minutes: Union[Unset, int] = UNSET
-    maintenance_announcement_notify_system: Union[Unset, list[Union[BlankEnum, NotifySystemEnum]]] = UNSET
     notifications_match_by_address: Union[Unset, bool] = UNSET
     enforce_user_consent_for_offerings: Union[Unset, bool] = UNSET
     enforce_offering_user_profile_completeness: Union[Unset, bool] = UNSET
@@ -758,10 +736,7 @@ class ConstanceSettingsRequestForm:
     user_data_access_log_retention_days: Union[Unset, int] = UNSET
     user_data_access_log_self_access: Union[Unset, bool] = UNSET
     arrow_auto_reconciliation: Union[Unset, bool] = UNSET
-    arrow_sync_interval_hours: Union[Unset, int] = UNSET
     arrow_consumption_sync_enabled: Union[Unset, bool] = UNSET
-    arrow_consumption_sync_interval_hours: Union[Unset, int] = UNSET
-    arrow_billing_check_interval_hours: Union[Unset, int] = UNSET
     metrics_late_data_days: Union[Unset, int] = UNSET
     metrics_max_series_per_resource_metric: Union[Unset, int] = UNSET
     metrics_max_points_per_request: Union[Unset, int] = UNSET
@@ -820,14 +795,14 @@ class ConstanceSettingsRequestForm:
     password_failures_per_address_cooloff_minutes: Union[Unset, int] = UNSET
     reauthentication_grant_lifetime_seconds: Union[Unset, int] = UNSET
     reauthentication_reveal_reuse_seconds: Union[Unset, int] = UNSET
+    mcp_enabled: Union[Unset, bool] = UNSET
+    mcp_resource_urls: Union[Unset, str] = UNSET
+    event_consumer_ephemeral_idle_hours: Union[Unset, int] = UNSET
     pat_enabled: Union[Unset, bool] = UNSET
     pat_max_lifetime_days: Union[Unset, int] = UNSET
     pat_max_tokens_per_user: Union[Unset, int] = UNSET
     pat_max_acl_entries: Union[Unset, int] = UNSET
     pat_max_audit_events_per_hour: Union[Unset, int] = UNSET
-    mcp_enabled: Union[Unset, bool] = UNSET
-    mcp_resource_urls: Union[Unset, str] = UNSET
-    event_consumer_ephemeral_idle_hours: Union[Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -845,8 +820,6 @@ class ConstanceSettingsRequestForm:
 
         about_us_page_content = self.about_us_page_content
 
-        site_address = self.site_address
-
         site_email = self.site_email
 
         site_phone = self.site_phone
@@ -862,8 +835,6 @@ class ConstanceSettingsRequestForm:
         anonymous_user_can_view_offerings = self.anonymous_user_can_view_offerings
 
         show_offering_cover_image = self.show_offering_cover_image
-
-        anonymous_user_can_view_plans = self.anonymous_user_can_view_plans
 
         restricted_offering_visibility_mode: Union[Unset, str] = UNSET
         if not isinstance(self.restricted_offering_visibility_mode, Unset):
@@ -923,13 +894,9 @@ class ConstanceSettingsRequestForm:
 
         docker_run_options = self.docker_run_options
 
-        docker_script_dir = self.docker_script_dir
-
         docker_remove_container = self.docker_remove_container
 
         docker_images = self.docker_images
-
-        docker_volume_name = self.docker_volume_name
 
         k8s_namespace = self.k8s_namespace
 
@@ -1299,12 +1266,6 @@ class ConstanceSettingsRequestForm:
 
         automated_matching_enabled = self.automated_matching_enabled
 
-        coi_coauthorship_lookback_years = self.coi_coauthorship_lookback_years
-
-        coi_coauthorship_threshold_papers = self.coi_coauthorship_threshold_papers
-
-        coi_institutional_lookback_years = self.coi_institutional_lookback_years
-
         user_table_columns = self.user_table_columns
 
         auto_approve_user_tos = self.auto_approve_user_tos
@@ -1389,8 +1350,6 @@ class ConstanceSettingsRequestForm:
         countries: Union[Unset, list[str]] = UNSET
         if not isinstance(self.countries, Unset):
             countries = self.countries
-
-        oidc_auth_url = self.oidc_auth_url
 
         oidc_introspection_url = self.oidc_introspection_url
 
@@ -1517,18 +1476,6 @@ class ConstanceSettingsRequestForm:
         maintenance_announcement_notify_before_minutes = self.maintenance_announcement_notify_before_minutes
 
         maintenance_announcement_trailing_buffer_minutes = self.maintenance_announcement_trailing_buffer_minutes
-
-        maintenance_announcement_notify_system: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.maintenance_announcement_notify_system, Unset):
-            maintenance_announcement_notify_system = []
-            for maintenance_announcement_notify_system_item_data in self.maintenance_announcement_notify_system:
-                maintenance_announcement_notify_system_item: str
-                if isinstance(maintenance_announcement_notify_system_item_data, NotifySystemEnum):
-                    maintenance_announcement_notify_system_item = maintenance_announcement_notify_system_item_data.value
-                else:
-                    maintenance_announcement_notify_system_item = maintenance_announcement_notify_system_item_data.value
-
-                maintenance_announcement_notify_system.append(maintenance_announcement_notify_system_item)
 
         notifications_match_by_address = self.notifications_match_by_address
 
@@ -1726,13 +1673,7 @@ class ConstanceSettingsRequestForm:
 
         arrow_auto_reconciliation = self.arrow_auto_reconciliation
 
-        arrow_sync_interval_hours = self.arrow_sync_interval_hours
-
         arrow_consumption_sync_enabled = self.arrow_consumption_sync_enabled
-
-        arrow_consumption_sync_interval_hours = self.arrow_consumption_sync_interval_hours
-
-        arrow_billing_check_interval_hours = self.arrow_billing_check_interval_hours
 
         metrics_late_data_days = self.metrics_late_data_days
 
@@ -1898,6 +1839,12 @@ class ConstanceSettingsRequestForm:
 
         reauthentication_reveal_reuse_seconds = self.reauthentication_reveal_reuse_seconds
 
+        mcp_enabled = self.mcp_enabled
+
+        mcp_resource_urls = self.mcp_resource_urls
+
+        event_consumer_ephemeral_idle_hours = self.event_consumer_ephemeral_idle_hours
+
         pat_enabled = self.pat_enabled
 
         pat_max_lifetime_days = self.pat_max_lifetime_days
@@ -1907,12 +1854,6 @@ class ConstanceSettingsRequestForm:
         pat_max_acl_entries = self.pat_max_acl_entries
 
         pat_max_audit_events_per_hour = self.pat_max_audit_events_per_hour
-
-        mcp_enabled = self.mcp_enabled
-
-        mcp_resource_urls = self.mcp_resource_urls
-
-        event_consumer_ephemeral_idle_hours = self.event_consumer_ephemeral_idle_hours
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -1931,8 +1872,6 @@ class ConstanceSettingsRequestForm:
             field_dict["ABOUT_US_PAGE_ENABLED"] = about_us_page_enabled
         if about_us_page_content is not UNSET:
             field_dict["ABOUT_US_PAGE_CONTENT"] = about_us_page_content
-        if site_address is not UNSET:
-            field_dict["SITE_ADDRESS"] = site_address
         if site_email is not UNSET:
             field_dict["SITE_EMAIL"] = site_email
         if site_phone is not UNSET:
@@ -1949,8 +1888,6 @@ class ConstanceSettingsRequestForm:
             field_dict["ANONYMOUS_USER_CAN_VIEW_OFFERINGS"] = anonymous_user_can_view_offerings
         if show_offering_cover_image is not UNSET:
             field_dict["SHOW_OFFERING_COVER_IMAGE"] = show_offering_cover_image
-        if anonymous_user_can_view_plans is not UNSET:
-            field_dict["ANONYMOUS_USER_CAN_VIEW_PLANS"] = anonymous_user_can_view_plans
         if restricted_offering_visibility_mode is not UNSET:
             field_dict["RESTRICTED_OFFERING_VISIBILITY_MODE"] = restricted_offering_visibility_mode
         if service_access_mode is not UNSET:
@@ -1997,14 +1934,10 @@ class ConstanceSettingsRequestForm:
             field_dict["DOCKER_CLIENT"] = docker_client
         if docker_run_options is not UNSET:
             field_dict["DOCKER_RUN_OPTIONS"] = docker_run_options
-        if docker_script_dir is not UNSET:
-            field_dict["DOCKER_SCRIPT_DIR"] = docker_script_dir
         if docker_remove_container is not UNSET:
             field_dict["DOCKER_REMOVE_CONTAINER"] = docker_remove_container
         if docker_images is not UNSET:
             field_dict["DOCKER_IMAGES"] = docker_images
-        if docker_volume_name is not UNSET:
-            field_dict["DOCKER_VOLUME_NAME"] = docker_volume_name
         if k8s_namespace is not UNSET:
             field_dict["K8S_NAMESPACE"] = k8s_namespace
         if k8s_config_path is not UNSET:
@@ -2267,12 +2200,6 @@ class ConstanceSettingsRequestForm:
             field_dict["COI_DISCLOSURE_REQUIRED"] = coi_disclosure_required
         if automated_matching_enabled is not UNSET:
             field_dict["AUTOMATED_MATCHING_ENABLED"] = automated_matching_enabled
-        if coi_coauthorship_lookback_years is not UNSET:
-            field_dict["COI_COAUTHORSHIP_LOOKBACK_YEARS"] = coi_coauthorship_lookback_years
-        if coi_coauthorship_threshold_papers is not UNSET:
-            field_dict["COI_COAUTHORSHIP_THRESHOLD_PAPERS"] = coi_coauthorship_threshold_papers
-        if coi_institutional_lookback_years is not UNSET:
-            field_dict["COI_INSTITUTIONAL_LOOKBACK_YEARS"] = coi_institutional_lookback_years
         if user_table_columns is not UNSET:
             field_dict["USER_TABLE_COLUMNS"] = user_table_columns
         if auto_approve_user_tos is not UNSET:
@@ -2335,8 +2262,6 @@ class ConstanceSettingsRequestForm:
             field_dict["KEYCLOAK_ICON"] = keycloak_icon
         if countries is not UNSET:
             field_dict["COUNTRIES"] = countries
-        if oidc_auth_url is not UNSET:
-            field_dict["OIDC_AUTH_URL"] = oidc_auth_url
         if oidc_introspection_url is not UNSET:
             field_dict["OIDC_INTROSPECTION_URL"] = oidc_introspection_url
         if oidc_client_id is not UNSET:
@@ -2395,8 +2320,6 @@ class ConstanceSettingsRequestForm:
             field_dict["MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES"] = (
                 maintenance_announcement_trailing_buffer_minutes
             )
-        if maintenance_announcement_notify_system is not UNSET:
-            field_dict["MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM"] = maintenance_announcement_notify_system
         if notifications_match_by_address is not UNSET:
             field_dict["NOTIFICATIONS_MATCH_BY_ADDRESS"] = notifications_match_by_address
         if enforce_user_consent_for_offerings is not UNSET:
@@ -2569,14 +2492,8 @@ class ConstanceSettingsRequestForm:
             field_dict["USER_DATA_ACCESS_LOG_SELF_ACCESS"] = user_data_access_log_self_access
         if arrow_auto_reconciliation is not UNSET:
             field_dict["ARROW_AUTO_RECONCILIATION"] = arrow_auto_reconciliation
-        if arrow_sync_interval_hours is not UNSET:
-            field_dict["ARROW_SYNC_INTERVAL_HOURS"] = arrow_sync_interval_hours
         if arrow_consumption_sync_enabled is not UNSET:
             field_dict["ARROW_CONSUMPTION_SYNC_ENABLED"] = arrow_consumption_sync_enabled
-        if arrow_consumption_sync_interval_hours is not UNSET:
-            field_dict["ARROW_CONSUMPTION_SYNC_INTERVAL_HOURS"] = arrow_consumption_sync_interval_hours
-        if arrow_billing_check_interval_hours is not UNSET:
-            field_dict["ARROW_BILLING_CHECK_INTERVAL_HOURS"] = arrow_billing_check_interval_hours
         if metrics_late_data_days is not UNSET:
             field_dict["METRICS_LATE_DATA_DAYS"] = metrics_late_data_days
         if metrics_max_series_per_resource_metric is not UNSET:
@@ -2693,6 +2610,12 @@ class ConstanceSettingsRequestForm:
             field_dict["REAUTHENTICATION_GRANT_LIFETIME_SECONDS"] = reauthentication_grant_lifetime_seconds
         if reauthentication_reveal_reuse_seconds is not UNSET:
             field_dict["REAUTHENTICATION_REVEAL_REUSE_SECONDS"] = reauthentication_reveal_reuse_seconds
+        if mcp_enabled is not UNSET:
+            field_dict["MCP_ENABLED"] = mcp_enabled
+        if mcp_resource_urls is not UNSET:
+            field_dict["MCP_RESOURCE_URLS"] = mcp_resource_urls
+        if event_consumer_ephemeral_idle_hours is not UNSET:
+            field_dict["EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS"] = event_consumer_ephemeral_idle_hours
         if pat_enabled is not UNSET:
             field_dict["PAT_ENABLED"] = pat_enabled
         if pat_max_lifetime_days is not UNSET:
@@ -2703,12 +2626,6 @@ class ConstanceSettingsRequestForm:
             field_dict["PAT_MAX_ACL_ENTRIES"] = pat_max_acl_entries
         if pat_max_audit_events_per_hour is not UNSET:
             field_dict["PAT_MAX_AUDIT_EVENTS_PER_HOUR"] = pat_max_audit_events_per_hour
-        if mcp_enabled is not UNSET:
-            field_dict["MCP_ENABLED"] = mcp_enabled
-        if mcp_resource_urls is not UNSET:
-            field_dict["MCP_RESOURCE_URLS"] = mcp_resource_urls
-        if event_consumer_ephemeral_idle_hours is not UNSET:
-            field_dict["EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS"] = event_consumer_ephemeral_idle_hours
 
         return field_dict
 
@@ -2733,8 +2650,6 @@ class ConstanceSettingsRequestForm:
 
         about_us_page_content = d.pop("ABOUT_US_PAGE_CONTENT", UNSET)
 
-        site_address = d.pop("SITE_ADDRESS", UNSET)
-
         site_email = d.pop("SITE_EMAIL", UNSET)
 
         site_phone = d.pop("SITE_PHONE", UNSET)
@@ -2750,8 +2665,6 @@ class ConstanceSettingsRequestForm:
         anonymous_user_can_view_offerings = d.pop("ANONYMOUS_USER_CAN_VIEW_OFFERINGS", UNSET)
 
         show_offering_cover_image = d.pop("SHOW_OFFERING_COVER_IMAGE", UNSET)
-
-        anonymous_user_can_view_plans = d.pop("ANONYMOUS_USER_CAN_VIEW_PLANS", UNSET)
 
         _restricted_offering_visibility_mode = d.pop("RESTRICTED_OFFERING_VISIBILITY_MODE", UNSET)
         restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum]
@@ -2829,13 +2742,9 @@ class ConstanceSettingsRequestForm:
 
         docker_run_options = d.pop("DOCKER_RUN_OPTIONS", UNSET)
 
-        docker_script_dir = d.pop("DOCKER_SCRIPT_DIR", UNSET)
-
         docker_remove_container = d.pop("DOCKER_REMOVE_CONTAINER", UNSET)
 
         docker_images = d.pop("DOCKER_IMAGES", UNSET)
-
-        docker_volume_name = d.pop("DOCKER_VOLUME_NAME", UNSET)
 
         k8s_namespace = d.pop("K8S_NAMESPACE", UNSET)
 
@@ -3328,12 +3237,6 @@ class ConstanceSettingsRequestForm:
 
         automated_matching_enabled = d.pop("AUTOMATED_MATCHING_ENABLED", UNSET)
 
-        coi_coauthorship_lookback_years = d.pop("COI_COAUTHORSHIP_LOOKBACK_YEARS", UNSET)
-
-        coi_coauthorship_threshold_papers = d.pop("COI_COAUTHORSHIP_THRESHOLD_PAPERS", UNSET)
-
-        coi_institutional_lookback_years = d.pop("COI_INSTITUTIONAL_LOOKBACK_YEARS", UNSET)
-
         user_table_columns = d.pop("USER_TABLE_COLUMNS", UNSET)
 
         auto_approve_user_tos = d.pop("AUTO_APPROVE_USER_TOS", UNSET)
@@ -3438,8 +3341,6 @@ class ConstanceSettingsRequestForm:
         keycloak_icon = _parse_keycloak_icon(d.pop("KEYCLOAK_ICON", UNSET))
 
         countries = cast(list[str], d.pop("COUNTRIES", UNSET))
-
-        oidc_auth_url = d.pop("OIDC_AUTH_URL", UNSET)
 
         oidc_introspection_url = d.pop("OIDC_INTROSPECTION_URL", UNSET)
 
@@ -3657,31 +3558,6 @@ class ConstanceSettingsRequestForm:
         maintenance_announcement_trailing_buffer_minutes = d.pop(
             "MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES", UNSET
         )
-
-        maintenance_announcement_notify_system = []
-        _maintenance_announcement_notify_system = d.pop("MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM", UNSET)
-        for maintenance_announcement_notify_system_item_data in _maintenance_announcement_notify_system or []:
-
-            def _parse_maintenance_announcement_notify_system_item(data: object) -> Union[BlankEnum, NotifySystemEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    maintenance_announcement_notify_system_item_type_0 = NotifySystemEnum(data)
-
-                    return maintenance_announcement_notify_system_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                maintenance_announcement_notify_system_item_type_1 = BlankEnum(data)
-
-                return maintenance_announcement_notify_system_item_type_1
-
-            maintenance_announcement_notify_system_item = _parse_maintenance_announcement_notify_system_item(
-                maintenance_announcement_notify_system_item_data
-            )
-
-            maintenance_announcement_notify_system.append(maintenance_announcement_notify_system_item)
 
         notifications_match_by_address = d.pop("NOTIFICATIONS_MATCH_BY_ADDRESS", UNSET)
 
@@ -3909,13 +3785,7 @@ class ConstanceSettingsRequestForm:
 
         arrow_auto_reconciliation = d.pop("ARROW_AUTO_RECONCILIATION", UNSET)
 
-        arrow_sync_interval_hours = d.pop("ARROW_SYNC_INTERVAL_HOURS", UNSET)
-
         arrow_consumption_sync_enabled = d.pop("ARROW_CONSUMPTION_SYNC_ENABLED", UNSET)
-
-        arrow_consumption_sync_interval_hours = d.pop("ARROW_CONSUMPTION_SYNC_INTERVAL_HOURS", UNSET)
-
-        arrow_billing_check_interval_hours = d.pop("ARROW_BILLING_CHECK_INTERVAL_HOURS", UNSET)
 
         metrics_late_data_days = d.pop("METRICS_LATE_DATA_DAYS", UNSET)
 
@@ -4135,6 +4005,12 @@ class ConstanceSettingsRequestForm:
 
         reauthentication_reveal_reuse_seconds = d.pop("REAUTHENTICATION_REVEAL_REUSE_SECONDS", UNSET)
 
+        mcp_enabled = d.pop("MCP_ENABLED", UNSET)
+
+        mcp_resource_urls = d.pop("MCP_RESOURCE_URLS", UNSET)
+
+        event_consumer_ephemeral_idle_hours = d.pop("EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS", UNSET)
+
         pat_enabled = d.pop("PAT_ENABLED", UNSET)
 
         pat_max_lifetime_days = d.pop("PAT_MAX_LIFETIME_DAYS", UNSET)
@@ -4145,12 +4021,6 @@ class ConstanceSettingsRequestForm:
 
         pat_max_audit_events_per_hour = d.pop("PAT_MAX_AUDIT_EVENTS_PER_HOUR", UNSET)
 
-        mcp_enabled = d.pop("MCP_ENABLED", UNSET)
-
-        mcp_resource_urls = d.pop("MCP_RESOURCE_URLS", UNSET)
-
-        event_consumer_ephemeral_idle_hours = d.pop("EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS", UNSET)
-
         constance_settings_request_form = cls(
             site_name=site_name,
             site_description=site_description,
@@ -4159,7 +4029,6 @@ class ConstanceSettingsRequestForm:
             disclaimer_area_text=disclaimer_area_text,
             about_us_page_enabled=about_us_page_enabled,
             about_us_page_content=about_us_page_content,
-            site_address=site_address,
             site_email=site_email,
             site_phone=site_phone,
             currency_name=currency_name,
@@ -4168,7 +4037,6 @@ class ConstanceSettingsRequestForm:
             markdown_image_max_size_mb=markdown_image_max_size_mb,
             anonymous_user_can_view_offerings=anonymous_user_can_view_offerings,
             show_offering_cover_image=show_offering_cover_image,
-            anonymous_user_can_view_plans=anonymous_user_can_view_plans,
             restricted_offering_visibility_mode=restricted_offering_visibility_mode,
             service_access_mode=service_access_mode,
             openportal_membership_sync_mode=openportal_membership_sync_mode,
@@ -4191,10 +4059,8 @@ class ConstanceSettingsRequestForm:
             script_run_mode=script_run_mode,
             docker_client=docker_client,
             docker_run_options=docker_run_options,
-            docker_script_dir=docker_script_dir,
             docker_remove_container=docker_remove_container,
             docker_images=docker_images,
-            docker_volume_name=docker_volume_name,
             k8s_namespace=k8s_namespace,
             k8s_config_path=k8s_config_path,
             k8s_job_timeout=k8s_job_timeout,
@@ -4325,9 +4191,6 @@ class ConstanceSettingsRequestForm:
             coi_detection_enabled=coi_detection_enabled,
             coi_disclosure_required=coi_disclosure_required,
             automated_matching_enabled=automated_matching_enabled,
-            coi_coauthorship_lookback_years=coi_coauthorship_lookback_years,
-            coi_coauthorship_threshold_papers=coi_coauthorship_threshold_papers,
-            coi_institutional_lookback_years=coi_institutional_lookback_years,
             user_table_columns=user_table_columns,
             auto_approve_user_tos=auto_approve_user_tos,
             freeipa_enabled=freeipa_enabled,
@@ -4359,7 +4222,6 @@ class ConstanceSettingsRequestForm:
             scim_pull_source_name=scim_pull_source_name,
             keycloak_icon=keycloak_icon,
             countries=countries,
-            oidc_auth_url=oidc_auth_url,
             oidc_introspection_url=oidc_introspection_url,
             oidc_client_id=oidc_client_id,
             oidc_client_secret=oidc_client_secret,
@@ -4386,7 +4248,6 @@ class ConstanceSettingsRequestForm:
             enforce_mandatory_user_attributes=enforce_mandatory_user_attributes,
             maintenance_announcement_notify_before_minutes=maintenance_announcement_notify_before_minutes,
             maintenance_announcement_trailing_buffer_minutes=maintenance_announcement_trailing_buffer_minutes,
-            maintenance_announcement_notify_system=maintenance_announcement_notify_system,
             notifications_match_by_address=notifications_match_by_address,
             enforce_user_consent_for_offerings=enforce_user_consent_for_offerings,
             enforce_offering_user_profile_completeness=enforce_offering_user_profile_completeness,
@@ -4472,10 +4333,7 @@ class ConstanceSettingsRequestForm:
             user_data_access_log_retention_days=user_data_access_log_retention_days,
             user_data_access_log_self_access=user_data_access_log_self_access,
             arrow_auto_reconciliation=arrow_auto_reconciliation,
-            arrow_sync_interval_hours=arrow_sync_interval_hours,
             arrow_consumption_sync_enabled=arrow_consumption_sync_enabled,
-            arrow_consumption_sync_interval_hours=arrow_consumption_sync_interval_hours,
-            arrow_billing_check_interval_hours=arrow_billing_check_interval_hours,
             metrics_late_data_days=metrics_late_data_days,
             metrics_max_series_per_resource_metric=metrics_max_series_per_resource_metric,
             metrics_max_points_per_request=metrics_max_points_per_request,
@@ -4534,14 +4392,14 @@ class ConstanceSettingsRequestForm:
             password_failures_per_address_cooloff_minutes=password_failures_per_address_cooloff_minutes,
             reauthentication_grant_lifetime_seconds=reauthentication_grant_lifetime_seconds,
             reauthentication_reveal_reuse_seconds=reauthentication_reveal_reuse_seconds,
+            mcp_enabled=mcp_enabled,
+            mcp_resource_urls=mcp_resource_urls,
+            event_consumer_ephemeral_idle_hours=event_consumer_ephemeral_idle_hours,
             pat_enabled=pat_enabled,
             pat_max_lifetime_days=pat_max_lifetime_days,
             pat_max_tokens_per_user=pat_max_tokens_per_user,
             pat_max_acl_entries=pat_max_acl_entries,
             pat_max_audit_events_per_hour=pat_max_audit_events_per_hour,
-            mcp_enabled=mcp_enabled,
-            mcp_resource_urls=mcp_resource_urls,
-            event_consumer_ephemeral_idle_hours=event_consumer_ephemeral_idle_hours,
         )
 
         constance_settings_request_form.additional_properties = d

@@ -16,6 +16,7 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_id: Union[Unset, str] = UNSET,
     backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
@@ -23,6 +24,7 @@ def _get_kwargs(
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     frontend_version: Union[Unset, list[str]] = UNSET,
+    has_backend_id: Union[Unset, bool] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -42,6 +44,8 @@ def _get_kwargs(
     if not isinstance(assignee_uuid, Unset):
         json_assignee_uuid = str(assignee_uuid)
     params["assignee_uuid"] = json_assignee_uuid
+
+    params["backend_id"] = backend_id
 
     json_backend_version: Union[Unset, list[str]] = UNSET
     if not isinstance(backend_version, Unset):
@@ -83,6 +87,8 @@ def _get_kwargs(
         json_frontend_version = frontend_version
 
     params["frontend_version"] = json_frontend_version
+
+    params["has_backend_id"] = has_backend_id
 
     params["has_screenshot"] = has_screenshot
 
@@ -177,6 +183,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_id: Union[Unset, str] = UNSET,
     backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
@@ -184,6 +191,7 @@ def sync_detailed(
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     frontend_version: Union[Unset, list[str]] = UNSET,
+    has_backend_id: Union[Unset, bool] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -201,6 +209,7 @@ def sync_detailed(
 
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_id (Union[Unset, str]):
         backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
@@ -208,6 +217,7 @@ def sync_detailed(
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
         frontend_version (Union[Unset, list[str]]):
+        has_backend_id (Union[Unset, bool]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -231,6 +241,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         assignee_uuid=assignee_uuid,
+        backend_id=backend_id,
         backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
@@ -238,6 +249,7 @@ def sync_detailed(
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
         frontend_version=frontend_version,
+        has_backend_id=has_backend_id,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -263,6 +275,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_id: Union[Unset, str] = UNSET,
     backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
@@ -270,6 +283,7 @@ def sync(
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     frontend_version: Union[Unset, list[str]] = UNSET,
+    has_backend_id: Union[Unset, bool] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -287,6 +301,7 @@ def sync(
 
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_id (Union[Unset, str]):
         backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
@@ -294,6 +309,7 @@ def sync(
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
         frontend_version (Union[Unset, list[str]]):
+        has_backend_id (Union[Unset, bool]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -318,6 +334,7 @@ def sync(
     return sync_detailed(
         client=client,
         assignee_uuid=assignee_uuid,
+        backend_id=backend_id,
         backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
@@ -325,6 +342,7 @@ def sync(
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
         frontend_version=frontend_version,
+        has_backend_id=has_backend_id,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -344,6 +362,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_id: Union[Unset, str] = UNSET,
     backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
@@ -351,6 +370,7 @@ async def asyncio_detailed(
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     frontend_version: Union[Unset, list[str]] = UNSET,
+    has_backend_id: Union[Unset, bool] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -368,6 +388,7 @@ async def asyncio_detailed(
 
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_id (Union[Unset, str]):
         backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
@@ -375,6 +396,7 @@ async def asyncio_detailed(
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
         frontend_version (Union[Unset, list[str]]):
+        has_backend_id (Union[Unset, bool]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -398,6 +420,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         assignee_uuid=assignee_uuid,
+        backend_id=backend_id,
         backend_version=backend_version,
         collector_uuid=collector_uuid,
         created_after=created_after,
@@ -405,6 +428,7 @@ async def asyncio_detailed(
         customer_uuid=customer_uuid,
         duplicate_of_uuid=duplicate_of_uuid,
         frontend_version=frontend_version,
+        has_backend_id=has_backend_id,
         has_screenshot=has_screenshot,
         micro_app=micro_app,
         o=o,
@@ -428,6 +452,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     assignee_uuid: Union[Unset, UUID] = UNSET,
+    backend_id: Union[Unset, str] = UNSET,
     backend_version: Union[Unset, list[str]] = UNSET,
     collector_uuid: Union[Unset, UUID] = UNSET,
     created_after: Union[Unset, datetime.date] = UNSET,
@@ -435,6 +460,7 @@ async def asyncio(
     customer_uuid: Union[Unset, UUID] = UNSET,
     duplicate_of_uuid: Union[Unset, list[UUID]] = UNSET,
     frontend_version: Union[Unset, list[str]] = UNSET,
+    has_backend_id: Union[Unset, bool] = UNSET,
     has_screenshot: Union[Unset, bool] = UNSET,
     micro_app: Union[Unset, str] = UNSET,
     o: Union[Unset, list[FeedbackReportStaffOEnum]] = UNSET,
@@ -452,6 +478,7 @@ async def asyncio(
 
     Args:
         assignee_uuid (Union[Unset, UUID]):
+        backend_id (Union[Unset, str]):
         backend_version (Union[Unset, list[str]]):
         collector_uuid (Union[Unset, UUID]):
         created_after (Union[Unset, datetime.date]):
@@ -459,6 +486,7 @@ async def asyncio(
         customer_uuid (Union[Unset, UUID]):
         duplicate_of_uuid (Union[Unset, list[UUID]]):
         frontend_version (Union[Unset, list[str]]):
+        has_backend_id (Union[Unset, bool]):
         has_screenshot (Union[Unset, bool]):
         micro_app (Union[Unset, str]):
         o (Union[Unset, list[FeedbackReportStaffOEnum]]):
@@ -484,6 +512,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             assignee_uuid=assignee_uuid,
+            backend_id=backend_id,
             backend_version=backend_version,
             collector_uuid=collector_uuid,
             created_after=created_after,
@@ -491,6 +520,7 @@ async def asyncio(
             customer_uuid=customer_uuid,
             duplicate_of_uuid=duplicate_of_uuid,
             frontend_version=frontend_version,
+            has_backend_id=has_backend_id,
             has_screenshot=has_screenshot,
             micro_app=micro_app,
             o=o,

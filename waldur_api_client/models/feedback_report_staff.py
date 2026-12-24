@@ -38,6 +38,7 @@ class FeedbackReportStaff:
         assignee_full_name (str):
         issue_uuid (Union[None, UUID]):
         issue_key (str):
+        backend_id (str):
         context (Union[Unset, FeedbackReportStaffContext]):
         screenshot (Union[Unset, str]):
         state (Union[Unset, FeedbackReportStateEnum]):
@@ -66,6 +67,7 @@ class FeedbackReportStaff:
     assignee_full_name: str
     issue_uuid: Union[None, UUID]
     issue_key: str
+    backend_id: str
     context: Union[Unset, "FeedbackReportStaffContext"] = UNSET
     screenshot: Union[Unset, str] = UNSET
     state: Union[Unset, FeedbackReportStateEnum] = UNSET
@@ -120,6 +122,8 @@ class FeedbackReportStaff:
             issue_uuid = self.issue_uuid
 
         issue_key = self.issue_key
+
+        backend_id = self.backend_id
 
         context: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.context, Unset):
@@ -180,6 +184,7 @@ class FeedbackReportStaff:
                 "assignee_full_name": assignee_full_name,
                 "issue_uuid": issue_uuid,
                 "issue_key": issue_key,
+                "backend_id": backend_id,
             }
         )
         if context is not UNSET:
@@ -280,6 +285,8 @@ class FeedbackReportStaff:
 
         issue_key = d.pop("issue_key")
 
+        backend_id = d.pop("backend_id")
+
         _context = d.pop("context", UNSET)
         context: Union[Unset, FeedbackReportStaffContext]
         if isinstance(_context, Unset):
@@ -361,6 +368,7 @@ class FeedbackReportStaff:
             assignee_full_name=assignee_full_name,
             issue_uuid=issue_uuid,
             issue_key=issue_key,
+            backend_id=backend_id,
             context=context,
             screenshot=screenshot,
             state=state,

@@ -10,6 +10,7 @@ from dateutil.parser import isoparse
 from ..models.step_contribution_status import StepContributionStatus
 
 if TYPE_CHECKING:
+    from ..models.contribution_approval import ContributionApproval
     from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
     from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
     from ..models.step_contribution_reopening import StepContributionReopening
@@ -81,6 +82,10 @@ class StepContribution:
         reopening (Union['StepContributionReopening', None]): The latest time the call's managers reopened the
             contribution. Null when they never did, and for a reader not told of it: the applicant team, and its
             contributor's peers unless they work from it.
+        approvals (list['ContributionApproval']): Who approves the contribution before its step completes, and their
+            word on it, earlier versions' included. Empty on a step whose contribution nobody approves, and for a reader who
+            is neither its author, nor an approver, nor of the call team.
+        can_approve (bool): Whether the caller may approve the contribution, or return it, now.
     """
 
     uuid: UUID
@@ -123,6 +128,8 @@ class StepContribution:
     coi_declaration_text: str
     delegation_candidates: list["ContributionDelegationCandidate"]
     reopening: Union["StepContributionReopening", None]
+    approvals: list["ContributionApproval"]
+    can_approve: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -269,6 +276,13 @@ class StepContribution:
         else:
             reopening = self.reopening
 
+        approvals = []
+        for approvals_item_data in self.approvals:
+            approvals_item = approvals_item_data.to_dict()
+            approvals.append(approvals_item)
+
+        can_approve = self.can_approve
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -313,6 +327,8 @@ class StepContribution:
                 "coi_declaration_text": coi_declaration_text,
                 "delegation_candidates": delegation_candidates,
                 "reopening": reopening,
+                "approvals": approvals,
+                "can_approve": can_approve,
             }
         )
 
@@ -320,6 +336,7 @@ class StepContribution:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.contribution_approval import ContributionApproval
         from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
         from ..models.step_contribution_recommended_limits_type_0 import StepContributionRecommendedLimitsType0
         from ..models.step_contribution_reopening import StepContributionReopening
@@ -599,6 +616,15 @@ class StepContribution:
 
         reopening = _parse_reopening(d.pop("reopening"))
 
+        approvals = []
+        _approvals = d.pop("approvals")
+        for approvals_item_data in _approvals:
+            approvals_item = ContributionApproval.from_dict(approvals_item_data)
+
+            approvals.append(approvals_item)
+
+        can_approve = d.pop("can_approve")
+
         step_contribution = cls(
             uuid=uuid,
             proposal_step_uuid=proposal_step_uuid,
@@ -640,6 +666,8 @@ class StepContribution:
             coi_declaration_text=coi_declaration_text,
             delegation_candidates=delegation_candidates,
             reopening=reopening,
+            approvals=approvals,
+            can_approve=can_approve,
         )
 
         step_contribution.additional_properties = d

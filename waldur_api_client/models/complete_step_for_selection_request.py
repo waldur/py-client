@@ -24,6 +24,9 @@ class CompleteStepForSelectionRequest:
             step_uuid.
         outcome (Union[Unset, OutcomeEnum]):
         outcome_reason (Union[Unset, str]): Explanation for the outcome, recorded on each proposal. Default: ''.
+        gate_override_reason (Union[Unset, str]): Completes the step also on proposals without all the contributions or
+            approvals it asks for, for this reason, recorded on each. A proposal with no work submitted is still refused.
+            Default: ''.
         due_at (Union[None, Unset, datetime.datetime]): When the steps the proposals go on to are due, for these
             proposals alone: in place of the steps' duration and the round's due date for them. Left out, they are due 7
             calendar days from now, and lapse then like any other deadline -- even a step that would otherwise have no
@@ -35,6 +38,7 @@ class CompleteStepForSelectionRequest:
     step: Union[Unset, str] = UNSET
     outcome: Union[Unset, OutcomeEnum] = UNSET
     outcome_reason: Union[Unset, str] = ""
+    gate_override_reason: Union[Unset, str] = ""
     due_at: Union[None, Unset, datetime.datetime] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -55,6 +59,8 @@ class CompleteStepForSelectionRequest:
             outcome = self.outcome.value
 
         outcome_reason = self.outcome_reason
+
+        gate_override_reason = self.gate_override_reason
 
         due_at: Union[None, Unset, str]
         if isinstance(self.due_at, Unset):
@@ -79,6 +85,8 @@ class CompleteStepForSelectionRequest:
             field_dict["outcome"] = outcome
         if outcome_reason is not UNSET:
             field_dict["outcome_reason"] = outcome_reason
+        if gate_override_reason is not UNSET:
+            field_dict["gate_override_reason"] = gate_override_reason
         if due_at is not UNSET:
             field_dict["due_at"] = due_at
 
@@ -112,6 +120,8 @@ class CompleteStepForSelectionRequest:
 
         outcome_reason = d.pop("outcome_reason", UNSET)
 
+        gate_override_reason = d.pop("gate_override_reason", UNSET)
+
         def _parse_due_at(data: object) -> Union[None, Unset, datetime.datetime]:
             if data is None:
                 return data
@@ -135,6 +145,7 @@ class CompleteStepForSelectionRequest:
             step=step,
             outcome=outcome,
             outcome_reason=outcome_reason,
+            gate_override_reason=gate_override_reason,
             due_at=due_at,
         )
 

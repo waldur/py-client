@@ -198,6 +198,7 @@ from .apply_call_template_request import ApplyCallTemplateRequest
 from .apply_call_template_response import ApplyCallTemplateResponse
 from .apply_component_request import ApplyComponentRequest
 from .apply_round_schedule_response import ApplyRoundScheduleResponse
+from .approve_contribution_request import ApproveContributionRequest
 from .archive_call_request import ArchiveCallRequest
 from .arrow_billing_line import ArrowBillingLine
 from .arrow_billing_sync import ArrowBillingSync
@@ -797,8 +798,13 @@ from .container_format_enum import ContainerFormatEnum
 from .container_resource import ContainerResource
 from .content_type_input_enum import ContentTypeInputEnum
 from .contract_state_enum import ContractStateEnum
+from .contribution_approval import ContributionApproval
+from .contribution_approval_response import ContributionApprovalResponse
+from .contribution_approval_status_enum import ContributionApprovalStatusEnum
 from .contribution_delegation_candidate import ContributionDelegationCandidate
 from .contribution_outcome_enum import ContributionOutcomeEnum
+from .contribution_question_comment import ContributionQuestionComment
+from .contribution_question_comment_request import ContributionQuestionCommentRequest
 from .cookie_consent import CookieConsent
 from .cookie_consent_decision_request import CookieConsentDecisionRequest
 from .copy_target import CopyTarget
@@ -1336,6 +1342,7 @@ from .export_terms_of_service_data import ExportTermsOfServiceData
 from .export_terms_of_service_data_request import ExportTermsOfServiceDataRequest
 from .export_type_compatibility import ExportTypeCompatibility
 from .export_type_enum import ExportTypeEnum
+from .extend_contribution_approval_request import ExtendContributionApprovalRequest
 from .extend_contribution_request import ExtendContributionRequest
 from .extend_contributions_request import ExtendContributionsRequest
 from .extend_contributions_response import ExtendContributionsResponse
@@ -1401,6 +1408,13 @@ from .feedback_export_triage_field_enum import FeedbackExportTriageFieldEnum
 from .feedback_prompt import FeedbackPrompt
 from .feedback_question_summary import FeedbackQuestionSummary
 from .feedback_report import FeedbackReport
+from .feedback_report_backend_id_import_request import FeedbackReportBackendIdImportRequest
+from .feedback_report_backend_id_import_result import FeedbackReportBackendIdImportResult
+from .feedback_report_backend_id_import_result_counts import FeedbackReportBackendIdImportResultCounts
+from .feedback_report_backend_id_import_row_result import FeedbackReportBackendIdImportRowResult
+from .feedback_report_backend_id_import_row_result_status_enum import FeedbackReportBackendIdImportRowResultStatusEnum
+from .feedback_report_backend_id_request import FeedbackReportBackendIdRequest
+from .feedback_report_backend_id_row_request import FeedbackReportBackendIdRowRequest
 from .feedback_report_bulk_delete_request import FeedbackReportBulkDeleteRequest
 from .feedback_report_bulk_delete_result import FeedbackReportBulkDeleteResult
 from .feedback_report_context import FeedbackReportContext
@@ -2071,7 +2085,6 @@ from .notification_variable import NotificationVariable
 from .notification_wording import NotificationWording
 from .notify_proposals_request import NotifyProposalsRequest
 from .notify_proposals_response import NotifyProposalsResponse
-from .notify_system_enum import NotifySystemEnum
 from .observable_object_type_enum import ObservableObjectTypeEnum
 from .obtain_auth_token_request import ObtainAuthTokenRequest
 from .oecd_fos_2007_code_enum import OecdFos2007CodeEnum
@@ -3767,6 +3780,7 @@ from .responsible_role_enum import ResponsibleRoleEnum
 from .result_notice_enum import ResultNoticeEnum
 from .retention_policy import RetentionPolicy
 from .retention_policy_request import RetentionPolicyRequest
+from .return_contribution_request import ReturnContributionRequest
 from .review_comment_request import ReviewCommentRequest
 from .review_criterion import ReviewCriterion
 from .review_reject_request import ReviewRejectRequest
@@ -4811,6 +4825,7 @@ __all__ = (
     "ApplyCallTemplateResponse",
     "ApplyComponentRequest",
     "ApplyRoundScheduleResponse",
+    "ApproveContributionRequest",
     "ArchiveCallRequest",
     "ArrowBillingLine",
     "ArrowBillingSync",
@@ -5404,8 +5419,13 @@ __all__ = (
     "ContainerResource",
     "ContentTypeInputEnum",
     "ContractStateEnum",
+    "ContributionApproval",
+    "ContributionApprovalResponse",
+    "ContributionApprovalStatusEnum",
     "ContributionDelegationCandidate",
     "ContributionOutcomeEnum",
+    "ContributionQuestionComment",
+    "ContributionQuestionCommentRequest",
     "CookieConsent",
     "CookieConsentDecisionRequest",
     "CopyTarget",
@@ -5935,6 +5955,7 @@ __all__ = (
     "ExportTermsOfServiceDataRequest",
     "ExportTypeCompatibility",
     "ExportTypeEnum",
+    "ExtendContributionApprovalRequest",
     "ExtendContributionRequest",
     "ExtendContributionsRequest",
     "ExtendContributionsResponse",
@@ -5998,6 +6019,13 @@ __all__ = (
     "FeedbackPrompt",
     "FeedbackQuestionSummary",
     "FeedbackReport",
+    "FeedbackReportBackendIdImportRequest",
+    "FeedbackReportBackendIdImportResult",
+    "FeedbackReportBackendIdImportResultCounts",
+    "FeedbackReportBackendIdImportRowResult",
+    "FeedbackReportBackendIdImportRowResultStatusEnum",
+    "FeedbackReportBackendIdRequest",
+    "FeedbackReportBackendIdRowRequest",
     "FeedbackReportBulkDeleteRequest",
     "FeedbackReportBulkDeleteResult",
     "FeedbackReportContext",
@@ -6638,7 +6666,6 @@ __all__ = (
     "NotificationWording",
     "NotifyProposalsRequest",
     "NotifyProposalsResponse",
-    "NotifySystemEnum",
     "ObservableObjectTypeEnum",
     "ObtainAuthTokenRequest",
     "OecdFos2007CodeEnum",
@@ -8226,6 +8253,7 @@ __all__ = (
     "ResultNoticeEnum",
     "RetentionPolicy",
     "RetentionPolicyRequest",
+    "ReturnContributionRequest",
     "ReviewCommentRequest",
     "ReviewCriterion",
     "ReviewerAffiliation",

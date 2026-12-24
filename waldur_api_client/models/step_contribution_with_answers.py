@@ -10,6 +10,7 @@ from dateutil.parser import isoparse
 from ..models.step_contribution_status import StepContributionStatus
 
 if TYPE_CHECKING:
+    from ..models.contribution_approval import ContributionApproval
     from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
     from ..models.step_contribution_reopening import StepContributionReopening
     from ..models.step_contribution_with_answers_recommended_limits_type_0 import (
@@ -84,6 +85,10 @@ class StepContributionWithAnswers:
         reopening (Union['StepContributionReopening', None]): The latest time the call's managers reopened the
             contribution. Null when they never did, and for a reader not told of it: the applicant team, and its
             contributor's peers unless they work from it.
+        approvals (list['ContributionApproval']): Who approves the contribution before its step completes, and their
+            word on it, earlier versions' included. Empty on a step whose contribution nobody approves, and for a reader who
+            is neither its author, nor an approver, nor of the call team.
+        can_approve (bool): Whether the caller may approve the contribution, or return it, now.
         user_uuid (Union[None, UUID]):
         user_full_name (Union[None, str]):
         user_image (Union[None, str]):
@@ -130,6 +135,8 @@ class StepContributionWithAnswers:
     coi_declaration_text: str
     delegation_candidates: list["ContributionDelegationCandidate"]
     reopening: Union["StepContributionReopening", None]
+    approvals: list["ContributionApproval"]
+    can_approve: bool
     user_uuid: Union[None, UUID]
     user_full_name: Union[None, str]
     user_image: Union[None, str]
@@ -282,6 +289,13 @@ class StepContributionWithAnswers:
         else:
             reopening = self.reopening
 
+        approvals = []
+        for approvals_item_data in self.approvals:
+            approvals_item = approvals_item_data.to_dict()
+            approvals.append(approvals_item)
+
+        can_approve = self.can_approve
+
         user_uuid: Union[None, str]
         if isinstance(self.user_uuid, UUID):
             user_uuid = str(self.user_uuid)
@@ -343,6 +357,8 @@ class StepContributionWithAnswers:
                 "coi_declaration_text": coi_declaration_text,
                 "delegation_candidates": delegation_candidates,
                 "reopening": reopening,
+                "approvals": approvals,
+                "can_approve": can_approve,
                 "user_uuid": user_uuid,
                 "user_full_name": user_full_name,
                 "user_image": user_image,
@@ -354,6 +370,7 @@ class StepContributionWithAnswers:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.contribution_approval import ContributionApproval
         from ..models.contribution_delegation_candidate import ContributionDelegationCandidate
         from ..models.step_contribution_reopening import StepContributionReopening
         from ..models.step_contribution_with_answers_recommended_limits_type_0 import (
@@ -636,6 +653,15 @@ class StepContributionWithAnswers:
 
         reopening = _parse_reopening(d.pop("reopening"))
 
+        approvals = []
+        _approvals = d.pop("approvals")
+        for approvals_item_data in _approvals:
+            approvals_item = ContributionApproval.from_dict(approvals_item_data)
+
+            approvals.append(approvals_item)
+
+        can_approve = d.pop("can_approve")
+
         def _parse_user_uuid(data: object) -> Union[None, UUID]:
             if data is None:
                 return data
@@ -713,6 +739,8 @@ class StepContributionWithAnswers:
             coi_declaration_text=coi_declaration_text,
             delegation_candidates=delegation_candidates,
             reopening=reopening,
+            approvals=approvals,
+            can_approve=can_approve,
             user_uuid=user_uuid,
             user_full_name=user_full_name,
             user_image=user_image,

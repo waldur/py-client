@@ -928,16 +928,18 @@ Module: `waldur_api_client.api.feedback_collectors`
 ## feedback-reports
 Module: `waldur_api_client.api.feedback_reports`
 
-- `feedback_reports_list` GET `/api/feedback-reports/` (18 query params)
-- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (18 query params)
+- `feedback_reports_list` GET `/api/feedback-reports/` (20 query params)
+- `feedback_reports_count` HEAD `/api/feedback-reports/` — Get number of items in the collection matching the request parameters (20 query params)
 - `feedback_reports_create` POST `/api/feedback-reports/` (request body)
 - `feedback_reports_bulk_delete` POST `/api/feedback-reports/bulk_delete/` — Delete every listed report, or none of them if any is unknown (request body)
-- `feedback_reports_export` POST `/api/feedback-reports/export/` — Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors (18 query params | request body)
-- `feedback_reports_facets_list` GET `/api/feedback-reports/facets/` — Count the values each filter can still take (21 query params)
+- `feedback_reports_export` POST `/api/feedback-reports/export/` — Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors (20 query params | request body)
+- `feedback_reports_facets_list` GET `/api/feedback-reports/facets/` — Count the values each filter can still take (23 query params)
+- `feedback_reports_import_backend_ids` POST `/api/feedback-reports/import_backend_ids/` — Set vendor ticket ids from a list of rows (request body)
 - `feedback_reports_retrieve` GET `/api/feedback-reports/{uuid}/` (path: uuid)
 - `feedback_reports_partial_update` PATCH `/api/feedback-reports/{uuid}/` (path: uuid | request body)
 - `feedback_reports_destroy` DELETE `/api/feedback-reports/{uuid}/` (path: uuid)
 - `feedback_reports_escalate` POST `/api/feedback-reports/{uuid}/escalate/` — Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report (path: uuid)
+- `feedback_reports_set_backend_id` POST `/api/feedback-reports/{uuid}/set_backend_id/` — Set the id of the ticket a vendor opened for the report (path: uuid | request body)
 
 ## feedback-requests
 Module: `waldur_api_client.api.feedback_requests`
@@ -3871,6 +3873,7 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_add_user` POST `/api/proposal-proposals/{uuid}/add_user/` — Grant a role to a user (path: uuid | request body)
 - `proposal_proposals_administrative_checks_list` GET `/api/proposal-proposals/{uuid}/administrative_checks/` — Results of the proposal's automatic administrative checks (path: uuid | 22 query params)
 - `proposal_proposals_advance_workflow_step` POST `/api/proposal-proposals/{uuid}/advance_workflow_step/` — Manually advance a workflow that is awaiting call-manager confirmation (path: uuid)
+- `proposal_proposals_approve_contribution` POST `/api/proposal-proposals/{uuid}/approve_contribution/` — Approve the submitted contribution of a step others approve -- the consensus report, say (path: uuid | request body)
 - `proposal_proposals_approve_role_assignment` POST `/api/proposal-proposals/{uuid}/approve_role_assignment/` — Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers (path: uuid | request body)
 - `proposal_proposals_attach_document` POST `/api/proposal-proposals/{uuid}/attach_document/` — Attach document to proposal (path: uuid | request body)
 - `proposal_proposals_awarded_resources_list` GET `/api/proposal-proposals/{uuid}/awarded_resources/` — List what the allocation decision awards the proposal (path: uuid)
@@ -3894,6 +3897,7 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_detach_documents` POST `/api/proposal-proposals/{uuid}/detach_documents/` — Detach documents from proposal (path: uuid | request body)
 - `proposal_proposals_discard_suggested_reviewers` POST `/api/proposal-proposals/{uuid}/discard_suggested_reviewers/` — Set suggested reviewers aside, unless already invited (path: uuid | 22 query params | request body)
 - `proposal_proposals_extend_contribution` POST `/api/proposal-proposals/{uuid}/extend_contribution/` — Give one open contribution to the proposal a due date later than its step's deadline (path: uuid | request body)
+- `proposal_proposals_extend_contribution_approval` POST `/api/proposal-proposals/{uuid}/extend_contribution_approval/` — Give one of those asked to approve a contribution another due date (path: uuid | request body)
 - `proposal_proposals_invite_suggested_reviewers` POST `/api/proposal-proposals/{uuid}/invite_suggested_reviewers/` — Invite suggested reviewers to the call's reviewer pool, as an invitation by e-mail is sent: the call's response window and the invitation e-mail apply (path: uuid | request body)
 - `proposal_proposals_list_users_list` GET `/api/proposal-proposals/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `proposal_proposals_list_users_count` HEAD `/api/proposal-proposals/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
@@ -3926,6 +3930,7 @@ Module: `waldur_api_client.api.proposal_proposals`
 - `proposal_proposals_resource_purchase_order_delete` DELETE `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/` — Remove the purchase order of a requested resource (path: obj_uuid, uuid)
 - `proposal_proposals_resource_submit_answers` POST `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/` — Answer the questions the call offering asks of this resource request (path: obj_uuid, uuid | request body)
 - `proposal_proposals_resource_upload_answer_file` POST `/api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/` — Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned (path: obj_uuid, uuid | request body)
+- `proposal_proposals_return_contribution` POST `/api/proposal-proposals/{uuid}/return_contribution/` — Return the submitted contribution of a step others approve to its author, saying what to change (path: uuid | request body)
 - `proposal_proposals_reviewer_suggestion_candidates_list` GET `/api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/` — Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address (path: uuid | 1 query param)
 - `proposal_proposals_revoke_role_assignment` POST `/api/proposal-proposals/{uuid}/revoke_role_assignment/` — Take an evaluator role away (path: uuid | request body)
 - `proposal_proposals_role_assignment_candidates_list` GET `/api/proposal-proposals/{uuid}/role_assignment_candidates/` — Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason) (path: uuid | 2 query params)

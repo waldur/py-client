@@ -8,6 +8,7 @@ class NeededEnum(str, Enum):
     ANSWER_ASSIGNMENT = "answer_assignment"
     ANSWER_INVITATION = "answer_invitation"
     ANSWER_OFFERING_REQUEST = "answer_offering_request"
+    APPROVE = "approve"
     ASSIGN = "assign"
     COMPLETE = "complete"
     COMPLETE_ROUND_STEP = "complete_round_step"

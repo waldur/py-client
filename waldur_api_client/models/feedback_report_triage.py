@@ -41,6 +41,7 @@ class FeedbackReportTriage:
         assignee_full_name (str):
         issue_uuid (Union[None, UUID]):
         issue_key (str):
+        backend_id (str):
         state (Union[Unset, FeedbackReportStateEnum]):
         resolution_message (Union[Unset, str]): Shown to the author.
         screenshot_shareable (Union[Unset, bool]): Staff looked at the screenshot and found nothing in it that may not
@@ -69,6 +70,7 @@ class FeedbackReportTriage:
     assignee_full_name: str
     issue_uuid: Union[None, UUID]
     issue_key: str
+    backend_id: str
     state: Union[Unset, FeedbackReportStateEnum] = UNSET
     resolution_message: Union[Unset, str] = UNSET
     screenshot_shareable: Union[Unset, bool] = UNSET
@@ -127,6 +129,8 @@ class FeedbackReportTriage:
 
         issue_key = self.issue_key
 
+        backend_id = self.backend_id
+
         state: Union[Unset, str] = UNSET
         if not isinstance(self.state, Unset):
             state = self.state.value
@@ -179,6 +183,7 @@ class FeedbackReportTriage:
                 "assignee_full_name": assignee_full_name,
                 "issue_uuid": issue_uuid,
                 "issue_key": issue_key,
+                "backend_id": backend_id,
             }
         )
         if state is not UNSET:
@@ -279,6 +284,8 @@ class FeedbackReportTriage:
 
         issue_key = d.pop("issue_key")
 
+        backend_id = d.pop("backend_id")
+
         _state = d.pop("state", UNSET)
         state: Union[Unset, FeedbackReportStateEnum]
         if isinstance(_state, Unset):
@@ -347,6 +354,7 @@ class FeedbackReportTriage:
             assignee_full_name=assignee_full_name,
             issue_uuid=issue_uuid,
             issue_key=issue_key,
+            backend_id=backend_id,
             state=state,
             resolution_message=resolution_message,
             screenshot_shareable=screenshot_shareable,

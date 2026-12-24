@@ -61,6 +61,7 @@ class CallWorkflowStep:
         completer_proposal_role_name (Union[None, str]):
         assigns_roles_names (list[str]):
         input_steps_names (list[str]):
+        approved_by_step_name (Union[None, str]):
         contributors_warning (Union[None, str]): Why the call cannot give the step the contributions it needs: the
             evaluator role, call role or reviewer pool it takes them from has fewer people than its minimum. Null when it
             can.
@@ -124,6 +125,9 @@ class CallWorkflowStep:
             completer picks, such as a lead and a second rapporteur.
         input_steps (Union[Unset, list[UUID]]): Earlier steps of the call whose outputs this step's contributors and
             completer read; on an applicant step, whose public parts the applicant reads.
+        approved_by_step (Union[None, UUID, Unset]): One of the input steps, whose contributors, other than the author,
+            approve this step's contribution or return it to be revised before the step completes. The step takes one
+            contribution, written by a person.
         release_to_applicant (Union[Unset, bool]): Assessment step: once completed, its report can be released to the
             applicant, such as a consolidated report or final feedback.
         collects_reviewer_suggestions (Union[Unset, bool]): Assessment step of evaluator-role holders: each holder may
@@ -196,6 +200,7 @@ class CallWorkflowStep:
     completer_proposal_role_name: Union[None, str]
     assigns_roles_names: list[str]
     input_steps_names: list[str]
+    approved_by_step_name: Union[None, str]
     contributors_warning: Union[None, str]
     run_condition_step_name: Union[None, str]
     criteria_locked: bool
@@ -231,6 +236,7 @@ class CallWorkflowStep:
     completer_proposal_role: Union[None, UUID, Unset] = UNSET
     assigns_roles: Union[Unset, list[UUID]] = UNSET
     input_steps: Union[Unset, list[UUID]] = UNSET
+    approved_by_step: Union[None, UUID, Unset] = UNSET
     release_to_applicant: Union[Unset, bool] = UNSET
     collects_reviewer_suggestions: Union[Unset, bool] = UNSET
     allows_change_requests: Union[Unset, bool] = UNSET
@@ -311,6 +317,9 @@ class CallWorkflowStep:
         assigns_roles_names = self.assigns_roles_names
 
         input_steps_names = self.input_steps_names
+
+        approved_by_step_name: Union[None, str]
+        approved_by_step_name = self.approved_by_step_name
 
         contributors_warning: Union[None, str]
         contributors_warning = self.contributors_warning
@@ -463,6 +472,14 @@ class CallWorkflowStep:
                 input_steps_item = str(input_steps_item_data)
                 input_steps.append(input_steps_item)
 
+        approved_by_step: Union[None, Unset, str]
+        if isinstance(self.approved_by_step, Unset):
+            approved_by_step = UNSET
+        elif isinstance(self.approved_by_step, UUID):
+            approved_by_step = str(self.approved_by_step)
+        else:
+            approved_by_step = self.approved_by_step
+
         release_to_applicant = self.release_to_applicant
 
         collects_reviewer_suggestions = self.collects_reviewer_suggestions
@@ -565,6 +582,7 @@ class CallWorkflowStep:
                 "completer_proposal_role_name": completer_proposal_role_name,
                 "assigns_roles_names": assigns_roles_names,
                 "input_steps_names": input_steps_names,
+                "approved_by_step_name": approved_by_step_name,
                 "contributors_warning": contributors_warning,
                 "run_condition_step_name": run_condition_step_name,
                 "criteria_locked": criteria_locked,
@@ -631,6 +649,8 @@ class CallWorkflowStep:
             field_dict["assigns_roles"] = assigns_roles
         if input_steps is not UNSET:
             field_dict["input_steps"] = input_steps
+        if approved_by_step is not UNSET:
+            field_dict["approved_by_step"] = approved_by_step
         if release_to_applicant is not UNSET:
             field_dict["release_to_applicant"] = release_to_applicant
         if collects_reviewer_suggestions is not UNSET:
@@ -769,6 +789,13 @@ class CallWorkflowStep:
         assigns_roles_names = cast(list[str], d.pop("assigns_roles_names"))
 
         input_steps_names = cast(list[str], d.pop("input_steps_names"))
+
+        def _parse_approved_by_step_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        approved_by_step_name = _parse_approved_by_step_name(d.pop("approved_by_step_name"))
 
         def _parse_contributors_warning(data: object) -> Union[None, str]:
             if data is None:
@@ -1007,6 +1034,23 @@ class CallWorkflowStep:
 
             input_steps.append(input_steps_item)
 
+        def _parse_approved_by_step(data: object) -> Union[None, UUID, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                approved_by_step_type_0 = UUID(data)
+
+                return approved_by_step_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, UUID, Unset], data)
+
+        approved_by_step = _parse_approved_by_step(d.pop("approved_by_step", UNSET))
+
         release_to_applicant = d.pop("release_to_applicant", UNSET)
 
         collects_reviewer_suggestions = d.pop("collects_reviewer_suggestions", UNSET)
@@ -1142,6 +1186,7 @@ class CallWorkflowStep:
             completer_proposal_role_name=completer_proposal_role_name,
             assigns_roles_names=assigns_roles_names,
             input_steps_names=input_steps_names,
+            approved_by_step_name=approved_by_step_name,
             contributors_warning=contributors_warning,
             run_condition_step_name=run_condition_step_name,
             criteria_locked=criteria_locked,
@@ -1177,6 +1222,7 @@ class CallWorkflowStep:
             completer_proposal_role=completer_proposal_role,
             assigns_roles=assigns_roles,
             input_steps=input_steps,
+            approved_by_step=approved_by_step,
             release_to_applicant=release_to_applicant,
             collects_reviewer_suggestions=collects_reviewer_suggestions,
             allows_change_requests=allows_change_requests,
