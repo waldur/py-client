@@ -3672,6 +3672,9 @@ from .resource_api_key_usage_request_usages import ResourceApiKeyUsageRequestUsa
 from .resource_api_key_usage_totals import ResourceApiKeyUsageTotals
 from .resource_api_key_usage_totals_usages import ResourceApiKeyUsageTotalsUsages
 from .resource_attributes import ResourceAttributes
+from .resource_award import ResourceAward
+from .resource_award_awarded_limits import ResourceAwardAwardedLimits
+from .resource_award_requested_limits_type_0 import ResourceAwardRequestedLimitsType0
 from .resource_backend_id_request import ResourceBackendIDRequest
 from .resource_backend_metadata_request import ResourceBackendMetadataRequest
 from .resource_backend_metadata_request_backend_metadata import ResourceBackendMetadataRequestBackendMetadata
@@ -8167,6 +8170,9 @@ __all__ = (
     "ResourceApiKeyUsageTotals",
     "ResourceApiKeyUsageTotalsUsages",
     "ResourceAttributes",
+    "ResourceAward",
+    "ResourceAwardAwardedLimits",
+    "ResourceAwardRequestedLimitsType0",
     "ResourceBackendIDRequest",
     "ResourceBackendMetadataRequest",
     "ResourceBackendMetadataRequestBackendMetadata",

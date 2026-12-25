@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from ..models.report_section import ReportSection
     from ..models.resource_api_key_counts import ResourceApiKeyCounts
     from ..models.resource_attributes import ResourceAttributes
+    from ..models.resource_award import ResourceAward
     from ..models.resource_current_usages import ResourceCurrentUsages
     from ..models.resource_display_limits import ResourceDisplayLimits
     from ..models.resource_limit_usage import ResourceLimitUsage
@@ -178,6 +179,7 @@ class Resource:
             management without knowing which backend serves the resource.
         api_key_counts (Union[Unset, ResourceApiKeyCounts]): How many keys the resource has in each state, deleted ones
             left out, as {state: count}. States with no keys are absent.
+        award (Union['ResourceAward', None, Unset]):
         delivery_problems (Union[None, Unset, list['DeliveryProblem']]):
     """
 
@@ -281,11 +283,13 @@ class Resource:
     offering_release_settings: Union[Unset, "ResourceReleaseSettings"] = UNSET
     has_api_keys: Union[Unset, bool] = UNSET
     api_key_counts: Union[Unset, "ResourceApiKeyCounts"] = UNSET
+    award: Union["ResourceAward", None, Unset] = UNSET
     delivery_problems: Union[None, Unset, list["DeliveryProblem"]] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.order_details import OrderDetails
+        from ..models.resource_award import ResourceAward
         from ..models.resource_options_type_0 import ResourceOptionsType0
         from ..models.resource_renewal_date_type_0 import ResourceRenewalDateType0
 
@@ -691,6 +695,14 @@ class Resource:
         if not isinstance(self.api_key_counts, Unset):
             api_key_counts = self.api_key_counts.to_dict()
 
+        award: Union[None, Unset, dict[str, Any]]
+        if isinstance(self.award, Unset):
+            award = UNSET
+        elif isinstance(self.award, ResourceAward):
+            award = self.award.to_dict()
+        else:
+            award = self.award
+
         delivery_problems: Union[None, Unset, list[dict[str, Any]]]
         if isinstance(self.delivery_problems, Unset):
             delivery_problems = UNSET
@@ -906,6 +918,8 @@ class Resource:
             field_dict["has_api_keys"] = has_api_keys
         if api_key_counts is not UNSET:
             field_dict["api_key_counts"] = api_key_counts
+        if award is not UNSET:
+            field_dict["award"] = award
         if delivery_problems is not UNSET:
             field_dict["delivery_problems"] = delivery_problems
 
@@ -922,6 +936,7 @@ class Resource:
         from ..models.report_section import ReportSection
         from ..models.resource_api_key_counts import ResourceApiKeyCounts
         from ..models.resource_attributes import ResourceAttributes
+        from ..models.resource_award import ResourceAward
         from ..models.resource_current_usages import ResourceCurrentUsages
         from ..models.resource_display_limits import ResourceDisplayLimits
         from ..models.resource_limit_usage import ResourceLimitUsage
@@ -1586,6 +1601,23 @@ class Resource:
         else:
             api_key_counts = ResourceApiKeyCounts.from_dict(_api_key_counts)
 
+        def _parse_award(data: object) -> Union["ResourceAward", None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                award_type_1 = ResourceAward.from_dict(data)
+
+                return award_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["ResourceAward", None, Unset], data)
+
+        award = _parse_award(d.pop("award", UNSET))
+
         def _parse_delivery_problems(data: object) -> Union[None, Unset, list["DeliveryProblem"]]:
             if data is None:
                 return data
@@ -1709,6 +1741,7 @@ class Resource:
             offering_release_settings=offering_release_settings,
             has_api_keys=has_api_keys,
             api_key_counts=api_key_counts,
+            award=award,
             delivery_problems=delivery_problems,
         )
 

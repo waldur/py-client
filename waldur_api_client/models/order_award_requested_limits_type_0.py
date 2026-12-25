@@ -9,7 +9,10 @@ T = TypeVar("T", bound="OrderAwardRequestedLimitsType0")
 
 @_attrs_define
 class OrderAwardRequestedLimitsType0:
-    """What the applicant asked for; null for an item the call manager added."""
+    """What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another
+    offering.
+
+    """
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

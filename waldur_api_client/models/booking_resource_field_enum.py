@@ -5,6 +5,7 @@ class BookingResourceFieldEnum(str, Enum):
     API_KEY_COUNTS = "api_key_counts"
     ATTRIBUTES = "attributes"
     AVAILABLE_ACTIONS = "available_actions"
+    AWARD = "award"
     BACKEND_ID = "backend_id"
     BACKEND_METADATA = "backend_metadata"
     CAN_TERMINATE = "can_terminate"

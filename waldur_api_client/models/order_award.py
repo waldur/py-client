@@ -24,9 +24,10 @@ class OrderAward:
         call_uuid (Union[Unset, UUID]):
         call_name (Union[Unset, str]):
         round_name (Union[Unset, str]):
+        requested_offering_uuid (Union[Unset, UUID]): The call's offering the resource is awarded on.
         awarded_limits (Union[Unset, OrderAwardAwardedLimits]): What the award grants on the order's offering.
-        requested_limits (Union['OrderAwardRequestedLimitsType0', None, Unset]): What the applicant asked for; null for
-            an item the call manager added.
+        requested_limits (Union['OrderAwardRequestedLimitsType0', None, Unset]): What the applicant asked for on the
+            awarded offering; null for an item the call manager added or moved from another offering.
         can_read (Union[Unset, bool]): Whether the viewer may open the proposal.
     """
 
@@ -35,6 +36,7 @@ class OrderAward:
     call_uuid: Union[Unset, UUID] = UNSET
     call_name: Union[Unset, str] = UNSET
     round_name: Union[Unset, str] = UNSET
+    requested_offering_uuid: Union[Unset, UUID] = UNSET
     awarded_limits: Union[Unset, "OrderAwardAwardedLimits"] = UNSET
     requested_limits: Union["OrderAwardRequestedLimitsType0", None, Unset] = UNSET
     can_read: Union[Unset, bool] = UNSET
@@ -56,6 +58,10 @@ class OrderAward:
         call_name = self.call_name
 
         round_name = self.round_name
+
+        requested_offering_uuid: Union[Unset, str] = UNSET
+        if not isinstance(self.requested_offering_uuid, Unset):
+            requested_offering_uuid = str(self.requested_offering_uuid)
 
         awarded_limits: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.awarded_limits, Unset):
@@ -84,6 +90,8 @@ class OrderAward:
             field_dict["call_name"] = call_name
         if round_name is not UNSET:
             field_dict["round_name"] = round_name
+        if requested_offering_uuid is not UNSET:
+            field_dict["requested_offering_uuid"] = requested_offering_uuid
         if awarded_limits is not UNSET:
             field_dict["awarded_limits"] = awarded_limits
         if requested_limits is not UNSET:
@@ -119,6 +127,13 @@ class OrderAward:
 
         round_name = d.pop("round_name", UNSET)
 
+        _requested_offering_uuid = d.pop("requested_offering_uuid", UNSET)
+        requested_offering_uuid: Union[Unset, UUID]
+        if isinstance(_requested_offering_uuid, Unset):
+            requested_offering_uuid = UNSET
+        else:
+            requested_offering_uuid = UUID(_requested_offering_uuid)
+
         _awarded_limits = d.pop("awarded_limits", UNSET)
         awarded_limits: Union[Unset, OrderAwardAwardedLimits]
         if isinstance(_awarded_limits, Unset):
@@ -151,6 +166,7 @@ class OrderAward:
             call_uuid=call_uuid,
             call_name=call_name,
             round_name=round_name,
+            requested_offering_uuid=requested_offering_uuid,
             awarded_limits=awarded_limits,
             requested_limits=requested_limits,
             can_read=can_read,

@@ -18,6 +18,7 @@ from ...utils import parse_link_header
 
 def _get_kwargs(
     *,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -27,8 +28,10 @@ def _get_kwargs(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -71,6 +74,11 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
+    json_award_call_uuid: Union[Unset, str] = UNSET
+    if not isinstance(award_call_uuid, Unset):
+        json_award_call_uuid = str(award_call_uuid)
+    params["award_call_uuid"] = json_award_call_uuid
+
     params["backend_id"] = backend_id
 
     json_category_uuid: Union[Unset, str] = UNSET
@@ -104,6 +112,11 @@ def _get_kwargs(
 
     params["downscaled"] = downscaled
 
+    json_effective_end_date_before: Union[Unset, str] = UNSET
+    if not isinstance(effective_end_date_before, Unset):
+        json_effective_end_date_before = effective_end_date_before.isoformat()
+    params["effective_end_date_before"] = json_effective_end_date_before
+
     json_field: Union[Unset, list[str]] = UNSET
     if not isinstance(field, Unset):
         json_field = []
@@ -114,6 +127,8 @@ def _get_kwargs(
     params["field"] = json_field
 
     params["flavor_name"] = flavor_name
+
+    params["from_award"] = from_award
 
     params["has_terminate_date"] = has_terminate_date
 
@@ -286,6 +301,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -295,8 +311,10 @@ def sync_detailed(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -339,6 +357,7 @@ def sync_detailed(
 ) -> Response[list["BookingResource"]]:
     """
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -348,8 +367,10 @@ def sync_detailed(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         field (Union[Unset, list[BookingResourceFieldEnum]]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -399,6 +420,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -408,8 +430,10 @@ def sync_detailed(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         field=field,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -461,6 +485,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -470,8 +495,10 @@ def sync(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -514,6 +541,7 @@ def sync(
 ) -> list["BookingResource"]:
     """
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -523,8 +551,10 @@ def sync(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         field (Union[Unset, list[BookingResourceFieldEnum]]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -575,6 +605,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -584,8 +615,10 @@ def sync(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         field=field,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -631,6 +664,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -640,8 +674,10 @@ async def asyncio_detailed(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -684,6 +720,7 @@ async def asyncio_detailed(
 ) -> Response[list["BookingResource"]]:
     """
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -693,8 +730,10 @@ async def asyncio_detailed(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         field (Union[Unset, list[BookingResourceFieldEnum]]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -744,6 +783,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -753,8 +793,10 @@ async def asyncio_detailed(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         field=field,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -804,6 +846,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -813,8 +856,10 @@ async def asyncio(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -857,6 +902,7 @@ async def asyncio(
 ) -> list["BookingResource"]:
     """
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -866,8 +912,10 @@ async def asyncio(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         field (Union[Unset, list[BookingResourceFieldEnum]]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -919,6 +967,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            award_call_uuid=award_call_uuid,
             backend_id=backend_id,
             category_uuid=category_uuid,
             component_count=component_count,
@@ -928,8 +977,10 @@ async def asyncio(
             customer=customer,
             customer_uuid=customer_uuid,
             downscaled=downscaled,
+            effective_end_date_before=effective_end_date_before,
             field=field,
             flavor_name=flavor_name,
+            from_award=from_award,
             has_terminate_date=has_terminate_date,
             image_name=image_name,
             is_attached=is_attached,
@@ -976,6 +1027,7 @@ async def asyncio(
 def sync_all(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -985,8 +1037,10 @@ def sync_all(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -1033,6 +1087,7 @@ def sync_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -1042,8 +1097,10 @@ def sync_all(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         field (Union[Unset, list[BookingResourceFieldEnum]]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -1095,6 +1152,7 @@ def sync_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -1104,8 +1162,10 @@ def sync_all(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         field=field,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -1190,6 +1250,7 @@ def sync_all(
 async def asyncio_all(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -1199,8 +1260,10 @@ async def asyncio_all(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     field: Union[Unset, list[BookingResourceFieldEnum]] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -1247,6 +1310,7 @@ async def asyncio_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -1256,8 +1320,10 @@ async def asyncio_all(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         field (Union[Unset, list[BookingResourceFieldEnum]]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -1309,6 +1375,7 @@ async def asyncio_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -1318,8 +1385,10 @@ async def asyncio_all(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         field=field,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,

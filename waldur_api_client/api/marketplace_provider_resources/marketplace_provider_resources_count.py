@@ -15,6 +15,7 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -23,7 +24,9 @@ def _get_kwargs(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -67,6 +70,11 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
+    json_award_call_uuid: Union[Unset, str] = UNSET
+    if not isinstance(award_call_uuid, Unset):
+        json_award_call_uuid = str(award_call_uuid)
+    params["award_call_uuid"] = json_award_call_uuid
+
     params["backend_id"] = backend_id
 
     json_category_uuid: Union[Unset, str] = UNSET
@@ -95,7 +103,14 @@ def _get_kwargs(
 
     params["downscaled"] = downscaled
 
+    json_effective_end_date_before: Union[Unset, str] = UNSET
+    if not isinstance(effective_end_date_before, Unset):
+        json_effective_end_date_before = effective_end_date_before.isoformat()
+    params["effective_end_date_before"] = json_effective_end_date_before
+
     params["flavor_name"] = flavor_name
+
+    params["from_award"] = from_award
 
     params["has_terminate_date"] = has_terminate_date
 
@@ -270,6 +285,7 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -278,7 +294,9 @@ def sync_detailed(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -325,6 +343,7 @@ def sync_detailed(
      Get number of items in the collection matching the request parameters.
 
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -333,7 +352,9 @@ def sync_detailed(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -384,6 +405,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -392,7 +414,9 @@ def sync_detailed(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -445,6 +469,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -453,7 +478,9 @@ def sync(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -500,6 +527,7 @@ def sync(
      Get number of items in the collection matching the request parameters.
 
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -508,7 +536,9 @@ def sync(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -560,6 +590,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -568,7 +599,9 @@ def sync(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -615,6 +648,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -623,7 +657,9 @@ async def asyncio_detailed(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -670,6 +706,7 @@ async def asyncio_detailed(
      Get number of items in the collection matching the request parameters.
 
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -678,7 +715,9 @@ async def asyncio_detailed(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -729,6 +768,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        award_call_uuid=award_call_uuid,
         backend_id=backend_id,
         category_uuid=category_uuid,
         component_count=component_count,
@@ -737,7 +777,9 @@ async def asyncio_detailed(
         customer=customer,
         customer_uuid=customer_uuid,
         downscaled=downscaled,
+        effective_end_date_before=effective_end_date_before,
         flavor_name=flavor_name,
+        from_award=from_award,
         has_terminate_date=has_terminate_date,
         image_name=image_name,
         is_attached=is_attached,
@@ -788,6 +830,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    award_call_uuid: Union[Unset, UUID] = UNSET,
     backend_id: Union[Unset, str] = UNSET,
     category_uuid: Union[Unset, UUID] = UNSET,
     component_count: Union[Unset, float] = UNSET,
@@ -796,7 +839,9 @@ async def asyncio(
     customer: Union[Unset, str] = UNSET,
     customer_uuid: Union[Unset, UUID] = UNSET,
     downscaled: Union[Unset, bool] = UNSET,
+    effective_end_date_before: Union[Unset, datetime.date] = UNSET,
     flavor_name: Union[Unset, str] = UNSET,
+    from_award: Union[Unset, bool] = UNSET,
     has_terminate_date: Union[Unset, bool] = UNSET,
     image_name: Union[Unset, str] = UNSET,
     is_attached: Union[Unset, bool] = UNSET,
@@ -843,6 +888,7 @@ async def asyncio(
      Get number of items in the collection matching the request parameters.
 
     Args:
+        award_call_uuid (Union[Unset, UUID]):
         backend_id (Union[Unset, str]):
         category_uuid (Union[Unset, UUID]):
         component_count (Union[Unset, float]):
@@ -851,7 +897,9 @@ async def asyncio(
         customer (Union[Unset, str]):
         customer_uuid (Union[Unset, UUID]):
         downscaled (Union[Unset, bool]):
+        effective_end_date_before (Union[Unset, datetime.date]):
         flavor_name (Union[Unset, str]):
+        from_award (Union[Unset, bool]):
         has_terminate_date (Union[Unset, bool]):
         image_name (Union[Unset, str]):
         is_attached (Union[Unset, bool]):
@@ -904,6 +952,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            award_call_uuid=award_call_uuid,
             backend_id=backend_id,
             category_uuid=category_uuid,
             component_count=component_count,
@@ -912,7 +961,9 @@ async def asyncio(
             customer=customer,
             customer_uuid=customer_uuid,
             downscaled=downscaled,
+            effective_end_date_before=effective_end_date_before,
             flavor_name=flavor_name,
+            from_award=from_award,
             has_terminate_date=has_terminate_date,
             image_name=image_name,
             is_attached=is_attached,

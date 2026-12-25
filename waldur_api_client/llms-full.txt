@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261225065801
+# Version: 8.1.5-rc.16.dev.20261225140239
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -1729,7 +1729,8 @@ Query parameters (1):
 
 ### booking_resources_list
 GET /api/booking-resources/
-Query parameters (48):
+Query parameters (51):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -1739,8 +1740,10 @@ Query parameters (48):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - field
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -1783,7 +1786,8 @@ Query parameters (48):
 HEAD /api/booking-resources/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (47):
+Query parameters (50):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -1793,7 +1797,9 @@ Query parameters (47):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -13070,7 +13076,8 @@ Request body: yes
 GET /api/marketplace-provider-resources/
 Summary: List provider resources
 Description: Returns a paginated list of resources for offerings managed by the current user as a service provider.
-Query parameters (48):
+Query parameters (51):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -13079,8 +13086,10 @@ Query parameters (48):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - field
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -13124,7 +13133,8 @@ Query parameters (48):
 HEAD /api/marketplace-provider-resources/
 Summary: List provider resources
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (47):
+Query parameters (50):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -13133,7 +13143,9 @@ Query parameters (47):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -13177,7 +13189,8 @@ Query parameters (47):
 GET /api/marketplace-provider-resources/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (50):
+Query parameters (53):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -13186,10 +13199,12 @@ Query parameters (50):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - facet — Comma-separated facet names to compute; all by default.
   - facet_limit — Most values returned per facet, by count (default 100, at most 1000).
   - facet_q — Keep only values whose label contains this text (at most 100 characters).
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -13306,7 +13321,8 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (48):
+Query parameters (51):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -13316,7 +13332,9 @@ Query parameters (48):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -14535,7 +14553,8 @@ Request body: yes
 GET /api/marketplace-resources/
 Summary: List consumer resources
 Description: Returns a paginated list of resources accessible to the current user as a service consumer.
-Query parameters (48):
+Query parameters (51):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -14544,8 +14563,10 @@ Query parameters (48):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - field
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -14589,7 +14610,8 @@ Query parameters (48):
 HEAD /api/marketplace-resources/
 Summary: List consumer resources
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (47):
+Query parameters (50):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -14598,7 +14620,9 @@ Query parameters (47):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -14642,7 +14666,8 @@ Query parameters (47):
 GET /api/marketplace-resources/facets/
 Summary: Count the values each filter can still take
 Description: Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
-Query parameters (50):
+Query parameters (53):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -14651,10 +14676,12 @@ Query parameters (50):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - facet — Comma-separated facet names to compute; all by default.
   - facet_limit — Most values returned per facet, by count (default 100, at most 1000).
   - facet_q — Keep only values whose label contains this text (at most 100 characters).
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -14777,7 +14804,8 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (48):
+Query parameters (51):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -14787,7 +14815,9 @@ Query parameters (48):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
@@ -15051,7 +15081,8 @@ Summary: List team members of a resource
 Description: One row per user (deduplicated) with their direct Resource role and a nested `resource_projects[]` array of their per-ResourceProject grants under this resource. Mirrors the org-level `customers/{uuid}/users/` shape so the frontend can render an expandable per-user view.
 Path parameters:
   - uuid
-Query parameters (48):
+Query parameters (51):
+  - award_call_uuid — Matches only what the caller sees as its provider.
   - backend_id — Backend ID
   - category_uuid — Category UUID
   - component_count — Filter by exact number of components
@@ -15060,8 +15091,10 @@ Query parameters (48):
   - customer — Customer URL
   - customer_uuid — Customer UUID
   - downscaled — Downscaled
+  - effective_end_date_before — Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
   - field
   - flavor_name — Flavor name
+  - from_award — Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
   - has_terminate_date — Has termination date
   - image_name — Image name
   - is_attached — Filter by attached state
