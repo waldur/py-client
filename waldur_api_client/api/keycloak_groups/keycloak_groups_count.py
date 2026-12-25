@@ -13,7 +13,7 @@ def _get_kwargs(
     *,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
@@ -74,7 +74,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[int]:
@@ -83,7 +83,7 @@ def sync_detailed(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -115,7 +115,7 @@ def sync(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> int:
@@ -124,7 +124,7 @@ def sync(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -151,7 +151,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[int]:
@@ -160,7 +160,7 @@ async def asyncio_detailed(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -190,7 +190,7 @@ async def asyncio(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> int:
@@ -199,7 +199,7 @@ async def asyncio(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 

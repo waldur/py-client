@@ -15,7 +15,7 @@ def _get_kwargs(
     *,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
@@ -76,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[list["KeycloakGroup"]]:
@@ -84,7 +84,7 @@ def sync_detailed(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -116,7 +116,7 @@ def sync(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["KeycloakGroup"]:
@@ -124,7 +124,7 @@ def sync(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -151,7 +151,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[list["KeycloakGroup"]]:
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -189,7 +189,7 @@ async def asyncio(
     client: AuthenticatedClient,
     page: Union[Unset, int] = UNSET,
     page_size: Union[Unset, int] = UNSET,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["KeycloakGroup"]:
@@ -197,7 +197,7 @@ async def asyncio(
     Args:
         page (Union[Unset, int]):
         page_size (Union[Unset, int]):
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -224,7 +224,7 @@ async def asyncio(
 def sync_all(
     *,
     client: AuthenticatedClient,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["KeycloakGroup"]:
@@ -236,7 +236,7 @@ def sync_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 
@@ -303,7 +303,7 @@ def sync_all(
 async def asyncio_all(
     *,
     client: AuthenticatedClient,
-    role: Union[Unset, str] = UNSET,
+    role: Union[Unset, int] = UNSET,
     scope_type: Union[Unset, str] = UNSET,
     scope_uuid: Union[Unset, UUID] = UNSET,
 ) -> list["KeycloakGroup"]:
@@ -315,7 +315,7 @@ async def asyncio_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
-        role (Union[Unset, str]):
+        role (Union[Unset, int]):
         scope_type (Union[Unset, str]):
         scope_uuid (Union[Unset, UUID]):
 

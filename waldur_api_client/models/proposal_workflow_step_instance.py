@@ -103,6 +103,8 @@ class ProposalWorkflowStepInstance:
         input_step_uuids (list[UUID]):
         release_to_applicant (bool): Whether the step's report is released to the applicant.
         released_at (Union[None, datetime.datetime]): When the step's report was released to the applicant.
+        is_completer (bool): Whether the caller holds the role that completes the step, while it is active. False for
+            staff and those overseeing the call who do not hold it, though they may complete the step too.
         can_release (bool): Whether the caller may release the step's report to the applicant now: its completer or
             those overseeing the call, once the step is completed and not yet released.
         starts_from_resubmission (bool): Whether the step's report starts from the one on the earlier proposal
@@ -194,6 +196,7 @@ class ProposalWorkflowStepInstance:
     input_step_uuids: list[UUID]
     release_to_applicant: bool
     released_at: Union[None, datetime.datetime]
+    is_completer: bool
     can_release: bool
     starts_from_resubmission: bool
     collects_reviewer_suggestions: bool
@@ -379,6 +382,8 @@ class ProposalWorkflowStepInstance:
         else:
             released_at = self.released_at
 
+        is_completer = self.is_completer
+
         can_release = self.can_release
 
         starts_from_resubmission = self.starts_from_resubmission
@@ -492,6 +497,7 @@ class ProposalWorkflowStepInstance:
                 "input_step_uuids": input_step_uuids,
                 "release_to_applicant": release_to_applicant,
                 "released_at": released_at,
+                "is_completer": is_completer,
                 "can_release": can_release,
                 "starts_from_resubmission": starts_from_resubmission,
                 "collects_reviewer_suggestions": collects_reviewer_suggestions,
@@ -827,6 +833,8 @@ class ProposalWorkflowStepInstance:
 
         released_at = _parse_released_at(d.pop("released_at"))
 
+        is_completer = d.pop("is_completer")
+
         can_release = d.pop("can_release")
 
         starts_from_resubmission = d.pop("starts_from_resubmission")
@@ -997,6 +1005,7 @@ class ProposalWorkflowStepInstance:
             input_step_uuids=input_step_uuids,
             release_to_applicant=release_to_applicant,
             released_at=released_at,
+            is_completer=is_completer,
             can_release=can_release,
             starts_from_resubmission=starts_from_resubmission,
             collects_reviewer_suggestions=collects_reviewer_suggestions,

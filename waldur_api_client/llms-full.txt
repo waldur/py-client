@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261224231848
+# Version: 8.1.5-rc.16.dev.20261225065801
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -20674,7 +20674,7 @@ GET /api/openstack-floating-ips/
 Summary: List floating IPs
 Description: Get a list of floating IP addresses. Status *DOWN* means that floating IP is not linked to a VM, status *ACTIVE* means that it is in use.
 Query parameters (24):
-  - address
+  - address — Address
   - backend_id — Backend ID
   - can_manage — Can manage
   - customer — Customer UUID
@@ -20704,7 +20704,7 @@ HEAD /api/openstack-floating-ips/
 Summary: List floating IPs
 Description: Get number of items in the collection matching the request parameters.
 Query parameters (23):
-  - address
+  - address — Address
   - backend_id — Backend ID
   - can_manage — Can manage
   - customer — Customer UUID
