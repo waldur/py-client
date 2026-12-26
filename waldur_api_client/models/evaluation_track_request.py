@@ -18,12 +18,15 @@ class EvaluationTrackRequest:
         is_default (Union[Unset, bool]): The track of a proposal nobody picks one for.
         for_resubmissions (Union[Unset, bool]): The track of a proposal nobody picks one for, once it is confirmed to
             resubmit an earlier one.
+        priority (Union[Unset, int]): The track's proposals come before those of a track with a higher number or none,
+            in the round's ranking and in the allocation in submission order. Left out when the track has none.
     """
 
     name: str
     key: Union[Unset, str] = UNSET
     is_default: Union[Unset, bool] = UNSET
     for_resubmissions: Union[Unset, bool] = UNSET
+    priority: Union[Unset, int] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +37,8 @@ class EvaluationTrackRequest:
         is_default = self.is_default
 
         for_resubmissions = self.for_resubmissions
+
+        priority = self.priority
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,6 +53,8 @@ class EvaluationTrackRequest:
             field_dict["is_default"] = is_default
         if for_resubmissions is not UNSET:
             field_dict["for_resubmissions"] = for_resubmissions
+        if priority is not UNSET:
+            field_dict["priority"] = priority
 
         return field_dict
 
@@ -62,11 +69,14 @@ class EvaluationTrackRequest:
 
         for_resubmissions = d.pop("for_resubmissions", UNSET)
 
+        priority = d.pop("priority", UNSET)
+
         evaluation_track_request = cls(
             name=name,
             key=key,
             is_default=is_default,
             for_resubmissions=for_resubmissions,
+            priority=priority,
         )
 
         evaluation_track_request.additional_properties = d

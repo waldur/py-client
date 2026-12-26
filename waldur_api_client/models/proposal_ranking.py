@@ -36,6 +36,11 @@ class ProposalRanking:
         proposal_state (ProposalStates):
         proposal_panel_uuid (Union[None, UUID]):
         proposal_panel_name (Union[None, str]):
+        evaluation_track_name (Union[None, str]): The proposal's evaluation track. Null without one, and for readers who
+            are not shown it on the proposal.
+        evaluation_track_priority (Union[None, int]): The priority of the proposal's evaluation track: the list has its
+            proposals before those with a higher number or none, unless ordered otherwise. Null without one, as
+            evaluation_track_name is.
         meeting_note_title (Union[None, str]):
         rank (int):
         recommended_resources_detail (list['RecommendedOffering']): The recommendation named for reading: per requested
@@ -72,6 +77,8 @@ class ProposalRanking:
     proposal_state: ProposalStates
     proposal_panel_uuid: Union[None, UUID]
     proposal_panel_name: Union[None, str]
+    evaluation_track_name: Union[None, str]
+    evaluation_track_priority: Union[None, int]
     meeting_note_title: Union[None, str]
     rank: int
     recommended_resources_detail: list["RecommendedOffering"]
@@ -117,6 +124,12 @@ class ProposalRanking:
 
         proposal_panel_name: Union[None, str]
         proposal_panel_name = self.proposal_panel_name
+
+        evaluation_track_name: Union[None, str]
+        evaluation_track_name = self.evaluation_track_name
+
+        evaluation_track_priority: Union[None, int]
+        evaluation_track_priority = self.evaluation_track_priority
 
         meeting_note_title: Union[None, str]
         meeting_note_title = self.meeting_note_title
@@ -179,6 +192,8 @@ class ProposalRanking:
                 "proposal_state": proposal_state,
                 "proposal_panel_uuid": proposal_panel_uuid,
                 "proposal_panel_name": proposal_panel_name,
+                "evaluation_track_name": evaluation_track_name,
+                "evaluation_track_priority": evaluation_track_priority,
                 "meeting_note_title": meeting_note_title,
                 "rank": rank,
                 "recommended_resources_detail": recommended_resources_detail,
@@ -250,6 +265,20 @@ class ProposalRanking:
             return cast(Union[None, str], data)
 
         proposal_panel_name = _parse_proposal_panel_name(d.pop("proposal_panel_name"))
+
+        def _parse_evaluation_track_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        evaluation_track_name = _parse_evaluation_track_name(d.pop("evaluation_track_name"))
+
+        def _parse_evaluation_track_priority(data: object) -> Union[None, int]:
+            if data is None:
+                return data
+            return cast(Union[None, int], data)
+
+        evaluation_track_priority = _parse_evaluation_track_priority(d.pop("evaluation_track_priority"))
 
         def _parse_meeting_note_title(data: object) -> Union[None, str]:
             if data is None:
@@ -336,6 +365,8 @@ class ProposalRanking:
             proposal_state=proposal_state,
             proposal_panel_uuid=proposal_panel_uuid,
             proposal_panel_name=proposal_panel_name,
+            evaluation_track_name=evaluation_track_name,
+            evaluation_track_priority=evaluation_track_priority,
             meeting_note_title=meeting_note_title,
             rank=rank,
             recommended_resources_detail=recommended_resources_detail,

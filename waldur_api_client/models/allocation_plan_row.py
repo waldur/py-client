@@ -25,6 +25,8 @@ class AllocationPlanRow:
         proposal_name (str):
         proposal_slug (str):
         submitted_at (Union[None, datetime.datetime]):
+        evaluation_track_name (Union[None, str]): The proposal's evaluation track; the proposals of one with a priority
+            come first. Null without one, or when the caller is not shown it.
         score (Union[None, float]):
         threshold (Union[None, float]):
         award (list['AllocationPlanAward']):
@@ -37,6 +39,7 @@ class AllocationPlanRow:
     proposal_name: str
     proposal_slug: str
     submitted_at: Union[None, datetime.datetime]
+    evaluation_track_name: Union[None, str]
     score: Union[None, float]
     threshold: Union[None, float]
     award: list["AllocationPlanAward"]
@@ -58,6 +61,9 @@ class AllocationPlanRow:
             submitted_at = self.submitted_at.isoformat()
         else:
             submitted_at = self.submitted_at
+
+        evaluation_track_name: Union[None, str]
+        evaluation_track_name = self.evaluation_track_name
 
         score: Union[None, float]
         score = self.score
@@ -83,6 +89,7 @@ class AllocationPlanRow:
                 "proposal_name": proposal_name,
                 "proposal_slug": proposal_slug,
                 "submitted_at": submitted_at,
+                "evaluation_track_name": evaluation_track_name,
                 "score": score,
                 "threshold": threshold,
                 "award": award,
@@ -121,6 +128,13 @@ class AllocationPlanRow:
 
         submitted_at = _parse_submitted_at(d.pop("submitted_at"))
 
+        def _parse_evaluation_track_name(data: object) -> Union[None, str]:
+            if data is None:
+                return data
+            return cast(Union[None, str], data)
+
+        evaluation_track_name = _parse_evaluation_track_name(d.pop("evaluation_track_name"))
+
         def _parse_score(data: object) -> Union[None, float]:
             if data is None:
                 return data
@@ -152,6 +166,7 @@ class AllocationPlanRow:
             proposal_name=proposal_name,
             proposal_slug=proposal_slug,
             submitted_at=submitted_at,
+            evaluation_track_name=evaluation_track_name,
             score=score,
             threshold=threshold,
             award=award,
