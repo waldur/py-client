@@ -87,6 +87,8 @@ class Proposal:
         call_managing_organisation_uuid (Union[Unset, UUID]):
         call_adoption_required (Union[Unset, bool]): Whether the call's round results are adopted, after which a held
             decision can no longer be reopened.
+        call_single_proposal_manager (Union[Unset, bool]): Whether giving someone the proposal manager role hands the
+            proposal over to them.
         oecd_fos_2007_code (Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]):
         oecd_fos_2007_label (Union[Unset, str]):
         science_fields (Union[Unset, list['ProposalScienceField']]): The research fields the proposal names, each a
@@ -194,6 +196,7 @@ class Proposal:
     call_state: Union[Unset, CallStates] = UNSET
     call_managing_organisation_uuid: Union[Unset, UUID] = UNSET
     call_adoption_required: Union[Unset, bool] = UNSET
+    call_single_proposal_manager: Union[Unset, bool] = UNSET
     oecd_fos_2007_code: Union[BlankEnum, None, OecdFos2007CodeEnum, Unset] = UNSET
     oecd_fos_2007_label: Union[Unset, str] = UNSET
     science_fields: Union[Unset, list["ProposalScienceField"]] = UNSET
@@ -387,6 +390,8 @@ class Proposal:
             call_managing_organisation_uuid = str(self.call_managing_organisation_uuid)
 
         call_adoption_required = self.call_adoption_required
+
+        call_single_proposal_manager = self.call_single_proposal_manager
 
         oecd_fos_2007_code: Union[None, Unset, str]
         if isinstance(self.oecd_fos_2007_code, Unset):
@@ -678,6 +683,8 @@ class Proposal:
             field_dict["call_managing_organisation_uuid"] = call_managing_organisation_uuid
         if call_adoption_required is not UNSET:
             field_dict["call_adoption_required"] = call_adoption_required
+        if call_single_proposal_manager is not UNSET:
+            field_dict["call_single_proposal_manager"] = call_single_proposal_manager
         if oecd_fos_2007_code is not UNSET:
             field_dict["oecd_fos_2007_code"] = oecd_fos_2007_code
         if oecd_fos_2007_label is not UNSET:
@@ -966,6 +973,8 @@ class Proposal:
             call_managing_organisation_uuid = UUID(_call_managing_organisation_uuid)
 
         call_adoption_required = d.pop("call_adoption_required", UNSET)
+
+        call_single_proposal_manager = d.pop("call_single_proposal_manager", UNSET)
 
         def _parse_oecd_fos_2007_code(data: object) -> Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]:
             if data is None:
@@ -1342,6 +1351,7 @@ class Proposal:
             call_state=call_state,
             call_managing_organisation_uuid=call_managing_organisation_uuid,
             call_adoption_required=call_adoption_required,
+            call_single_proposal_manager=call_single_proposal_manager,
             oecd_fos_2007_code=oecd_fos_2007_code,
             oecd_fos_2007_label=oecd_fos_2007_label,
             science_fields=science_fields,

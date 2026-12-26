@@ -17,6 +17,7 @@ class MailTypeEnum(str, Enum):
     PROPOSAL_CANCELLED = "proposal_cancelled"
     PROPOSAL_DECISION_FOR_REVIEWER = "proposal_decision_for_reviewer"
     PROPOSAL_DRAFT_CARRIED_OVER = "proposal_draft_carried_over"
+    PROPOSAL_MANAGER_CHANGED = "proposal_manager_changed"
     PROPOSAL_ROLE_ASSIGNED = "proposal_role_assigned"
     PROPOSAL_ROLE_REVOKED = "proposal_role_revoked"
     PROPOSAL_STATE_CHANGED = "proposal_state_changed"

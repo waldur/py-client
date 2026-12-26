@@ -70,6 +70,7 @@ class ProtectedCallFieldEnum(str, Enum):
     REVIEW_SCORE_MIN = "review_score_min"
     REVIEW_SCORE_STEP = "review_score_step"
     ROUNDS = "rounds"
+    SINGLE_PROPOSAL_MANAGER = "single_proposal_manager"
     SLUG = "slug"
     START_DATE = "start_date"
     STATE = "state"

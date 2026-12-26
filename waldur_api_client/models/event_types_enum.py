@@ -363,6 +363,7 @@ class EventTypesEnum(str, Enum):
     PROPOSAL_EVALUATION_TRACK_CHANGED = "proposal_evaluation_track_changed"
     PROPOSAL_EVALUATOR_ASSIGNED = "proposal_evaluator_assigned"
     PROPOSAL_EVALUATOR_REVOKED = "proposal_evaluator_revoked"
+    PROPOSAL_MANAGER_CHANGED = "proposal_manager_changed"
     PROPOSAL_NOTIFICATION_SENT = "proposal_notification_sent"
     PROPOSAL_PANEL_CHANGED = "proposal_panel_changed"
     PROPOSAL_REJECTED_AT_ROUND_COMPLETION = "proposal_rejected_at_round_completion"

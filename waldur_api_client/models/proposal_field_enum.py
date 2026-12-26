@@ -36,6 +36,7 @@ class ProposalFieldEnum(str, Enum):
     CALL_ADOPTION_REQUIRED = "call_adoption_required"
     CALL_MANAGING_ORGANISATION_UUID = "call_managing_organisation_uuid"
     CALL_NAME = "call_name"
+    CALL_SINGLE_PROPOSAL_MANAGER = "call_single_proposal_manager"
     CALL_STATE = "call_state"
     CALL_UUID = "call_uuid"
     CAN_SUBMIT = "can_submit"

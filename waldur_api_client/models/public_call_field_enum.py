@@ -29,6 +29,7 @@ class PublicCallFieldEnum(str, Enum):
     REVIEWER_IDENTITY_VISIBLE_TO_SUBMITTERS = "reviewer_identity_visible_to_submitters"
     REVIEWS_VISIBLE_TO_SUBMITTERS = "reviews_visible_to_submitters"
     ROUNDS = "rounds"
+    SINGLE_PROPOSAL_MANAGER = "single_proposal_manager"
     SLUG = "slug"
     START_DATE = "start_date"
     STATE = "state"

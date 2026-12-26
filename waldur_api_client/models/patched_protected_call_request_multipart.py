@@ -54,6 +54,9 @@ class PatchedProtectedCallRequestMultipart:
         evaluation_start (Union[Unset, EvaluationStartEnum]):
         publish_results (Union[Unset, PublishResultsEnum]):
         resource_template_selection_mode (Union[Unset, ResourceTemplateSelectionModeEnum]):
+        single_proposal_manager (Union[Unset, bool]): Whether a proposal has one proposal manager at a time. Giving
+            someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on
+            the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
         project_name_template (Union[None, Unset, str]): Name given to the project an accepted proposal creates.
             Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start},
             {round_slug}, {org_slug}, {year}. Empty means {call_prefix} - {round_start} - {proposal_name}.
@@ -151,6 +154,7 @@ class PatchedProtectedCallRequestMultipart:
     evaluation_start: Union[Unset, EvaluationStartEnum] = UNSET
     publish_results: Union[Unset, PublishResultsEnum] = UNSET
     resource_template_selection_mode: Union[Unset, ResourceTemplateSelectionModeEnum] = UNSET
+    single_proposal_manager: Union[Unset, bool] = UNSET
     project_name_template: Union[None, Unset, str] = UNSET
     created_by: Union[None, Unset, str] = UNSET
     reference_code: Union[Unset, str] = UNSET
@@ -249,6 +253,8 @@ class PatchedProtectedCallRequestMultipart:
         resource_template_selection_mode: Union[Unset, str] = UNSET
         if not isinstance(self.resource_template_selection_mode, Unset):
             resource_template_selection_mode = self.resource_template_selection_mode.value
+
+        single_proposal_manager = self.single_proposal_manager
 
         project_name_template: Union[None, Unset, str]
         if isinstance(self.project_name_template, Unset):
@@ -467,6 +473,8 @@ class PatchedProtectedCallRequestMultipart:
             field_dict["publish_results"] = publish_results
         if resource_template_selection_mode is not UNSET:
             field_dict["resource_template_selection_mode"] = resource_template_selection_mode
+        if single_proposal_manager is not UNSET:
+            field_dict["single_proposal_manager"] = single_proposal_manager
         if project_name_template is not UNSET:
             field_dict["project_name_template"] = project_name_template
         if created_by is not UNSET:
@@ -633,6 +641,9 @@ class PatchedProtectedCallRequestMultipart:
                     (None, str(self.resource_template_selection_mode.value).encode(), "text/plain"),
                 )
             )
+
+        if not isinstance(self.single_proposal_manager, Unset):
+            files.append(("single_proposal_manager", (None, str(self.single_proposal_manager).encode(), "text/plain")))
 
         if not isinstance(self.project_name_template, Unset):
             if isinstance(self.project_name_template, str):
@@ -966,6 +977,8 @@ class PatchedProtectedCallRequestMultipart:
         else:
             resource_template_selection_mode = ResourceTemplateSelectionModeEnum(_resource_template_selection_mode)
 
+        single_proposal_manager = d.pop("single_proposal_manager", UNSET)
+
         def _parse_project_name_template(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -1245,6 +1258,7 @@ class PatchedProtectedCallRequestMultipart:
             evaluation_start=evaluation_start,
             publish_results=publish_results,
             resource_template_selection_mode=resource_template_selection_mode,
+            single_proposal_manager=single_proposal_manager,
             project_name_template=project_name_template,
             created_by=created_by,
             reference_code=reference_code,
