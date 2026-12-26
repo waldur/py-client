@@ -139,6 +139,9 @@ class ProposalWorkflowStepInstance:
         override_needed (Union[None, str]): What the active step lacks that the caller may complete it without by giving
             gate_override_reason, e.g. '2 of 3 required reviews submitted'. Null when it lacks nothing of the kind, when no
             work is in yet, and for anyone but the call's managers and organizers, and staff.
+        nothing_submitted (bool): For whoever may complete the active step: it is short of what it asks for and nothing
+            has been submitted to it yet, so it can only be declined, not even completed with gate_override_reason. False
+            for everyone else.
         gate_override_reason (Union[None, str]): Why the call's managers completed the step without all of its work or
             approvals; null for readers outside the call team.
         gate_override_detail (Union[None, str]): What was missing when they did; null on the same terms.
@@ -210,6 +213,7 @@ class ProposalWorkflowStepInstance:
     administrative_checks: Union[None, list["ProposalAdministrativeCheckResult"]]
     approved_by_step_uuid: Union[None, UUID]
     override_needed: Union[None, str]
+    nothing_submitted: bool
     gate_override_reason: Union[None, str]
     gate_override_detail: Union[None, str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -435,6 +439,8 @@ class ProposalWorkflowStepInstance:
         override_needed: Union[None, str]
         override_needed = self.override_needed
 
+        nothing_submitted = self.nothing_submitted
+
         gate_override_reason: Union[None, str]
         gate_override_reason = self.gate_override_reason
 
@@ -511,6 +517,7 @@ class ProposalWorkflowStepInstance:
                 "administrative_checks": administrative_checks,
                 "approved_by_step_uuid": approved_by_step_uuid,
                 "override_needed": override_needed,
+                "nothing_submitted": nothing_submitted,
                 "gate_override_reason": gate_override_reason,
                 "gate_override_detail": gate_override_detail,
             }
@@ -938,6 +945,8 @@ class ProposalWorkflowStepInstance:
 
         override_needed = _parse_override_needed(d.pop("override_needed"))
 
+        nothing_submitted = d.pop("nothing_submitted")
+
         def _parse_gate_override_reason(data: object) -> Union[None, str]:
             if data is None:
                 return data
@@ -1019,6 +1028,7 @@ class ProposalWorkflowStepInstance:
             administrative_checks=administrative_checks,
             approved_by_step_uuid=approved_by_step_uuid,
             override_needed=override_needed,
+            nothing_submitted=nothing_submitted,
             gate_override_reason=gate_override_reason,
             gate_override_detail=gate_override_detail,
         )
