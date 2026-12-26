@@ -25,6 +25,9 @@ class NestedRequestedOfferingRequest:
             stays under the call manager's control afterwards.
         optional_to_accept (Union[Unset, bool]): Whether an applicant may decline what is awarded on this offering while
             accepting the rest of the award, in the award response. A declined item is not provisioned.
+        single_request_per_proposal (Union[Unset, bool]): Whether a proposal may hold at most one request for this
+            offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several
+            requests for the offering.
     """
 
     offering: str
@@ -32,6 +35,7 @@ class NestedRequestedOfferingRequest:
     plan: Union[None, Unset, str] = UNSET
     require_purchase_order: Union[Unset, bool] = UNSET
     optional_to_accept: Union[Unset, bool] = UNSET
+    single_request_per_proposal: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +55,8 @@ class NestedRequestedOfferingRequest:
 
         optional_to_accept = self.optional_to_accept
 
+        single_request_per_proposal = self.single_request_per_proposal
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -66,6 +72,8 @@ class NestedRequestedOfferingRequest:
             field_dict["require_purchase_order"] = require_purchase_order
         if optional_to_accept is not UNSET:
             field_dict["optional_to_accept"] = optional_to_accept
+        if single_request_per_proposal is not UNSET:
+            field_dict["single_request_per_proposal"] = single_request_per_proposal
 
         return field_dict
 
@@ -96,12 +104,15 @@ class NestedRequestedOfferingRequest:
 
         optional_to_accept = d.pop("optional_to_accept", UNSET)
 
+        single_request_per_proposal = d.pop("single_request_per_proposal", UNSET)
+
         nested_requested_offering_request = cls(
             offering=offering,
             attributes=attributes,
             plan=plan,
             require_purchase_order=require_purchase_order,
             optional_to_accept=optional_to_accept,
+            single_request_per_proposal=single_request_per_proposal,
         )
 
         nested_requested_offering_request.additional_properties = d

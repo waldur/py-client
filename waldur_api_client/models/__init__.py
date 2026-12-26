@@ -3612,6 +3612,7 @@ from .requested_offering_optional_to_accept_request import RequestedOfferingOpti
 from .requested_offering_request import RequestedOfferingRequest
 from .requested_offering_request_attributes import RequestedOfferingRequestAttributes
 from .requested_offering_rounds_request import RequestedOfferingRoundsRequest
+from .requested_offering_single_request_request import RequestedOfferingSingleRequestRequest
 from .requested_offering_states import RequestedOfferingStates
 from .requested_resource import RequestedResource
 from .requested_resource_attributes import RequestedResourceAttributes
@@ -8112,6 +8113,7 @@ __all__ = (
     "RequestedOfferingRequest",
     "RequestedOfferingRequestAttributes",
     "RequestedOfferingRoundsRequest",
+    "RequestedOfferingSingleRequestRequest",
     "RequestedOfferingStates",
     "RequestedResource",
     "RequestedResourceAttributes",

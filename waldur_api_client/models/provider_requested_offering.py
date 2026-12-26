@@ -75,6 +75,9 @@ class ProviderRequestedOffering:
             stays under the call manager's control afterwards.
         optional_to_accept (Union[Unset, bool]): Whether an applicant may decline what is awarded on this offering while
             accepting the rest of the award, in the award response. A declined item is not provisioned.
+        single_request_per_proposal (Union[Unset, bool]): Whether a proposal may hold at most one request for this
+            offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several
+            requests for the offering.
         rejection_reason (Union[Unset, str]): Why the provider declined to take part in the call.
     """
 
@@ -116,6 +119,7 @@ class ProviderRequestedOffering:
     attributes: Union[Unset, "ProviderRequestedOfferingAttributes"] = UNSET
     require_purchase_order: Union[Unset, bool] = UNSET
     optional_to_accept: Union[Unset, bool] = UNSET
+    single_request_per_proposal: Union[Unset, bool] = UNSET
     rejection_reason: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -227,6 +231,8 @@ class ProviderRequestedOffering:
 
         optional_to_accept = self.optional_to_accept
 
+        single_request_per_proposal = self.single_request_per_proposal
+
         rejection_reason = self.rejection_reason
 
         field_dict: dict[str, Any] = {}
@@ -276,6 +282,8 @@ class ProviderRequestedOffering:
             field_dict["require_purchase_order"] = require_purchase_order
         if optional_to_accept is not UNSET:
             field_dict["optional_to_accept"] = optional_to_accept
+        if single_request_per_proposal is not UNSET:
+            field_dict["single_request_per_proposal"] = single_request_per_proposal
         if rejection_reason is not UNSET:
             field_dict["rejection_reason"] = rejection_reason
 
@@ -447,6 +455,8 @@ class ProviderRequestedOffering:
 
         optional_to_accept = d.pop("optional_to_accept", UNSET)
 
+        single_request_per_proposal = d.pop("single_request_per_proposal", UNSET)
+
         rejection_reason = d.pop("rejection_reason", UNSET)
 
         provider_requested_offering = cls(
@@ -488,6 +498,7 @@ class ProviderRequestedOffering:
             attributes=attributes,
             require_purchase_order=require_purchase_order,
             optional_to_accept=optional_to_accept,
+            single_request_per_proposal=single_request_per_proposal,
             rejection_reason=rejection_reason,
         )
 

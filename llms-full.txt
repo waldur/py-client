@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261226022209
+# Version: 8.1.5-rc.16.dev.20261226032058
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -26724,6 +26724,15 @@ Request body: yes
 POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/
 Summary: Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round
 Description: Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+Path parameters:
+  - obj_uuid
+  - uuid
+Request body: yes
+
+### proposal_protected_calls_offering_single_request_per_proposal
+POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/
+Summary: Choose whether a proposal may hold at most one request for a call offering, in any state of the offering
+Description: Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
 Path parameters:
   - obj_uuid
   - uuid
