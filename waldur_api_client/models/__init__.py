@@ -51,6 +51,7 @@ from .administrative_check_config import AdministrativeCheckConfig
 from .administrative_check_config_params import AdministrativeCheckConfigParams
 from .administrative_check_config_request import AdministrativeCheckConfigRequest
 from .administrative_check_config_request_params import AdministrativeCheckConfigRequestParams
+from .adopt_pack_request import AdoptPackRequest
 from .adopt_provider_accounts_request import AdoptProviderAccountsRequest
 from .adopt_provider_accounts_request_resolutions import AdoptProviderAccountsRequestResolutions
 from .adopt_provider_accounts_response import AdoptProviderAccountsResponse
@@ -1950,6 +1951,10 @@ from .metric_goal import MetricGoal
 from .metric_goal_period_enum import MetricGoalPeriodEnum
 from .metric_goal_request import MetricGoalRequest
 from .metric_kind_enum import MetricKindEnum
+from .metric_pack import MetricPack
+from .metric_pack_definition import MetricPackDefinition
+from .metric_pack_definition_attribute_keys import MetricPackDefinitionAttributeKeys
+from .metric_pack_request import MetricPackRequest
 from .metric_point_request import MetricPointRequest
 from .metric_point_request_attributes import MetricPointRequestAttributes
 from .metric_point_value import MetricPointValue
@@ -2832,6 +2837,7 @@ from .patched_matrix_email_settings_request import PatchedMatrixEmailSettingsReq
 from .patched_message_template_request import PatchedMessageTemplateRequest
 from .patched_metric_definition_request import PatchedMetricDefinitionRequest
 from .patched_metric_goal_request import PatchedMetricGoalRequest
+from .patched_metric_pack_request import PatchedMetricPackRequest
 from .patched_micro_app_setting_request import PatchedMicroAppSettingRequest
 from .patched_micro_app_setting_request_config import PatchedMicroAppSettingRequestConfig
 from .patched_notification_request import PatchedNotificationRequest
@@ -4709,6 +4715,7 @@ __all__ = (
     "AdministrativeCheckConfigRequestParams",
     "AdminUser",
     "AdoptableProject",
+    "AdoptPackRequest",
     "AdoptProviderAccountsRequest",
     "AdoptProviderAccountsRequestResolutions",
     "AdoptProviderAccountsResponse",
@@ -6555,6 +6562,10 @@ __all__ = (
     "MetricGoalPeriodEnum",
     "MetricGoalRequest",
     "MetricKindEnum",
+    "MetricPack",
+    "MetricPackDefinition",
+    "MetricPackDefinitionAttributeKeys",
+    "MetricPackRequest",
     "MetricPointRequest",
     "MetricPointRequestAttributes",
     "MetricPointValue",
@@ -7379,6 +7390,7 @@ __all__ = (
     "PatchedMessageTemplateRequest",
     "PatchedMetricDefinitionRequest",
     "PatchedMetricGoalRequest",
+    "PatchedMetricPackRequest",
     "PatchedMicroAppSettingRequest",
     "PatchedMicroAppSettingRequestConfig",
     "PatchedNotificationRequest",

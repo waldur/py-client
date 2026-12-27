@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261226210059
+# Version: 8.1.5-rc.16.dev.20261227154240
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -9076,6 +9076,50 @@ Path parameters:
   - uuid
 
 ============================================================
+## marketplace-metric-packs  (module: waldur_api_client.api.marketplace_metric_packs)
+============================================================
+
+### marketplace_metric_packs_list
+GET /api/marketplace-metric-packs/
+Query parameters (2):
+  - key
+  - name
+
+### marketplace_metric_packs_count
+HEAD /api/marketplace-metric-packs/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (2):
+  - key
+  - name
+
+### marketplace_metric_packs_create
+POST /api/marketplace-metric-packs/
+Request body: yes
+
+### marketplace_metric_packs_retrieve
+GET /api/marketplace-metric-packs/{uuid}/
+Path parameters:
+  - uuid
+
+### marketplace_metric_packs_update
+PUT /api/marketplace-metric-packs/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_metric_packs_partial_update
+PATCH /api/marketplace-metric-packs/{uuid}/
+Path parameters:
+  - uuid
+Request body: yes
+
+### marketplace_metric_packs_destroy
+DELETE /api/marketplace-metric-packs/{uuid}/
+Path parameters:
+  - uuid
+
+============================================================
 ## marketplace-metric-points  (module: waldur_api_client.api.marketplace_metric_points)
 ============================================================
 
@@ -9491,6 +9535,17 @@ Query parameters (4):
 
 ### marketplace_offering_metrics_create
 POST /api/marketplace-offering-metrics/
+Request body: yes
+
+### marketplace_offering_metrics_adopt_pack
+POST /api/marketplace-offering-metrics/adopt_pack/
+Summary: Adopt a metric pack
+Description: Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+Query parameters (4):
+  - definition_uuid
+  - key
+  - offering_uuid
+  - state
 Request body: yes
 
 ### marketplace_offering_metrics_retrieve

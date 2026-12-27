@@ -31,6 +31,8 @@ class MetricDefinition:
         attribute_keys (Union[Unset, list[str]]):
         max_attribute_values (Union[Unset, int]): Distinct values one attribute may take per resource.
         retention_policy (Union[None, UUID, Unset]):
+        late_data_days (Union[None, Unset, int]): How many days back a point may be timestamped; empty uses the global
+            window. Must be shorter than raw points are kept.
         owner_customer (Union[None, UUID, Unset]): Service provider the definition is private to; empty is global.
         state (Union[Unset, MetricDefinitionStateEnum]):
     """
@@ -47,6 +49,7 @@ class MetricDefinition:
     attribute_keys: Union[Unset, list[str]] = UNSET
     max_attribute_values: Union[Unset, int] = UNSET
     retention_policy: Union[None, UUID, Unset] = UNSET
+    late_data_days: Union[None, Unset, int] = UNSET
     owner_customer: Union[None, UUID, Unset] = UNSET
     state: Union[Unset, MetricDefinitionStateEnum] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -88,6 +91,12 @@ class MetricDefinition:
         else:
             retention_policy = self.retention_policy
 
+        late_data_days: Union[None, Unset, int]
+        if isinstance(self.late_data_days, Unset):
+            late_data_days = UNSET
+        else:
+            late_data_days = self.late_data_days
+
         owner_customer: Union[None, Unset, str]
         if isinstance(self.owner_customer, Unset):
             owner_customer = UNSET
@@ -125,6 +134,8 @@ class MetricDefinition:
             field_dict["max_attribute_values"] = max_attribute_values
         if retention_policy is not UNSET:
             field_dict["retention_policy"] = retention_policy
+        if late_data_days is not UNSET:
+            field_dict["late_data_days"] = late_data_days
         if owner_customer is not UNSET:
             field_dict["owner_customer"] = owner_customer
         if state is not UNSET:
@@ -184,6 +195,15 @@ class MetricDefinition:
 
         retention_policy = _parse_retention_policy(d.pop("retention_policy", UNSET))
 
+        def _parse_late_data_days(data: object) -> Union[None, Unset, int]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, int], data)
+
+        late_data_days = _parse_late_data_days(d.pop("late_data_days", UNSET))
+
         def _parse_owner_customer(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -221,6 +241,7 @@ class MetricDefinition:
             attribute_keys=attribute_keys,
             max_attribute_values=max_attribute_values,
             retention_policy=retention_policy,
+            late_data_days=late_data_days,
             owner_customer=owner_customer,
             state=state,
         )

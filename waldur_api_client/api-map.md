@@ -1681,6 +1681,17 @@ Module: `waldur_api_client.api.marketplace_metric_goals`
 - `marketplace_metric_goals_partial_update` PATCH `/api/marketplace-metric-goals/{uuid}/` (path: uuid | request body)
 - `marketplace_metric_goals_destroy` DELETE `/api/marketplace-metric-goals/{uuid}/` (path: uuid)
 
+## marketplace-metric-packs
+Module: `waldur_api_client.api.marketplace_metric_packs`
+
+- `marketplace_metric_packs_list` GET `/api/marketplace-metric-packs/` (2 query params)
+- `marketplace_metric_packs_count` HEAD `/api/marketplace-metric-packs/` — Get number of items in the collection matching the request parameters (2 query params)
+- `marketplace_metric_packs_create` POST `/api/marketplace-metric-packs/` (request body)
+- `marketplace_metric_packs_retrieve` GET `/api/marketplace-metric-packs/{uuid}/` (path: uuid)
+- `marketplace_metric_packs_update` PUT `/api/marketplace-metric-packs/{uuid}/` (path: uuid | request body)
+- `marketplace_metric_packs_partial_update` PATCH `/api/marketplace-metric-packs/{uuid}/` (path: uuid | request body)
+- `marketplace_metric_packs_destroy` DELETE `/api/marketplace-metric-packs/{uuid}/` (path: uuid)
+
 ## marketplace-metric-points
 Module: `waldur_api_client.api.marketplace_metric_points`
 
@@ -1769,6 +1780,7 @@ Module: `waldur_api_client.api.marketplace_offering_metrics`
 - `marketplace_offering_metrics_list` GET `/api/marketplace-offering-metrics/` (4 query params)
 - `marketplace_offering_metrics_count` HEAD `/api/marketplace-offering-metrics/` — Get number of items in the collection matching the request parameters (4 query params)
 - `marketplace_offering_metrics_create` POST `/api/marketplace-offering-metrics/` (request body)
+- `marketplace_offering_metrics_adopt_pack` POST `/api/marketplace-offering-metrics/adopt_pack/` — Adopt a metric pack (4 query params | request body)
 - `marketplace_offering_metrics_retrieve` GET `/api/marketplace-offering-metrics/{uuid}/` (path: uuid)
 - `marketplace_offering_metrics_update` PUT `/api/marketplace-offering-metrics/{uuid}/` (path: uuid | request body)
 - `marketplace_offering_metrics_partial_update` PATCH `/api/marketplace-offering-metrics/{uuid}/` (path: uuid | request body)
