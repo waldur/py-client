@@ -48,6 +48,7 @@ class ProjectFieldEnum(str, Enum):
     SLUG = "slug"
     STAFF_NOTES = "staff_notes"
     START_DATE = "start_date"
+    TEAM = "team"
     TERMINATION_METADATA = "termination_metadata"
     TYPE = "type"
     TYPE_NAME = "type_name"

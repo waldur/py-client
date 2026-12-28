@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261228065247
+# Version: 8.1.5-rc.16.dev.20261228182136
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -4822,7 +4822,7 @@ Request body: yes
 GET /api/events/
 Summary: Events, newest first
 Description: Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000, the `last` link in the `Link` header carries `capped="true"`, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix ...
-Query parameters (14):
+Query parameters (15):
   - auth_method — Authentication method
   - created_from
   - created_to
@@ -4835,6 +4835,7 @@ Query parameters (14):
   - pat_uuid — Personal access token UUID
   - project_uuid — Project UUID
   - related_user_uuid — Filter events related to a user: Feed scope, actor (context.user_uuid), or affected user (context.affected_user_uuid), or an invitation addressed to their email. Combined with OR. Staff/support may target any user; others only themselves.
+  - role_uuid — Role UUID. Matches changes to the role's definition, not its grants.
   - scope — Filter by scope URL.
   - user_uuid — User UUID
 
@@ -4842,7 +4843,7 @@ Query parameters (14):
 HEAD /api/events/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (13):
+Query parameters (14):
   - auth_method — Authentication method
   - created_from
   - created_to
@@ -4854,6 +4855,7 @@ Query parameters (13):
   - pat_uuid — Personal access token UUID
   - project_uuid — Project UUID
   - related_user_uuid — Filter events related to a user: Feed scope, actor (context.user_uuid), or affected user (context.affected_user_uuid), or an invitation addressed to their email. Combined with OR. Staff/support may target any user; others only themselves.
+  - role_uuid — Role UUID. Matches changes to the role's definition, not its grants.
   - scope — Filter by scope URL.
   - user_uuid — User UUID
 
@@ -15830,7 +15832,7 @@ Summary: List customer projects of a service provider
 Description: Returns a paginated list of projects belonging to a specific customer that have consumed resources from the specified service provider.
 Path parameters:
   - service_provider_uuid
-Query parameters (37):
+Query parameters (38):
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
   - affiliation_uuid — Affiliation UUID
@@ -15863,10 +15865,11 @@ Query parameters (37):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
 ### marketplace_service_providers_customer_projects_count
@@ -15875,7 +15878,7 @@ Summary: List customer projects of a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (36):
+Query parameters (37):
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
   - affiliation_uuid — Affiliation UUID
@@ -15907,10 +15910,11 @@ Query parameters (36):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
 ### marketplace_service_providers_customers_list
@@ -16370,7 +16374,7 @@ Summary: List projects of a service provider
 Description: Returns a paginated list of all projects that have consumed resources from the specified service provider.
 Path parameters:
   - service_provider_uuid
-Query parameters (36):
+Query parameters (37):
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
   - affiliation_uuid — Affiliation UUID
@@ -16402,10 +16406,11 @@ Query parameters (36):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
 ### marketplace_service_providers_projects_count
@@ -16414,7 +16419,7 @@ Summary: List projects of a service provider
 Description: Get number of items in the collection matching the request parameters.
 Path parameters:
   - service_provider_uuid
-Query parameters (35):
+Query parameters (36):
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
   - affiliation_uuid — Affiliation UUID
@@ -16445,10 +16450,11 @@ Query parameters (35):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
 ### marketplace_service_providers_user_customers_list
@@ -20093,7 +20099,7 @@ Query parameters (2):
 GET /api/openportal-unmanaged-projects/
 Summary: List projects
 Description: Retrieve a list of projects. The list is filtered based on the user's permissions. By default, only active projects are shown.
-Query parameters (39):
+Query parameters (40):
   - accounting_is_running — Filter by whether accounting is running.
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
@@ -20127,10 +20133,11 @@ Query parameters (39):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid — Filter by user UUID.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
@@ -20138,7 +20145,7 @@ Query parameters (39):
 HEAD /api/openportal-unmanaged-projects/
 Summary: List projects
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (38):
+Query parameters (39):
   - accounting_is_running — Filter by whether accounting is running.
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
@@ -20171,10 +20178,11 @@ Query parameters (38):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid — Filter by user UUID.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
@@ -20268,7 +20276,7 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (38):
+Query parameters (39):
   - accounting_is_running — Filter by whether accounting is running.
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
@@ -20301,10 +20309,11 @@ Query parameters (38):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid — Filter by user UUID.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
@@ -23985,7 +23994,7 @@ Path parameters:
 GET /api/projects/
 Summary: List projects
 Description: Retrieve a list of projects. The list is filtered based on the user's permissions. By default, only active projects are shown.
-Query parameters (39):
+Query parameters (40):
   - accounting_is_running — Filter by whether accounting is running.
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
@@ -24019,10 +24028,11 @@ Query parameters (39):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid — Filter by user UUID.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
@@ -24030,7 +24040,7 @@ Query parameters (39):
 HEAD /api/projects/
 Summary: List projects
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (38):
+Query parameters (39):
   - accounting_is_running — Filter by whether accounting is running.
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
@@ -24063,10 +24073,11 @@ Query parameters (38):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid — Filter by user UUID.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 
@@ -24208,7 +24219,7 @@ Summary: Get version history
 Description: Returns the version history for this object. Only accessible by staff and support users.
 Path parameters:
   - uuid
-Query parameters (38):
+Query parameters (39):
   - accounting_is_running — Filter by whether accounting is running.
   - active_during — Return projects active during a year (YYYY) or a month (YYYY-MM): started on or before the period's last day (start date, or creation date when there is none) and with no end date or one after the period's first day.
   - affiliation_name — Affiliation name
@@ -24241,10 +24252,11 @@ Query parameters (38):
   - science_domain_uuid — Science domain UUID
   - science_sub_domain_uuid — Science sub-domain UUID
   - slug — Slug
+  - staff_notes — Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
   - start_date_after — Return projects whose start date is on or after the given date.
   - start_date_before — Return projects whose start date is on or before the given date.
   - started — true: projects with no start date or one not after today. false: projects whose start date is after today.
-  - user_role — Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+  - user_role — Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
   - user_uuid — Filter by user UUID.
   - user_uuid_with_active_role — Filter projects where the given user has a role.
 

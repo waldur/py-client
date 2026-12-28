@@ -50,6 +50,7 @@ def _get_kwargs(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -173,6 +174,8 @@ def _get_kwargs(
 
     params["slug"] = slug
 
+    params["staff_notes"] = staff_notes
+
     json_start_date_after: Union[Unset, str] = UNSET
     if not isinstance(start_date_after, Unset):
         json_start_date_after = start_date_after.isoformat()
@@ -272,6 +275,7 @@ def sync_detailed(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -319,6 +323,7 @@ def sync_detailed(
         science_domain_uuid (Union[Unset, UUID]):
         science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
+        staff_notes (Union[Unset, str]):
         start_date_after (Union[Unset, datetime.date]):
         start_date_before (Union[Unset, datetime.date]):
         started (Union[Unset, bool]):
@@ -370,6 +375,7 @@ def sync_detailed(
         science_domain_uuid=science_domain_uuid,
         science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
+        staff_notes=staff_notes,
         start_date_after=start_date_after,
         start_date_before=start_date_before,
         started=started,
@@ -423,6 +429,7 @@ def sync(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -470,6 +477,7 @@ def sync(
         science_domain_uuid (Union[Unset, UUID]):
         science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
+        staff_notes (Union[Unset, str]):
         start_date_after (Union[Unset, datetime.date]):
         start_date_before (Union[Unset, datetime.date]):
         started (Union[Unset, bool]):
@@ -522,6 +530,7 @@ def sync(
         science_domain_uuid=science_domain_uuid,
         science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
+        staff_notes=staff_notes,
         start_date_after=start_date_after,
         start_date_before=start_date_before,
         started=started,
@@ -569,6 +578,7 @@ async def asyncio_detailed(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -616,6 +626,7 @@ async def asyncio_detailed(
         science_domain_uuid (Union[Unset, UUID]):
         science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
+        staff_notes (Union[Unset, str]):
         start_date_after (Union[Unset, datetime.date]):
         start_date_before (Union[Unset, datetime.date]):
         started (Union[Unset, bool]):
@@ -667,6 +678,7 @@ async def asyncio_detailed(
         science_domain_uuid=science_domain_uuid,
         science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
+        staff_notes=staff_notes,
         start_date_after=start_date_after,
         start_date_before=start_date_before,
         started=started,
@@ -718,6 +730,7 @@ async def asyncio(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -765,6 +778,7 @@ async def asyncio(
         science_domain_uuid (Union[Unset, UUID]):
         science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
+        staff_notes (Union[Unset, str]):
         start_date_after (Union[Unset, datetime.date]):
         start_date_before (Union[Unset, datetime.date]):
         started (Union[Unset, bool]):
@@ -818,6 +832,7 @@ async def asyncio(
             science_domain_uuid=science_domain_uuid,
             science_sub_domain_uuid=science_sub_domain_uuid,
             slug=slug,
+            staff_notes=staff_notes,
             start_date_after=start_date_after,
             start_date_before=start_date_before,
             started=started,
@@ -864,6 +879,7 @@ def sync_all(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -912,6 +928,7 @@ def sync_all(
         science_domain_uuid (Union[Unset, UUID]):
         science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
+        staff_notes (Union[Unset, str]):
         start_date_after (Union[Unset, datetime.date]):
         start_date_before (Union[Unset, datetime.date]):
         started (Union[Unset, bool]):
@@ -965,6 +982,7 @@ def sync_all(
         science_domain_uuid=science_domain_uuid,
         science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
+        staff_notes=staff_notes,
         start_date_after=start_date_after,
         start_date_before=start_date_before,
         started=started,
@@ -1051,6 +1069,7 @@ async def asyncio_all(
     science_domain_uuid: Union[Unset, UUID] = UNSET,
     science_sub_domain_uuid: Union[Unset, UUID] = UNSET,
     slug: Union[Unset, str] = UNSET,
+    staff_notes: Union[Unset, str] = UNSET,
     start_date_after: Union[Unset, datetime.date] = UNSET,
     start_date_before: Union[Unset, datetime.date] = UNSET,
     started: Union[Unset, bool] = UNSET,
@@ -1099,6 +1118,7 @@ async def asyncio_all(
         science_domain_uuid (Union[Unset, UUID]):
         science_sub_domain_uuid (Union[Unset, UUID]):
         slug (Union[Unset, str]):
+        staff_notes (Union[Unset, str]):
         start_date_after (Union[Unset, datetime.date]):
         start_date_before (Union[Unset, datetime.date]):
         started (Union[Unset, bool]):
@@ -1152,6 +1172,7 @@ async def asyncio_all(
         science_domain_uuid=science_domain_uuid,
         science_sub_domain_uuid=science_sub_domain_uuid,
         slug=slug,
+        staff_notes=staff_notes,
         start_date_after=start_date_after,
         start_date_before=start_date_before,
         started=started,

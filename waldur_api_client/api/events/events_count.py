@@ -25,6 +25,7 @@ def _get_kwargs(
     pat_uuid: Union[Unset, str] = UNSET,
     project_uuid: Union[Unset, UUID] = UNSET,
     related_user_uuid: Union[Unset, UUID] = UNSET,
+    role_uuid: Union[Unset, UUID] = UNSET,
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
@@ -79,6 +80,11 @@ def _get_kwargs(
     if not isinstance(related_user_uuid, Unset):
         json_related_user_uuid = str(related_user_uuid)
     params["related_user_uuid"] = json_related_user_uuid
+
+    json_role_uuid: Union[Unset, str] = UNSET
+    if not isinstance(role_uuid, Unset):
+        json_role_uuid = str(role_uuid)
+    params["role_uuid"] = json_role_uuid
 
     params["scope"] = scope
 
@@ -140,6 +146,7 @@ def sync_detailed(
     pat_uuid: Union[Unset, str] = UNSET,
     project_uuid: Union[Unset, UUID] = UNSET,
     related_user_uuid: Union[Unset, UUID] = UNSET,
+    role_uuid: Union[Unset, UUID] = UNSET,
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[int]:
@@ -159,6 +166,7 @@ def sync_detailed(
         pat_uuid (Union[Unset, str]):
         project_uuid (Union[Unset, UUID]):
         related_user_uuid (Union[Unset, UUID]):
+        role_uuid (Union[Unset, UUID]):
         scope (Union[Unset, str]):
         user_uuid (Union[Unset, UUID]):
 
@@ -184,6 +192,7 @@ def sync_detailed(
         pat_uuid=pat_uuid,
         project_uuid=project_uuid,
         related_user_uuid=related_user_uuid,
+        role_uuid=role_uuid,
         scope=scope,
         user_uuid=user_uuid,
     )
@@ -211,6 +220,7 @@ def sync(
     pat_uuid: Union[Unset, str] = UNSET,
     project_uuid: Union[Unset, UUID] = UNSET,
     related_user_uuid: Union[Unset, UUID] = UNSET,
+    role_uuid: Union[Unset, UUID] = UNSET,
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> int:
@@ -230,6 +240,7 @@ def sync(
         pat_uuid (Union[Unset, str]):
         project_uuid (Union[Unset, UUID]):
         related_user_uuid (Union[Unset, UUID]):
+        role_uuid (Union[Unset, UUID]):
         scope (Union[Unset, str]):
         user_uuid (Union[Unset, UUID]):
 
@@ -256,6 +267,7 @@ def sync(
         pat_uuid=pat_uuid,
         project_uuid=project_uuid,
         related_user_uuid=related_user_uuid,
+        role_uuid=role_uuid,
         scope=scope,
         user_uuid=user_uuid,
     ).parsed
@@ -277,6 +289,7 @@ async def asyncio_detailed(
     pat_uuid: Union[Unset, str] = UNSET,
     project_uuid: Union[Unset, UUID] = UNSET,
     related_user_uuid: Union[Unset, UUID] = UNSET,
+    role_uuid: Union[Unset, UUID] = UNSET,
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> Response[int]:
@@ -296,6 +309,7 @@ async def asyncio_detailed(
         pat_uuid (Union[Unset, str]):
         project_uuid (Union[Unset, UUID]):
         related_user_uuid (Union[Unset, UUID]):
+        role_uuid (Union[Unset, UUID]):
         scope (Union[Unset, str]):
         user_uuid (Union[Unset, UUID]):
 
@@ -321,6 +335,7 @@ async def asyncio_detailed(
         pat_uuid=pat_uuid,
         project_uuid=project_uuid,
         related_user_uuid=related_user_uuid,
+        role_uuid=role_uuid,
         scope=scope,
         user_uuid=user_uuid,
     )
@@ -346,6 +361,7 @@ async def asyncio(
     pat_uuid: Union[Unset, str] = UNSET,
     project_uuid: Union[Unset, UUID] = UNSET,
     related_user_uuid: Union[Unset, UUID] = UNSET,
+    role_uuid: Union[Unset, UUID] = UNSET,
     scope: Union[Unset, str] = UNSET,
     user_uuid: Union[Unset, UUID] = UNSET,
 ) -> int:
@@ -365,6 +381,7 @@ async def asyncio(
         pat_uuid (Union[Unset, str]):
         project_uuid (Union[Unset, UUID]):
         related_user_uuid (Union[Unset, UUID]):
+        role_uuid (Union[Unset, UUID]):
         scope (Union[Unset, str]):
         user_uuid (Union[Unset, UUID]):
 
@@ -392,6 +409,7 @@ async def asyncio(
             pat_uuid=pat_uuid,
             project_uuid=project_uuid,
             related_user_uuid=related_user_uuid,
+            role_uuid=role_uuid,
             scope=scope,
             user_uuid=user_uuid,
         )

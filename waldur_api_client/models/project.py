@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ..models.nested_price_estimate import NestedPriceEstimate
     from ..models.project_marketplace_resource_count import ProjectMarketplaceResourceCount
     from ..models.project_metadata_answer import ProjectMetadataAnswer
+    from ..models.project_team_member import ProjectTeamMember
     from ..models.project_termination_metadata_type_0 import ProjectTerminationMetadataType0
 
 
@@ -94,6 +95,8 @@ class Project:
         science_domain_code (Union[Unset, str]): Domain code (e.g. '1'). Auto-derived if left blank.
         project_metadata (Union[Unset, list['ProjectMetadataAnswer']]): Answers to the customer's project-metadata
             checklist (read-only): the latest answer per question.
+        team (Union[None, Unset, list['ProjectTeamMember']]): Active roles on the project, one entry per user and role.
+            Null when the current user may not list the project's team. Loaded only when requested with field=team.
         billing_price_estimate (Union[Unset, NestedPriceEstimate]):
         project_credit (Union[None, Unset, float]):
         marketplace_resource_count (Union[Unset, ProjectMarketplaceResourceCount]):
@@ -154,6 +157,7 @@ class Project:
     science_domain_name: Union[Unset, str] = UNSET
     science_domain_code: Union[Unset, str] = UNSET
     project_metadata: Union[Unset, list["ProjectMetadataAnswer"]] = UNSET
+    team: Union[None, Unset, list["ProjectTeamMember"]] = UNSET
     billing_price_estimate: Union[Unset, "NestedPriceEstimate"] = UNSET
     project_credit: Union[None, Unset, float] = UNSET
     marketplace_resource_count: Union[Unset, "ProjectMarketplaceResourceCount"] = UNSET
@@ -390,6 +394,18 @@ class Project:
                 project_metadata_item = project_metadata_item_data.to_dict()
                 project_metadata.append(project_metadata_item)
 
+        team: Union[None, Unset, list[dict[str, Any]]]
+        if isinstance(self.team, Unset):
+            team = UNSET
+        elif isinstance(self.team, list):
+            team = []
+            for team_type_0_item_data in self.team:
+                team_type_0_item = team_type_0_item_data.to_dict()
+                team.append(team_type_0_item)
+
+        else:
+            team = self.team
+
         billing_price_estimate: Union[Unset, dict[str, Any]] = UNSET
         if not isinstance(self.billing_price_estimate, Unset):
             billing_price_estimate = self.billing_price_estimate.to_dict()
@@ -523,6 +539,8 @@ class Project:
             field_dict["science_domain_code"] = science_domain_code
         if project_metadata is not UNSET:
             field_dict["project_metadata"] = project_metadata
+        if team is not UNSET:
+            field_dict["team"] = team
         if billing_price_estimate is not UNSET:
             field_dict["billing_price_estimate"] = billing_price_estimate
         if project_credit is not UNSET:
@@ -545,6 +563,7 @@ class Project:
         from ..models.nested_price_estimate import NestedPriceEstimate
         from ..models.project_marketplace_resource_count import ProjectMarketplaceResourceCount
         from ..models.project_metadata_answer import ProjectMetadataAnswer
+        from ..models.project_team_member import ProjectTeamMember
         from ..models.project_termination_metadata_type_0 import ProjectTerminationMetadataType0
 
         d = dict(src_dict)
@@ -894,6 +913,28 @@ class Project:
 
             project_metadata.append(project_metadata_item)
 
+        def _parse_team(data: object) -> Union[None, Unset, list["ProjectTeamMember"]]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                team_type_0 = []
+                _team_type_0 = data
+                for team_type_0_item_data in _team_type_0:
+                    team_type_0_item = ProjectTeamMember.from_dict(team_type_0_item_data)
+
+                    team_type_0.append(team_type_0_item)
+
+                return team_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[None, Unset, list["ProjectTeamMember"]], data)
+
+        team = _parse_team(d.pop("team", UNSET))
+
         _billing_price_estimate = d.pop("billing_price_estimate", UNSET)
         billing_price_estimate: Union[Unset, NestedPriceEstimate]
         if isinstance(_billing_price_estimate, Unset):
@@ -991,6 +1032,7 @@ class Project:
             science_domain_name=science_domain_name,
             science_domain_code=science_domain_code,
             project_metadata=project_metadata,
+            team=team,
             billing_price_estimate=billing_price_estimate,
             project_credit=project_credit,
             marketplace_resource_count=marketplace_resource_count,

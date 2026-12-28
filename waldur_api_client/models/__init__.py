@@ -3172,6 +3172,7 @@ from .project_storage_report_project_quotas import ProjectStorageReportProjectQu
 from .project_storage_report_user_quotas import ProjectStorageReportUserQuotas
 from .project_storage_report_user_quotas_additional_property import ProjectStorageReportUserQuotasAdditionalProperty
 from .project_storage_report_users import ProjectStorageReportUsers
+from .project_team_member import ProjectTeamMember
 from .project_template import ProjectTemplate
 from .project_template_allocation_units_mapping import ProjectTemplateAllocationUnitsMapping
 from .project_template_offering import ProjectTemplateOffering
@@ -3996,6 +3997,8 @@ from .scheduled_agent_task import ScheduledAgentTask
 from .science_domain import ScienceDomain
 from .science_domain_o_enum import ScienceDomainOEnum
 from .science_domain_preset import ScienceDomainPreset
+from .science_domain_preset_conflict import ScienceDomainPresetConflict
+from .science_domain_preset_loaded_domain import ScienceDomainPresetLoadedDomain
 from .science_domain_request import ScienceDomainRequest
 from .science_sub_domain import ScienceSubDomain
 from .science_sub_domain_o_enum import ScienceSubDomainOEnum
@@ -7724,6 +7727,7 @@ __all__ = (
     "ProjectsUsagesGroupedByOecd",
     "ProjectsUsagesGroupedByOecdUsages",
     "ProjectsUsagesGroupedByOecdUsagesAdditionalProperty",
+    "ProjectTeamMember",
     "ProjectTemplate",
     "ProjectTemplateAllocationUnitsMapping",
     "ProjectTemplateOffering",
@@ -8500,6 +8504,8 @@ __all__ = (
     "ScienceDomain",
     "ScienceDomainOEnum",
     "ScienceDomainPreset",
+    "ScienceDomainPresetConflict",
+    "ScienceDomainPresetLoadedDomain",
     "ScienceDomainRequest",
     "ScienceSubDomain",
     "ScienceSubDomainOEnum",

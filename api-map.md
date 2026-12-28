@@ -853,8 +853,8 @@ Module: `waldur_api_client.api.event_subscriptions`
 ## events
 Module: `waldur_api_client.api.events`
 
-- `events_list` GET `/api/events/` — Events, newest first (14 query params)
-- `events_count` HEAD `/api/events/` — Get number of items in the collection matching the request parameters (13 query params)
+- `events_list` GET `/api/events/` — Events, newest first (15 query params)
+- `events_count` HEAD `/api/events/` — Get number of items in the collection matching the request parameters (14 query params)
 - `events_count_retrieve` GET `/api/events/count/` (no params)
 - `events_count_count` HEAD `/api/events/count/` — Get number of items in the collection matching the request parameters (no params)
 - `events_event_groups_retrieve` GET `/api/events/event_groups/` — Returns a list of groups with event types (no params)
@@ -2551,8 +2551,8 @@ Module: `waldur_api_client.api.marketplace_service_providers`
 - `marketplace_service_providers_compliance_offering_users_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/compliance/offering_users/` — Get number of items in the collection matching the request parameters (path: service_provider_uuid)
 - `marketplace_service_providers_course_accounts_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/course_accounts/` — List course project accounts for a service provider (path: service_provider_uuid | 9 query params)
 - `marketplace_service_providers_course_accounts_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/course_accounts/` — List course project accounts for a service provider (path: service_provider_uuid | 9 query params)
-- `marketplace_service_providers_customer_projects_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/customer_projects/` — List customer projects of a service provider (path: service_provider_uuid | 37 query params)
-- `marketplace_service_providers_customer_projects_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/customer_projects/` — List customer projects of a service provider (path: service_provider_uuid | 36 query params)
+- `marketplace_service_providers_customer_projects_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/customer_projects/` — List customer projects of a service provider (path: service_provider_uuid | 38 query params)
+- `marketplace_service_providers_customer_projects_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/customer_projects/` — List customer projects of a service provider (path: service_provider_uuid | 37 query params)
 - `marketplace_service_providers_customers_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/customers/` — List customers of a service provider (path: service_provider_uuid | 21 query params)
 - `marketplace_service_providers_customers_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/customers/` — List customers of a service provider (path: service_provider_uuid | 20 query params)
 - `marketplace_service_providers_keys_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/keys/` — List SSH keys of a service provider (path: service_provider_uuid | 13 query params)
@@ -2566,8 +2566,8 @@ Module: `waldur_api_client.api.marketplace_service_providers`
 - `marketplace_service_providers_project_permissions_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/project_permissions/` — List project permissions of a service provider (path: service_provider_uuid | 19 query params)
 - `marketplace_service_providers_project_service_accounts_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/project_service_accounts/` — List project service accounts for a service provider (path: service_provider_uuid | 5 query params)
 - `marketplace_service_providers_project_service_accounts_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/project_service_accounts/` — List project service accounts for a service provider (path: service_provider_uuid | 5 query params)
-- `marketplace_service_providers_projects_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/projects/` — List projects of a service provider (path: service_provider_uuid | 36 query params)
-- `marketplace_service_providers_projects_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/projects/` — List projects of a service provider (path: service_provider_uuid | 35 query params)
+- `marketplace_service_providers_projects_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/projects/` — List projects of a service provider (path: service_provider_uuid | 37 query params)
+- `marketplace_service_providers_projects_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/projects/` — List projects of a service provider (path: service_provider_uuid | 36 query params)
 - `marketplace_service_providers_user_customers_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/user_customers/` — List customers of a specific user within a service provider's scope (path: service_provider_uuid | 22 query params)
 - `marketplace_service_providers_user_customers_count` HEAD `/api/marketplace-service-providers/{service_provider_uuid}/user_customers/` — List customers of a specific user within a service provider's scope (path: service_provider_uuid | 21 query params)
 - `marketplace_service_providers_users_list` GET `/api/marketplace-service-providers/{service_provider_uuid}/users/` — List users of a service provider (path: service_provider_uuid | 27 query params)
@@ -3204,8 +3204,8 @@ Module: `waldur_api_client.api.openportal_remote_projects`
 ## openportal-unmanaged-projects
 Module: `waldur_api_client.api.openportal_unmanaged_projects`
 
-- `openportal_unmanaged_projects_list` GET `/api/openportal-unmanaged-projects/` — List projects (39 query params)
-- `openportal_unmanaged_projects_count` HEAD `/api/openportal-unmanaged-projects/` — List projects (38 query params)
+- `openportal_unmanaged_projects_list` GET `/api/openportal-unmanaged-projects/` — List projects (40 query params)
+- `openportal_unmanaged_projects_count` HEAD `/api/openportal-unmanaged-projects/` — List projects (39 query params)
 - `openportal_unmanaged_projects_create` POST `/api/openportal-unmanaged-projects/` — Create a new project (request body)
 - `openportal_unmanaged_projects_checklist_template_retrieve` GET `/api/openportal-unmanaged-projects/checklist-template/` — Get checklist template for creating new objects (1 query param)
 - `openportal_unmanaged_projects_checklist_template_count` HEAD `/api/openportal-unmanaged-projects/checklist-template/` — Get number of items in the collection matching the request parameters (1 query param)
@@ -3217,7 +3217,7 @@ Module: `waldur_api_client.api.openportal_unmanaged_projects`
 - `openportal_unmanaged_projects_checklist_retrieve` GET `/api/openportal-unmanaged-projects/{uuid}/checklist/` — Get checklist with questions and existing answers (path: uuid | 1 query param)
 - `openportal_unmanaged_projects_completion_status_retrieve` GET `/api/openportal-unmanaged-projects/{uuid}/completion_status/` — Get checklist completion status (path: uuid)
 - `openportal_unmanaged_projects_delete_user` POST `/api/openportal-unmanaged-projects/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
-- `openportal_unmanaged_projects_history_list` GET `/api/openportal-unmanaged-projects/{uuid}/history/` — Get version history (path: uuid | 38 query params)
+- `openportal_unmanaged_projects_history_list` GET `/api/openportal-unmanaged-projects/{uuid}/history/` — Get version history (path: uuid | 39 query params)
 - `openportal_unmanaged_projects_history_at_retrieve` GET `/api/openportal-unmanaged-projects/{uuid}/history/at/` — Get object state at a specific timestamp (path: uuid | 1 query param)
 - `openportal_unmanaged_projects_list_users_list` GET `/api/openportal-unmanaged-projects/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `openportal_unmanaged_projects_list_users_count` HEAD `/api/openportal-unmanaged-projects/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
@@ -3771,8 +3771,8 @@ Module: `waldur_api_client.api.project_types`
 ## projects
 Module: `waldur_api_client.api.projects`
 
-- `projects_list` GET `/api/projects/` — List projects (39 query params)
-- `projects_count` HEAD `/api/projects/` — List projects (38 query params)
+- `projects_list` GET `/api/projects/` — List projects (40 query params)
+- `projects_count` HEAD `/api/projects/` — List projects (39 query params)
 - `projects_create` POST `/api/projects/` — Create a new project (request body)
 - `projects_checklist_template_retrieve` GET `/api/projects/checklist-template/` — Get checklist template for creating new objects (1 query param)
 - `projects_checklist_template_count` HEAD `/api/projects/checklist-template/` — Get number of items in the collection matching the request parameters (1 query param)
@@ -3786,7 +3786,7 @@ Module: `waldur_api_client.api.projects`
 - `projects_checklist_retrieve` GET `/api/projects/{uuid}/checklist/` — Get checklist with questions and existing answers (path: uuid | 1 query param)
 - `projects_completion_status_retrieve` GET `/api/projects/{uuid}/completion_status/` — Get checklist completion status (path: uuid)
 - `projects_delete_user` POST `/api/projects/{uuid}/delete_user/` — Revoke a role from a user (path: uuid | request body)
-- `projects_history_list` GET `/api/projects/{uuid}/history/` — Get version history (path: uuid | 38 query params)
+- `projects_history_list` GET `/api/projects/{uuid}/history/` — Get version history (path: uuid | 39 query params)
 - `projects_history_at_retrieve` GET `/api/projects/{uuid}/history/at/` — Get object state at a specific timestamp (path: uuid | 1 query param)
 - `projects_list_users_list` GET `/api/projects/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `projects_list_users_count` HEAD `/api/projects/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
