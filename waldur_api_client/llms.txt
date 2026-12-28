@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.16.dev.20261227154240).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.16.dev.20261228065247).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -44,7 +44,7 @@ waldur_api_client/
 - **anonymous-chat-interactions** (8 endpoints)
 - **api-auth** (16 endpoints)
 - **assignment-batches** (9 endpoints)
-- **assignment-items** (11 endpoints)
+- **assignment-items** (12 endpoints)
 - **auth-tokens** (4 endpoints)
 - **auth-valimo** (2 endpoints)
 - **autoprovisioning-rules** (8 endpoints)

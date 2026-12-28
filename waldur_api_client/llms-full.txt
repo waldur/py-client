@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261227154240
+# Version: 8.1.5-rc.16.dev.20261228065247
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -1133,9 +1133,10 @@ Path parameters:
 ### assignment_items_accept
 POST /api/assignment-items/{uuid}/accept/
 Summary: Accept this assignment item
-Description: Accept this assignment item. Creates a Review record.
+Description: Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
 Path parameters:
   - uuid
+Request body: yes
 
 ### assignment_items_decline
 POST /api/assignment-items/{uuid}/decline/
@@ -1157,6 +1158,14 @@ Request body: yes
 POST /api/assignment-items/{uuid}/reassign/
 Summary: Reassign this item to a different reviewer
 Description: Reassign this item to a different reviewer.
+Path parameters:
+  - uuid
+Request body: yes
+
+### assignment_items_report_conflict
+POST /api/assignment-items/{uuid}/report-conflict/
+Summary: Report a conflict of interest with the proposal instead of accepting the assignment
+Description: Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
 Path parameters:
   - uuid
 Request body: yes

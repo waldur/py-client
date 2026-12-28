@@ -6,18 +6,28 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.assignment_item_accept_request import AssignmentItemAcceptRequest
 from ...models.assignment_item_response import AssignmentItemResponse
 from ...types import Response
 
 
 def _get_kwargs(
     uuid: UUID,
+    *,
+    body: AssignmentItemAcceptRequest,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": f"/api/assignment-items/{uuid}/accept/",
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -46,11 +56,15 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: AssignmentItemAcceptRequest,
 ) -> Response[AssignmentItemResponse]:
-    """Accept this assignment item. Creates a Review record.
+    """Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm
+    having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and
+    the full proposal opens to the reviewer. Only the reviewer can confirm.
 
     Args:
         uuid (UUID):
+        body (AssignmentItemAcceptRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -62,6 +76,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         uuid=uuid,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -75,11 +90,15 @@ def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: AssignmentItemAcceptRequest,
 ) -> AssignmentItemResponse:
-    """Accept this assignment item. Creates a Review record.
+    """Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm
+    having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and
+    the full proposal opens to the reviewer. Only the reviewer can confirm.
 
     Args:
         uuid (UUID):
+        body (AssignmentItemAcceptRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -92,6 +111,7 @@ def sync(
     return sync_detailed(
         uuid=uuid,
         client=client,
+        body=body,
     ).parsed
 
 
@@ -99,11 +119,15 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: AssignmentItemAcceptRequest,
 ) -> Response[AssignmentItemResponse]:
-    """Accept this assignment item. Creates a Review record.
+    """Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm
+    having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and
+    the full proposal opens to the reviewer. Only the reviewer can confirm.
 
     Args:
         uuid (UUID):
+        body (AssignmentItemAcceptRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -115,6 +139,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         uuid=uuid,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -126,11 +151,15 @@ async def asyncio(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
+    body: AssignmentItemAcceptRequest,
 ) -> AssignmentItemResponse:
-    """Accept this assignment item. Creates a Review record.
+    """Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm
+    having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and
+    the full proposal opens to the reviewer. Only the reviewer can confirm.
 
     Args:
         uuid (UUID):
+        body (AssignmentItemAcceptRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
@@ -144,5 +173,6 @@ async def asyncio(
         await asyncio_detailed(
             uuid=uuid,
             client=client,
+            body=body,
         )
     ).parsed

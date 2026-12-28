@@ -1,11 +1,15 @@
 import datetime
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
+
+if TYPE_CHECKING:
+    from ..models.conflict_check import ConflictCheck
+
 
 T = TypeVar("T", bound="MyAssignmentItem")
 
@@ -25,6 +29,13 @@ class MyAssignmentItem:
         is_expired (bool): Whether the item can no longer be answered because its deadline has passed.
         affinity_score (Union[None, float]):
         has_coi (bool):
+        coi_confirmation_required (bool): Whether accepting the item takes confirming no conflict of interest with the
+            proposal, which opens to the reviewer only then.
+        coi_declaration_text (str): The declaration to confirm. Empty for the platform's standard one, and when none is
+            required.
+        conflict_check (Union['ConflictCheck', None]): What the reviewer reads to decide on a conflict of interest
+            before accepting, where the confirmation is required. Null once the item is answered or while a conflict is on
+            record.
     """
 
     uuid: UUID
@@ -38,9 +49,14 @@ class MyAssignmentItem:
     is_expired: bool
     affinity_score: Union[None, float]
     has_coi: bool
+    coi_confirmation_required: bool
+    coi_declaration_text: str
+    conflict_check: Union["ConflictCheck", None]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.conflict_check import ConflictCheck
+
         uuid = str(self.uuid)
 
         proposal_uuid = str(self.proposal_uuid)
@@ -68,6 +84,16 @@ class MyAssignmentItem:
 
         has_coi = self.has_coi
 
+        coi_confirmation_required = self.coi_confirmation_required
+
+        coi_declaration_text = self.coi_declaration_text
+
+        conflict_check: Union[None, dict[str, Any]]
+        if isinstance(self.conflict_check, ConflictCheck):
+            conflict_check = self.conflict_check.to_dict()
+        else:
+            conflict_check = self.conflict_check
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -83,6 +109,9 @@ class MyAssignmentItem:
                 "is_expired": is_expired,
                 "affinity_score": affinity_score,
                 "has_coi": has_coi,
+                "coi_confirmation_required": coi_confirmation_required,
+                "coi_declaration_text": coi_declaration_text,
+                "conflict_check": conflict_check,
             }
         )
 
@@ -90,6 +119,8 @@ class MyAssignmentItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.conflict_check import ConflictCheck
+
         d = dict(src_dict)
         uuid = UUID(d.pop("uuid"))
 
@@ -131,6 +162,25 @@ class MyAssignmentItem:
 
         has_coi = d.pop("has_coi")
 
+        coi_confirmation_required = d.pop("coi_confirmation_required")
+
+        coi_declaration_text = d.pop("coi_declaration_text")
+
+        def _parse_conflict_check(data: object) -> Union["ConflictCheck", None]:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                conflict_check_type_1 = ConflictCheck.from_dict(data)
+
+                return conflict_check_type_1
+            except:  # noqa: E722
+                pass
+            return cast(Union["ConflictCheck", None], data)
+
+        conflict_check = _parse_conflict_check(d.pop("conflict_check"))
+
         my_assignment_item = cls(
             uuid=uuid,
             proposal_uuid=proposal_uuid,
@@ -143,6 +193,9 @@ class MyAssignmentItem:
             is_expired=is_expired,
             affinity_score=affinity_score,
             has_coi=has_coi,
+            coi_confirmation_required=coi_confirmation_required,
+            coi_declaration_text=coi_declaration_text,
+            conflict_check=conflict_check,
         )
 
         my_assignment_item.additional_properties = d

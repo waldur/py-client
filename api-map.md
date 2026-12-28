@@ -184,10 +184,11 @@ Module: `waldur_api_client.api.assignment_items`
 - `assignment_items_update` PUT `/api/assignment-items/{uuid}/` (path: uuid | request body)
 - `assignment_items_partial_update` PATCH `/api/assignment-items/{uuid}/` (path: uuid | request body)
 - `assignment_items_destroy` DELETE `/api/assignment-items/{uuid}/` (path: uuid)
-- `assignment_items_accept` POST `/api/assignment-items/{uuid}/accept/` — Accept this assignment item (path: uuid)
+- `assignment_items_accept` POST `/api/assignment-items/{uuid}/accept/` — Accept this assignment item (path: uuid | request body)
 - `assignment_items_decline` POST `/api/assignment-items/{uuid}/decline/` — Decline this assignment item (path: uuid | request body)
 - `assignment_items_force_unblock` POST `/api/assignment-items/{uuid}/force-unblock/` — Force-unblock a COI-blocked assignment item (manager override) (path: uuid | request body)
 - `assignment_items_reassign` POST `/api/assignment-items/{uuid}/reassign/` — Reassign this item to a different reviewer (path: uuid | request body)
+- `assignment_items_report_conflict` POST `/api/assignment-items/{uuid}/report-conflict/` — Report a conflict of interest with the proposal instead of accepting the assignment (path: uuid | request body)
 - `assignment_items_suggest_alternatives_retrieve` GET `/api/assignment-items/{uuid}/suggest_alternatives/` — Suggest alternative reviewers for a declined assignment (path: uuid)
 
 ## auth-tokens

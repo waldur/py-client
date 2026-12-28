@@ -41,242 +41,94 @@ T = TypeVar("T", bound="ConstanceSettings")
 class ConstanceSettings:
     """
     Attributes:
+        pat_enabled (Union[Unset, bool]):
+        pat_max_lifetime_days (Union[Unset, int]):
+        pat_max_tokens_per_user (Union[Unset, int]):
+        pat_max_acl_entries (Union[Unset, int]):
+        pat_max_audit_events_per_hour (Union[Unset, int]):
         site_name (Union[Unset, str]):
-        site_description (Union[Unset, str]):
         homeport_url (Union[Unset, str]):
-        rancher_username_input_label (Union[Unset, str]):
-        disclaimer_area_text (Union[Unset, str]):
-        about_us_page_enabled (Union[Unset, bool]):
-        about_us_page_content (Union[Unset, str]):
         site_email (Union[Unset, str]):
         site_phone (Union[Unset, str]):
-        currency_name (Union[Unset, str]):
-        thumbnail_size (Union[Unset, str]):
-        enable_markdown_image_upload (Union[Unset, bool]):
-        markdown_image_max_size_mb (Union[Unset, int]):
-        anonymous_user_can_view_offerings (Union[Unset, bool]):
-        show_offering_cover_image (Union[Unset, bool]):
-        restricted_offering_visibility_mode (Union[Unset, OfferingVisibilityModeEnum]):
-        service_access_mode (Union[Unset, ServiceAccessModeEnum]):
-        openportal_membership_sync_mode (Union[Unset, OpenPortalMembershipSyncModeEnum]):
-        allow_service_provider_offering_management (Union[Unset, bool]):
-        notify_staff_about_approvals (Union[Unset, bool]):
-        notify_about_resource_change (Union[Unset, bool]):
-        disable_sending_notifications_about_resource_update (Union[Unset, bool]):
-        marketplace_landing_page (Union[Unset, str]):
-        marketplace_layout_mode (Union[Unset, MarketplaceLayoutModeEnum]):
-        marketplace_card_style (Union[Unset, MarketplaceCardStyleEnum]):
-        resource_ending_email_reminders (Union[Unset, list[str]]):
-        enable_stale_resource_notifications (Union[Unset, bool]):
-        send_invoices_on_finalization (Union[Unset, bool]):
-        enable_issues_for_user_ssh_key_changes (Union[Unset, bool]):
-        telemetry_url (Union[Unset, str]):
-        telemetry_version (Union[Unset, int]):
-        telemetry_deployment_id (Union[Unset, str]):
-        check_for_updates (Union[Unset, bool]):
-        version_update_notification_emails (Union[Unset, str]):
-        script_run_mode (Union[Unset, ScriptRunModeEnum]):
-        docker_client (Union[Unset, str]):
-        docker_run_options (Union[Unset, str]):
-        docker_remove_container (Union[Unset, bool]):
-        docker_images (Union[Unset, str]):
-        k8s_namespace (Union[Unset, str]):
-        k8s_config_path (Union[Unset, str]):
-        k8s_job_timeout (Union[Unset, int]):
-        k8s_job_ephemeral_storage_limit (Union[Unset, str]):
-        script_pull_min_interval (Union[Unset, int]):
-        enable_strict_check_accepting_invitation (Union[Unset, bool]):
-        invitation_disable_multiple_roles (Union[Unset, bool]):
-        invitation_reminder_hours_before_expiration (Union[Unset, int]):
-        only_one_project_manager (Union[Unset, bool]):
-        default_idp (Union[BlankEnum, DefaultIdpEnum, Unset]):
-        docs_url (Union[Unset, str]):
-        docs_search_enabled (Union[Unset, bool]):
-        short_page_title (Union[Unset, str]):
-        full_page_title (Union[Unset, str]):
-        project_end_date_mandatory (Union[Unset, bool]):
-        affiliation_required_at_project_creation (Union[Unset, bool]):
-        project_name_regex (Union[Unset, str]):
-        project_name_regex_error_message (Union[Unset, str]):
-        enable_order_start_date (Union[Unset, bool]):
-        brand_color (Union[Unset, str]):
-        hero_link_label (Union[Unset, str]):
-        hero_link_url (Union[Unset, str]):
-        support_portal_url (Union[Unset, str]):
         common_footer_text (Union[Unset, str]):
         common_footer_html (Union[Unset, str]):
-        language_choices (Union[Unset, str]):
-        disable_dark_theme (Union[Unset, bool]):
-        powered_by_logo (Union[None, Unset, str]):
-        hero_image (Union[None, Unset, str]):
-        marketplace_hero_image (Union[None, Unset, str]):
-        call_management_hero_image (Union[None, Unset, str]):
-        sidebar_logo (Union[None, Unset, str]):
-        sidebar_logo_dark (Union[None, Unset, str]):
-        sidebar_logo_mobile (Union[None, Unset, str]):
-        sidebar_style (Union[Unset, SidebarStyleEnum]):
-        font_family (Union[Unset, FontFamilyEnum]):
-        login_logo (Union[None, Unset, str]):
-        login_logo_dark (Union[None, Unset, str]):
-        login_logo_multilingual (Union[Unset, ConstanceSettingsLOGINLOGOMULTILINGUAL]):
-        login_page_layout (Union[Unset, LoginPageLayoutEnum]):
-        login_page_video_url (Union[Unset, str]):
-        login_page_stats (Union[Unset, list[Any]]):
-        login_page_carousel_slides (Union[Unset, list[Any]]):
-        login_page_news (Union[Unset, list[Any]]):
-        favicon (Union[None, Unset, str]):
-        offering_logo_placeholder (Union[None, Unset, str]):
-        disclaimer_area_logo (Union[None, Unset, str]):
-        waldur_support_enabled (Union[Unset, bool]):
-        waldur_support_active_backend_type (Union[Unset, SupportBackendTypeEnum]):
-        waldur_support_display_request_type (Union[Unset, bool]):
-        waldur_support_issue_key_prefix (Union[Unset, str]):
-        waldur_support_provider_routing_enabled (Union[Unset, bool]):
-        waldur_support_auto_assign (Union[Unset, bool]):
-        waldur_support_auto_assign_strategy (Union[Unset, str]):
-        waldur_support_sla_enabled (Union[Unset, bool]):
-        waldur_support_sla_response_hours (Union[Unset, int]):
-        waldur_support_sla_resolution_hours (Union[Unset, int]):
-        atlassian_map_waldur_users_to_servicedesk_agents (Union[Unset, bool]):
-        atlassian_api_url (Union[Unset, str]):
-        atlassian_username (Union[Unset, str]):
-        atlassian_password (Union[Unset, str]):
-        atlassian_email (Union[Unset, str]):
-        atlassian_use_old_api (Union[Unset, bool]):
-        atlassian_token (Union[Unset, str]):
-        atlassian_personal_access_token (Union[Unset, str]):
-        atlassian_oauth2_client_id (Union[Unset, str]):
-        atlassian_oauth2_client_secret (Union[Unset, str]):
-        atlassian_oauth2_access_token (Union[Unset, str]):
-        atlassian_oauth2_token_type (Union[Unset, str]):
-        atlassian_verify_ssl (Union[Unset, bool]):
-        atlassian_project_id (Union[Unset, str]):
-        atlassian_shared_username (Union[Unset, bool]):
-        atlassian_custom_issue_field_mapping_enabled (Union[Unset, bool]):
-        atlassian_default_offering_issue_type (Union[Unset, str]):
-        atlassian_excluded_attachment_types (Union[Unset, str]):
-        atlassian_description_template (Union[Unset, str]):
-        atlassian_summary_template (Union[Unset, str]):
-        atlassian_affected_resource_field (Union[Unset, str]):
-        atlassian_impact_field (Union[Unset, str]):
-        atlassian_organisation_field (Union[Unset, str]):
-        atlassian_resolution_sla_field (Union[Unset, str]):
-        atlassian_project_field (Union[Unset, str]):
-        atlassian_reporter_field (Union[Unset, str]):
-        atlassian_caller_field (Union[Unset, str]):
-        atlassian_sla_field (Union[Unset, str]):
-        atlassian_linked_issue_type (Union[Unset, str]):
-        atlassian_satisfaction_field (Union[Unset, str]):
-        atlassian_request_feedback_field (Union[Unset, str]):
-        atlassian_template_field (Union[Unset, str]):
-        atlassian_waldur_backend_id_field (Union[Unset, str]):
-        jira_webhook_shared_secret (Union[Unset, str]):
-        zammad_api_url (Union[Unset, str]):
-        zammad_token (Union[Unset, str]):
-        zammad_group (Union[Unset, str]):
-        zammad_article_type (Union[Unset, ZammadArticleTypeEnum]):
-        zammad_comment_marker (Union[Unset, str]):
-        zammad_comment_prefix (Union[Unset, str]):
-        zammad_comment_cooldown_duration (Union[Unset, int]):
-        zammad_webhook_shared_secret (Union[Unset, str]):
-        smax_api_url (Union[Unset, str]):
-        smax_tenant_id (Union[Unset, str]):
-        smax_login (Union[Unset, str]):
-        smax_password (Union[Unset, str]):
-        smax_organisation_field (Union[Unset, str]):
-        smax_project_field (Union[Unset, str]):
-        smax_affected_resource_field (Union[Unset, str]):
-        smax_times_to_pull (Union[Unset, int]):
-        smax_seconds_to_wait (Union[Unset, int]):
-        smax_creation_source_name (Union[Unset, str]):
-        smax_requests_offering (Union[Unset, str]):
-        smax_verify_ssl (Union[Unset, bool]):
-        smax_certificate (Union[Unset, str]):
-        smax_webhook_shared_secret (Union[Unset, str]):
-        enable_mock_service_account_backend (Union[Unset, bool]):
-        enable_mock_course_account_backend (Union[Unset, bool]):
-        proposal_review_duration (Union[Unset, int]):
-        proposal_dashboard_reviews_due_within_days (Union[Unset, int]):
-        orcid_client_id (Union[Unset, str]):
-        orcid_client_secret (Union[Unset, str]):
-        orcid_redirect_uri (Union[Unset, str]):
-        orcid_api_url (Union[Unset, str]):
-        orcid_auth_url (Union[Unset, str]):
-        orcid_sandbox_mode (Union[Unset, bool]):
-        semantic_scholar_api_key (Union[Unset, str]):
-        crossref_mailto (Union[Unset, str]):
-        reviewer_profiles_enabled (Union[Unset, bool]):
-        reviewer_publication_requires_approval (Union[Unset, bool]):
-        coi_detection_enabled (Union[Unset, bool]):
-        coi_disclosure_required (Union[Unset, bool]):
-        automated_matching_enabled (Union[Unset, bool]):
-        user_table_columns (Union[Unset, str]):
-        auto_approve_user_tos (Union[Unset, bool]):
-        freeipa_enabled (Union[Unset, bool]):
-        freeipa_hostname (Union[Unset, str]):
-        freeipa_username (Union[Unset, str]):
-        freeipa_password (Union[Unset, str]):
-        freeipa_verify_ssl (Union[Unset, bool]):
-        freeipa_username_prefix (Union[Unset, str]):
-        freeipa_groupname_prefix (Union[Unset, str]):
-        freeipa_blacklisted_usernames (Union[Unset, list[str]]):
-        freeipa_group_synchronization_enabled (Union[Unset, bool]):
-        scim_membership_sync_enabled (Union[Unset, bool]):
-        s3_browser_allowed_endpoints (Union[Unset, str]):
-        s3_browser_verify_tls (Union[Unset, bool]):
-        s3_browser_max_upload_size_mb (Union[Unset, int]):
-        scim_api_url (Union[Unset, str]):
-        scim_api_key (Union[Unset, str]):
-        scim_urn_namespace (Union[Unset, str]):
-        scim_inbound_enabled (Union[Unset, bool]):
-        scim_inbound_source_name (Union[Unset, str]):
-        scim_inbound_allowed_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
-        scim_inbound_ssh_keys_enabled (Union[Unset, bool]):
-        scim_user_match_waldur_attribute (Union[Unset, ScimUserMatchAttributeEnum]):
-        scim_user_match_scim_attribute (Union[Unset, str]):
-        sram_integration_enabled (Union[Unset, bool]):
-        sram_placeholder_role_template (Union[Unset, str]):
-        scim_pull_api_url (Union[Unset, str]):
-        scim_pull_api_key (Union[Unset, str]):
-        scim_pull_source_name (Union[Unset, str]):
-        keycloak_icon (Union[None, Unset, str]):
-        countries (Union[Unset, list[str]]):
+        short_page_title (Union[Unset, str]):
+        full_page_title (Union[Unset, str]):
+        site_description (Union[Unset, str]):
+        rancher_username_input_label (Union[Unset, str]):
+        disclaimer_area_text (Union[Unset, str]):
+        api_token_max_lifetime_minutes (Union[Unset, int]):
+        reauthentication_grant_lifetime_seconds (Union[Unset, int]):
+        reauthentication_reveal_reuse_seconds (Union[Unset, int]):
+        password_failures_per_address_limit (Union[Unset, int]):
+        password_failures_per_address_window_minutes (Union[Unset, int]):
+        password_failures_per_address_cooloff_minutes (Union[Unset, int]):
         oidc_introspection_url (Union[Unset, str]):
         oidc_client_id (Union[Unset, str]):
         oidc_client_secret (Union[Unset, str]):
         oidc_user_field (Union[Unset, str]):
         oidc_cache_timeout (Union[Unset, int]):
         oidc_registration_method (Union[Unset, str]):
-        oidc_access_token_enabled (Union[Unset, bool]):
-        oidc_block_creation_of_uninvited_users (Union[Unset, bool]):
-        oidc_block_creation_of_uninvited_users_response_message (Union[Unset, str]):
-        oidc_blocked_login_response_message (Union[Unset, str]):
-        oidc_allowed_user_email_patterns (Union[Unset, list[str]]):
-        oidc_matchmaking_by_email (Union[Unset, bool]):
-        oidc_default_logout_url (Union[Unset, str]):
-        deactivate_user_if_no_roles (Union[Unset, bool]):
-        waldur_auth_social_role_claim (Union[Unset, str]):
-        remote_eduteams_refresh_token (Union[Unset, str]):
-        default_offering_user_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
-        default_call_user_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
-        default_proposal_required_fields (Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]]):
-        default_proposal_hidden_fields (Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]]):
-        invitation_allowed_fields (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
         enabled_user_profile_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
         mandatory_user_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
         enforce_mandatory_user_attributes (Union[Unset, bool]):
-        maintenance_announcement_notify_before_minutes (Union[Unset, int]):
-        maintenance_announcement_trailing_buffer_minutes (Union[Unset, int]):
+        user_revision_retention_days (Union[Unset, int]):
+        user_revision_keep_minimum (Union[Unset, int]):
+        docs_url (Union[Unset, str]):
+        hero_link_label (Union[Unset, str]):
+        hero_link_url (Union[Unset, str]):
+        support_portal_url (Union[Unset, str]):
+        sidebar_style (Union[Unset, SidebarStyleEnum]):
+        font_family (Union[Unset, FontFamilyEnum]):
+        brand_color (Union[Unset, str]):
+        disable_dark_theme (Union[Unset, bool]):
+        language_choices (Union[Unset, str]):
+        enabled_reporting_screens (Union[Unset, list[Union[BlankEnum, ReportingScreenEnum]]]):
+        user_table_columns (Union[Unset, str]):
+        service_access_mode (Union[Unset, ServiceAccessModeEnum]):
+        sidebar_logo (Union[None, Unset, str]):
+        sidebar_logo_mobile (Union[None, Unset, str]):
+        sidebar_logo_dark (Union[None, Unset, str]):
+        powered_by_logo (Union[None, Unset, str]):
+        hero_image (Union[None, Unset, str]):
+        marketplace_hero_image (Union[None, Unset, str]):
+        call_management_hero_image (Union[None, Unset, str]):
+        login_logo (Union[None, Unset, str]):
+        login_logo_dark (Union[None, Unset, str]):
+        login_logo_multilingual (Union[Unset, ConstanceSettingsLOGINLOGOMULTILINGUAL]):
+        favicon (Union[None, Unset, str]):
+        offering_logo_placeholder (Union[None, Unset, str]):
+        keycloak_icon (Union[None, Unset, str]):
+        disclaimer_area_logo (Union[None, Unset, str]):
+        login_page_layout (Union[Unset, LoginPageLayoutEnum]):
+        login_page_video_url (Union[Unset, str]):
+        login_page_stats (Union[Unset, list[Any]]):
+        login_page_carousel_slides (Union[Unset, list[Any]]):
+        login_page_news (Union[Unset, list[Any]]):
+        about_us_page_enabled (Union[Unset, bool]):
+        about_us_page_content (Union[Unset, str]):
+        table_growth_monitoring_enabled (Union[Unset, bool]):
+        table_growth_weekly_threshold_percent (Union[Unset, int]):
+        table_growth_monthly_threshold_percent (Union[Unset, int]):
+        table_growth_retention_days (Union[Unset, int]):
+        table_growth_min_size_bytes (Union[Unset, int]):
+        check_for_updates (Union[Unset, bool]):
+        version_update_notification_emails (Union[Unset, str]):
+        federated_identity_sync_enabled (Union[Unset, bool]):
+        federated_identity_sync_allowed_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
+        federated_identity_authoritative_isd (Union[Unset, str]):
+        federated_identity_locked_fields (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
+        federated_identity_deactivation_policy (Union[Unset, IdentityDeactivationPolicyEnum]):
+        notify_about_resource_change (Union[Unset, bool]):
         notifications_match_by_address (Union[Unset, bool]):
-        enforce_user_consent_for_offerings (Union[Unset, bool]):
-        enforce_offering_user_profile_completeness (Union[Unset, bool]):
-        offering_user_stuck_after_hours (Union[Unset, int]):
-        disabled_offering_types (Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]]):
+        event_consumer_ephemeral_idle_hours (Union[Unset, int]):
+        user_data_access_logging_enabled (Union[Unset, bool]):
+        user_data_access_log_retention_days (Union[Unset, int]):
+        user_data_access_log_self_access (Union[Unset, bool]):
+        system_log_enabled (Union[Unset, bool]):
+        system_log_max_rows_per_source (Union[Unset, int]):
         onboarding_validation_methods (Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]]):
         onboarding_verification_expiry_hours (Union[Unset, int]):
-        operator_report_emails (Union[Unset, str]):
-        operator_report_day_of_week (Union[Unset, OperatorReportDayOfWeekEnum]):
-        operator_report_max_email_size_mb (Union[Unset, int]):
         onboarding_notification_emails (Union[Unset, str]):
         onboarding_ariregister_base_url (Union[Unset, str]):
         onboarding_ariregister_username (Union[Unset, str]):
@@ -294,31 +146,120 @@ class ConstanceSettings:
         onboarding_dnb_token_url (Union[Unset, str]):
         onboarding_dnb_client_id (Union[Unset, str]):
         onboarding_dnb_client_secret (Union[Unset, str]):
-        ai_assistant_enabled (Union[Unset, bool]):
-        ai_assistant_enabled_roles (Union[Unset, AiAssistantEnabledRolesEnum]):
-        ai_assistant_backend_type (Union[Unset, str]):
-        ai_assistant_api_url (Union[Unset, str]):
-        ai_assistant_api_token (Union[Unset, str]):
-        ai_assistant_model (Union[Unset, str]):
-        ai_assistant_completion_kwargs (Union[Unset, str]):
-        ai_assistant_token_limit_daily (Union[Unset, int]):
-        ai_assistant_token_limit_weekly (Union[Unset, int]):
-        ai_assistant_token_limit_monthly (Union[Unset, int]):
-        ai_assistant_global_daily_token_budget (Union[Unset, int]):
-        ai_assistant_global_requests_per_minute (Union[Unset, int]):
-        ai_assistant_session_retention_days (Union[Unset, int]):
-        ai_assistant_history_limit (Union[Unset, int]):
-        ai_assistant_stream_timeout_seconds (Union[Unset, int]):
-        ai_assistant_show_reasoning (Union[Unset, bool]):
-        ai_assistant_injection_allowlist (Union[Unset, str]):
-        ai_assistant_name (Union[Unset, str]):
-        ai_assistant_system_prompt_custom_instructions (Union[Unset, str]):
-        anonymous_chat_user_slug_salt (Union[Unset, str]):
-        anonymous_chat_feedback_token_secret (Union[Unset, str]):
-        anonymous_chat_catalog_max_entries (Union[Unset, int]):
-        anonymous_chat_review_enabled (Union[Unset, bool]):
-        anonymous_chat_review_daily_token_budget (Union[Unset, int]):
-        anonymous_chat_artifact_retention_days (Union[Unset, int]):
+        deactivate_user_if_no_roles (Union[Unset, bool]):
+        invitation_disable_multiple_roles (Union[Unset, bool]):
+        only_one_project_manager (Union[Unset, bool]):
+        project_name_regex (Union[Unset, str]):
+        project_name_regex_error_message (Union[Unset, str]):
+        project_end_date_mandatory (Union[Unset, bool]):
+        affiliation_required_at_project_creation (Union[Unset, bool]):
+        enable_project_digest (Union[Unset, bool]):
+        countries (Union[Unset, list[str]]):
+        vat_taxation_enabled (Union[Unset, bool]):
+        ssh_key_allowed_types (Union[Unset, list[Union[BlankEnum, SshKeyTypeEnum]]]):
+        ssh_key_min_rsa_key_size (Union[Unset, int]):
+        operator_report_emails (Union[Unset, str]):
+        operator_report_day_of_week (Union[Unset, OperatorReportDayOfWeekEnum]):
+        operator_report_max_email_size_mb (Union[Unset, int]):
+        user_actions_enabled (Union[Unset, bool]):
+        user_actions_pending_order_hours (Union[Unset, int]):
+        user_actions_high_urgency_notification (Union[Unset, bool]):
+        user_actions_notification_threshold (Union[Unset, int]):
+        user_actions_execution_retention_days (Union[Unset, int]):
+        user_actions_default_expiration_reminders (Union[Unset, list[str]]):
+        enable_strict_check_accepting_invitation (Union[Unset, bool]):
+        invitation_reminder_hours_before_expiration (Union[Unset, int]):
+        invitation_allowed_fields (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
+        oidc_matchmaking_by_email (Union[Unset, bool]):
+        scim_membership_sync_enabled (Union[Unset, bool]):
+        scim_api_url (Union[Unset, str]):
+        scim_api_key (Union[Unset, str]):
+        scim_urn_namespace (Union[Unset, str]):
+        scim_inbound_enabled (Union[Unset, bool]):
+        scim_inbound_source_name (Union[Unset, str]):
+        scim_inbound_allowed_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
+        scim_inbound_ssh_keys_enabled (Union[Unset, bool]):
+        scim_user_match_waldur_attribute (Union[Unset, ScimUserMatchAttributeEnum]):
+        scim_user_match_scim_attribute (Union[Unset, str]):
+        scim_pull_api_url (Union[Unset, str]):
+        scim_pull_api_key (Union[Unset, str]):
+        scim_pull_source_name (Union[Unset, str]):
+        default_idp (Union[BlankEnum, DefaultIdpEnum, Unset]):
+        auto_approve_user_tos (Union[Unset, bool]):
+        oidc_block_creation_of_uninvited_users (Union[Unset, bool]):
+        oidc_block_creation_of_uninvited_users_response_message (Union[Unset, str]):
+        oidc_allowed_user_email_patterns (Union[Unset, list[str]]):
+        oidc_blocked_login_response_message (Union[Unset, str]):
+        oidc_default_logout_url (Union[Unset, str]):
+        waldur_auth_social_role_claim (Union[Unset, str]):
+        oidc_access_token_enabled (Union[Unset, bool]):
+        remote_eduteams_refresh_token (Union[Unset, str]):
+        firecrest_allowed_api_urls (Union[Unset, str]):
+        slurm_monitor_allowed_api_urls (Union[Unset, str]):
+        oidc_token_max_idle_days (Union[Unset, int]):
+        freeipa_enabled (Union[Unset, bool]):
+        freeipa_username_prefix (Union[Unset, str]):
+        freeipa_groupname_prefix (Union[Unset, str]):
+        freeipa_blacklisted_usernames (Union[Unset, list[str]]):
+        freeipa_group_synchronization_enabled (Union[Unset, bool]):
+        freeipa_hostname (Union[Unset, str]):
+        freeipa_username (Union[Unset, str]):
+        freeipa_password (Union[Unset, str]):
+        freeipa_verify_ssl (Union[Unset, bool]):
+        mcp_enabled (Union[Unset, bool]):
+        mcp_resource_urls (Union[Unset, str]):
+        openportal_membership_sync_mode (Union[Unset, OpenPortalMembershipSyncModeEnum]):
+        openstack_log_calls_enabled (Union[Unset, bool]):
+        openstack_log_calls_threshold_ms (Union[Unset, int]):
+        sram_integration_enabled (Union[Unset, bool]):
+        sram_placeholder_role_template (Union[Unset, str]):
+        arrow_auto_reconciliation (Union[Unset, bool]):
+        arrow_consumption_sync_enabled (Union[Unset, bool]):
+        feedback_screenshot_retention_days (Union[Unset, int]):
+        send_invoices_on_finalization (Union[Unset, bool]):
+        affiliates_enabled (Union[Unset, bool]):
+        vat_oss_enabled (Union[Unset, bool]):
+        currency_name (Union[Unset, str]):
+        marketplace_landing_page (Union[Unset, str]):
+        marketplace_layout_mode (Union[Unset, MarketplaceLayoutModeEnum]):
+        marketplace_card_style (Union[Unset, MarketplaceCardStyleEnum]):
+        anonymous_user_can_view_offerings (Union[Unset, bool]):
+        restricted_offering_visibility_mode (Union[Unset, OfferingVisibilityModeEnum]):
+        enforce_user_consent_for_offerings (Union[Unset, bool]):
+        disabled_offering_types (Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]]):
+        telemetry_url (Union[Unset, str]):
+        telemetry_version (Union[Unset, int]):
+        telemetry_deployment_id (Union[Unset, str]):
+        s3_browser_allowed_endpoints (Union[Unset, str]):
+        s3_browser_verify_tls (Union[Unset, bool]):
+        s3_browser_max_upload_size_mb (Union[Unset, int]):
+        waldur_support_enabled (Union[Unset, bool]):
+        waldur_support_active_backend_type (Union[Unset, SupportBackendTypeEnum]):
+        waldur_support_display_request_type (Union[Unset, bool]):
+        waldur_support_issue_key_prefix (Union[Unset, str]):
+        waldur_support_provider_routing_enabled (Union[Unset, bool]):
+        enable_issues_for_user_ssh_key_changes (Union[Unset, bool]):
+        enforce_offering_user_profile_completeness (Union[Unset, bool]):
+        offering_user_stuck_after_hours (Union[Unset, int]):
+        enable_mock_service_account_backend (Union[Unset, bool]):
+        enable_mock_course_account_backend (Union[Unset, bool]):
+        show_offering_cover_image (Union[Unset, bool]):
+        allow_service_provider_offering_management (Union[Unset, bool]):
+        thumbnail_size (Union[Unset, str]):
+        enable_markdown_image_upload (Union[Unset, bool]):
+        markdown_image_max_size_mb (Union[Unset, int]):
+        default_offering_user_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
+        enable_order_start_date (Union[Unset, bool]):
+        notify_staff_about_approvals (Union[Unset, bool]):
+        posix_id_pool_utilization_threshold (Union[Unset, int]):
+        disable_sending_notifications_about_resource_update (Union[Unset, bool]):
+        enable_stale_resource_notifications (Union[Unset, bool]):
+        resource_ending_email_reminders (Union[Unset, list[str]]):
+        software_catalog_update_existing_packages (Union[Unset, bool]):
+        software_catalog_cleanup_enabled (Union[Unset, bool]):
+        software_catalog_retention_days (Union[Unset, int]):
+        software_catalog_push_max_entries (Union[Unset, int]):
+        software_catalog_push_max_catalogs (Union[Unset, int]):
         software_catalog_eessi_update_enabled (Union[Unset, bool]):
         software_catalog_eessi_version (Union[Unset, str]):
         software_catalog_eessi_api_url (Union[Unset, str]):
@@ -326,337 +267,248 @@ class ConstanceSettings:
         software_catalog_spack_update_enabled (Union[Unset, bool]):
         software_catalog_spack_version (Union[Unset, str]):
         software_catalog_spack_data_url (Union[Unset, str]):
-        software_catalog_update_existing_packages (Union[Unset, bool]):
-        software_catalog_cleanup_enabled (Union[Unset, bool]):
-        software_catalog_retention_days (Union[Unset, int]):
-        software_catalog_push_max_entries (Union[Unset, int]):
-        software_catalog_push_max_catalogs (Union[Unset, int]):
-        system_log_enabled (Union[Unset, bool]):
-        system_log_max_rows_per_source (Union[Unset, int]):
-        table_growth_monitoring_enabled (Union[Unset, bool]):
-        table_growth_weekly_threshold_percent (Union[Unset, int]):
-        table_growth_monthly_threshold_percent (Union[Unset, int]):
-        table_growth_retention_days (Union[Unset, int]):
-        table_growth_min_size_bytes (Union[Unset, int]):
-        user_revision_retention_days (Union[Unset, int]):
-        user_revision_keep_minimum (Union[Unset, int]):
-        user_actions_enabled (Union[Unset, bool]):
-        user_actions_pending_order_hours (Union[Unset, int]):
-        user_actions_high_urgency_notification (Union[Unset, bool]):
-        user_actions_notification_threshold (Union[Unset, int]):
-        user_actions_execution_retention_days (Union[Unset, int]):
-        user_actions_default_expiration_reminders (Union[Unset, list[str]]):
-        openstack_log_calls_enabled (Union[Unset, bool]):
-        openstack_log_calls_threshold_ms (Union[Unset, int]):
-        user_data_access_logging_enabled (Union[Unset, bool]):
-        user_data_access_log_retention_days (Union[Unset, int]):
-        user_data_access_log_self_access (Union[Unset, bool]):
-        arrow_auto_reconciliation (Union[Unset, bool]):
-        arrow_consumption_sync_enabled (Union[Unset, bool]):
+        usage_poll_record_retention_months (Union[Unset, int]):
+        ai_assistant_enabled (Union[Unset, bool]):
+        ai_assistant_enabled_roles (Union[Unset, AiAssistantEnabledRolesEnum]):
+        ai_assistant_name (Union[Unset, str]):
+        ai_assistant_system_prompt_custom_instructions (Union[Unset, str]):
+        docs_search_enabled (Union[Unset, bool]):
+        ai_assistant_api_url (Union[Unset, str]):
+        ai_assistant_api_token (Union[Unset, str]):
+        ai_assistant_backend_type (Union[Unset, str]):
+        ai_assistant_model (Union[Unset, str]):
+        ai_assistant_completion_kwargs (Union[Unset, str]):
+        ai_assistant_stream_timeout_seconds (Union[Unset, int]):
+        ai_assistant_show_reasoning (Union[Unset, bool]):
+        ai_assistant_token_limit_daily (Union[Unset, int]):
+        ai_assistant_token_limit_weekly (Union[Unset, int]):
+        ai_assistant_token_limit_monthly (Union[Unset, int]):
+        ai_assistant_global_daily_token_budget (Union[Unset, int]):
+        ai_assistant_global_requests_per_minute (Union[Unset, int]):
+        ai_assistant_history_limit (Union[Unset, int]):
+        ai_assistant_session_retention_days (Union[Unset, int]):
+        ai_assistant_injection_allowlist (Union[Unset, str]):
+        anonymous_chat_catalog_max_entries (Union[Unset, int]):
+        anonymous_chat_review_enabled (Union[Unset, bool]):
+        anonymous_chat_review_daily_token_budget (Union[Unset, int]):
+        anonymous_chat_artifact_retention_days (Union[Unset, int]):
+        anonymous_chat_user_slug_salt (Union[Unset, str]):
+        anonymous_chat_feedback_token_secret (Union[Unset, str]):
         metrics_late_data_days (Union[Unset, int]):
         metrics_max_series_per_resource_metric (Union[Unset, int]):
         metrics_max_points_per_request (Union[Unset, int]):
         metrics_max_otlp_body_bytes (Union[Unset, int]):
         metrics_default_retention_policy (Union[Unset, str]):
         metrics_archive_grace_days (Union[Unset, int]):
-        usage_poll_record_retention_months (Union[Unset, int]):
-        slurm_policy_evaluation_log_retention_days (Union[Unset, int]):
-        slurm_policy_command_history_retention_days (Union[Unset, int]):
-        slurm_policy_command_history_max_per_resource (Union[Unset, int]):
-        firecrest_allowed_api_urls (Union[Unset, str]):
-        slurm_monitor_allowed_api_urls (Union[Unset, str]):
-        oidc_token_max_idle_days (Union[Unset, int]):
-        federated_identity_sync_enabled (Union[Unset, bool]):
-        federated_identity_sync_allowed_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
-        federated_identity_authoritative_isd (Union[Unset, str]):
-        federated_identity_locked_fields (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
-        federated_identity_deactivation_policy (Union[Unset, IdentityDeactivationPolicyEnum]):
-        enable_project_digest (Union[Unset, bool]):
-        ssh_key_allowed_types (Union[Unset, list[Union[BlankEnum, SshKeyTypeEnum]]]):
-        ssh_key_min_rsa_key_size (Union[Unset, int]):
-        enabled_reporting_screens (Union[Unset, list[Union[BlankEnum, ReportingScreenEnum]]]):
-        posix_id_pool_utilization_threshold (Union[Unset, int]):
-        affiliates_enabled (Union[Unset, bool]):
-        vat_taxation_enabled (Union[Unset, bool]):
-        vat_oss_enabled (Union[Unset, bool]):
+        script_run_mode (Union[Unset, ScriptRunModeEnum]):
+        script_pull_min_interval (Union[Unset, int]):
+        docker_client (Union[Unset, str]):
+        docker_run_options (Union[Unset, str]):
+        docker_remove_container (Union[Unset, bool]):
+        docker_images (Union[Unset, str]):
+        k8s_namespace (Union[Unset, str]):
+        k8s_config_path (Union[Unset, str]):
+        k8s_job_timeout (Union[Unset, int]):
+        k8s_job_ephemeral_storage_limit (Union[Unset, str]):
+        site_agent_log_max_rows_per_identity (Union[Unset, int]):
         matrix_enabled (Union[Unset, bool]):
         matrix_chat_notifications_enabled (Union[Unset, bool]):
         matrix_auto_create_project_rooms (Union[Unset, bool]):
-        matrix_homeserver_url (Union[Unset, str]):
-        matrix_homeserver_public_url (Union[Unset, str]):
-        matrix_homeserver_domain (Union[Unset, str]):
-        matrix_appservice_as_token (Union[Unset, str]):
-        matrix_appservice_hs_token (Union[Unset, str]):
-        matrix_appservice_sender_localpart (Union[Unset, str]):
         matrix_tokens_managed_by (Union[Unset, str]):
         matrix_history_export_enabled (Union[Unset, bool]):
         matrix_export_media (Union[Unset, bool]):
+        matrix_history_export_retention_days (Union[Unset, int]):
         matrix_ticket_context_messages (Union[Unset, int]):
         matrix_ticket_draft_ttl_minutes (Union[Unset, int]):
-        matrix_history_export_retention_days (Union[Unset, int]):
         matrix_chat_mail_morning_hour (Union[Unset, int]):
-        matrix_user_registration_secret (Union[Unset, str]):
         matrix_user_id_format (Union[Unset, str]):
         matrix_external_login_method (Union[Unset, MatrixExternalLoginMethodEnum]):
         matrix_sso_registration_method (Union[Unset, str]):
+        matrix_homeserver_url (Union[Unset, str]):
+        matrix_homeserver_public_url (Union[Unset, str]):
+        matrix_homeserver_domain (Union[Unset, str]):
+        matrix_appservice_sender_localpart (Union[Unset, str]):
+        matrix_appservice_as_token (Union[Unset, str]):
+        matrix_appservice_hs_token (Union[Unset, str]):
+        matrix_user_registration_secret (Union[Unset, str]):
         matrix_livekit_key (Union[Unset, str]):
         matrix_livekit_secret (Union[Unset, str]):
         matrix_livekit_url (Union[Unset, str]):
         matrix_livekit_public_url (Union[Unset, str]):
-        site_agent_log_max_rows_per_identity (Union[Unset, int]):
-        feedback_screenshot_retention_days (Union[Unset, int]):
-        api_token_max_lifetime_minutes (Union[Unset, int]):
-        password_failures_per_address_limit (Union[Unset, int]):
-        password_failures_per_address_window_minutes (Union[Unset, int]):
-        password_failures_per_address_cooloff_minutes (Union[Unset, int]):
-        reauthentication_grant_lifetime_seconds (Union[Unset, int]):
-        reauthentication_reveal_reuse_seconds (Union[Unset, int]):
-        mcp_enabled (Union[Unset, bool]):
-        mcp_resource_urls (Union[Unset, str]):
-        event_consumer_ephemeral_idle_hours (Union[Unset, int]):
-        pat_enabled (Union[Unset, bool]):
-        pat_max_lifetime_days (Union[Unset, int]):
-        pat_max_tokens_per_user (Union[Unset, int]):
-        pat_max_acl_entries (Union[Unset, int]):
-        pat_max_audit_events_per_hour (Union[Unset, int]):
+        maintenance_announcement_notify_before_minutes (Union[Unset, int]):
+        maintenance_announcement_trailing_buffer_minutes (Union[Unset, int]):
+        slurm_policy_evaluation_log_retention_days (Union[Unset, int]):
+        slurm_policy_command_history_retention_days (Union[Unset, int]):
+        slurm_policy_command_history_max_per_resource (Union[Unset, int]):
+        proposal_review_duration (Union[Unset, int]):
+        proposal_dashboard_reviews_due_within_days (Union[Unset, int]):
+        default_proposal_required_fields (Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]]):
+        default_proposal_hidden_fields (Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]]):
+        default_call_user_attributes (Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]]):
+        reviewer_profiles_enabled (Union[Unset, bool]):
+        reviewer_publication_requires_approval (Union[Unset, bool]):
+        coi_detection_enabled (Union[Unset, bool]):
+        coi_disclosure_required (Union[Unset, bool]):
+        automated_matching_enabled (Union[Unset, bool]):
+        orcid_api_url (Union[Unset, str]):
+        orcid_auth_url (Union[Unset, str]):
+        orcid_sandbox_mode (Union[Unset, bool]):
+        orcid_client_id (Union[Unset, str]):
+        orcid_client_secret (Union[Unset, str]):
+        orcid_redirect_uri (Union[Unset, str]):
+        crossref_mailto (Union[Unset, str]):
+        semantic_scholar_api_key (Union[Unset, str]):
+        waldur_support_auto_assign (Union[Unset, bool]):
+        waldur_support_auto_assign_strategy (Union[Unset, str]):
+        waldur_support_sla_enabled (Union[Unset, bool]):
+        waldur_support_sla_response_hours (Union[Unset, int]):
+        waldur_support_sla_resolution_hours (Union[Unset, int]):
+        atlassian_api_url (Union[Unset, str]):
+        atlassian_username (Union[Unset, str]):
+        atlassian_password (Union[Unset, str]):
+        atlassian_email (Union[Unset, str]):
+        atlassian_token (Union[Unset, str]):
+        atlassian_personal_access_token (Union[Unset, str]):
+        atlassian_oauth2_client_id (Union[Unset, str]):
+        atlassian_oauth2_client_secret (Union[Unset, str]):
+        atlassian_oauth2_access_token (Union[Unset, str]):
+        atlassian_oauth2_token_type (Union[Unset, str]):
+        atlassian_verify_ssl (Union[Unset, bool]):
+        jira_webhook_shared_secret (Union[Unset, str]):
+        atlassian_project_id (Union[Unset, str]):
+        atlassian_default_offering_issue_type (Union[Unset, str]):
+        atlassian_excluded_attachment_types (Union[Unset, str]):
+        atlassian_affected_resource_field (Union[Unset, str]):
+        atlassian_description_template (Union[Unset, str]):
+        atlassian_summary_template (Union[Unset, str]):
+        atlassian_impact_field (Union[Unset, str]):
+        atlassian_organisation_field (Union[Unset, str]):
+        atlassian_resolution_sla_field (Union[Unset, str]):
+        atlassian_project_field (Union[Unset, str]):
+        atlassian_reporter_field (Union[Unset, str]):
+        atlassian_caller_field (Union[Unset, str]):
+        atlassian_sla_field (Union[Unset, str]):
+        atlassian_linked_issue_type (Union[Unset, str]):
+        atlassian_satisfaction_field (Union[Unset, str]):
+        atlassian_request_feedback_field (Union[Unset, str]):
+        atlassian_template_field (Union[Unset, str]):
+        atlassian_waldur_backend_id_field (Union[Unset, str]):
+        atlassian_custom_issue_field_mapping_enabled (Union[Unset, bool]):
+        atlassian_shared_username (Union[Unset, bool]):
+        atlassian_use_old_api (Union[Unset, bool]):
+        atlassian_map_waldur_users_to_servicedesk_agents (Union[Unset, bool]):
+        zammad_api_url (Union[Unset, str]):
+        zammad_token (Union[Unset, str]):
+        zammad_webhook_shared_secret (Union[Unset, str]):
+        zammad_group (Union[Unset, str]):
+        zammad_article_type (Union[Unset, ZammadArticleTypeEnum]):
+        zammad_comment_marker (Union[Unset, str]):
+        zammad_comment_prefix (Union[Unset, str]):
+        zammad_comment_cooldown_duration (Union[Unset, int]):
+        smax_api_url (Union[Unset, str]):
+        smax_tenant_id (Union[Unset, str]):
+        smax_login (Union[Unset, str]):
+        smax_password (Union[Unset, str]):
+        smax_verify_ssl (Union[Unset, bool]):
+        smax_certificate (Union[Unset, str]):
+        smax_webhook_shared_secret (Union[Unset, str]):
+        smax_organisation_field (Union[Unset, str]):
+        smax_project_field (Union[Unset, str]):
+        smax_affected_resource_field (Union[Unset, str]):
+        smax_requests_offering (Union[Unset, str]):
+        smax_seconds_to_wait (Union[Unset, int]):
+        smax_times_to_pull (Union[Unset, int]):
+        smax_creation_source_name (Union[Unset, str]):
     """
 
+    pat_enabled: Union[Unset, bool] = UNSET
+    pat_max_lifetime_days: Union[Unset, int] = UNSET
+    pat_max_tokens_per_user: Union[Unset, int] = UNSET
+    pat_max_acl_entries: Union[Unset, int] = UNSET
+    pat_max_audit_events_per_hour: Union[Unset, int] = UNSET
     site_name: Union[Unset, str] = UNSET
-    site_description: Union[Unset, str] = UNSET
     homeport_url: Union[Unset, str] = UNSET
-    rancher_username_input_label: Union[Unset, str] = UNSET
-    disclaimer_area_text: Union[Unset, str] = UNSET
-    about_us_page_enabled: Union[Unset, bool] = UNSET
-    about_us_page_content: Union[Unset, str] = UNSET
     site_email: Union[Unset, str] = UNSET
     site_phone: Union[Unset, str] = UNSET
-    currency_name: Union[Unset, str] = UNSET
-    thumbnail_size: Union[Unset, str] = UNSET
-    enable_markdown_image_upload: Union[Unset, bool] = UNSET
-    markdown_image_max_size_mb: Union[Unset, int] = UNSET
-    anonymous_user_can_view_offerings: Union[Unset, bool] = UNSET
-    show_offering_cover_image: Union[Unset, bool] = UNSET
-    restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum] = UNSET
-    service_access_mode: Union[Unset, ServiceAccessModeEnum] = UNSET
-    openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum] = UNSET
-    allow_service_provider_offering_management: Union[Unset, bool] = UNSET
-    notify_staff_about_approvals: Union[Unset, bool] = UNSET
-    notify_about_resource_change: Union[Unset, bool] = UNSET
-    disable_sending_notifications_about_resource_update: Union[Unset, bool] = UNSET
-    marketplace_landing_page: Union[Unset, str] = UNSET
-    marketplace_layout_mode: Union[Unset, MarketplaceLayoutModeEnum] = UNSET
-    marketplace_card_style: Union[Unset, MarketplaceCardStyleEnum] = UNSET
-    resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
-    enable_stale_resource_notifications: Union[Unset, bool] = UNSET
-    send_invoices_on_finalization: Union[Unset, bool] = UNSET
-    enable_issues_for_user_ssh_key_changes: Union[Unset, bool] = UNSET
-    telemetry_url: Union[Unset, str] = UNSET
-    telemetry_version: Union[Unset, int] = UNSET
-    telemetry_deployment_id: Union[Unset, str] = UNSET
-    check_for_updates: Union[Unset, bool] = UNSET
-    version_update_notification_emails: Union[Unset, str] = UNSET
-    script_run_mode: Union[Unset, ScriptRunModeEnum] = UNSET
-    docker_client: Union[Unset, str] = UNSET
-    docker_run_options: Union[Unset, str] = UNSET
-    docker_remove_container: Union[Unset, bool] = UNSET
-    docker_images: Union[Unset, str] = UNSET
-    k8s_namespace: Union[Unset, str] = UNSET
-    k8s_config_path: Union[Unset, str] = UNSET
-    k8s_job_timeout: Union[Unset, int] = UNSET
-    k8s_job_ephemeral_storage_limit: Union[Unset, str] = UNSET
-    script_pull_min_interval: Union[Unset, int] = UNSET
-    enable_strict_check_accepting_invitation: Union[Unset, bool] = UNSET
-    invitation_disable_multiple_roles: Union[Unset, bool] = UNSET
-    invitation_reminder_hours_before_expiration: Union[Unset, int] = UNSET
-    only_one_project_manager: Union[Unset, bool] = UNSET
-    default_idp: Union[BlankEnum, DefaultIdpEnum, Unset] = UNSET
-    docs_url: Union[Unset, str] = UNSET
-    docs_search_enabled: Union[Unset, bool] = UNSET
-    short_page_title: Union[Unset, str] = UNSET
-    full_page_title: Union[Unset, str] = UNSET
-    project_end_date_mandatory: Union[Unset, bool] = UNSET
-    affiliation_required_at_project_creation: Union[Unset, bool] = UNSET
-    project_name_regex: Union[Unset, str] = UNSET
-    project_name_regex_error_message: Union[Unset, str] = UNSET
-    enable_order_start_date: Union[Unset, bool] = UNSET
-    brand_color: Union[Unset, str] = UNSET
-    hero_link_label: Union[Unset, str] = UNSET
-    hero_link_url: Union[Unset, str] = UNSET
-    support_portal_url: Union[Unset, str] = UNSET
     common_footer_text: Union[Unset, str] = UNSET
     common_footer_html: Union[Unset, str] = UNSET
-    language_choices: Union[Unset, str] = UNSET
-    disable_dark_theme: Union[Unset, bool] = UNSET
-    powered_by_logo: Union[None, Unset, str] = UNSET
-    hero_image: Union[None, Unset, str] = UNSET
-    marketplace_hero_image: Union[None, Unset, str] = UNSET
-    call_management_hero_image: Union[None, Unset, str] = UNSET
-    sidebar_logo: Union[None, Unset, str] = UNSET
-    sidebar_logo_dark: Union[None, Unset, str] = UNSET
-    sidebar_logo_mobile: Union[None, Unset, str] = UNSET
-    sidebar_style: Union[Unset, SidebarStyleEnum] = UNSET
-    font_family: Union[Unset, FontFamilyEnum] = UNSET
-    login_logo: Union[None, Unset, str] = UNSET
-    login_logo_dark: Union[None, Unset, str] = UNSET
-    login_logo_multilingual: Union[Unset, "ConstanceSettingsLOGINLOGOMULTILINGUAL"] = UNSET
-    login_page_layout: Union[Unset, LoginPageLayoutEnum] = UNSET
-    login_page_video_url: Union[Unset, str] = UNSET
-    login_page_stats: Union[Unset, list[Any]] = UNSET
-    login_page_carousel_slides: Union[Unset, list[Any]] = UNSET
-    login_page_news: Union[Unset, list[Any]] = UNSET
-    favicon: Union[None, Unset, str] = UNSET
-    offering_logo_placeholder: Union[None, Unset, str] = UNSET
-    disclaimer_area_logo: Union[None, Unset, str] = UNSET
-    waldur_support_enabled: Union[Unset, bool] = UNSET
-    waldur_support_active_backend_type: Union[Unset, SupportBackendTypeEnum] = UNSET
-    waldur_support_display_request_type: Union[Unset, bool] = UNSET
-    waldur_support_issue_key_prefix: Union[Unset, str] = UNSET
-    waldur_support_provider_routing_enabled: Union[Unset, bool] = UNSET
-    waldur_support_auto_assign: Union[Unset, bool] = UNSET
-    waldur_support_auto_assign_strategy: Union[Unset, str] = UNSET
-    waldur_support_sla_enabled: Union[Unset, bool] = UNSET
-    waldur_support_sla_response_hours: Union[Unset, int] = UNSET
-    waldur_support_sla_resolution_hours: Union[Unset, int] = UNSET
-    atlassian_map_waldur_users_to_servicedesk_agents: Union[Unset, bool] = UNSET
-    atlassian_api_url: Union[Unset, str] = UNSET
-    atlassian_username: Union[Unset, str] = UNSET
-    atlassian_password: Union[Unset, str] = UNSET
-    atlassian_email: Union[Unset, str] = UNSET
-    atlassian_use_old_api: Union[Unset, bool] = UNSET
-    atlassian_token: Union[Unset, str] = UNSET
-    atlassian_personal_access_token: Union[Unset, str] = UNSET
-    atlassian_oauth2_client_id: Union[Unset, str] = UNSET
-    atlassian_oauth2_client_secret: Union[Unset, str] = UNSET
-    atlassian_oauth2_access_token: Union[Unset, str] = UNSET
-    atlassian_oauth2_token_type: Union[Unset, str] = UNSET
-    atlassian_verify_ssl: Union[Unset, bool] = UNSET
-    atlassian_project_id: Union[Unset, str] = UNSET
-    atlassian_shared_username: Union[Unset, bool] = UNSET
-    atlassian_custom_issue_field_mapping_enabled: Union[Unset, bool] = UNSET
-    atlassian_default_offering_issue_type: Union[Unset, str] = UNSET
-    atlassian_excluded_attachment_types: Union[Unset, str] = UNSET
-    atlassian_description_template: Union[Unset, str] = UNSET
-    atlassian_summary_template: Union[Unset, str] = UNSET
-    atlassian_affected_resource_field: Union[Unset, str] = UNSET
-    atlassian_impact_field: Union[Unset, str] = UNSET
-    atlassian_organisation_field: Union[Unset, str] = UNSET
-    atlassian_resolution_sla_field: Union[Unset, str] = UNSET
-    atlassian_project_field: Union[Unset, str] = UNSET
-    atlassian_reporter_field: Union[Unset, str] = UNSET
-    atlassian_caller_field: Union[Unset, str] = UNSET
-    atlassian_sla_field: Union[Unset, str] = UNSET
-    atlassian_linked_issue_type: Union[Unset, str] = UNSET
-    atlassian_satisfaction_field: Union[Unset, str] = UNSET
-    atlassian_request_feedback_field: Union[Unset, str] = UNSET
-    atlassian_template_field: Union[Unset, str] = UNSET
-    atlassian_waldur_backend_id_field: Union[Unset, str] = UNSET
-    jira_webhook_shared_secret: Union[Unset, str] = UNSET
-    zammad_api_url: Union[Unset, str] = UNSET
-    zammad_token: Union[Unset, str] = UNSET
-    zammad_group: Union[Unset, str] = UNSET
-    zammad_article_type: Union[Unset, ZammadArticleTypeEnum] = UNSET
-    zammad_comment_marker: Union[Unset, str] = UNSET
-    zammad_comment_prefix: Union[Unset, str] = UNSET
-    zammad_comment_cooldown_duration: Union[Unset, int] = UNSET
-    zammad_webhook_shared_secret: Union[Unset, str] = UNSET
-    smax_api_url: Union[Unset, str] = UNSET
-    smax_tenant_id: Union[Unset, str] = UNSET
-    smax_login: Union[Unset, str] = UNSET
-    smax_password: Union[Unset, str] = UNSET
-    smax_organisation_field: Union[Unset, str] = UNSET
-    smax_project_field: Union[Unset, str] = UNSET
-    smax_affected_resource_field: Union[Unset, str] = UNSET
-    smax_times_to_pull: Union[Unset, int] = UNSET
-    smax_seconds_to_wait: Union[Unset, int] = UNSET
-    smax_creation_source_name: Union[Unset, str] = UNSET
-    smax_requests_offering: Union[Unset, str] = UNSET
-    smax_verify_ssl: Union[Unset, bool] = UNSET
-    smax_certificate: Union[Unset, str] = UNSET
-    smax_webhook_shared_secret: Union[Unset, str] = UNSET
-    enable_mock_service_account_backend: Union[Unset, bool] = UNSET
-    enable_mock_course_account_backend: Union[Unset, bool] = UNSET
-    proposal_review_duration: Union[Unset, int] = UNSET
-    proposal_dashboard_reviews_due_within_days: Union[Unset, int] = UNSET
-    orcid_client_id: Union[Unset, str] = UNSET
-    orcid_client_secret: Union[Unset, str] = UNSET
-    orcid_redirect_uri: Union[Unset, str] = UNSET
-    orcid_api_url: Union[Unset, str] = UNSET
-    orcid_auth_url: Union[Unset, str] = UNSET
-    orcid_sandbox_mode: Union[Unset, bool] = UNSET
-    semantic_scholar_api_key: Union[Unset, str] = UNSET
-    crossref_mailto: Union[Unset, str] = UNSET
-    reviewer_profiles_enabled: Union[Unset, bool] = UNSET
-    reviewer_publication_requires_approval: Union[Unset, bool] = UNSET
-    coi_detection_enabled: Union[Unset, bool] = UNSET
-    coi_disclosure_required: Union[Unset, bool] = UNSET
-    automated_matching_enabled: Union[Unset, bool] = UNSET
-    user_table_columns: Union[Unset, str] = UNSET
-    auto_approve_user_tos: Union[Unset, bool] = UNSET
-    freeipa_enabled: Union[Unset, bool] = UNSET
-    freeipa_hostname: Union[Unset, str] = UNSET
-    freeipa_username: Union[Unset, str] = UNSET
-    freeipa_password: Union[Unset, str] = UNSET
-    freeipa_verify_ssl: Union[Unset, bool] = UNSET
-    freeipa_username_prefix: Union[Unset, str] = UNSET
-    freeipa_groupname_prefix: Union[Unset, str] = UNSET
-    freeipa_blacklisted_usernames: Union[Unset, list[str]] = UNSET
-    freeipa_group_synchronization_enabled: Union[Unset, bool] = UNSET
-    scim_membership_sync_enabled: Union[Unset, bool] = UNSET
-    s3_browser_allowed_endpoints: Union[Unset, str] = UNSET
-    s3_browser_verify_tls: Union[Unset, bool] = UNSET
-    s3_browser_max_upload_size_mb: Union[Unset, int] = UNSET
-    scim_api_url: Union[Unset, str] = UNSET
-    scim_api_key: Union[Unset, str] = UNSET
-    scim_urn_namespace: Union[Unset, str] = UNSET
-    scim_inbound_enabled: Union[Unset, bool] = UNSET
-    scim_inbound_source_name: Union[Unset, str] = UNSET
-    scim_inbound_allowed_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
-    scim_inbound_ssh_keys_enabled: Union[Unset, bool] = UNSET
-    scim_user_match_waldur_attribute: Union[Unset, ScimUserMatchAttributeEnum] = UNSET
-    scim_user_match_scim_attribute: Union[Unset, str] = UNSET
-    sram_integration_enabled: Union[Unset, bool] = UNSET
-    sram_placeholder_role_template: Union[Unset, str] = UNSET
-    scim_pull_api_url: Union[Unset, str] = UNSET
-    scim_pull_api_key: Union[Unset, str] = UNSET
-    scim_pull_source_name: Union[Unset, str] = UNSET
-    keycloak_icon: Union[None, Unset, str] = UNSET
-    countries: Union[Unset, list[str]] = UNSET
+    short_page_title: Union[Unset, str] = UNSET
+    full_page_title: Union[Unset, str] = UNSET
+    site_description: Union[Unset, str] = UNSET
+    rancher_username_input_label: Union[Unset, str] = UNSET
+    disclaimer_area_text: Union[Unset, str] = UNSET
+    api_token_max_lifetime_minutes: Union[Unset, int] = UNSET
+    reauthentication_grant_lifetime_seconds: Union[Unset, int] = UNSET
+    reauthentication_reveal_reuse_seconds: Union[Unset, int] = UNSET
+    password_failures_per_address_limit: Union[Unset, int] = UNSET
+    password_failures_per_address_window_minutes: Union[Unset, int] = UNSET
+    password_failures_per_address_cooloff_minutes: Union[Unset, int] = UNSET
     oidc_introspection_url: Union[Unset, str] = UNSET
     oidc_client_id: Union[Unset, str] = UNSET
     oidc_client_secret: Union[Unset, str] = UNSET
     oidc_user_field: Union[Unset, str] = UNSET
     oidc_cache_timeout: Union[Unset, int] = UNSET
     oidc_registration_method: Union[Unset, str] = UNSET
-    oidc_access_token_enabled: Union[Unset, bool] = UNSET
-    oidc_block_creation_of_uninvited_users: Union[Unset, bool] = UNSET
-    oidc_block_creation_of_uninvited_users_response_message: Union[Unset, str] = UNSET
-    oidc_blocked_login_response_message: Union[Unset, str] = UNSET
-    oidc_allowed_user_email_patterns: Union[Unset, list[str]] = UNSET
-    oidc_matchmaking_by_email: Union[Unset, bool] = UNSET
-    oidc_default_logout_url: Union[Unset, str] = UNSET
-    deactivate_user_if_no_roles: Union[Unset, bool] = UNSET
-    waldur_auth_social_role_claim: Union[Unset, str] = UNSET
-    remote_eduteams_refresh_token: Union[Unset, str] = UNSET
-    default_offering_user_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
-    default_call_user_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
-    default_proposal_required_fields: Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]] = UNSET
-    default_proposal_hidden_fields: Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]] = UNSET
-    invitation_allowed_fields: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
     enabled_user_profile_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
     mandatory_user_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
     enforce_mandatory_user_attributes: Union[Unset, bool] = UNSET
-    maintenance_announcement_notify_before_minutes: Union[Unset, int] = UNSET
-    maintenance_announcement_trailing_buffer_minutes: Union[Unset, int] = UNSET
+    user_revision_retention_days: Union[Unset, int] = UNSET
+    user_revision_keep_minimum: Union[Unset, int] = UNSET
+    docs_url: Union[Unset, str] = UNSET
+    hero_link_label: Union[Unset, str] = UNSET
+    hero_link_url: Union[Unset, str] = UNSET
+    support_portal_url: Union[Unset, str] = UNSET
+    sidebar_style: Union[Unset, SidebarStyleEnum] = UNSET
+    font_family: Union[Unset, FontFamilyEnum] = UNSET
+    brand_color: Union[Unset, str] = UNSET
+    disable_dark_theme: Union[Unset, bool] = UNSET
+    language_choices: Union[Unset, str] = UNSET
+    enabled_reporting_screens: Union[Unset, list[Union[BlankEnum, ReportingScreenEnum]]] = UNSET
+    user_table_columns: Union[Unset, str] = UNSET
+    service_access_mode: Union[Unset, ServiceAccessModeEnum] = UNSET
+    sidebar_logo: Union[None, Unset, str] = UNSET
+    sidebar_logo_mobile: Union[None, Unset, str] = UNSET
+    sidebar_logo_dark: Union[None, Unset, str] = UNSET
+    powered_by_logo: Union[None, Unset, str] = UNSET
+    hero_image: Union[None, Unset, str] = UNSET
+    marketplace_hero_image: Union[None, Unset, str] = UNSET
+    call_management_hero_image: Union[None, Unset, str] = UNSET
+    login_logo: Union[None, Unset, str] = UNSET
+    login_logo_dark: Union[None, Unset, str] = UNSET
+    login_logo_multilingual: Union[Unset, "ConstanceSettingsLOGINLOGOMULTILINGUAL"] = UNSET
+    favicon: Union[None, Unset, str] = UNSET
+    offering_logo_placeholder: Union[None, Unset, str] = UNSET
+    keycloak_icon: Union[None, Unset, str] = UNSET
+    disclaimer_area_logo: Union[None, Unset, str] = UNSET
+    login_page_layout: Union[Unset, LoginPageLayoutEnum] = UNSET
+    login_page_video_url: Union[Unset, str] = UNSET
+    login_page_stats: Union[Unset, list[Any]] = UNSET
+    login_page_carousel_slides: Union[Unset, list[Any]] = UNSET
+    login_page_news: Union[Unset, list[Any]] = UNSET
+    about_us_page_enabled: Union[Unset, bool] = UNSET
+    about_us_page_content: Union[Unset, str] = UNSET
+    table_growth_monitoring_enabled: Union[Unset, bool] = UNSET
+    table_growth_weekly_threshold_percent: Union[Unset, int] = UNSET
+    table_growth_monthly_threshold_percent: Union[Unset, int] = UNSET
+    table_growth_retention_days: Union[Unset, int] = UNSET
+    table_growth_min_size_bytes: Union[Unset, int] = UNSET
+    check_for_updates: Union[Unset, bool] = UNSET
+    version_update_notification_emails: Union[Unset, str] = UNSET
+    federated_identity_sync_enabled: Union[Unset, bool] = UNSET
+    federated_identity_sync_allowed_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
+    federated_identity_authoritative_isd: Union[Unset, str] = UNSET
+    federated_identity_locked_fields: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
+    federated_identity_deactivation_policy: Union[Unset, IdentityDeactivationPolicyEnum] = UNSET
+    notify_about_resource_change: Union[Unset, bool] = UNSET
     notifications_match_by_address: Union[Unset, bool] = UNSET
-    enforce_user_consent_for_offerings: Union[Unset, bool] = UNSET
-    enforce_offering_user_profile_completeness: Union[Unset, bool] = UNSET
-    offering_user_stuck_after_hours: Union[Unset, int] = UNSET
-    disabled_offering_types: Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]] = UNSET
+    event_consumer_ephemeral_idle_hours: Union[Unset, int] = UNSET
+    user_data_access_logging_enabled: Union[Unset, bool] = UNSET
+    user_data_access_log_retention_days: Union[Unset, int] = UNSET
+    user_data_access_log_self_access: Union[Unset, bool] = UNSET
+    system_log_enabled: Union[Unset, bool] = UNSET
+    system_log_max_rows_per_source: Union[Unset, int] = UNSET
     onboarding_validation_methods: Union[Unset, list[Union[BlankEnum, OnboardingValidationEnum]]] = UNSET
     onboarding_verification_expiry_hours: Union[Unset, int] = UNSET
-    operator_report_emails: Union[Unset, str] = UNSET
-    operator_report_day_of_week: Union[Unset, OperatorReportDayOfWeekEnum] = UNSET
-    operator_report_max_email_size_mb: Union[Unset, int] = UNSET
     onboarding_notification_emails: Union[Unset, str] = UNSET
     onboarding_ariregister_base_url: Union[Unset, str] = UNSET
     onboarding_ariregister_username: Union[Unset, str] = UNSET
@@ -674,31 +526,120 @@ class ConstanceSettings:
     onboarding_dnb_token_url: Union[Unset, str] = UNSET
     onboarding_dnb_client_id: Union[Unset, str] = UNSET
     onboarding_dnb_client_secret: Union[Unset, str] = UNSET
-    ai_assistant_enabled: Union[Unset, bool] = UNSET
-    ai_assistant_enabled_roles: Union[Unset, AiAssistantEnabledRolesEnum] = UNSET
-    ai_assistant_backend_type: Union[Unset, str] = UNSET
-    ai_assistant_api_url: Union[Unset, str] = UNSET
-    ai_assistant_api_token: Union[Unset, str] = UNSET
-    ai_assistant_model: Union[Unset, str] = UNSET
-    ai_assistant_completion_kwargs: Union[Unset, str] = UNSET
-    ai_assistant_token_limit_daily: Union[Unset, int] = UNSET
-    ai_assistant_token_limit_weekly: Union[Unset, int] = UNSET
-    ai_assistant_token_limit_monthly: Union[Unset, int] = UNSET
-    ai_assistant_global_daily_token_budget: Union[Unset, int] = UNSET
-    ai_assistant_global_requests_per_minute: Union[Unset, int] = UNSET
-    ai_assistant_session_retention_days: Union[Unset, int] = UNSET
-    ai_assistant_history_limit: Union[Unset, int] = UNSET
-    ai_assistant_stream_timeout_seconds: Union[Unset, int] = UNSET
-    ai_assistant_show_reasoning: Union[Unset, bool] = UNSET
-    ai_assistant_injection_allowlist: Union[Unset, str] = UNSET
-    ai_assistant_name: Union[Unset, str] = UNSET
-    ai_assistant_system_prompt_custom_instructions: Union[Unset, str] = UNSET
-    anonymous_chat_user_slug_salt: Union[Unset, str] = UNSET
-    anonymous_chat_feedback_token_secret: Union[Unset, str] = UNSET
-    anonymous_chat_catalog_max_entries: Union[Unset, int] = UNSET
-    anonymous_chat_review_enabled: Union[Unset, bool] = UNSET
-    anonymous_chat_review_daily_token_budget: Union[Unset, int] = UNSET
-    anonymous_chat_artifact_retention_days: Union[Unset, int] = UNSET
+    deactivate_user_if_no_roles: Union[Unset, bool] = UNSET
+    invitation_disable_multiple_roles: Union[Unset, bool] = UNSET
+    only_one_project_manager: Union[Unset, bool] = UNSET
+    project_name_regex: Union[Unset, str] = UNSET
+    project_name_regex_error_message: Union[Unset, str] = UNSET
+    project_end_date_mandatory: Union[Unset, bool] = UNSET
+    affiliation_required_at_project_creation: Union[Unset, bool] = UNSET
+    enable_project_digest: Union[Unset, bool] = UNSET
+    countries: Union[Unset, list[str]] = UNSET
+    vat_taxation_enabled: Union[Unset, bool] = UNSET
+    ssh_key_allowed_types: Union[Unset, list[Union[BlankEnum, SshKeyTypeEnum]]] = UNSET
+    ssh_key_min_rsa_key_size: Union[Unset, int] = UNSET
+    operator_report_emails: Union[Unset, str] = UNSET
+    operator_report_day_of_week: Union[Unset, OperatorReportDayOfWeekEnum] = UNSET
+    operator_report_max_email_size_mb: Union[Unset, int] = UNSET
+    user_actions_enabled: Union[Unset, bool] = UNSET
+    user_actions_pending_order_hours: Union[Unset, int] = UNSET
+    user_actions_high_urgency_notification: Union[Unset, bool] = UNSET
+    user_actions_notification_threshold: Union[Unset, int] = UNSET
+    user_actions_execution_retention_days: Union[Unset, int] = UNSET
+    user_actions_default_expiration_reminders: Union[Unset, list[str]] = UNSET
+    enable_strict_check_accepting_invitation: Union[Unset, bool] = UNSET
+    invitation_reminder_hours_before_expiration: Union[Unset, int] = UNSET
+    invitation_allowed_fields: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
+    oidc_matchmaking_by_email: Union[Unset, bool] = UNSET
+    scim_membership_sync_enabled: Union[Unset, bool] = UNSET
+    scim_api_url: Union[Unset, str] = UNSET
+    scim_api_key: Union[Unset, str] = UNSET
+    scim_urn_namespace: Union[Unset, str] = UNSET
+    scim_inbound_enabled: Union[Unset, bool] = UNSET
+    scim_inbound_source_name: Union[Unset, str] = UNSET
+    scim_inbound_allowed_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
+    scim_inbound_ssh_keys_enabled: Union[Unset, bool] = UNSET
+    scim_user_match_waldur_attribute: Union[Unset, ScimUserMatchAttributeEnum] = UNSET
+    scim_user_match_scim_attribute: Union[Unset, str] = UNSET
+    scim_pull_api_url: Union[Unset, str] = UNSET
+    scim_pull_api_key: Union[Unset, str] = UNSET
+    scim_pull_source_name: Union[Unset, str] = UNSET
+    default_idp: Union[BlankEnum, DefaultIdpEnum, Unset] = UNSET
+    auto_approve_user_tos: Union[Unset, bool] = UNSET
+    oidc_block_creation_of_uninvited_users: Union[Unset, bool] = UNSET
+    oidc_block_creation_of_uninvited_users_response_message: Union[Unset, str] = UNSET
+    oidc_allowed_user_email_patterns: Union[Unset, list[str]] = UNSET
+    oidc_blocked_login_response_message: Union[Unset, str] = UNSET
+    oidc_default_logout_url: Union[Unset, str] = UNSET
+    waldur_auth_social_role_claim: Union[Unset, str] = UNSET
+    oidc_access_token_enabled: Union[Unset, bool] = UNSET
+    remote_eduteams_refresh_token: Union[Unset, str] = UNSET
+    firecrest_allowed_api_urls: Union[Unset, str] = UNSET
+    slurm_monitor_allowed_api_urls: Union[Unset, str] = UNSET
+    oidc_token_max_idle_days: Union[Unset, int] = UNSET
+    freeipa_enabled: Union[Unset, bool] = UNSET
+    freeipa_username_prefix: Union[Unset, str] = UNSET
+    freeipa_groupname_prefix: Union[Unset, str] = UNSET
+    freeipa_blacklisted_usernames: Union[Unset, list[str]] = UNSET
+    freeipa_group_synchronization_enabled: Union[Unset, bool] = UNSET
+    freeipa_hostname: Union[Unset, str] = UNSET
+    freeipa_username: Union[Unset, str] = UNSET
+    freeipa_password: Union[Unset, str] = UNSET
+    freeipa_verify_ssl: Union[Unset, bool] = UNSET
+    mcp_enabled: Union[Unset, bool] = UNSET
+    mcp_resource_urls: Union[Unset, str] = UNSET
+    openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum] = UNSET
+    openstack_log_calls_enabled: Union[Unset, bool] = UNSET
+    openstack_log_calls_threshold_ms: Union[Unset, int] = UNSET
+    sram_integration_enabled: Union[Unset, bool] = UNSET
+    sram_placeholder_role_template: Union[Unset, str] = UNSET
+    arrow_auto_reconciliation: Union[Unset, bool] = UNSET
+    arrow_consumption_sync_enabled: Union[Unset, bool] = UNSET
+    feedback_screenshot_retention_days: Union[Unset, int] = UNSET
+    send_invoices_on_finalization: Union[Unset, bool] = UNSET
+    affiliates_enabled: Union[Unset, bool] = UNSET
+    vat_oss_enabled: Union[Unset, bool] = UNSET
+    currency_name: Union[Unset, str] = UNSET
+    marketplace_landing_page: Union[Unset, str] = UNSET
+    marketplace_layout_mode: Union[Unset, MarketplaceLayoutModeEnum] = UNSET
+    marketplace_card_style: Union[Unset, MarketplaceCardStyleEnum] = UNSET
+    anonymous_user_can_view_offerings: Union[Unset, bool] = UNSET
+    restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum] = UNSET
+    enforce_user_consent_for_offerings: Union[Unset, bool] = UNSET
+    disabled_offering_types: Union[Unset, list[Union[BlankEnum, OfferingTypeEnum]]] = UNSET
+    telemetry_url: Union[Unset, str] = UNSET
+    telemetry_version: Union[Unset, int] = UNSET
+    telemetry_deployment_id: Union[Unset, str] = UNSET
+    s3_browser_allowed_endpoints: Union[Unset, str] = UNSET
+    s3_browser_verify_tls: Union[Unset, bool] = UNSET
+    s3_browser_max_upload_size_mb: Union[Unset, int] = UNSET
+    waldur_support_enabled: Union[Unset, bool] = UNSET
+    waldur_support_active_backend_type: Union[Unset, SupportBackendTypeEnum] = UNSET
+    waldur_support_display_request_type: Union[Unset, bool] = UNSET
+    waldur_support_issue_key_prefix: Union[Unset, str] = UNSET
+    waldur_support_provider_routing_enabled: Union[Unset, bool] = UNSET
+    enable_issues_for_user_ssh_key_changes: Union[Unset, bool] = UNSET
+    enforce_offering_user_profile_completeness: Union[Unset, bool] = UNSET
+    offering_user_stuck_after_hours: Union[Unset, int] = UNSET
+    enable_mock_service_account_backend: Union[Unset, bool] = UNSET
+    enable_mock_course_account_backend: Union[Unset, bool] = UNSET
+    show_offering_cover_image: Union[Unset, bool] = UNSET
+    allow_service_provider_offering_management: Union[Unset, bool] = UNSET
+    thumbnail_size: Union[Unset, str] = UNSET
+    enable_markdown_image_upload: Union[Unset, bool] = UNSET
+    markdown_image_max_size_mb: Union[Unset, int] = UNSET
+    default_offering_user_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
+    enable_order_start_date: Union[Unset, bool] = UNSET
+    notify_staff_about_approvals: Union[Unset, bool] = UNSET
+    posix_id_pool_utilization_threshold: Union[Unset, int] = UNSET
+    disable_sending_notifications_about_resource_update: Union[Unset, bool] = UNSET
+    enable_stale_resource_notifications: Union[Unset, bool] = UNSET
+    resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
+    software_catalog_update_existing_packages: Union[Unset, bool] = UNSET
+    software_catalog_cleanup_enabled: Union[Unset, bool] = UNSET
+    software_catalog_retention_days: Union[Unset, int] = UNSET
+    software_catalog_push_max_entries: Union[Unset, int] = UNSET
+    software_catalog_push_max_catalogs: Union[Unset, int] = UNSET
     software_catalog_eessi_update_enabled: Union[Unset, bool] = UNSET
     software_catalog_eessi_version: Union[Unset, str] = UNSET
     software_catalog_eessi_api_url: Union[Unset, str] = UNSET
@@ -706,607 +647,204 @@ class ConstanceSettings:
     software_catalog_spack_update_enabled: Union[Unset, bool] = UNSET
     software_catalog_spack_version: Union[Unset, str] = UNSET
     software_catalog_spack_data_url: Union[Unset, str] = UNSET
-    software_catalog_update_existing_packages: Union[Unset, bool] = UNSET
-    software_catalog_cleanup_enabled: Union[Unset, bool] = UNSET
-    software_catalog_retention_days: Union[Unset, int] = UNSET
-    software_catalog_push_max_entries: Union[Unset, int] = UNSET
-    software_catalog_push_max_catalogs: Union[Unset, int] = UNSET
-    system_log_enabled: Union[Unset, bool] = UNSET
-    system_log_max_rows_per_source: Union[Unset, int] = UNSET
-    table_growth_monitoring_enabled: Union[Unset, bool] = UNSET
-    table_growth_weekly_threshold_percent: Union[Unset, int] = UNSET
-    table_growth_monthly_threshold_percent: Union[Unset, int] = UNSET
-    table_growth_retention_days: Union[Unset, int] = UNSET
-    table_growth_min_size_bytes: Union[Unset, int] = UNSET
-    user_revision_retention_days: Union[Unset, int] = UNSET
-    user_revision_keep_minimum: Union[Unset, int] = UNSET
-    user_actions_enabled: Union[Unset, bool] = UNSET
-    user_actions_pending_order_hours: Union[Unset, int] = UNSET
-    user_actions_high_urgency_notification: Union[Unset, bool] = UNSET
-    user_actions_notification_threshold: Union[Unset, int] = UNSET
-    user_actions_execution_retention_days: Union[Unset, int] = UNSET
-    user_actions_default_expiration_reminders: Union[Unset, list[str]] = UNSET
-    openstack_log_calls_enabled: Union[Unset, bool] = UNSET
-    openstack_log_calls_threshold_ms: Union[Unset, int] = UNSET
-    user_data_access_logging_enabled: Union[Unset, bool] = UNSET
-    user_data_access_log_retention_days: Union[Unset, int] = UNSET
-    user_data_access_log_self_access: Union[Unset, bool] = UNSET
-    arrow_auto_reconciliation: Union[Unset, bool] = UNSET
-    arrow_consumption_sync_enabled: Union[Unset, bool] = UNSET
+    usage_poll_record_retention_months: Union[Unset, int] = UNSET
+    ai_assistant_enabled: Union[Unset, bool] = UNSET
+    ai_assistant_enabled_roles: Union[Unset, AiAssistantEnabledRolesEnum] = UNSET
+    ai_assistant_name: Union[Unset, str] = UNSET
+    ai_assistant_system_prompt_custom_instructions: Union[Unset, str] = UNSET
+    docs_search_enabled: Union[Unset, bool] = UNSET
+    ai_assistant_api_url: Union[Unset, str] = UNSET
+    ai_assistant_api_token: Union[Unset, str] = UNSET
+    ai_assistant_backend_type: Union[Unset, str] = UNSET
+    ai_assistant_model: Union[Unset, str] = UNSET
+    ai_assistant_completion_kwargs: Union[Unset, str] = UNSET
+    ai_assistant_stream_timeout_seconds: Union[Unset, int] = UNSET
+    ai_assistant_show_reasoning: Union[Unset, bool] = UNSET
+    ai_assistant_token_limit_daily: Union[Unset, int] = UNSET
+    ai_assistant_token_limit_weekly: Union[Unset, int] = UNSET
+    ai_assistant_token_limit_monthly: Union[Unset, int] = UNSET
+    ai_assistant_global_daily_token_budget: Union[Unset, int] = UNSET
+    ai_assistant_global_requests_per_minute: Union[Unset, int] = UNSET
+    ai_assistant_history_limit: Union[Unset, int] = UNSET
+    ai_assistant_session_retention_days: Union[Unset, int] = UNSET
+    ai_assistant_injection_allowlist: Union[Unset, str] = UNSET
+    anonymous_chat_catalog_max_entries: Union[Unset, int] = UNSET
+    anonymous_chat_review_enabled: Union[Unset, bool] = UNSET
+    anonymous_chat_review_daily_token_budget: Union[Unset, int] = UNSET
+    anonymous_chat_artifact_retention_days: Union[Unset, int] = UNSET
+    anonymous_chat_user_slug_salt: Union[Unset, str] = UNSET
+    anonymous_chat_feedback_token_secret: Union[Unset, str] = UNSET
     metrics_late_data_days: Union[Unset, int] = UNSET
     metrics_max_series_per_resource_metric: Union[Unset, int] = UNSET
     metrics_max_points_per_request: Union[Unset, int] = UNSET
     metrics_max_otlp_body_bytes: Union[Unset, int] = UNSET
     metrics_default_retention_policy: Union[Unset, str] = UNSET
     metrics_archive_grace_days: Union[Unset, int] = UNSET
-    usage_poll_record_retention_months: Union[Unset, int] = UNSET
-    slurm_policy_evaluation_log_retention_days: Union[Unset, int] = UNSET
-    slurm_policy_command_history_retention_days: Union[Unset, int] = UNSET
-    slurm_policy_command_history_max_per_resource: Union[Unset, int] = UNSET
-    firecrest_allowed_api_urls: Union[Unset, str] = UNSET
-    slurm_monitor_allowed_api_urls: Union[Unset, str] = UNSET
-    oidc_token_max_idle_days: Union[Unset, int] = UNSET
-    federated_identity_sync_enabled: Union[Unset, bool] = UNSET
-    federated_identity_sync_allowed_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
-    federated_identity_authoritative_isd: Union[Unset, str] = UNSET
-    federated_identity_locked_fields: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
-    federated_identity_deactivation_policy: Union[Unset, IdentityDeactivationPolicyEnum] = UNSET
-    enable_project_digest: Union[Unset, bool] = UNSET
-    ssh_key_allowed_types: Union[Unset, list[Union[BlankEnum, SshKeyTypeEnum]]] = UNSET
-    ssh_key_min_rsa_key_size: Union[Unset, int] = UNSET
-    enabled_reporting_screens: Union[Unset, list[Union[BlankEnum, ReportingScreenEnum]]] = UNSET
-    posix_id_pool_utilization_threshold: Union[Unset, int] = UNSET
-    affiliates_enabled: Union[Unset, bool] = UNSET
-    vat_taxation_enabled: Union[Unset, bool] = UNSET
-    vat_oss_enabled: Union[Unset, bool] = UNSET
+    script_run_mode: Union[Unset, ScriptRunModeEnum] = UNSET
+    script_pull_min_interval: Union[Unset, int] = UNSET
+    docker_client: Union[Unset, str] = UNSET
+    docker_run_options: Union[Unset, str] = UNSET
+    docker_remove_container: Union[Unset, bool] = UNSET
+    docker_images: Union[Unset, str] = UNSET
+    k8s_namespace: Union[Unset, str] = UNSET
+    k8s_config_path: Union[Unset, str] = UNSET
+    k8s_job_timeout: Union[Unset, int] = UNSET
+    k8s_job_ephemeral_storage_limit: Union[Unset, str] = UNSET
+    site_agent_log_max_rows_per_identity: Union[Unset, int] = UNSET
     matrix_enabled: Union[Unset, bool] = UNSET
     matrix_chat_notifications_enabled: Union[Unset, bool] = UNSET
     matrix_auto_create_project_rooms: Union[Unset, bool] = UNSET
-    matrix_homeserver_url: Union[Unset, str] = UNSET
-    matrix_homeserver_public_url: Union[Unset, str] = UNSET
-    matrix_homeserver_domain: Union[Unset, str] = UNSET
-    matrix_appservice_as_token: Union[Unset, str] = UNSET
-    matrix_appservice_hs_token: Union[Unset, str] = UNSET
-    matrix_appservice_sender_localpart: Union[Unset, str] = UNSET
     matrix_tokens_managed_by: Union[Unset, str] = UNSET
     matrix_history_export_enabled: Union[Unset, bool] = UNSET
     matrix_export_media: Union[Unset, bool] = UNSET
+    matrix_history_export_retention_days: Union[Unset, int] = UNSET
     matrix_ticket_context_messages: Union[Unset, int] = UNSET
     matrix_ticket_draft_ttl_minutes: Union[Unset, int] = UNSET
-    matrix_history_export_retention_days: Union[Unset, int] = UNSET
     matrix_chat_mail_morning_hour: Union[Unset, int] = UNSET
-    matrix_user_registration_secret: Union[Unset, str] = UNSET
     matrix_user_id_format: Union[Unset, str] = UNSET
     matrix_external_login_method: Union[Unset, MatrixExternalLoginMethodEnum] = UNSET
     matrix_sso_registration_method: Union[Unset, str] = UNSET
+    matrix_homeserver_url: Union[Unset, str] = UNSET
+    matrix_homeserver_public_url: Union[Unset, str] = UNSET
+    matrix_homeserver_domain: Union[Unset, str] = UNSET
+    matrix_appservice_sender_localpart: Union[Unset, str] = UNSET
+    matrix_appservice_as_token: Union[Unset, str] = UNSET
+    matrix_appservice_hs_token: Union[Unset, str] = UNSET
+    matrix_user_registration_secret: Union[Unset, str] = UNSET
     matrix_livekit_key: Union[Unset, str] = UNSET
     matrix_livekit_secret: Union[Unset, str] = UNSET
     matrix_livekit_url: Union[Unset, str] = UNSET
     matrix_livekit_public_url: Union[Unset, str] = UNSET
-    site_agent_log_max_rows_per_identity: Union[Unset, int] = UNSET
-    feedback_screenshot_retention_days: Union[Unset, int] = UNSET
-    api_token_max_lifetime_minutes: Union[Unset, int] = UNSET
-    password_failures_per_address_limit: Union[Unset, int] = UNSET
-    password_failures_per_address_window_minutes: Union[Unset, int] = UNSET
-    password_failures_per_address_cooloff_minutes: Union[Unset, int] = UNSET
-    reauthentication_grant_lifetime_seconds: Union[Unset, int] = UNSET
-    reauthentication_reveal_reuse_seconds: Union[Unset, int] = UNSET
-    mcp_enabled: Union[Unset, bool] = UNSET
-    mcp_resource_urls: Union[Unset, str] = UNSET
-    event_consumer_ephemeral_idle_hours: Union[Unset, int] = UNSET
-    pat_enabled: Union[Unset, bool] = UNSET
-    pat_max_lifetime_days: Union[Unset, int] = UNSET
-    pat_max_tokens_per_user: Union[Unset, int] = UNSET
-    pat_max_acl_entries: Union[Unset, int] = UNSET
-    pat_max_audit_events_per_hour: Union[Unset, int] = UNSET
+    maintenance_announcement_notify_before_minutes: Union[Unset, int] = UNSET
+    maintenance_announcement_trailing_buffer_minutes: Union[Unset, int] = UNSET
+    slurm_policy_evaluation_log_retention_days: Union[Unset, int] = UNSET
+    slurm_policy_command_history_retention_days: Union[Unset, int] = UNSET
+    slurm_policy_command_history_max_per_resource: Union[Unset, int] = UNSET
+    proposal_review_duration: Union[Unset, int] = UNSET
+    proposal_dashboard_reviews_due_within_days: Union[Unset, int] = UNSET
+    default_proposal_required_fields: Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]] = UNSET
+    default_proposal_hidden_fields: Union[Unset, list[Union[BlankEnum, ProposalConfigurableFieldEnum]]] = UNSET
+    default_call_user_attributes: Union[Unset, list[Union[BlankEnum, UserAttributeEnum]]] = UNSET
+    reviewer_profiles_enabled: Union[Unset, bool] = UNSET
+    reviewer_publication_requires_approval: Union[Unset, bool] = UNSET
+    coi_detection_enabled: Union[Unset, bool] = UNSET
+    coi_disclosure_required: Union[Unset, bool] = UNSET
+    automated_matching_enabled: Union[Unset, bool] = UNSET
+    orcid_api_url: Union[Unset, str] = UNSET
+    orcid_auth_url: Union[Unset, str] = UNSET
+    orcid_sandbox_mode: Union[Unset, bool] = UNSET
+    orcid_client_id: Union[Unset, str] = UNSET
+    orcid_client_secret: Union[Unset, str] = UNSET
+    orcid_redirect_uri: Union[Unset, str] = UNSET
+    crossref_mailto: Union[Unset, str] = UNSET
+    semantic_scholar_api_key: Union[Unset, str] = UNSET
+    waldur_support_auto_assign: Union[Unset, bool] = UNSET
+    waldur_support_auto_assign_strategy: Union[Unset, str] = UNSET
+    waldur_support_sla_enabled: Union[Unset, bool] = UNSET
+    waldur_support_sla_response_hours: Union[Unset, int] = UNSET
+    waldur_support_sla_resolution_hours: Union[Unset, int] = UNSET
+    atlassian_api_url: Union[Unset, str] = UNSET
+    atlassian_username: Union[Unset, str] = UNSET
+    atlassian_password: Union[Unset, str] = UNSET
+    atlassian_email: Union[Unset, str] = UNSET
+    atlassian_token: Union[Unset, str] = UNSET
+    atlassian_personal_access_token: Union[Unset, str] = UNSET
+    atlassian_oauth2_client_id: Union[Unset, str] = UNSET
+    atlassian_oauth2_client_secret: Union[Unset, str] = UNSET
+    atlassian_oauth2_access_token: Union[Unset, str] = UNSET
+    atlassian_oauth2_token_type: Union[Unset, str] = UNSET
+    atlassian_verify_ssl: Union[Unset, bool] = UNSET
+    jira_webhook_shared_secret: Union[Unset, str] = UNSET
+    atlassian_project_id: Union[Unset, str] = UNSET
+    atlassian_default_offering_issue_type: Union[Unset, str] = UNSET
+    atlassian_excluded_attachment_types: Union[Unset, str] = UNSET
+    atlassian_affected_resource_field: Union[Unset, str] = UNSET
+    atlassian_description_template: Union[Unset, str] = UNSET
+    atlassian_summary_template: Union[Unset, str] = UNSET
+    atlassian_impact_field: Union[Unset, str] = UNSET
+    atlassian_organisation_field: Union[Unset, str] = UNSET
+    atlassian_resolution_sla_field: Union[Unset, str] = UNSET
+    atlassian_project_field: Union[Unset, str] = UNSET
+    atlassian_reporter_field: Union[Unset, str] = UNSET
+    atlassian_caller_field: Union[Unset, str] = UNSET
+    atlassian_sla_field: Union[Unset, str] = UNSET
+    atlassian_linked_issue_type: Union[Unset, str] = UNSET
+    atlassian_satisfaction_field: Union[Unset, str] = UNSET
+    atlassian_request_feedback_field: Union[Unset, str] = UNSET
+    atlassian_template_field: Union[Unset, str] = UNSET
+    atlassian_waldur_backend_id_field: Union[Unset, str] = UNSET
+    atlassian_custom_issue_field_mapping_enabled: Union[Unset, bool] = UNSET
+    atlassian_shared_username: Union[Unset, bool] = UNSET
+    atlassian_use_old_api: Union[Unset, bool] = UNSET
+    atlassian_map_waldur_users_to_servicedesk_agents: Union[Unset, bool] = UNSET
+    zammad_api_url: Union[Unset, str] = UNSET
+    zammad_token: Union[Unset, str] = UNSET
+    zammad_webhook_shared_secret: Union[Unset, str] = UNSET
+    zammad_group: Union[Unset, str] = UNSET
+    zammad_article_type: Union[Unset, ZammadArticleTypeEnum] = UNSET
+    zammad_comment_marker: Union[Unset, str] = UNSET
+    zammad_comment_prefix: Union[Unset, str] = UNSET
+    zammad_comment_cooldown_duration: Union[Unset, int] = UNSET
+    smax_api_url: Union[Unset, str] = UNSET
+    smax_tenant_id: Union[Unset, str] = UNSET
+    smax_login: Union[Unset, str] = UNSET
+    smax_password: Union[Unset, str] = UNSET
+    smax_verify_ssl: Union[Unset, bool] = UNSET
+    smax_certificate: Union[Unset, str] = UNSET
+    smax_webhook_shared_secret: Union[Unset, str] = UNSET
+    smax_organisation_field: Union[Unset, str] = UNSET
+    smax_project_field: Union[Unset, str] = UNSET
+    smax_affected_resource_field: Union[Unset, str] = UNSET
+    smax_requests_offering: Union[Unset, str] = UNSET
+    smax_seconds_to_wait: Union[Unset, int] = UNSET
+    smax_times_to_pull: Union[Unset, int] = UNSET
+    smax_creation_source_name: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        pat_enabled = self.pat_enabled
+
+        pat_max_lifetime_days = self.pat_max_lifetime_days
+
+        pat_max_tokens_per_user = self.pat_max_tokens_per_user
+
+        pat_max_acl_entries = self.pat_max_acl_entries
+
+        pat_max_audit_events_per_hour = self.pat_max_audit_events_per_hour
+
         site_name = self.site_name
 
-        site_description = self.site_description
-
         homeport_url = self.homeport_url
-
-        rancher_username_input_label = self.rancher_username_input_label
-
-        disclaimer_area_text = self.disclaimer_area_text
-
-        about_us_page_enabled = self.about_us_page_enabled
-
-        about_us_page_content = self.about_us_page_content
 
         site_email = self.site_email
 
         site_phone = self.site_phone
 
-        currency_name = self.currency_name
+        common_footer_text = self.common_footer_text
 
-        thumbnail_size = self.thumbnail_size
-
-        enable_markdown_image_upload = self.enable_markdown_image_upload
-
-        markdown_image_max_size_mb = self.markdown_image_max_size_mb
-
-        anonymous_user_can_view_offerings = self.anonymous_user_can_view_offerings
-
-        show_offering_cover_image = self.show_offering_cover_image
-
-        restricted_offering_visibility_mode: Union[Unset, str] = UNSET
-        if not isinstance(self.restricted_offering_visibility_mode, Unset):
-            restricted_offering_visibility_mode = self.restricted_offering_visibility_mode.value
-
-        service_access_mode: Union[Unset, str] = UNSET
-        if not isinstance(self.service_access_mode, Unset):
-            service_access_mode = self.service_access_mode.value
-
-        openportal_membership_sync_mode: Union[Unset, str] = UNSET
-        if not isinstance(self.openportal_membership_sync_mode, Unset):
-            openportal_membership_sync_mode = self.openportal_membership_sync_mode.value
-
-        allow_service_provider_offering_management = self.allow_service_provider_offering_management
-
-        notify_staff_about_approvals = self.notify_staff_about_approvals
-
-        notify_about_resource_change = self.notify_about_resource_change
-
-        disable_sending_notifications_about_resource_update = self.disable_sending_notifications_about_resource_update
-
-        marketplace_landing_page = self.marketplace_landing_page
-
-        marketplace_layout_mode: Union[Unset, str] = UNSET
-        if not isinstance(self.marketplace_layout_mode, Unset):
-            marketplace_layout_mode = self.marketplace_layout_mode.value
-
-        marketplace_card_style: Union[Unset, str] = UNSET
-        if not isinstance(self.marketplace_card_style, Unset):
-            marketplace_card_style = self.marketplace_card_style.value
-
-        resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.resource_ending_email_reminders, Unset):
-            resource_ending_email_reminders = self.resource_ending_email_reminders
-
-        enable_stale_resource_notifications = self.enable_stale_resource_notifications
-
-        send_invoices_on_finalization = self.send_invoices_on_finalization
-
-        enable_issues_for_user_ssh_key_changes = self.enable_issues_for_user_ssh_key_changes
-
-        telemetry_url = self.telemetry_url
-
-        telemetry_version = self.telemetry_version
-
-        telemetry_deployment_id = self.telemetry_deployment_id
-
-        check_for_updates = self.check_for_updates
-
-        version_update_notification_emails = self.version_update_notification_emails
-
-        script_run_mode: Union[Unset, str] = UNSET
-        if not isinstance(self.script_run_mode, Unset):
-            script_run_mode = self.script_run_mode.value
-
-        docker_client = self.docker_client
-
-        docker_run_options = self.docker_run_options
-
-        docker_remove_container = self.docker_remove_container
-
-        docker_images = self.docker_images
-
-        k8s_namespace = self.k8s_namespace
-
-        k8s_config_path = self.k8s_config_path
-
-        k8s_job_timeout = self.k8s_job_timeout
-
-        k8s_job_ephemeral_storage_limit = self.k8s_job_ephemeral_storage_limit
-
-        script_pull_min_interval = self.script_pull_min_interval
-
-        enable_strict_check_accepting_invitation = self.enable_strict_check_accepting_invitation
-
-        invitation_disable_multiple_roles = self.invitation_disable_multiple_roles
-
-        invitation_reminder_hours_before_expiration = self.invitation_reminder_hours_before_expiration
-
-        only_one_project_manager = self.only_one_project_manager
-
-        default_idp: Union[Unset, str]
-        if isinstance(self.default_idp, Unset):
-            default_idp = UNSET
-        elif isinstance(self.default_idp, DefaultIdpEnum):
-            default_idp = self.default_idp.value
-        else:
-            default_idp = self.default_idp.value
-
-        docs_url = self.docs_url
-
-        docs_search_enabled = self.docs_search_enabled
+        common_footer_html = self.common_footer_html
 
         short_page_title = self.short_page_title
 
         full_page_title = self.full_page_title
 
-        project_end_date_mandatory = self.project_end_date_mandatory
+        site_description = self.site_description
 
-        affiliation_required_at_project_creation = self.affiliation_required_at_project_creation
+        rancher_username_input_label = self.rancher_username_input_label
 
-        project_name_regex = self.project_name_regex
+        disclaimer_area_text = self.disclaimer_area_text
 
-        project_name_regex_error_message = self.project_name_regex_error_message
+        api_token_max_lifetime_minutes = self.api_token_max_lifetime_minutes
 
-        enable_order_start_date = self.enable_order_start_date
+        reauthentication_grant_lifetime_seconds = self.reauthentication_grant_lifetime_seconds
 
-        brand_color = self.brand_color
+        reauthentication_reveal_reuse_seconds = self.reauthentication_reveal_reuse_seconds
 
-        hero_link_label = self.hero_link_label
+        password_failures_per_address_limit = self.password_failures_per_address_limit
 
-        hero_link_url = self.hero_link_url
+        password_failures_per_address_window_minutes = self.password_failures_per_address_window_minutes
 
-        support_portal_url = self.support_portal_url
-
-        common_footer_text = self.common_footer_text
-
-        common_footer_html = self.common_footer_html
-
-        language_choices = self.language_choices
-
-        disable_dark_theme = self.disable_dark_theme
-
-        powered_by_logo: Union[None, Unset, str]
-        if isinstance(self.powered_by_logo, Unset):
-            powered_by_logo = UNSET
-        else:
-            powered_by_logo = self.powered_by_logo
-
-        hero_image: Union[None, Unset, str]
-        if isinstance(self.hero_image, Unset):
-            hero_image = UNSET
-        else:
-            hero_image = self.hero_image
-
-        marketplace_hero_image: Union[None, Unset, str]
-        if isinstance(self.marketplace_hero_image, Unset):
-            marketplace_hero_image = UNSET
-        else:
-            marketplace_hero_image = self.marketplace_hero_image
-
-        call_management_hero_image: Union[None, Unset, str]
-        if isinstance(self.call_management_hero_image, Unset):
-            call_management_hero_image = UNSET
-        else:
-            call_management_hero_image = self.call_management_hero_image
-
-        sidebar_logo: Union[None, Unset, str]
-        if isinstance(self.sidebar_logo, Unset):
-            sidebar_logo = UNSET
-        else:
-            sidebar_logo = self.sidebar_logo
-
-        sidebar_logo_dark: Union[None, Unset, str]
-        if isinstance(self.sidebar_logo_dark, Unset):
-            sidebar_logo_dark = UNSET
-        else:
-            sidebar_logo_dark = self.sidebar_logo_dark
-
-        sidebar_logo_mobile: Union[None, Unset, str]
-        if isinstance(self.sidebar_logo_mobile, Unset):
-            sidebar_logo_mobile = UNSET
-        else:
-            sidebar_logo_mobile = self.sidebar_logo_mobile
-
-        sidebar_style: Union[Unset, str] = UNSET
-        if not isinstance(self.sidebar_style, Unset):
-            sidebar_style = self.sidebar_style.value
-
-        font_family: Union[Unset, str] = UNSET
-        if not isinstance(self.font_family, Unset):
-            font_family = self.font_family.value
-
-        login_logo: Union[None, Unset, str]
-        if isinstance(self.login_logo, Unset):
-            login_logo = UNSET
-        else:
-            login_logo = self.login_logo
-
-        login_logo_dark: Union[None, Unset, str]
-        if isinstance(self.login_logo_dark, Unset):
-            login_logo_dark = UNSET
-        else:
-            login_logo_dark = self.login_logo_dark
-
-        login_logo_multilingual: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.login_logo_multilingual, Unset):
-            login_logo_multilingual = self.login_logo_multilingual.to_dict()
-
-        login_page_layout: Union[Unset, str] = UNSET
-        if not isinstance(self.login_page_layout, Unset):
-            login_page_layout = self.login_page_layout.value
-
-        login_page_video_url = self.login_page_video_url
-
-        login_page_stats: Union[Unset, list[Any]] = UNSET
-        if not isinstance(self.login_page_stats, Unset):
-            login_page_stats = self.login_page_stats
-
-        login_page_carousel_slides: Union[Unset, list[Any]] = UNSET
-        if not isinstance(self.login_page_carousel_slides, Unset):
-            login_page_carousel_slides = self.login_page_carousel_slides
-
-        login_page_news: Union[Unset, list[Any]] = UNSET
-        if not isinstance(self.login_page_news, Unset):
-            login_page_news = self.login_page_news
-
-        favicon: Union[None, Unset, str]
-        if isinstance(self.favicon, Unset):
-            favicon = UNSET
-        else:
-            favicon = self.favicon
-
-        offering_logo_placeholder: Union[None, Unset, str]
-        if isinstance(self.offering_logo_placeholder, Unset):
-            offering_logo_placeholder = UNSET
-        else:
-            offering_logo_placeholder = self.offering_logo_placeholder
-
-        disclaimer_area_logo: Union[None, Unset, str]
-        if isinstance(self.disclaimer_area_logo, Unset):
-            disclaimer_area_logo = UNSET
-        else:
-            disclaimer_area_logo = self.disclaimer_area_logo
-
-        waldur_support_enabled = self.waldur_support_enabled
-
-        waldur_support_active_backend_type: Union[Unset, str] = UNSET
-        if not isinstance(self.waldur_support_active_backend_type, Unset):
-            waldur_support_active_backend_type = self.waldur_support_active_backend_type.value
-
-        waldur_support_display_request_type = self.waldur_support_display_request_type
-
-        waldur_support_issue_key_prefix = self.waldur_support_issue_key_prefix
-
-        waldur_support_provider_routing_enabled = self.waldur_support_provider_routing_enabled
-
-        waldur_support_auto_assign = self.waldur_support_auto_assign
-
-        waldur_support_auto_assign_strategy = self.waldur_support_auto_assign_strategy
-
-        waldur_support_sla_enabled = self.waldur_support_sla_enabled
-
-        waldur_support_sla_response_hours = self.waldur_support_sla_response_hours
-
-        waldur_support_sla_resolution_hours = self.waldur_support_sla_resolution_hours
-
-        atlassian_map_waldur_users_to_servicedesk_agents = self.atlassian_map_waldur_users_to_servicedesk_agents
-
-        atlassian_api_url = self.atlassian_api_url
-
-        atlassian_username = self.atlassian_username
-
-        atlassian_password = self.atlassian_password
-
-        atlassian_email = self.atlassian_email
-
-        atlassian_use_old_api = self.atlassian_use_old_api
-
-        atlassian_token = self.atlassian_token
-
-        atlassian_personal_access_token = self.atlassian_personal_access_token
-
-        atlassian_oauth2_client_id = self.atlassian_oauth2_client_id
-
-        atlassian_oauth2_client_secret = self.atlassian_oauth2_client_secret
-
-        atlassian_oauth2_access_token = self.atlassian_oauth2_access_token
-
-        atlassian_oauth2_token_type = self.atlassian_oauth2_token_type
-
-        atlassian_verify_ssl = self.atlassian_verify_ssl
-
-        atlassian_project_id = self.atlassian_project_id
-
-        atlassian_shared_username = self.atlassian_shared_username
-
-        atlassian_custom_issue_field_mapping_enabled = self.atlassian_custom_issue_field_mapping_enabled
-
-        atlassian_default_offering_issue_type = self.atlassian_default_offering_issue_type
-
-        atlassian_excluded_attachment_types = self.atlassian_excluded_attachment_types
-
-        atlassian_description_template = self.atlassian_description_template
-
-        atlassian_summary_template = self.atlassian_summary_template
-
-        atlassian_affected_resource_field = self.atlassian_affected_resource_field
-
-        atlassian_impact_field = self.atlassian_impact_field
-
-        atlassian_organisation_field = self.atlassian_organisation_field
-
-        atlassian_resolution_sla_field = self.atlassian_resolution_sla_field
-
-        atlassian_project_field = self.atlassian_project_field
-
-        atlassian_reporter_field = self.atlassian_reporter_field
-
-        atlassian_caller_field = self.atlassian_caller_field
-
-        atlassian_sla_field = self.atlassian_sla_field
-
-        atlassian_linked_issue_type = self.atlassian_linked_issue_type
-
-        atlassian_satisfaction_field = self.atlassian_satisfaction_field
-
-        atlassian_request_feedback_field = self.atlassian_request_feedback_field
-
-        atlassian_template_field = self.atlassian_template_field
-
-        atlassian_waldur_backend_id_field = self.atlassian_waldur_backend_id_field
-
-        jira_webhook_shared_secret = self.jira_webhook_shared_secret
-
-        zammad_api_url = self.zammad_api_url
-
-        zammad_token = self.zammad_token
-
-        zammad_group = self.zammad_group
-
-        zammad_article_type: Union[Unset, str] = UNSET
-        if not isinstance(self.zammad_article_type, Unset):
-            zammad_article_type = self.zammad_article_type.value
-
-        zammad_comment_marker = self.zammad_comment_marker
-
-        zammad_comment_prefix = self.zammad_comment_prefix
-
-        zammad_comment_cooldown_duration = self.zammad_comment_cooldown_duration
-
-        zammad_webhook_shared_secret = self.zammad_webhook_shared_secret
-
-        smax_api_url = self.smax_api_url
-
-        smax_tenant_id = self.smax_tenant_id
-
-        smax_login = self.smax_login
-
-        smax_password = self.smax_password
-
-        smax_organisation_field = self.smax_organisation_field
-
-        smax_project_field = self.smax_project_field
-
-        smax_affected_resource_field = self.smax_affected_resource_field
-
-        smax_times_to_pull = self.smax_times_to_pull
-
-        smax_seconds_to_wait = self.smax_seconds_to_wait
-
-        smax_creation_source_name = self.smax_creation_source_name
-
-        smax_requests_offering = self.smax_requests_offering
-
-        smax_verify_ssl = self.smax_verify_ssl
-
-        smax_certificate = self.smax_certificate
-
-        smax_webhook_shared_secret = self.smax_webhook_shared_secret
-
-        enable_mock_service_account_backend = self.enable_mock_service_account_backend
-
-        enable_mock_course_account_backend = self.enable_mock_course_account_backend
-
-        proposal_review_duration = self.proposal_review_duration
-
-        proposal_dashboard_reviews_due_within_days = self.proposal_dashboard_reviews_due_within_days
-
-        orcid_client_id = self.orcid_client_id
-
-        orcid_client_secret = self.orcid_client_secret
-
-        orcid_redirect_uri = self.orcid_redirect_uri
-
-        orcid_api_url = self.orcid_api_url
-
-        orcid_auth_url = self.orcid_auth_url
-
-        orcid_sandbox_mode = self.orcid_sandbox_mode
-
-        semantic_scholar_api_key = self.semantic_scholar_api_key
-
-        crossref_mailto = self.crossref_mailto
-
-        reviewer_profiles_enabled = self.reviewer_profiles_enabled
-
-        reviewer_publication_requires_approval = self.reviewer_publication_requires_approval
-
-        coi_detection_enabled = self.coi_detection_enabled
-
-        coi_disclosure_required = self.coi_disclosure_required
-
-        automated_matching_enabled = self.automated_matching_enabled
-
-        user_table_columns = self.user_table_columns
-
-        auto_approve_user_tos = self.auto_approve_user_tos
-
-        freeipa_enabled = self.freeipa_enabled
-
-        freeipa_hostname = self.freeipa_hostname
-
-        freeipa_username = self.freeipa_username
-
-        freeipa_password = self.freeipa_password
-
-        freeipa_verify_ssl = self.freeipa_verify_ssl
-
-        freeipa_username_prefix = self.freeipa_username_prefix
-
-        freeipa_groupname_prefix = self.freeipa_groupname_prefix
-
-        freeipa_blacklisted_usernames: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.freeipa_blacklisted_usernames, Unset):
-            freeipa_blacklisted_usernames = self.freeipa_blacklisted_usernames
-
-        freeipa_group_synchronization_enabled = self.freeipa_group_synchronization_enabled
-
-        scim_membership_sync_enabled = self.scim_membership_sync_enabled
-
-        s3_browser_allowed_endpoints = self.s3_browser_allowed_endpoints
-
-        s3_browser_verify_tls = self.s3_browser_verify_tls
-
-        s3_browser_max_upload_size_mb = self.s3_browser_max_upload_size_mb
-
-        scim_api_url = self.scim_api_url
-
-        scim_api_key = self.scim_api_key
-
-        scim_urn_namespace = self.scim_urn_namespace
-
-        scim_inbound_enabled = self.scim_inbound_enabled
-
-        scim_inbound_source_name = self.scim_inbound_source_name
-
-        scim_inbound_allowed_attributes: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.scim_inbound_allowed_attributes, Unset):
-            scim_inbound_allowed_attributes = []
-            for scim_inbound_allowed_attributes_item_data in self.scim_inbound_allowed_attributes:
-                scim_inbound_allowed_attributes_item: str
-                if isinstance(scim_inbound_allowed_attributes_item_data, UserAttributeEnum):
-                    scim_inbound_allowed_attributes_item = scim_inbound_allowed_attributes_item_data.value
-                else:
-                    scim_inbound_allowed_attributes_item = scim_inbound_allowed_attributes_item_data.value
-
-                scim_inbound_allowed_attributes.append(scim_inbound_allowed_attributes_item)
-
-        scim_inbound_ssh_keys_enabled = self.scim_inbound_ssh_keys_enabled
-
-        scim_user_match_waldur_attribute: Union[Unset, str] = UNSET
-        if not isinstance(self.scim_user_match_waldur_attribute, Unset):
-            scim_user_match_waldur_attribute = self.scim_user_match_waldur_attribute.value
-
-        scim_user_match_scim_attribute = self.scim_user_match_scim_attribute
-
-        sram_integration_enabled = self.sram_integration_enabled
-
-        sram_placeholder_role_template = self.sram_placeholder_role_template
-
-        scim_pull_api_url = self.scim_pull_api_url
-
-        scim_pull_api_key = self.scim_pull_api_key
-
-        scim_pull_source_name = self.scim_pull_source_name
-
-        keycloak_icon: Union[None, Unset, str]
-        if isinstance(self.keycloak_icon, Unset):
-            keycloak_icon = UNSET
-        else:
-            keycloak_icon = self.keycloak_icon
-
-        countries: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.countries, Unset):
-            countries = self.countries
+        password_failures_per_address_cooloff_minutes = self.password_failures_per_address_cooloff_minutes
 
         oidc_introspection_url = self.oidc_introspection_url
 
@@ -1319,90 +857,6 @@ class ConstanceSettings:
         oidc_cache_timeout = self.oidc_cache_timeout
 
         oidc_registration_method = self.oidc_registration_method
-
-        oidc_access_token_enabled = self.oidc_access_token_enabled
-
-        oidc_block_creation_of_uninvited_users = self.oidc_block_creation_of_uninvited_users
-
-        oidc_block_creation_of_uninvited_users_response_message = (
-            self.oidc_block_creation_of_uninvited_users_response_message
-        )
-
-        oidc_blocked_login_response_message = self.oidc_blocked_login_response_message
-
-        oidc_allowed_user_email_patterns: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.oidc_allowed_user_email_patterns, Unset):
-            oidc_allowed_user_email_patterns = self.oidc_allowed_user_email_patterns
-
-        oidc_matchmaking_by_email = self.oidc_matchmaking_by_email
-
-        oidc_default_logout_url = self.oidc_default_logout_url
-
-        deactivate_user_if_no_roles = self.deactivate_user_if_no_roles
-
-        waldur_auth_social_role_claim = self.waldur_auth_social_role_claim
-
-        remote_eduteams_refresh_token = self.remote_eduteams_refresh_token
-
-        default_offering_user_attributes: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.default_offering_user_attributes, Unset):
-            default_offering_user_attributes = []
-            for default_offering_user_attributes_item_data in self.default_offering_user_attributes:
-                default_offering_user_attributes_item: str
-                if isinstance(default_offering_user_attributes_item_data, UserAttributeEnum):
-                    default_offering_user_attributes_item = default_offering_user_attributes_item_data.value
-                else:
-                    default_offering_user_attributes_item = default_offering_user_attributes_item_data.value
-
-                default_offering_user_attributes.append(default_offering_user_attributes_item)
-
-        default_call_user_attributes: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.default_call_user_attributes, Unset):
-            default_call_user_attributes = []
-            for default_call_user_attributes_item_data in self.default_call_user_attributes:
-                default_call_user_attributes_item: str
-                if isinstance(default_call_user_attributes_item_data, UserAttributeEnum):
-                    default_call_user_attributes_item = default_call_user_attributes_item_data.value
-                else:
-                    default_call_user_attributes_item = default_call_user_attributes_item_data.value
-
-                default_call_user_attributes.append(default_call_user_attributes_item)
-
-        default_proposal_required_fields: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.default_proposal_required_fields, Unset):
-            default_proposal_required_fields = []
-            for default_proposal_required_fields_item_data in self.default_proposal_required_fields:
-                default_proposal_required_fields_item: str
-                if isinstance(default_proposal_required_fields_item_data, ProposalConfigurableFieldEnum):
-                    default_proposal_required_fields_item = default_proposal_required_fields_item_data.value
-                else:
-                    default_proposal_required_fields_item = default_proposal_required_fields_item_data.value
-
-                default_proposal_required_fields.append(default_proposal_required_fields_item)
-
-        default_proposal_hidden_fields: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.default_proposal_hidden_fields, Unset):
-            default_proposal_hidden_fields = []
-            for default_proposal_hidden_fields_item_data in self.default_proposal_hidden_fields:
-                default_proposal_hidden_fields_item: str
-                if isinstance(default_proposal_hidden_fields_item_data, ProposalConfigurableFieldEnum):
-                    default_proposal_hidden_fields_item = default_proposal_hidden_fields_item_data.value
-                else:
-                    default_proposal_hidden_fields_item = default_proposal_hidden_fields_item_data.value
-
-                default_proposal_hidden_fields.append(default_proposal_hidden_fields_item)
-
-        invitation_allowed_fields: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.invitation_allowed_fields, Unset):
-            invitation_allowed_fields = []
-            for invitation_allowed_fields_item_data in self.invitation_allowed_fields:
-                invitation_allowed_fields_item: str
-                if isinstance(invitation_allowed_fields_item_data, UserAttributeEnum):
-                    invitation_allowed_fields_item = invitation_allowed_fields_item_data.value
-                else:
-                    invitation_allowed_fields_item = invitation_allowed_fields_item_data.value
-
-                invitation_allowed_fields.append(invitation_allowed_fields_item)
 
         enabled_user_profile_attributes: Union[Unset, list[str]] = UNSET
         if not isinstance(self.enabled_user_profile_attributes, Unset):
@@ -1430,165 +884,153 @@ class ConstanceSettings:
 
         enforce_mandatory_user_attributes = self.enforce_mandatory_user_attributes
 
-        maintenance_announcement_notify_before_minutes = self.maintenance_announcement_notify_before_minutes
+        user_revision_retention_days = self.user_revision_retention_days
 
-        maintenance_announcement_trailing_buffer_minutes = self.maintenance_announcement_trailing_buffer_minutes
+        user_revision_keep_minimum = self.user_revision_keep_minimum
 
-        notifications_match_by_address = self.notifications_match_by_address
+        docs_url = self.docs_url
 
-        enforce_user_consent_for_offerings = self.enforce_user_consent_for_offerings
+        hero_link_label = self.hero_link_label
 
-        enforce_offering_user_profile_completeness = self.enforce_offering_user_profile_completeness
+        hero_link_url = self.hero_link_url
 
-        offering_user_stuck_after_hours = self.offering_user_stuck_after_hours
+        support_portal_url = self.support_portal_url
 
-        disabled_offering_types: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.disabled_offering_types, Unset):
-            disabled_offering_types = []
-            for disabled_offering_types_item_data in self.disabled_offering_types:
-                disabled_offering_types_item: str
-                if isinstance(disabled_offering_types_item_data, OfferingTypeEnum):
-                    disabled_offering_types_item = disabled_offering_types_item_data.value
+        sidebar_style: Union[Unset, str] = UNSET
+        if not isinstance(self.sidebar_style, Unset):
+            sidebar_style = self.sidebar_style.value
+
+        font_family: Union[Unset, str] = UNSET
+        if not isinstance(self.font_family, Unset):
+            font_family = self.font_family.value
+
+        brand_color = self.brand_color
+
+        disable_dark_theme = self.disable_dark_theme
+
+        language_choices = self.language_choices
+
+        enabled_reporting_screens: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.enabled_reporting_screens, Unset):
+            enabled_reporting_screens = []
+            for enabled_reporting_screens_item_data in self.enabled_reporting_screens:
+                enabled_reporting_screens_item: str
+                if isinstance(enabled_reporting_screens_item_data, ReportingScreenEnum):
+                    enabled_reporting_screens_item = enabled_reporting_screens_item_data.value
                 else:
-                    disabled_offering_types_item = disabled_offering_types_item_data.value
+                    enabled_reporting_screens_item = enabled_reporting_screens_item_data.value
 
-                disabled_offering_types.append(disabled_offering_types_item)
+                enabled_reporting_screens.append(enabled_reporting_screens_item)
 
-        onboarding_validation_methods: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.onboarding_validation_methods, Unset):
-            onboarding_validation_methods = []
-            for onboarding_validation_methods_item_data in self.onboarding_validation_methods:
-                onboarding_validation_methods_item: str
-                if isinstance(onboarding_validation_methods_item_data, OnboardingValidationEnum):
-                    onboarding_validation_methods_item = onboarding_validation_methods_item_data.value
-                else:
-                    onboarding_validation_methods_item = onboarding_validation_methods_item_data.value
+        user_table_columns = self.user_table_columns
 
-                onboarding_validation_methods.append(onboarding_validation_methods_item)
+        service_access_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.service_access_mode, Unset):
+            service_access_mode = self.service_access_mode.value
 
-        onboarding_verification_expiry_hours = self.onboarding_verification_expiry_hours
+        sidebar_logo: Union[None, Unset, str]
+        if isinstance(self.sidebar_logo, Unset):
+            sidebar_logo = UNSET
+        else:
+            sidebar_logo = self.sidebar_logo
 
-        operator_report_emails = self.operator_report_emails
+        sidebar_logo_mobile: Union[None, Unset, str]
+        if isinstance(self.sidebar_logo_mobile, Unset):
+            sidebar_logo_mobile = UNSET
+        else:
+            sidebar_logo_mobile = self.sidebar_logo_mobile
 
-        operator_report_day_of_week: Union[Unset, str] = UNSET
-        if not isinstance(self.operator_report_day_of_week, Unset):
-            operator_report_day_of_week = self.operator_report_day_of_week.value
+        sidebar_logo_dark: Union[None, Unset, str]
+        if isinstance(self.sidebar_logo_dark, Unset):
+            sidebar_logo_dark = UNSET
+        else:
+            sidebar_logo_dark = self.sidebar_logo_dark
 
-        operator_report_max_email_size_mb = self.operator_report_max_email_size_mb
+        powered_by_logo: Union[None, Unset, str]
+        if isinstance(self.powered_by_logo, Unset):
+            powered_by_logo = UNSET
+        else:
+            powered_by_logo = self.powered_by_logo
 
-        onboarding_notification_emails = self.onboarding_notification_emails
+        hero_image: Union[None, Unset, str]
+        if isinstance(self.hero_image, Unset):
+            hero_image = UNSET
+        else:
+            hero_image = self.hero_image
 
-        onboarding_ariregister_base_url = self.onboarding_ariregister_base_url
+        marketplace_hero_image: Union[None, Unset, str]
+        if isinstance(self.marketplace_hero_image, Unset):
+            marketplace_hero_image = UNSET
+        else:
+            marketplace_hero_image = self.marketplace_hero_image
 
-        onboarding_ariregister_username = self.onboarding_ariregister_username
+        call_management_hero_image: Union[None, Unset, str]
+        if isinstance(self.call_management_hero_image, Unset):
+            call_management_hero_image = UNSET
+        else:
+            call_management_hero_image = self.call_management_hero_image
 
-        onboarding_ariregister_password = self.onboarding_ariregister_password
+        login_logo: Union[None, Unset, str]
+        if isinstance(self.login_logo, Unset):
+            login_logo = UNSET
+        else:
+            login_logo = self.login_logo
 
-        onboarding_ariregister_timeout = self.onboarding_ariregister_timeout
+        login_logo_dark: Union[None, Unset, str]
+        if isinstance(self.login_logo_dark, Unset):
+            login_logo_dark = UNSET
+        else:
+            login_logo_dark = self.login_logo_dark
 
-        onboarding_wico_api_url = self.onboarding_wico_api_url
+        login_logo_multilingual: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.login_logo_multilingual, Unset):
+            login_logo_multilingual = self.login_logo_multilingual.to_dict()
 
-        onboarding_wico_token = self.onboarding_wico_token
+        favicon: Union[None, Unset, str]
+        if isinstance(self.favicon, Unset):
+            favicon = UNSET
+        else:
+            favicon = self.favicon
 
-        onboarding_bolagsverket_api_url = self.onboarding_bolagsverket_api_url
+        offering_logo_placeholder: Union[None, Unset, str]
+        if isinstance(self.offering_logo_placeholder, Unset):
+            offering_logo_placeholder = UNSET
+        else:
+            offering_logo_placeholder = self.offering_logo_placeholder
 
-        onboarding_bolagsverket_token_api_url = self.onboarding_bolagsverket_token_api_url
+        keycloak_icon: Union[None, Unset, str]
+        if isinstance(self.keycloak_icon, Unset):
+            keycloak_icon = UNSET
+        else:
+            keycloak_icon = self.keycloak_icon
 
-        onboarding_bolagsverket_client_id = self.onboarding_bolagsverket_client_id
+        disclaimer_area_logo: Union[None, Unset, str]
+        if isinstance(self.disclaimer_area_logo, Unset):
+            disclaimer_area_logo = UNSET
+        else:
+            disclaimer_area_logo = self.disclaimer_area_logo
 
-        onboarding_bolagsverket_client_secret = self.onboarding_bolagsverket_client_secret
+        login_page_layout: Union[Unset, str] = UNSET
+        if not isinstance(self.login_page_layout, Unset):
+            login_page_layout = self.login_page_layout.value
 
-        onboarding_breg_api_url = self.onboarding_breg_api_url
+        login_page_video_url = self.login_page_video_url
 
-        onboarding_dnb_api_url = self.onboarding_dnb_api_url
+        login_page_stats: Union[Unset, list[Any]] = UNSET
+        if not isinstance(self.login_page_stats, Unset):
+            login_page_stats = self.login_page_stats
 
-        onboarding_dnb_rts_api_url = self.onboarding_dnb_rts_api_url
+        login_page_carousel_slides: Union[Unset, list[Any]] = UNSET
+        if not isinstance(self.login_page_carousel_slides, Unset):
+            login_page_carousel_slides = self.login_page_carousel_slides
 
-        onboarding_dnb_token_url = self.onboarding_dnb_token_url
+        login_page_news: Union[Unset, list[Any]] = UNSET
+        if not isinstance(self.login_page_news, Unset):
+            login_page_news = self.login_page_news
 
-        onboarding_dnb_client_id = self.onboarding_dnb_client_id
+        about_us_page_enabled = self.about_us_page_enabled
 
-        onboarding_dnb_client_secret = self.onboarding_dnb_client_secret
-
-        ai_assistant_enabled = self.ai_assistant_enabled
-
-        ai_assistant_enabled_roles: Union[Unset, str] = UNSET
-        if not isinstance(self.ai_assistant_enabled_roles, Unset):
-            ai_assistant_enabled_roles = self.ai_assistant_enabled_roles.value
-
-        ai_assistant_backend_type = self.ai_assistant_backend_type
-
-        ai_assistant_api_url = self.ai_assistant_api_url
-
-        ai_assistant_api_token = self.ai_assistant_api_token
-
-        ai_assistant_model = self.ai_assistant_model
-
-        ai_assistant_completion_kwargs = self.ai_assistant_completion_kwargs
-
-        ai_assistant_token_limit_daily = self.ai_assistant_token_limit_daily
-
-        ai_assistant_token_limit_weekly = self.ai_assistant_token_limit_weekly
-
-        ai_assistant_token_limit_monthly = self.ai_assistant_token_limit_monthly
-
-        ai_assistant_global_daily_token_budget = self.ai_assistant_global_daily_token_budget
-
-        ai_assistant_global_requests_per_minute = self.ai_assistant_global_requests_per_minute
-
-        ai_assistant_session_retention_days = self.ai_assistant_session_retention_days
-
-        ai_assistant_history_limit = self.ai_assistant_history_limit
-
-        ai_assistant_stream_timeout_seconds = self.ai_assistant_stream_timeout_seconds
-
-        ai_assistant_show_reasoning = self.ai_assistant_show_reasoning
-
-        ai_assistant_injection_allowlist = self.ai_assistant_injection_allowlist
-
-        ai_assistant_name = self.ai_assistant_name
-
-        ai_assistant_system_prompt_custom_instructions = self.ai_assistant_system_prompt_custom_instructions
-
-        anonymous_chat_user_slug_salt = self.anonymous_chat_user_slug_salt
-
-        anonymous_chat_feedback_token_secret = self.anonymous_chat_feedback_token_secret
-
-        anonymous_chat_catalog_max_entries = self.anonymous_chat_catalog_max_entries
-
-        anonymous_chat_review_enabled = self.anonymous_chat_review_enabled
-
-        anonymous_chat_review_daily_token_budget = self.anonymous_chat_review_daily_token_budget
-
-        anonymous_chat_artifact_retention_days = self.anonymous_chat_artifact_retention_days
-
-        software_catalog_eessi_update_enabled = self.software_catalog_eessi_update_enabled
-
-        software_catalog_eessi_version = self.software_catalog_eessi_version
-
-        software_catalog_eessi_api_url = self.software_catalog_eessi_api_url
-
-        software_catalog_eessi_include_extensions = self.software_catalog_eessi_include_extensions
-
-        software_catalog_spack_update_enabled = self.software_catalog_spack_update_enabled
-
-        software_catalog_spack_version = self.software_catalog_spack_version
-
-        software_catalog_spack_data_url = self.software_catalog_spack_data_url
-
-        software_catalog_update_existing_packages = self.software_catalog_update_existing_packages
-
-        software_catalog_cleanup_enabled = self.software_catalog_cleanup_enabled
-
-        software_catalog_retention_days = self.software_catalog_retention_days
-
-        software_catalog_push_max_entries = self.software_catalog_push_max_entries
-
-        software_catalog_push_max_catalogs = self.software_catalog_push_max_catalogs
-
-        system_log_enabled = self.system_log_enabled
-
-        system_log_max_rows_per_source = self.system_log_max_rows_per_source
+        about_us_page_content = self.about_us_page_content
 
         table_growth_monitoring_enabled = self.table_growth_monitoring_enabled
 
@@ -1600,63 +1042,9 @@ class ConstanceSettings:
 
         table_growth_min_size_bytes = self.table_growth_min_size_bytes
 
-        user_revision_retention_days = self.user_revision_retention_days
+        check_for_updates = self.check_for_updates
 
-        user_revision_keep_minimum = self.user_revision_keep_minimum
-
-        user_actions_enabled = self.user_actions_enabled
-
-        user_actions_pending_order_hours = self.user_actions_pending_order_hours
-
-        user_actions_high_urgency_notification = self.user_actions_high_urgency_notification
-
-        user_actions_notification_threshold = self.user_actions_notification_threshold
-
-        user_actions_execution_retention_days = self.user_actions_execution_retention_days
-
-        user_actions_default_expiration_reminders: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.user_actions_default_expiration_reminders, Unset):
-            user_actions_default_expiration_reminders = self.user_actions_default_expiration_reminders
-
-        openstack_log_calls_enabled = self.openstack_log_calls_enabled
-
-        openstack_log_calls_threshold_ms = self.openstack_log_calls_threshold_ms
-
-        user_data_access_logging_enabled = self.user_data_access_logging_enabled
-
-        user_data_access_log_retention_days = self.user_data_access_log_retention_days
-
-        user_data_access_log_self_access = self.user_data_access_log_self_access
-
-        arrow_auto_reconciliation = self.arrow_auto_reconciliation
-
-        arrow_consumption_sync_enabled = self.arrow_consumption_sync_enabled
-
-        metrics_late_data_days = self.metrics_late_data_days
-
-        metrics_max_series_per_resource_metric = self.metrics_max_series_per_resource_metric
-
-        metrics_max_points_per_request = self.metrics_max_points_per_request
-
-        metrics_max_otlp_body_bytes = self.metrics_max_otlp_body_bytes
-
-        metrics_default_retention_policy = self.metrics_default_retention_policy
-
-        metrics_archive_grace_days = self.metrics_archive_grace_days
-
-        usage_poll_record_retention_months = self.usage_poll_record_retention_months
-
-        slurm_policy_evaluation_log_retention_days = self.slurm_policy_evaluation_log_retention_days
-
-        slurm_policy_command_history_retention_days = self.slurm_policy_command_history_retention_days
-
-        slurm_policy_command_history_max_per_resource = self.slurm_policy_command_history_max_per_resource
-
-        firecrest_allowed_api_urls = self.firecrest_allowed_api_urls
-
-        slurm_monitor_allowed_api_urls = self.slurm_monitor_allowed_api_urls
-
-        oidc_token_max_idle_days = self.oidc_token_max_idle_days
+        version_update_notification_emails = self.version_update_notification_emails
 
         federated_identity_sync_enabled = self.federated_identity_sync_enabled
 
@@ -1694,7 +1082,91 @@ class ConstanceSettings:
         if not isinstance(self.federated_identity_deactivation_policy, Unset):
             federated_identity_deactivation_policy = self.federated_identity_deactivation_policy.value
 
+        notify_about_resource_change = self.notify_about_resource_change
+
+        notifications_match_by_address = self.notifications_match_by_address
+
+        event_consumer_ephemeral_idle_hours = self.event_consumer_ephemeral_idle_hours
+
+        user_data_access_logging_enabled = self.user_data_access_logging_enabled
+
+        user_data_access_log_retention_days = self.user_data_access_log_retention_days
+
+        user_data_access_log_self_access = self.user_data_access_log_self_access
+
+        system_log_enabled = self.system_log_enabled
+
+        system_log_max_rows_per_source = self.system_log_max_rows_per_source
+
+        onboarding_validation_methods: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.onboarding_validation_methods, Unset):
+            onboarding_validation_methods = []
+            for onboarding_validation_methods_item_data in self.onboarding_validation_methods:
+                onboarding_validation_methods_item: str
+                if isinstance(onboarding_validation_methods_item_data, OnboardingValidationEnum):
+                    onboarding_validation_methods_item = onboarding_validation_methods_item_data.value
+                else:
+                    onboarding_validation_methods_item = onboarding_validation_methods_item_data.value
+
+                onboarding_validation_methods.append(onboarding_validation_methods_item)
+
+        onboarding_verification_expiry_hours = self.onboarding_verification_expiry_hours
+
+        onboarding_notification_emails = self.onboarding_notification_emails
+
+        onboarding_ariregister_base_url = self.onboarding_ariregister_base_url
+
+        onboarding_ariregister_username = self.onboarding_ariregister_username
+
+        onboarding_ariregister_password = self.onboarding_ariregister_password
+
+        onboarding_ariregister_timeout = self.onboarding_ariregister_timeout
+
+        onboarding_wico_api_url = self.onboarding_wico_api_url
+
+        onboarding_wico_token = self.onboarding_wico_token
+
+        onboarding_bolagsverket_api_url = self.onboarding_bolagsverket_api_url
+
+        onboarding_bolagsverket_token_api_url = self.onboarding_bolagsverket_token_api_url
+
+        onboarding_bolagsverket_client_id = self.onboarding_bolagsverket_client_id
+
+        onboarding_bolagsverket_client_secret = self.onboarding_bolagsverket_client_secret
+
+        onboarding_breg_api_url = self.onboarding_breg_api_url
+
+        onboarding_dnb_api_url = self.onboarding_dnb_api_url
+
+        onboarding_dnb_rts_api_url = self.onboarding_dnb_rts_api_url
+
+        onboarding_dnb_token_url = self.onboarding_dnb_token_url
+
+        onboarding_dnb_client_id = self.onboarding_dnb_client_id
+
+        onboarding_dnb_client_secret = self.onboarding_dnb_client_secret
+
+        deactivate_user_if_no_roles = self.deactivate_user_if_no_roles
+
+        invitation_disable_multiple_roles = self.invitation_disable_multiple_roles
+
+        only_one_project_manager = self.only_one_project_manager
+
+        project_name_regex = self.project_name_regex
+
+        project_name_regex_error_message = self.project_name_regex_error_message
+
+        project_end_date_mandatory = self.project_end_date_mandatory
+
+        affiliation_required_at_project_creation = self.affiliation_required_at_project_creation
+
         enable_project_digest = self.enable_project_digest
+
+        countries: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.countries, Unset):
+            countries = self.countries
+
+        vat_taxation_enabled = self.vat_taxation_enabled
 
         ssh_key_allowed_types: Union[Unset, list[str]] = UNSET
         if not isinstance(self.ssh_key_allowed_types, Unset):
@@ -1710,25 +1182,385 @@ class ConstanceSettings:
 
         ssh_key_min_rsa_key_size = self.ssh_key_min_rsa_key_size
 
-        enabled_reporting_screens: Union[Unset, list[str]] = UNSET
-        if not isinstance(self.enabled_reporting_screens, Unset):
-            enabled_reporting_screens = []
-            for enabled_reporting_screens_item_data in self.enabled_reporting_screens:
-                enabled_reporting_screens_item: str
-                if isinstance(enabled_reporting_screens_item_data, ReportingScreenEnum):
-                    enabled_reporting_screens_item = enabled_reporting_screens_item_data.value
+        operator_report_emails = self.operator_report_emails
+
+        operator_report_day_of_week: Union[Unset, str] = UNSET
+        if not isinstance(self.operator_report_day_of_week, Unset):
+            operator_report_day_of_week = self.operator_report_day_of_week.value
+
+        operator_report_max_email_size_mb = self.operator_report_max_email_size_mb
+
+        user_actions_enabled = self.user_actions_enabled
+
+        user_actions_pending_order_hours = self.user_actions_pending_order_hours
+
+        user_actions_high_urgency_notification = self.user_actions_high_urgency_notification
+
+        user_actions_notification_threshold = self.user_actions_notification_threshold
+
+        user_actions_execution_retention_days = self.user_actions_execution_retention_days
+
+        user_actions_default_expiration_reminders: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.user_actions_default_expiration_reminders, Unset):
+            user_actions_default_expiration_reminders = self.user_actions_default_expiration_reminders
+
+        enable_strict_check_accepting_invitation = self.enable_strict_check_accepting_invitation
+
+        invitation_reminder_hours_before_expiration = self.invitation_reminder_hours_before_expiration
+
+        invitation_allowed_fields: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.invitation_allowed_fields, Unset):
+            invitation_allowed_fields = []
+            for invitation_allowed_fields_item_data in self.invitation_allowed_fields:
+                invitation_allowed_fields_item: str
+                if isinstance(invitation_allowed_fields_item_data, UserAttributeEnum):
+                    invitation_allowed_fields_item = invitation_allowed_fields_item_data.value
                 else:
-                    enabled_reporting_screens_item = enabled_reporting_screens_item_data.value
+                    invitation_allowed_fields_item = invitation_allowed_fields_item_data.value
 
-                enabled_reporting_screens.append(enabled_reporting_screens_item)
+                invitation_allowed_fields.append(invitation_allowed_fields_item)
 
-        posix_id_pool_utilization_threshold = self.posix_id_pool_utilization_threshold
+        oidc_matchmaking_by_email = self.oidc_matchmaking_by_email
+
+        scim_membership_sync_enabled = self.scim_membership_sync_enabled
+
+        scim_api_url = self.scim_api_url
+
+        scim_api_key = self.scim_api_key
+
+        scim_urn_namespace = self.scim_urn_namespace
+
+        scim_inbound_enabled = self.scim_inbound_enabled
+
+        scim_inbound_source_name = self.scim_inbound_source_name
+
+        scim_inbound_allowed_attributes: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.scim_inbound_allowed_attributes, Unset):
+            scim_inbound_allowed_attributes = []
+            for scim_inbound_allowed_attributes_item_data in self.scim_inbound_allowed_attributes:
+                scim_inbound_allowed_attributes_item: str
+                if isinstance(scim_inbound_allowed_attributes_item_data, UserAttributeEnum):
+                    scim_inbound_allowed_attributes_item = scim_inbound_allowed_attributes_item_data.value
+                else:
+                    scim_inbound_allowed_attributes_item = scim_inbound_allowed_attributes_item_data.value
+
+                scim_inbound_allowed_attributes.append(scim_inbound_allowed_attributes_item)
+
+        scim_inbound_ssh_keys_enabled = self.scim_inbound_ssh_keys_enabled
+
+        scim_user_match_waldur_attribute: Union[Unset, str] = UNSET
+        if not isinstance(self.scim_user_match_waldur_attribute, Unset):
+            scim_user_match_waldur_attribute = self.scim_user_match_waldur_attribute.value
+
+        scim_user_match_scim_attribute = self.scim_user_match_scim_attribute
+
+        scim_pull_api_url = self.scim_pull_api_url
+
+        scim_pull_api_key = self.scim_pull_api_key
+
+        scim_pull_source_name = self.scim_pull_source_name
+
+        default_idp: Union[Unset, str]
+        if isinstance(self.default_idp, Unset):
+            default_idp = UNSET
+        elif isinstance(self.default_idp, DefaultIdpEnum):
+            default_idp = self.default_idp.value
+        else:
+            default_idp = self.default_idp.value
+
+        auto_approve_user_tos = self.auto_approve_user_tos
+
+        oidc_block_creation_of_uninvited_users = self.oidc_block_creation_of_uninvited_users
+
+        oidc_block_creation_of_uninvited_users_response_message = (
+            self.oidc_block_creation_of_uninvited_users_response_message
+        )
+
+        oidc_allowed_user_email_patterns: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.oidc_allowed_user_email_patterns, Unset):
+            oidc_allowed_user_email_patterns = self.oidc_allowed_user_email_patterns
+
+        oidc_blocked_login_response_message = self.oidc_blocked_login_response_message
+
+        oidc_default_logout_url = self.oidc_default_logout_url
+
+        waldur_auth_social_role_claim = self.waldur_auth_social_role_claim
+
+        oidc_access_token_enabled = self.oidc_access_token_enabled
+
+        remote_eduteams_refresh_token = self.remote_eduteams_refresh_token
+
+        firecrest_allowed_api_urls = self.firecrest_allowed_api_urls
+
+        slurm_monitor_allowed_api_urls = self.slurm_monitor_allowed_api_urls
+
+        oidc_token_max_idle_days = self.oidc_token_max_idle_days
+
+        freeipa_enabled = self.freeipa_enabled
+
+        freeipa_username_prefix = self.freeipa_username_prefix
+
+        freeipa_groupname_prefix = self.freeipa_groupname_prefix
+
+        freeipa_blacklisted_usernames: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.freeipa_blacklisted_usernames, Unset):
+            freeipa_blacklisted_usernames = self.freeipa_blacklisted_usernames
+
+        freeipa_group_synchronization_enabled = self.freeipa_group_synchronization_enabled
+
+        freeipa_hostname = self.freeipa_hostname
+
+        freeipa_username = self.freeipa_username
+
+        freeipa_password = self.freeipa_password
+
+        freeipa_verify_ssl = self.freeipa_verify_ssl
+
+        mcp_enabled = self.mcp_enabled
+
+        mcp_resource_urls = self.mcp_resource_urls
+
+        openportal_membership_sync_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.openportal_membership_sync_mode, Unset):
+            openportal_membership_sync_mode = self.openportal_membership_sync_mode.value
+
+        openstack_log_calls_enabled = self.openstack_log_calls_enabled
+
+        openstack_log_calls_threshold_ms = self.openstack_log_calls_threshold_ms
+
+        sram_integration_enabled = self.sram_integration_enabled
+
+        sram_placeholder_role_template = self.sram_placeholder_role_template
+
+        arrow_auto_reconciliation = self.arrow_auto_reconciliation
+
+        arrow_consumption_sync_enabled = self.arrow_consumption_sync_enabled
+
+        feedback_screenshot_retention_days = self.feedback_screenshot_retention_days
+
+        send_invoices_on_finalization = self.send_invoices_on_finalization
 
         affiliates_enabled = self.affiliates_enabled
 
-        vat_taxation_enabled = self.vat_taxation_enabled
-
         vat_oss_enabled = self.vat_oss_enabled
+
+        currency_name = self.currency_name
+
+        marketplace_landing_page = self.marketplace_landing_page
+
+        marketplace_layout_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.marketplace_layout_mode, Unset):
+            marketplace_layout_mode = self.marketplace_layout_mode.value
+
+        marketplace_card_style: Union[Unset, str] = UNSET
+        if not isinstance(self.marketplace_card_style, Unset):
+            marketplace_card_style = self.marketplace_card_style.value
+
+        anonymous_user_can_view_offerings = self.anonymous_user_can_view_offerings
+
+        restricted_offering_visibility_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.restricted_offering_visibility_mode, Unset):
+            restricted_offering_visibility_mode = self.restricted_offering_visibility_mode.value
+
+        enforce_user_consent_for_offerings = self.enforce_user_consent_for_offerings
+
+        disabled_offering_types: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.disabled_offering_types, Unset):
+            disabled_offering_types = []
+            for disabled_offering_types_item_data in self.disabled_offering_types:
+                disabled_offering_types_item: str
+                if isinstance(disabled_offering_types_item_data, OfferingTypeEnum):
+                    disabled_offering_types_item = disabled_offering_types_item_data.value
+                else:
+                    disabled_offering_types_item = disabled_offering_types_item_data.value
+
+                disabled_offering_types.append(disabled_offering_types_item)
+
+        telemetry_url = self.telemetry_url
+
+        telemetry_version = self.telemetry_version
+
+        telemetry_deployment_id = self.telemetry_deployment_id
+
+        s3_browser_allowed_endpoints = self.s3_browser_allowed_endpoints
+
+        s3_browser_verify_tls = self.s3_browser_verify_tls
+
+        s3_browser_max_upload_size_mb = self.s3_browser_max_upload_size_mb
+
+        waldur_support_enabled = self.waldur_support_enabled
+
+        waldur_support_active_backend_type: Union[Unset, str] = UNSET
+        if not isinstance(self.waldur_support_active_backend_type, Unset):
+            waldur_support_active_backend_type = self.waldur_support_active_backend_type.value
+
+        waldur_support_display_request_type = self.waldur_support_display_request_type
+
+        waldur_support_issue_key_prefix = self.waldur_support_issue_key_prefix
+
+        waldur_support_provider_routing_enabled = self.waldur_support_provider_routing_enabled
+
+        enable_issues_for_user_ssh_key_changes = self.enable_issues_for_user_ssh_key_changes
+
+        enforce_offering_user_profile_completeness = self.enforce_offering_user_profile_completeness
+
+        offering_user_stuck_after_hours = self.offering_user_stuck_after_hours
+
+        enable_mock_service_account_backend = self.enable_mock_service_account_backend
+
+        enable_mock_course_account_backend = self.enable_mock_course_account_backend
+
+        show_offering_cover_image = self.show_offering_cover_image
+
+        allow_service_provider_offering_management = self.allow_service_provider_offering_management
+
+        thumbnail_size = self.thumbnail_size
+
+        enable_markdown_image_upload = self.enable_markdown_image_upload
+
+        markdown_image_max_size_mb = self.markdown_image_max_size_mb
+
+        default_offering_user_attributes: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.default_offering_user_attributes, Unset):
+            default_offering_user_attributes = []
+            for default_offering_user_attributes_item_data in self.default_offering_user_attributes:
+                default_offering_user_attributes_item: str
+                if isinstance(default_offering_user_attributes_item_data, UserAttributeEnum):
+                    default_offering_user_attributes_item = default_offering_user_attributes_item_data.value
+                else:
+                    default_offering_user_attributes_item = default_offering_user_attributes_item_data.value
+
+                default_offering_user_attributes.append(default_offering_user_attributes_item)
+
+        enable_order_start_date = self.enable_order_start_date
+
+        notify_staff_about_approvals = self.notify_staff_about_approvals
+
+        posix_id_pool_utilization_threshold = self.posix_id_pool_utilization_threshold
+
+        disable_sending_notifications_about_resource_update = self.disable_sending_notifications_about_resource_update
+
+        enable_stale_resource_notifications = self.enable_stale_resource_notifications
+
+        resource_ending_email_reminders: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.resource_ending_email_reminders, Unset):
+            resource_ending_email_reminders = self.resource_ending_email_reminders
+
+        software_catalog_update_existing_packages = self.software_catalog_update_existing_packages
+
+        software_catalog_cleanup_enabled = self.software_catalog_cleanup_enabled
+
+        software_catalog_retention_days = self.software_catalog_retention_days
+
+        software_catalog_push_max_entries = self.software_catalog_push_max_entries
+
+        software_catalog_push_max_catalogs = self.software_catalog_push_max_catalogs
+
+        software_catalog_eessi_update_enabled = self.software_catalog_eessi_update_enabled
+
+        software_catalog_eessi_version = self.software_catalog_eessi_version
+
+        software_catalog_eessi_api_url = self.software_catalog_eessi_api_url
+
+        software_catalog_eessi_include_extensions = self.software_catalog_eessi_include_extensions
+
+        software_catalog_spack_update_enabled = self.software_catalog_spack_update_enabled
+
+        software_catalog_spack_version = self.software_catalog_spack_version
+
+        software_catalog_spack_data_url = self.software_catalog_spack_data_url
+
+        usage_poll_record_retention_months = self.usage_poll_record_retention_months
+
+        ai_assistant_enabled = self.ai_assistant_enabled
+
+        ai_assistant_enabled_roles: Union[Unset, str] = UNSET
+        if not isinstance(self.ai_assistant_enabled_roles, Unset):
+            ai_assistant_enabled_roles = self.ai_assistant_enabled_roles.value
+
+        ai_assistant_name = self.ai_assistant_name
+
+        ai_assistant_system_prompt_custom_instructions = self.ai_assistant_system_prompt_custom_instructions
+
+        docs_search_enabled = self.docs_search_enabled
+
+        ai_assistant_api_url = self.ai_assistant_api_url
+
+        ai_assistant_api_token = self.ai_assistant_api_token
+
+        ai_assistant_backend_type = self.ai_assistant_backend_type
+
+        ai_assistant_model = self.ai_assistant_model
+
+        ai_assistant_completion_kwargs = self.ai_assistant_completion_kwargs
+
+        ai_assistant_stream_timeout_seconds = self.ai_assistant_stream_timeout_seconds
+
+        ai_assistant_show_reasoning = self.ai_assistant_show_reasoning
+
+        ai_assistant_token_limit_daily = self.ai_assistant_token_limit_daily
+
+        ai_assistant_token_limit_weekly = self.ai_assistant_token_limit_weekly
+
+        ai_assistant_token_limit_monthly = self.ai_assistant_token_limit_monthly
+
+        ai_assistant_global_daily_token_budget = self.ai_assistant_global_daily_token_budget
+
+        ai_assistant_global_requests_per_minute = self.ai_assistant_global_requests_per_minute
+
+        ai_assistant_history_limit = self.ai_assistant_history_limit
+
+        ai_assistant_session_retention_days = self.ai_assistant_session_retention_days
+
+        ai_assistant_injection_allowlist = self.ai_assistant_injection_allowlist
+
+        anonymous_chat_catalog_max_entries = self.anonymous_chat_catalog_max_entries
+
+        anonymous_chat_review_enabled = self.anonymous_chat_review_enabled
+
+        anonymous_chat_review_daily_token_budget = self.anonymous_chat_review_daily_token_budget
+
+        anonymous_chat_artifact_retention_days = self.anonymous_chat_artifact_retention_days
+
+        anonymous_chat_user_slug_salt = self.anonymous_chat_user_slug_salt
+
+        anonymous_chat_feedback_token_secret = self.anonymous_chat_feedback_token_secret
+
+        metrics_late_data_days = self.metrics_late_data_days
+
+        metrics_max_series_per_resource_metric = self.metrics_max_series_per_resource_metric
+
+        metrics_max_points_per_request = self.metrics_max_points_per_request
+
+        metrics_max_otlp_body_bytes = self.metrics_max_otlp_body_bytes
+
+        metrics_default_retention_policy = self.metrics_default_retention_policy
+
+        metrics_archive_grace_days = self.metrics_archive_grace_days
+
+        script_run_mode: Union[Unset, str] = UNSET
+        if not isinstance(self.script_run_mode, Unset):
+            script_run_mode = self.script_run_mode.value
+
+        script_pull_min_interval = self.script_pull_min_interval
+
+        docker_client = self.docker_client
+
+        docker_run_options = self.docker_run_options
+
+        docker_remove_container = self.docker_remove_container
+
+        docker_images = self.docker_images
+
+        k8s_namespace = self.k8s_namespace
+
+        k8s_config_path = self.k8s_config_path
+
+        k8s_job_timeout = self.k8s_job_timeout
+
+        k8s_job_ephemeral_storage_limit = self.k8s_job_ephemeral_storage_limit
+
+        site_agent_log_max_rows_per_identity = self.site_agent_log_max_rows_per_identity
 
         matrix_enabled = self.matrix_enabled
 
@@ -1736,33 +1568,19 @@ class ConstanceSettings:
 
         matrix_auto_create_project_rooms = self.matrix_auto_create_project_rooms
 
-        matrix_homeserver_url = self.matrix_homeserver_url
-
-        matrix_homeserver_public_url = self.matrix_homeserver_public_url
-
-        matrix_homeserver_domain = self.matrix_homeserver_domain
-
-        matrix_appservice_as_token = self.matrix_appservice_as_token
-
-        matrix_appservice_hs_token = self.matrix_appservice_hs_token
-
-        matrix_appservice_sender_localpart = self.matrix_appservice_sender_localpart
-
         matrix_tokens_managed_by = self.matrix_tokens_managed_by
 
         matrix_history_export_enabled = self.matrix_history_export_enabled
 
         matrix_export_media = self.matrix_export_media
 
+        matrix_history_export_retention_days = self.matrix_history_export_retention_days
+
         matrix_ticket_context_messages = self.matrix_ticket_context_messages
 
         matrix_ticket_draft_ttl_minutes = self.matrix_ticket_draft_ttl_minutes
 
-        matrix_history_export_retention_days = self.matrix_history_export_retention_days
-
         matrix_chat_mail_morning_hour = self.matrix_chat_mail_morning_hour
-
-        matrix_user_registration_secret = self.matrix_user_registration_secret
 
         matrix_user_id_format = self.matrix_user_id_format
 
@@ -1772,6 +1590,20 @@ class ConstanceSettings:
 
         matrix_sso_registration_method = self.matrix_sso_registration_method
 
+        matrix_homeserver_url = self.matrix_homeserver_url
+
+        matrix_homeserver_public_url = self.matrix_homeserver_public_url
+
+        matrix_homeserver_domain = self.matrix_homeserver_domain
+
+        matrix_appservice_sender_localpart = self.matrix_appservice_sender_localpart
+
+        matrix_appservice_as_token = self.matrix_appservice_as_token
+
+        matrix_appservice_hs_token = self.matrix_appservice_hs_token
+
+        matrix_user_registration_secret = self.matrix_user_registration_secret
+
         matrix_livekit_key = self.matrix_livekit_key
 
         matrix_livekit_secret = self.matrix_livekit_secret
@@ -1780,445 +1612,253 @@ class ConstanceSettings:
 
         matrix_livekit_public_url = self.matrix_livekit_public_url
 
-        site_agent_log_max_rows_per_identity = self.site_agent_log_max_rows_per_identity
+        maintenance_announcement_notify_before_minutes = self.maintenance_announcement_notify_before_minutes
 
-        feedback_screenshot_retention_days = self.feedback_screenshot_retention_days
+        maintenance_announcement_trailing_buffer_minutes = self.maintenance_announcement_trailing_buffer_minutes
 
-        api_token_max_lifetime_minutes = self.api_token_max_lifetime_minutes
+        slurm_policy_evaluation_log_retention_days = self.slurm_policy_evaluation_log_retention_days
 
-        password_failures_per_address_limit = self.password_failures_per_address_limit
+        slurm_policy_command_history_retention_days = self.slurm_policy_command_history_retention_days
 
-        password_failures_per_address_window_minutes = self.password_failures_per_address_window_minutes
+        slurm_policy_command_history_max_per_resource = self.slurm_policy_command_history_max_per_resource
 
-        password_failures_per_address_cooloff_minutes = self.password_failures_per_address_cooloff_minutes
+        proposal_review_duration = self.proposal_review_duration
 
-        reauthentication_grant_lifetime_seconds = self.reauthentication_grant_lifetime_seconds
+        proposal_dashboard_reviews_due_within_days = self.proposal_dashboard_reviews_due_within_days
 
-        reauthentication_reveal_reuse_seconds = self.reauthentication_reveal_reuse_seconds
+        default_proposal_required_fields: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.default_proposal_required_fields, Unset):
+            default_proposal_required_fields = []
+            for default_proposal_required_fields_item_data in self.default_proposal_required_fields:
+                default_proposal_required_fields_item: str
+                if isinstance(default_proposal_required_fields_item_data, ProposalConfigurableFieldEnum):
+                    default_proposal_required_fields_item = default_proposal_required_fields_item_data.value
+                else:
+                    default_proposal_required_fields_item = default_proposal_required_fields_item_data.value
 
-        mcp_enabled = self.mcp_enabled
+                default_proposal_required_fields.append(default_proposal_required_fields_item)
 
-        mcp_resource_urls = self.mcp_resource_urls
+        default_proposal_hidden_fields: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.default_proposal_hidden_fields, Unset):
+            default_proposal_hidden_fields = []
+            for default_proposal_hidden_fields_item_data in self.default_proposal_hidden_fields:
+                default_proposal_hidden_fields_item: str
+                if isinstance(default_proposal_hidden_fields_item_data, ProposalConfigurableFieldEnum):
+                    default_proposal_hidden_fields_item = default_proposal_hidden_fields_item_data.value
+                else:
+                    default_proposal_hidden_fields_item = default_proposal_hidden_fields_item_data.value
 
-        event_consumer_ephemeral_idle_hours = self.event_consumer_ephemeral_idle_hours
+                default_proposal_hidden_fields.append(default_proposal_hidden_fields_item)
 
-        pat_enabled = self.pat_enabled
+        default_call_user_attributes: Union[Unset, list[str]] = UNSET
+        if not isinstance(self.default_call_user_attributes, Unset):
+            default_call_user_attributes = []
+            for default_call_user_attributes_item_data in self.default_call_user_attributes:
+                default_call_user_attributes_item: str
+                if isinstance(default_call_user_attributes_item_data, UserAttributeEnum):
+                    default_call_user_attributes_item = default_call_user_attributes_item_data.value
+                else:
+                    default_call_user_attributes_item = default_call_user_attributes_item_data.value
 
-        pat_max_lifetime_days = self.pat_max_lifetime_days
+                default_call_user_attributes.append(default_call_user_attributes_item)
 
-        pat_max_tokens_per_user = self.pat_max_tokens_per_user
+        reviewer_profiles_enabled = self.reviewer_profiles_enabled
 
-        pat_max_acl_entries = self.pat_max_acl_entries
+        reviewer_publication_requires_approval = self.reviewer_publication_requires_approval
 
-        pat_max_audit_events_per_hour = self.pat_max_audit_events_per_hour
+        coi_detection_enabled = self.coi_detection_enabled
+
+        coi_disclosure_required = self.coi_disclosure_required
+
+        automated_matching_enabled = self.automated_matching_enabled
+
+        orcid_api_url = self.orcid_api_url
+
+        orcid_auth_url = self.orcid_auth_url
+
+        orcid_sandbox_mode = self.orcid_sandbox_mode
+
+        orcid_client_id = self.orcid_client_id
+
+        orcid_client_secret = self.orcid_client_secret
+
+        orcid_redirect_uri = self.orcid_redirect_uri
+
+        crossref_mailto = self.crossref_mailto
+
+        semantic_scholar_api_key = self.semantic_scholar_api_key
+
+        waldur_support_auto_assign = self.waldur_support_auto_assign
+
+        waldur_support_auto_assign_strategy = self.waldur_support_auto_assign_strategy
+
+        waldur_support_sla_enabled = self.waldur_support_sla_enabled
+
+        waldur_support_sla_response_hours = self.waldur_support_sla_response_hours
+
+        waldur_support_sla_resolution_hours = self.waldur_support_sla_resolution_hours
+
+        atlassian_api_url = self.atlassian_api_url
+
+        atlassian_username = self.atlassian_username
+
+        atlassian_password = self.atlassian_password
+
+        atlassian_email = self.atlassian_email
+
+        atlassian_token = self.atlassian_token
+
+        atlassian_personal_access_token = self.atlassian_personal_access_token
+
+        atlassian_oauth2_client_id = self.atlassian_oauth2_client_id
+
+        atlassian_oauth2_client_secret = self.atlassian_oauth2_client_secret
+
+        atlassian_oauth2_access_token = self.atlassian_oauth2_access_token
+
+        atlassian_oauth2_token_type = self.atlassian_oauth2_token_type
+
+        atlassian_verify_ssl = self.atlassian_verify_ssl
+
+        jira_webhook_shared_secret = self.jira_webhook_shared_secret
+
+        atlassian_project_id = self.atlassian_project_id
+
+        atlassian_default_offering_issue_type = self.atlassian_default_offering_issue_type
+
+        atlassian_excluded_attachment_types = self.atlassian_excluded_attachment_types
+
+        atlassian_affected_resource_field = self.atlassian_affected_resource_field
+
+        atlassian_description_template = self.atlassian_description_template
+
+        atlassian_summary_template = self.atlassian_summary_template
+
+        atlassian_impact_field = self.atlassian_impact_field
+
+        atlassian_organisation_field = self.atlassian_organisation_field
+
+        atlassian_resolution_sla_field = self.atlassian_resolution_sla_field
+
+        atlassian_project_field = self.atlassian_project_field
+
+        atlassian_reporter_field = self.atlassian_reporter_field
+
+        atlassian_caller_field = self.atlassian_caller_field
+
+        atlassian_sla_field = self.atlassian_sla_field
+
+        atlassian_linked_issue_type = self.atlassian_linked_issue_type
+
+        atlassian_satisfaction_field = self.atlassian_satisfaction_field
+
+        atlassian_request_feedback_field = self.atlassian_request_feedback_field
+
+        atlassian_template_field = self.atlassian_template_field
+
+        atlassian_waldur_backend_id_field = self.atlassian_waldur_backend_id_field
+
+        atlassian_custom_issue_field_mapping_enabled = self.atlassian_custom_issue_field_mapping_enabled
+
+        atlassian_shared_username = self.atlassian_shared_username
+
+        atlassian_use_old_api = self.atlassian_use_old_api
+
+        atlassian_map_waldur_users_to_servicedesk_agents = self.atlassian_map_waldur_users_to_servicedesk_agents
+
+        zammad_api_url = self.zammad_api_url
+
+        zammad_token = self.zammad_token
+
+        zammad_webhook_shared_secret = self.zammad_webhook_shared_secret
+
+        zammad_group = self.zammad_group
+
+        zammad_article_type: Union[Unset, str] = UNSET
+        if not isinstance(self.zammad_article_type, Unset):
+            zammad_article_type = self.zammad_article_type.value
+
+        zammad_comment_marker = self.zammad_comment_marker
+
+        zammad_comment_prefix = self.zammad_comment_prefix
+
+        zammad_comment_cooldown_duration = self.zammad_comment_cooldown_duration
+
+        smax_api_url = self.smax_api_url
+
+        smax_tenant_id = self.smax_tenant_id
+
+        smax_login = self.smax_login
+
+        smax_password = self.smax_password
+
+        smax_verify_ssl = self.smax_verify_ssl
+
+        smax_certificate = self.smax_certificate
+
+        smax_webhook_shared_secret = self.smax_webhook_shared_secret
+
+        smax_organisation_field = self.smax_organisation_field
+
+        smax_project_field = self.smax_project_field
+
+        smax_affected_resource_field = self.smax_affected_resource_field
+
+        smax_requests_offering = self.smax_requests_offering
+
+        smax_seconds_to_wait = self.smax_seconds_to_wait
+
+        smax_times_to_pull = self.smax_times_to_pull
+
+        smax_creation_source_name = self.smax_creation_source_name
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if pat_enabled is not UNSET:
+            field_dict["PAT_ENABLED"] = pat_enabled
+        if pat_max_lifetime_days is not UNSET:
+            field_dict["PAT_MAX_LIFETIME_DAYS"] = pat_max_lifetime_days
+        if pat_max_tokens_per_user is not UNSET:
+            field_dict["PAT_MAX_TOKENS_PER_USER"] = pat_max_tokens_per_user
+        if pat_max_acl_entries is not UNSET:
+            field_dict["PAT_MAX_ACL_ENTRIES"] = pat_max_acl_entries
+        if pat_max_audit_events_per_hour is not UNSET:
+            field_dict["PAT_MAX_AUDIT_EVENTS_PER_HOUR"] = pat_max_audit_events_per_hour
         if site_name is not UNSET:
             field_dict["SITE_NAME"] = site_name
-        if site_description is not UNSET:
-            field_dict["SITE_DESCRIPTION"] = site_description
         if homeport_url is not UNSET:
             field_dict["HOMEPORT_URL"] = homeport_url
-        if rancher_username_input_label is not UNSET:
-            field_dict["RANCHER_USERNAME_INPUT_LABEL"] = rancher_username_input_label
-        if disclaimer_area_text is not UNSET:
-            field_dict["DISCLAIMER_AREA_TEXT"] = disclaimer_area_text
-        if about_us_page_enabled is not UNSET:
-            field_dict["ABOUT_US_PAGE_ENABLED"] = about_us_page_enabled
-        if about_us_page_content is not UNSET:
-            field_dict["ABOUT_US_PAGE_CONTENT"] = about_us_page_content
         if site_email is not UNSET:
             field_dict["SITE_EMAIL"] = site_email
         if site_phone is not UNSET:
             field_dict["SITE_PHONE"] = site_phone
-        if currency_name is not UNSET:
-            field_dict["CURRENCY_NAME"] = currency_name
-        if thumbnail_size is not UNSET:
-            field_dict["THUMBNAIL_SIZE"] = thumbnail_size
-        if enable_markdown_image_upload is not UNSET:
-            field_dict["ENABLE_MARKDOWN_IMAGE_UPLOAD"] = enable_markdown_image_upload
-        if markdown_image_max_size_mb is not UNSET:
-            field_dict["MARKDOWN_IMAGE_MAX_SIZE_MB"] = markdown_image_max_size_mb
-        if anonymous_user_can_view_offerings is not UNSET:
-            field_dict["ANONYMOUS_USER_CAN_VIEW_OFFERINGS"] = anonymous_user_can_view_offerings
-        if show_offering_cover_image is not UNSET:
-            field_dict["SHOW_OFFERING_COVER_IMAGE"] = show_offering_cover_image
-        if restricted_offering_visibility_mode is not UNSET:
-            field_dict["RESTRICTED_OFFERING_VISIBILITY_MODE"] = restricted_offering_visibility_mode
-        if service_access_mode is not UNSET:
-            field_dict["SERVICE_ACCESS_MODE"] = service_access_mode
-        if openportal_membership_sync_mode is not UNSET:
-            field_dict["OPENPORTAL_MEMBERSHIP_SYNC_MODE"] = openportal_membership_sync_mode
-        if allow_service_provider_offering_management is not UNSET:
-            field_dict["ALLOW_SERVICE_PROVIDER_OFFERING_MANAGEMENT"] = allow_service_provider_offering_management
-        if notify_staff_about_approvals is not UNSET:
-            field_dict["NOTIFY_STAFF_ABOUT_APPROVALS"] = notify_staff_about_approvals
-        if notify_about_resource_change is not UNSET:
-            field_dict["NOTIFY_ABOUT_RESOURCE_CHANGE"] = notify_about_resource_change
-        if disable_sending_notifications_about_resource_update is not UNSET:
-            field_dict["DISABLE_SENDING_NOTIFICATIONS_ABOUT_RESOURCE_UPDATE"] = (
-                disable_sending_notifications_about_resource_update
-            )
-        if marketplace_landing_page is not UNSET:
-            field_dict["MARKETPLACE_LANDING_PAGE"] = marketplace_landing_page
-        if marketplace_layout_mode is not UNSET:
-            field_dict["MARKETPLACE_LAYOUT_MODE"] = marketplace_layout_mode
-        if marketplace_card_style is not UNSET:
-            field_dict["MARKETPLACE_CARD_STYLE"] = marketplace_card_style
-        if resource_ending_email_reminders is not UNSET:
-            field_dict["RESOURCE_ENDING_EMAIL_REMINDERS"] = resource_ending_email_reminders
-        if enable_stale_resource_notifications is not UNSET:
-            field_dict["ENABLE_STALE_RESOURCE_NOTIFICATIONS"] = enable_stale_resource_notifications
-        if send_invoices_on_finalization is not UNSET:
-            field_dict["SEND_INVOICES_ON_FINALIZATION"] = send_invoices_on_finalization
-        if enable_issues_for_user_ssh_key_changes is not UNSET:
-            field_dict["ENABLE_ISSUES_FOR_USER_SSH_KEY_CHANGES"] = enable_issues_for_user_ssh_key_changes
-        if telemetry_url is not UNSET:
-            field_dict["TELEMETRY_URL"] = telemetry_url
-        if telemetry_version is not UNSET:
-            field_dict["TELEMETRY_VERSION"] = telemetry_version
-        if telemetry_deployment_id is not UNSET:
-            field_dict["TELEMETRY_DEPLOYMENT_ID"] = telemetry_deployment_id
-        if check_for_updates is not UNSET:
-            field_dict["CHECK_FOR_UPDATES"] = check_for_updates
-        if version_update_notification_emails is not UNSET:
-            field_dict["VERSION_UPDATE_NOTIFICATION_EMAILS"] = version_update_notification_emails
-        if script_run_mode is not UNSET:
-            field_dict["SCRIPT_RUN_MODE"] = script_run_mode
-        if docker_client is not UNSET:
-            field_dict["DOCKER_CLIENT"] = docker_client
-        if docker_run_options is not UNSET:
-            field_dict["DOCKER_RUN_OPTIONS"] = docker_run_options
-        if docker_remove_container is not UNSET:
-            field_dict["DOCKER_REMOVE_CONTAINER"] = docker_remove_container
-        if docker_images is not UNSET:
-            field_dict["DOCKER_IMAGES"] = docker_images
-        if k8s_namespace is not UNSET:
-            field_dict["K8S_NAMESPACE"] = k8s_namespace
-        if k8s_config_path is not UNSET:
-            field_dict["K8S_CONFIG_PATH"] = k8s_config_path
-        if k8s_job_timeout is not UNSET:
-            field_dict["K8S_JOB_TIMEOUT"] = k8s_job_timeout
-        if k8s_job_ephemeral_storage_limit is not UNSET:
-            field_dict["K8S_JOB_EPHEMERAL_STORAGE_LIMIT"] = k8s_job_ephemeral_storage_limit
-        if script_pull_min_interval is not UNSET:
-            field_dict["SCRIPT_PULL_MIN_INTERVAL"] = script_pull_min_interval
-        if enable_strict_check_accepting_invitation is not UNSET:
-            field_dict["ENABLE_STRICT_CHECK_ACCEPTING_INVITATION"] = enable_strict_check_accepting_invitation
-        if invitation_disable_multiple_roles is not UNSET:
-            field_dict["INVITATION_DISABLE_MULTIPLE_ROLES"] = invitation_disable_multiple_roles
-        if invitation_reminder_hours_before_expiration is not UNSET:
-            field_dict["INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION"] = invitation_reminder_hours_before_expiration
-        if only_one_project_manager is not UNSET:
-            field_dict["ONLY_ONE_PROJECT_MANAGER"] = only_one_project_manager
-        if default_idp is not UNSET:
-            field_dict["DEFAULT_IDP"] = default_idp
-        if docs_url is not UNSET:
-            field_dict["DOCS_URL"] = docs_url
-        if docs_search_enabled is not UNSET:
-            field_dict["DOCS_SEARCH_ENABLED"] = docs_search_enabled
-        if short_page_title is not UNSET:
-            field_dict["SHORT_PAGE_TITLE"] = short_page_title
-        if full_page_title is not UNSET:
-            field_dict["FULL_PAGE_TITLE"] = full_page_title
-        if project_end_date_mandatory is not UNSET:
-            field_dict["PROJECT_END_DATE_MANDATORY"] = project_end_date_mandatory
-        if affiliation_required_at_project_creation is not UNSET:
-            field_dict["AFFILIATION_REQUIRED_AT_PROJECT_CREATION"] = affiliation_required_at_project_creation
-        if project_name_regex is not UNSET:
-            field_dict["PROJECT_NAME_REGEX"] = project_name_regex
-        if project_name_regex_error_message is not UNSET:
-            field_dict["PROJECT_NAME_REGEX_ERROR_MESSAGE"] = project_name_regex_error_message
-        if enable_order_start_date is not UNSET:
-            field_dict["ENABLE_ORDER_START_DATE"] = enable_order_start_date
-        if brand_color is not UNSET:
-            field_dict["BRAND_COLOR"] = brand_color
-        if hero_link_label is not UNSET:
-            field_dict["HERO_LINK_LABEL"] = hero_link_label
-        if hero_link_url is not UNSET:
-            field_dict["HERO_LINK_URL"] = hero_link_url
-        if support_portal_url is not UNSET:
-            field_dict["SUPPORT_PORTAL_URL"] = support_portal_url
         if common_footer_text is not UNSET:
             field_dict["COMMON_FOOTER_TEXT"] = common_footer_text
         if common_footer_html is not UNSET:
             field_dict["COMMON_FOOTER_HTML"] = common_footer_html
-        if language_choices is not UNSET:
-            field_dict["LANGUAGE_CHOICES"] = language_choices
-        if disable_dark_theme is not UNSET:
-            field_dict["DISABLE_DARK_THEME"] = disable_dark_theme
-        if powered_by_logo is not UNSET:
-            field_dict["POWERED_BY_LOGO"] = powered_by_logo
-        if hero_image is not UNSET:
-            field_dict["HERO_IMAGE"] = hero_image
-        if marketplace_hero_image is not UNSET:
-            field_dict["MARKETPLACE_HERO_IMAGE"] = marketplace_hero_image
-        if call_management_hero_image is not UNSET:
-            field_dict["CALL_MANAGEMENT_HERO_IMAGE"] = call_management_hero_image
-        if sidebar_logo is not UNSET:
-            field_dict["SIDEBAR_LOGO"] = sidebar_logo
-        if sidebar_logo_dark is not UNSET:
-            field_dict["SIDEBAR_LOGO_DARK"] = sidebar_logo_dark
-        if sidebar_logo_mobile is not UNSET:
-            field_dict["SIDEBAR_LOGO_MOBILE"] = sidebar_logo_mobile
-        if sidebar_style is not UNSET:
-            field_dict["SIDEBAR_STYLE"] = sidebar_style
-        if font_family is not UNSET:
-            field_dict["FONT_FAMILY"] = font_family
-        if login_logo is not UNSET:
-            field_dict["LOGIN_LOGO"] = login_logo
-        if login_logo_dark is not UNSET:
-            field_dict["LOGIN_LOGO_DARK"] = login_logo_dark
-        if login_logo_multilingual is not UNSET:
-            field_dict["LOGIN_LOGO_MULTILINGUAL"] = login_logo_multilingual
-        if login_page_layout is not UNSET:
-            field_dict["LOGIN_PAGE_LAYOUT"] = login_page_layout
-        if login_page_video_url is not UNSET:
-            field_dict["LOGIN_PAGE_VIDEO_URL"] = login_page_video_url
-        if login_page_stats is not UNSET:
-            field_dict["LOGIN_PAGE_STATS"] = login_page_stats
-        if login_page_carousel_slides is not UNSET:
-            field_dict["LOGIN_PAGE_CAROUSEL_SLIDES"] = login_page_carousel_slides
-        if login_page_news is not UNSET:
-            field_dict["LOGIN_PAGE_NEWS"] = login_page_news
-        if favicon is not UNSET:
-            field_dict["FAVICON"] = favicon
-        if offering_logo_placeholder is not UNSET:
-            field_dict["OFFERING_LOGO_PLACEHOLDER"] = offering_logo_placeholder
-        if disclaimer_area_logo is not UNSET:
-            field_dict["DISCLAIMER_AREA_LOGO"] = disclaimer_area_logo
-        if waldur_support_enabled is not UNSET:
-            field_dict["WALDUR_SUPPORT_ENABLED"] = waldur_support_enabled
-        if waldur_support_active_backend_type is not UNSET:
-            field_dict["WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE"] = waldur_support_active_backend_type
-        if waldur_support_display_request_type is not UNSET:
-            field_dict["WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE"] = waldur_support_display_request_type
-        if waldur_support_issue_key_prefix is not UNSET:
-            field_dict["WALDUR_SUPPORT_ISSUE_KEY_PREFIX"] = waldur_support_issue_key_prefix
-        if waldur_support_provider_routing_enabled is not UNSET:
-            field_dict["WALDUR_SUPPORT_PROVIDER_ROUTING_ENABLED"] = waldur_support_provider_routing_enabled
-        if waldur_support_auto_assign is not UNSET:
-            field_dict["WALDUR_SUPPORT_AUTO_ASSIGN"] = waldur_support_auto_assign
-        if waldur_support_auto_assign_strategy is not UNSET:
-            field_dict["WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY"] = waldur_support_auto_assign_strategy
-        if waldur_support_sla_enabled is not UNSET:
-            field_dict["WALDUR_SUPPORT_SLA_ENABLED"] = waldur_support_sla_enabled
-        if waldur_support_sla_response_hours is not UNSET:
-            field_dict["WALDUR_SUPPORT_SLA_RESPONSE_HOURS"] = waldur_support_sla_response_hours
-        if waldur_support_sla_resolution_hours is not UNSET:
-            field_dict["WALDUR_SUPPORT_SLA_RESOLUTION_HOURS"] = waldur_support_sla_resolution_hours
-        if atlassian_map_waldur_users_to_servicedesk_agents is not UNSET:
-            field_dict["ATLASSIAN_MAP_WALDUR_USERS_TO_SERVICEDESK_AGENTS"] = (
-                atlassian_map_waldur_users_to_servicedesk_agents
-            )
-        if atlassian_api_url is not UNSET:
-            field_dict["ATLASSIAN_API_URL"] = atlassian_api_url
-        if atlassian_username is not UNSET:
-            field_dict["ATLASSIAN_USERNAME"] = atlassian_username
-        if atlassian_password is not UNSET:
-            field_dict["ATLASSIAN_PASSWORD"] = atlassian_password
-        if atlassian_email is not UNSET:
-            field_dict["ATLASSIAN_EMAIL"] = atlassian_email
-        if atlassian_use_old_api is not UNSET:
-            field_dict["ATLASSIAN_USE_OLD_API"] = atlassian_use_old_api
-        if atlassian_token is not UNSET:
-            field_dict["ATLASSIAN_TOKEN"] = atlassian_token
-        if atlassian_personal_access_token is not UNSET:
-            field_dict["ATLASSIAN_PERSONAL_ACCESS_TOKEN"] = atlassian_personal_access_token
-        if atlassian_oauth2_client_id is not UNSET:
-            field_dict["ATLASSIAN_OAUTH2_CLIENT_ID"] = atlassian_oauth2_client_id
-        if atlassian_oauth2_client_secret is not UNSET:
-            field_dict["ATLASSIAN_OAUTH2_CLIENT_SECRET"] = atlassian_oauth2_client_secret
-        if atlassian_oauth2_access_token is not UNSET:
-            field_dict["ATLASSIAN_OAUTH2_ACCESS_TOKEN"] = atlassian_oauth2_access_token
-        if atlassian_oauth2_token_type is not UNSET:
-            field_dict["ATLASSIAN_OAUTH2_TOKEN_TYPE"] = atlassian_oauth2_token_type
-        if atlassian_verify_ssl is not UNSET:
-            field_dict["ATLASSIAN_VERIFY_SSL"] = atlassian_verify_ssl
-        if atlassian_project_id is not UNSET:
-            field_dict["ATLASSIAN_PROJECT_ID"] = atlassian_project_id
-        if atlassian_shared_username is not UNSET:
-            field_dict["ATLASSIAN_SHARED_USERNAME"] = atlassian_shared_username
-        if atlassian_custom_issue_field_mapping_enabled is not UNSET:
-            field_dict["ATLASSIAN_CUSTOM_ISSUE_FIELD_MAPPING_ENABLED"] = atlassian_custom_issue_field_mapping_enabled
-        if atlassian_default_offering_issue_type is not UNSET:
-            field_dict["ATLASSIAN_DEFAULT_OFFERING_ISSUE_TYPE"] = atlassian_default_offering_issue_type
-        if atlassian_excluded_attachment_types is not UNSET:
-            field_dict["ATLASSIAN_EXCLUDED_ATTACHMENT_TYPES"] = atlassian_excluded_attachment_types
-        if atlassian_description_template is not UNSET:
-            field_dict["ATLASSIAN_DESCRIPTION_TEMPLATE"] = atlassian_description_template
-        if atlassian_summary_template is not UNSET:
-            field_dict["ATLASSIAN_SUMMARY_TEMPLATE"] = atlassian_summary_template
-        if atlassian_affected_resource_field is not UNSET:
-            field_dict["ATLASSIAN_AFFECTED_RESOURCE_FIELD"] = atlassian_affected_resource_field
-        if atlassian_impact_field is not UNSET:
-            field_dict["ATLASSIAN_IMPACT_FIELD"] = atlassian_impact_field
-        if atlassian_organisation_field is not UNSET:
-            field_dict["ATLASSIAN_ORGANISATION_FIELD"] = atlassian_organisation_field
-        if atlassian_resolution_sla_field is not UNSET:
-            field_dict["ATLASSIAN_RESOLUTION_SLA_FIELD"] = atlassian_resolution_sla_field
-        if atlassian_project_field is not UNSET:
-            field_dict["ATLASSIAN_PROJECT_FIELD"] = atlassian_project_field
-        if atlassian_reporter_field is not UNSET:
-            field_dict["ATLASSIAN_REPORTER_FIELD"] = atlassian_reporter_field
-        if atlassian_caller_field is not UNSET:
-            field_dict["ATLASSIAN_CALLER_FIELD"] = atlassian_caller_field
-        if atlassian_sla_field is not UNSET:
-            field_dict["ATLASSIAN_SLA_FIELD"] = atlassian_sla_field
-        if atlassian_linked_issue_type is not UNSET:
-            field_dict["ATLASSIAN_LINKED_ISSUE_TYPE"] = atlassian_linked_issue_type
-        if atlassian_satisfaction_field is not UNSET:
-            field_dict["ATLASSIAN_SATISFACTION_FIELD"] = atlassian_satisfaction_field
-        if atlassian_request_feedback_field is not UNSET:
-            field_dict["ATLASSIAN_REQUEST_FEEDBACK_FIELD"] = atlassian_request_feedback_field
-        if atlassian_template_field is not UNSET:
-            field_dict["ATLASSIAN_TEMPLATE_FIELD"] = atlassian_template_field
-        if atlassian_waldur_backend_id_field is not UNSET:
-            field_dict["ATLASSIAN_WALDUR_BACKEND_ID_FIELD"] = atlassian_waldur_backend_id_field
-        if jira_webhook_shared_secret is not UNSET:
-            field_dict["JIRA_WEBHOOK_SHARED_SECRET"] = jira_webhook_shared_secret
-        if zammad_api_url is not UNSET:
-            field_dict["ZAMMAD_API_URL"] = zammad_api_url
-        if zammad_token is not UNSET:
-            field_dict["ZAMMAD_TOKEN"] = zammad_token
-        if zammad_group is not UNSET:
-            field_dict["ZAMMAD_GROUP"] = zammad_group
-        if zammad_article_type is not UNSET:
-            field_dict["ZAMMAD_ARTICLE_TYPE"] = zammad_article_type
-        if zammad_comment_marker is not UNSET:
-            field_dict["ZAMMAD_COMMENT_MARKER"] = zammad_comment_marker
-        if zammad_comment_prefix is not UNSET:
-            field_dict["ZAMMAD_COMMENT_PREFIX"] = zammad_comment_prefix
-        if zammad_comment_cooldown_duration is not UNSET:
-            field_dict["ZAMMAD_COMMENT_COOLDOWN_DURATION"] = zammad_comment_cooldown_duration
-        if zammad_webhook_shared_secret is not UNSET:
-            field_dict["ZAMMAD_WEBHOOK_SHARED_SECRET"] = zammad_webhook_shared_secret
-        if smax_api_url is not UNSET:
-            field_dict["SMAX_API_URL"] = smax_api_url
-        if smax_tenant_id is not UNSET:
-            field_dict["SMAX_TENANT_ID"] = smax_tenant_id
-        if smax_login is not UNSET:
-            field_dict["SMAX_LOGIN"] = smax_login
-        if smax_password is not UNSET:
-            field_dict["SMAX_PASSWORD"] = smax_password
-        if smax_organisation_field is not UNSET:
-            field_dict["SMAX_ORGANISATION_FIELD"] = smax_organisation_field
-        if smax_project_field is not UNSET:
-            field_dict["SMAX_PROJECT_FIELD"] = smax_project_field
-        if smax_affected_resource_field is not UNSET:
-            field_dict["SMAX_AFFECTED_RESOURCE_FIELD"] = smax_affected_resource_field
-        if smax_times_to_pull is not UNSET:
-            field_dict["SMAX_TIMES_TO_PULL"] = smax_times_to_pull
-        if smax_seconds_to_wait is not UNSET:
-            field_dict["SMAX_SECONDS_TO_WAIT"] = smax_seconds_to_wait
-        if smax_creation_source_name is not UNSET:
-            field_dict["SMAX_CREATION_SOURCE_NAME"] = smax_creation_source_name
-        if smax_requests_offering is not UNSET:
-            field_dict["SMAX_REQUESTS_OFFERING"] = smax_requests_offering
-        if smax_verify_ssl is not UNSET:
-            field_dict["SMAX_VERIFY_SSL"] = smax_verify_ssl
-        if smax_certificate is not UNSET:
-            field_dict["SMAX_CERTIFICATE"] = smax_certificate
-        if smax_webhook_shared_secret is not UNSET:
-            field_dict["SMAX_WEBHOOK_SHARED_SECRET"] = smax_webhook_shared_secret
-        if enable_mock_service_account_backend is not UNSET:
-            field_dict["ENABLE_MOCK_SERVICE_ACCOUNT_BACKEND"] = enable_mock_service_account_backend
-        if enable_mock_course_account_backend is not UNSET:
-            field_dict["ENABLE_MOCK_COURSE_ACCOUNT_BACKEND"] = enable_mock_course_account_backend
-        if proposal_review_duration is not UNSET:
-            field_dict["PROPOSAL_REVIEW_DURATION"] = proposal_review_duration
-        if proposal_dashboard_reviews_due_within_days is not UNSET:
-            field_dict["PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS"] = proposal_dashboard_reviews_due_within_days
-        if orcid_client_id is not UNSET:
-            field_dict["ORCID_CLIENT_ID"] = orcid_client_id
-        if orcid_client_secret is not UNSET:
-            field_dict["ORCID_CLIENT_SECRET"] = orcid_client_secret
-        if orcid_redirect_uri is not UNSET:
-            field_dict["ORCID_REDIRECT_URI"] = orcid_redirect_uri
-        if orcid_api_url is not UNSET:
-            field_dict["ORCID_API_URL"] = orcid_api_url
-        if orcid_auth_url is not UNSET:
-            field_dict["ORCID_AUTH_URL"] = orcid_auth_url
-        if orcid_sandbox_mode is not UNSET:
-            field_dict["ORCID_SANDBOX_MODE"] = orcid_sandbox_mode
-        if semantic_scholar_api_key is not UNSET:
-            field_dict["SEMANTIC_SCHOLAR_API_KEY"] = semantic_scholar_api_key
-        if crossref_mailto is not UNSET:
-            field_dict["CROSSREF_MAILTO"] = crossref_mailto
-        if reviewer_profiles_enabled is not UNSET:
-            field_dict["REVIEWER_PROFILES_ENABLED"] = reviewer_profiles_enabled
-        if reviewer_publication_requires_approval is not UNSET:
-            field_dict["REVIEWER_PUBLICATION_REQUIRES_APPROVAL"] = reviewer_publication_requires_approval
-        if coi_detection_enabled is not UNSET:
-            field_dict["COI_DETECTION_ENABLED"] = coi_detection_enabled
-        if coi_disclosure_required is not UNSET:
-            field_dict["COI_DISCLOSURE_REQUIRED"] = coi_disclosure_required
-        if automated_matching_enabled is not UNSET:
-            field_dict["AUTOMATED_MATCHING_ENABLED"] = automated_matching_enabled
-        if user_table_columns is not UNSET:
-            field_dict["USER_TABLE_COLUMNS"] = user_table_columns
-        if auto_approve_user_tos is not UNSET:
-            field_dict["AUTO_APPROVE_USER_TOS"] = auto_approve_user_tos
-        if freeipa_enabled is not UNSET:
-            field_dict["FREEIPA_ENABLED"] = freeipa_enabled
-        if freeipa_hostname is not UNSET:
-            field_dict["FREEIPA_HOSTNAME"] = freeipa_hostname
-        if freeipa_username is not UNSET:
-            field_dict["FREEIPA_USERNAME"] = freeipa_username
-        if freeipa_password is not UNSET:
-            field_dict["FREEIPA_PASSWORD"] = freeipa_password
-        if freeipa_verify_ssl is not UNSET:
-            field_dict["FREEIPA_VERIFY_SSL"] = freeipa_verify_ssl
-        if freeipa_username_prefix is not UNSET:
-            field_dict["FREEIPA_USERNAME_PREFIX"] = freeipa_username_prefix
-        if freeipa_groupname_prefix is not UNSET:
-            field_dict["FREEIPA_GROUPNAME_PREFIX"] = freeipa_groupname_prefix
-        if freeipa_blacklisted_usernames is not UNSET:
-            field_dict["FREEIPA_BLACKLISTED_USERNAMES"] = freeipa_blacklisted_usernames
-        if freeipa_group_synchronization_enabled is not UNSET:
-            field_dict["FREEIPA_GROUP_SYNCHRONIZATION_ENABLED"] = freeipa_group_synchronization_enabled
-        if scim_membership_sync_enabled is not UNSET:
-            field_dict["SCIM_MEMBERSHIP_SYNC_ENABLED"] = scim_membership_sync_enabled
-        if s3_browser_allowed_endpoints is not UNSET:
-            field_dict["S3_BROWSER_ALLOWED_ENDPOINTS"] = s3_browser_allowed_endpoints
-        if s3_browser_verify_tls is not UNSET:
-            field_dict["S3_BROWSER_VERIFY_TLS"] = s3_browser_verify_tls
-        if s3_browser_max_upload_size_mb is not UNSET:
-            field_dict["S3_BROWSER_MAX_UPLOAD_SIZE_MB"] = s3_browser_max_upload_size_mb
-        if scim_api_url is not UNSET:
-            field_dict["SCIM_API_URL"] = scim_api_url
-        if scim_api_key is not UNSET:
-            field_dict["SCIM_API_KEY"] = scim_api_key
-        if scim_urn_namespace is not UNSET:
-            field_dict["SCIM_URN_NAMESPACE"] = scim_urn_namespace
-        if scim_inbound_enabled is not UNSET:
-            field_dict["SCIM_INBOUND_ENABLED"] = scim_inbound_enabled
-        if scim_inbound_source_name is not UNSET:
-            field_dict["SCIM_INBOUND_SOURCE_NAME"] = scim_inbound_source_name
-        if scim_inbound_allowed_attributes is not UNSET:
-            field_dict["SCIM_INBOUND_ALLOWED_ATTRIBUTES"] = scim_inbound_allowed_attributes
-        if scim_inbound_ssh_keys_enabled is not UNSET:
-            field_dict["SCIM_INBOUND_SSH_KEYS_ENABLED"] = scim_inbound_ssh_keys_enabled
-        if scim_user_match_waldur_attribute is not UNSET:
-            field_dict["SCIM_USER_MATCH_WALDUR_ATTRIBUTE"] = scim_user_match_waldur_attribute
-        if scim_user_match_scim_attribute is not UNSET:
-            field_dict["SCIM_USER_MATCH_SCIM_ATTRIBUTE"] = scim_user_match_scim_attribute
-        if sram_integration_enabled is not UNSET:
-            field_dict["SRAM_INTEGRATION_ENABLED"] = sram_integration_enabled
-        if sram_placeholder_role_template is not UNSET:
-            field_dict["SRAM_PLACEHOLDER_ROLE_TEMPLATE"] = sram_placeholder_role_template
-        if scim_pull_api_url is not UNSET:
-            field_dict["SCIM_PULL_API_URL"] = scim_pull_api_url
-        if scim_pull_api_key is not UNSET:
-            field_dict["SCIM_PULL_API_KEY"] = scim_pull_api_key
-        if scim_pull_source_name is not UNSET:
-            field_dict["SCIM_PULL_SOURCE_NAME"] = scim_pull_source_name
-        if keycloak_icon is not UNSET:
-            field_dict["KEYCLOAK_ICON"] = keycloak_icon
-        if countries is not UNSET:
-            field_dict["COUNTRIES"] = countries
+        if short_page_title is not UNSET:
+            field_dict["SHORT_PAGE_TITLE"] = short_page_title
+        if full_page_title is not UNSET:
+            field_dict["FULL_PAGE_TITLE"] = full_page_title
+        if site_description is not UNSET:
+            field_dict["SITE_DESCRIPTION"] = site_description
+        if rancher_username_input_label is not UNSET:
+            field_dict["RANCHER_USERNAME_INPUT_LABEL"] = rancher_username_input_label
+        if disclaimer_area_text is not UNSET:
+            field_dict["DISCLAIMER_AREA_TEXT"] = disclaimer_area_text
+        if api_token_max_lifetime_minutes is not UNSET:
+            field_dict["API_TOKEN_MAX_LIFETIME_MINUTES"] = api_token_max_lifetime_minutes
+        if reauthentication_grant_lifetime_seconds is not UNSET:
+            field_dict["REAUTHENTICATION_GRANT_LIFETIME_SECONDS"] = reauthentication_grant_lifetime_seconds
+        if reauthentication_reveal_reuse_seconds is not UNSET:
+            field_dict["REAUTHENTICATION_REVEAL_REUSE_SECONDS"] = reauthentication_reveal_reuse_seconds
+        if password_failures_per_address_limit is not UNSET:
+            field_dict["PASSWORD_FAILURES_PER_ADDRESS_LIMIT"] = password_failures_per_address_limit
+        if password_failures_per_address_window_minutes is not UNSET:
+            field_dict["PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES"] = password_failures_per_address_window_minutes
+        if password_failures_per_address_cooloff_minutes is not UNSET:
+            field_dict["PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES"] = password_failures_per_address_cooloff_minutes
         if oidc_introspection_url is not UNSET:
             field_dict["OIDC_INTROSPECTION_URL"] = oidc_introspection_url
         if oidc_client_id is not UNSET:
@@ -2231,72 +1871,126 @@ class ConstanceSettings:
             field_dict["OIDC_CACHE_TIMEOUT"] = oidc_cache_timeout
         if oidc_registration_method is not UNSET:
             field_dict["OIDC_REGISTRATION_METHOD"] = oidc_registration_method
-        if oidc_access_token_enabled is not UNSET:
-            field_dict["OIDC_ACCESS_TOKEN_ENABLED"] = oidc_access_token_enabled
-        if oidc_block_creation_of_uninvited_users is not UNSET:
-            field_dict["OIDC_BLOCK_CREATION_OF_UNINVITED_USERS"] = oidc_block_creation_of_uninvited_users
-        if oidc_block_creation_of_uninvited_users_response_message is not UNSET:
-            field_dict["OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE"] = (
-                oidc_block_creation_of_uninvited_users_response_message
-            )
-        if oidc_blocked_login_response_message is not UNSET:
-            field_dict["OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE"] = oidc_blocked_login_response_message
-        if oidc_allowed_user_email_patterns is not UNSET:
-            field_dict["OIDC_ALLOWED_USER_EMAIL_PATTERNS"] = oidc_allowed_user_email_patterns
-        if oidc_matchmaking_by_email is not UNSET:
-            field_dict["OIDC_MATCHMAKING_BY_EMAIL"] = oidc_matchmaking_by_email
-        if oidc_default_logout_url is not UNSET:
-            field_dict["OIDC_DEFAULT_LOGOUT_URL"] = oidc_default_logout_url
-        if deactivate_user_if_no_roles is not UNSET:
-            field_dict["DEACTIVATE_USER_IF_NO_ROLES"] = deactivate_user_if_no_roles
-        if waldur_auth_social_role_claim is not UNSET:
-            field_dict["WALDUR_AUTH_SOCIAL_ROLE_CLAIM"] = waldur_auth_social_role_claim
-        if remote_eduteams_refresh_token is not UNSET:
-            field_dict["REMOTE_EDUTEAMS_REFRESH_TOKEN"] = remote_eduteams_refresh_token
-        if default_offering_user_attributes is not UNSET:
-            field_dict["DEFAULT_OFFERING_USER_ATTRIBUTES"] = default_offering_user_attributes
-        if default_call_user_attributes is not UNSET:
-            field_dict["DEFAULT_CALL_USER_ATTRIBUTES"] = default_call_user_attributes
-        if default_proposal_required_fields is not UNSET:
-            field_dict["DEFAULT_PROPOSAL_REQUIRED_FIELDS"] = default_proposal_required_fields
-        if default_proposal_hidden_fields is not UNSET:
-            field_dict["DEFAULT_PROPOSAL_HIDDEN_FIELDS"] = default_proposal_hidden_fields
-        if invitation_allowed_fields is not UNSET:
-            field_dict["INVITATION_ALLOWED_FIELDS"] = invitation_allowed_fields
         if enabled_user_profile_attributes is not UNSET:
             field_dict["ENABLED_USER_PROFILE_ATTRIBUTES"] = enabled_user_profile_attributes
         if mandatory_user_attributes is not UNSET:
             field_dict["MANDATORY_USER_ATTRIBUTES"] = mandatory_user_attributes
         if enforce_mandatory_user_attributes is not UNSET:
             field_dict["ENFORCE_MANDATORY_USER_ATTRIBUTES"] = enforce_mandatory_user_attributes
-        if maintenance_announcement_notify_before_minutes is not UNSET:
-            field_dict["MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES"] = (
-                maintenance_announcement_notify_before_minutes
-            )
-        if maintenance_announcement_trailing_buffer_minutes is not UNSET:
-            field_dict["MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES"] = (
-                maintenance_announcement_trailing_buffer_minutes
-            )
+        if user_revision_retention_days is not UNSET:
+            field_dict["USER_REVISION_RETENTION_DAYS"] = user_revision_retention_days
+        if user_revision_keep_minimum is not UNSET:
+            field_dict["USER_REVISION_KEEP_MINIMUM"] = user_revision_keep_minimum
+        if docs_url is not UNSET:
+            field_dict["DOCS_URL"] = docs_url
+        if hero_link_label is not UNSET:
+            field_dict["HERO_LINK_LABEL"] = hero_link_label
+        if hero_link_url is not UNSET:
+            field_dict["HERO_LINK_URL"] = hero_link_url
+        if support_portal_url is not UNSET:
+            field_dict["SUPPORT_PORTAL_URL"] = support_portal_url
+        if sidebar_style is not UNSET:
+            field_dict["SIDEBAR_STYLE"] = sidebar_style
+        if font_family is not UNSET:
+            field_dict["FONT_FAMILY"] = font_family
+        if brand_color is not UNSET:
+            field_dict["BRAND_COLOR"] = brand_color
+        if disable_dark_theme is not UNSET:
+            field_dict["DISABLE_DARK_THEME"] = disable_dark_theme
+        if language_choices is not UNSET:
+            field_dict["LANGUAGE_CHOICES"] = language_choices
+        if enabled_reporting_screens is not UNSET:
+            field_dict["ENABLED_REPORTING_SCREENS"] = enabled_reporting_screens
+        if user_table_columns is not UNSET:
+            field_dict["USER_TABLE_COLUMNS"] = user_table_columns
+        if service_access_mode is not UNSET:
+            field_dict["SERVICE_ACCESS_MODE"] = service_access_mode
+        if sidebar_logo is not UNSET:
+            field_dict["SIDEBAR_LOGO"] = sidebar_logo
+        if sidebar_logo_mobile is not UNSET:
+            field_dict["SIDEBAR_LOGO_MOBILE"] = sidebar_logo_mobile
+        if sidebar_logo_dark is not UNSET:
+            field_dict["SIDEBAR_LOGO_DARK"] = sidebar_logo_dark
+        if powered_by_logo is not UNSET:
+            field_dict["POWERED_BY_LOGO"] = powered_by_logo
+        if hero_image is not UNSET:
+            field_dict["HERO_IMAGE"] = hero_image
+        if marketplace_hero_image is not UNSET:
+            field_dict["MARKETPLACE_HERO_IMAGE"] = marketplace_hero_image
+        if call_management_hero_image is not UNSET:
+            field_dict["CALL_MANAGEMENT_HERO_IMAGE"] = call_management_hero_image
+        if login_logo is not UNSET:
+            field_dict["LOGIN_LOGO"] = login_logo
+        if login_logo_dark is not UNSET:
+            field_dict["LOGIN_LOGO_DARK"] = login_logo_dark
+        if login_logo_multilingual is not UNSET:
+            field_dict["LOGIN_LOGO_MULTILINGUAL"] = login_logo_multilingual
+        if favicon is not UNSET:
+            field_dict["FAVICON"] = favicon
+        if offering_logo_placeholder is not UNSET:
+            field_dict["OFFERING_LOGO_PLACEHOLDER"] = offering_logo_placeholder
+        if keycloak_icon is not UNSET:
+            field_dict["KEYCLOAK_ICON"] = keycloak_icon
+        if disclaimer_area_logo is not UNSET:
+            field_dict["DISCLAIMER_AREA_LOGO"] = disclaimer_area_logo
+        if login_page_layout is not UNSET:
+            field_dict["LOGIN_PAGE_LAYOUT"] = login_page_layout
+        if login_page_video_url is not UNSET:
+            field_dict["LOGIN_PAGE_VIDEO_URL"] = login_page_video_url
+        if login_page_stats is not UNSET:
+            field_dict["LOGIN_PAGE_STATS"] = login_page_stats
+        if login_page_carousel_slides is not UNSET:
+            field_dict["LOGIN_PAGE_CAROUSEL_SLIDES"] = login_page_carousel_slides
+        if login_page_news is not UNSET:
+            field_dict["LOGIN_PAGE_NEWS"] = login_page_news
+        if about_us_page_enabled is not UNSET:
+            field_dict["ABOUT_US_PAGE_ENABLED"] = about_us_page_enabled
+        if about_us_page_content is not UNSET:
+            field_dict["ABOUT_US_PAGE_CONTENT"] = about_us_page_content
+        if table_growth_monitoring_enabled is not UNSET:
+            field_dict["TABLE_GROWTH_MONITORING_ENABLED"] = table_growth_monitoring_enabled
+        if table_growth_weekly_threshold_percent is not UNSET:
+            field_dict["TABLE_GROWTH_WEEKLY_THRESHOLD_PERCENT"] = table_growth_weekly_threshold_percent
+        if table_growth_monthly_threshold_percent is not UNSET:
+            field_dict["TABLE_GROWTH_MONTHLY_THRESHOLD_PERCENT"] = table_growth_monthly_threshold_percent
+        if table_growth_retention_days is not UNSET:
+            field_dict["TABLE_GROWTH_RETENTION_DAYS"] = table_growth_retention_days
+        if table_growth_min_size_bytes is not UNSET:
+            field_dict["TABLE_GROWTH_MIN_SIZE_BYTES"] = table_growth_min_size_bytes
+        if check_for_updates is not UNSET:
+            field_dict["CHECK_FOR_UPDATES"] = check_for_updates
+        if version_update_notification_emails is not UNSET:
+            field_dict["VERSION_UPDATE_NOTIFICATION_EMAILS"] = version_update_notification_emails
+        if federated_identity_sync_enabled is not UNSET:
+            field_dict["FEDERATED_IDENTITY_SYNC_ENABLED"] = federated_identity_sync_enabled
+        if federated_identity_sync_allowed_attributes is not UNSET:
+            field_dict["FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES"] = federated_identity_sync_allowed_attributes
+        if federated_identity_authoritative_isd is not UNSET:
+            field_dict["FEDERATED_IDENTITY_AUTHORITATIVE_ISD"] = federated_identity_authoritative_isd
+        if federated_identity_locked_fields is not UNSET:
+            field_dict["FEDERATED_IDENTITY_LOCKED_FIELDS"] = federated_identity_locked_fields
+        if federated_identity_deactivation_policy is not UNSET:
+            field_dict["FEDERATED_IDENTITY_DEACTIVATION_POLICY"] = federated_identity_deactivation_policy
+        if notify_about_resource_change is not UNSET:
+            field_dict["NOTIFY_ABOUT_RESOURCE_CHANGE"] = notify_about_resource_change
         if notifications_match_by_address is not UNSET:
             field_dict["NOTIFICATIONS_MATCH_BY_ADDRESS"] = notifications_match_by_address
-        if enforce_user_consent_for_offerings is not UNSET:
-            field_dict["ENFORCE_USER_CONSENT_FOR_OFFERINGS"] = enforce_user_consent_for_offerings
-        if enforce_offering_user_profile_completeness is not UNSET:
-            field_dict["ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS"] = enforce_offering_user_profile_completeness
-        if offering_user_stuck_after_hours is not UNSET:
-            field_dict["OFFERING_USER_STUCK_AFTER_HOURS"] = offering_user_stuck_after_hours
-        if disabled_offering_types is not UNSET:
-            field_dict["DISABLED_OFFERING_TYPES"] = disabled_offering_types
+        if event_consumer_ephemeral_idle_hours is not UNSET:
+            field_dict["EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS"] = event_consumer_ephemeral_idle_hours
+        if user_data_access_logging_enabled is not UNSET:
+            field_dict["USER_DATA_ACCESS_LOGGING_ENABLED"] = user_data_access_logging_enabled
+        if user_data_access_log_retention_days is not UNSET:
+            field_dict["USER_DATA_ACCESS_LOG_RETENTION_DAYS"] = user_data_access_log_retention_days
+        if user_data_access_log_self_access is not UNSET:
+            field_dict["USER_DATA_ACCESS_LOG_SELF_ACCESS"] = user_data_access_log_self_access
+        if system_log_enabled is not UNSET:
+            field_dict["SYSTEM_LOG_ENABLED"] = system_log_enabled
+        if system_log_max_rows_per_source is not UNSET:
+            field_dict["SYSTEM_LOG_MAX_ROWS_PER_SOURCE"] = system_log_max_rows_per_source
         if onboarding_validation_methods is not UNSET:
             field_dict["ONBOARDING_VALIDATION_METHODS"] = onboarding_validation_methods
         if onboarding_verification_expiry_hours is not UNSET:
             field_dict["ONBOARDING_VERIFICATION_EXPIRY_HOURS"] = onboarding_verification_expiry_hours
-        if operator_report_emails is not UNSET:
-            field_dict["OPERATOR_REPORT_EMAILS"] = operator_report_emails
-        if operator_report_day_of_week is not UNSET:
-            field_dict["OPERATOR_REPORT_DAY_OF_WEEK"] = operator_report_day_of_week
-        if operator_report_max_email_size_mb is not UNSET:
-            field_dict["OPERATOR_REPORT_MAX_EMAIL_SIZE_MB"] = operator_report_max_email_size_mb
         if onboarding_notification_emails is not UNSET:
             field_dict["ONBOARDING_NOTIFICATION_EMAILS"] = onboarding_notification_emails
         if onboarding_ariregister_base_url is not UNSET:
@@ -2331,58 +2025,238 @@ class ConstanceSettings:
             field_dict["ONBOARDING_DNB_CLIENT_ID"] = onboarding_dnb_client_id
         if onboarding_dnb_client_secret is not UNSET:
             field_dict["ONBOARDING_DNB_CLIENT_SECRET"] = onboarding_dnb_client_secret
-        if ai_assistant_enabled is not UNSET:
-            field_dict["AI_ASSISTANT_ENABLED"] = ai_assistant_enabled
-        if ai_assistant_enabled_roles is not UNSET:
-            field_dict["AI_ASSISTANT_ENABLED_ROLES"] = ai_assistant_enabled_roles
-        if ai_assistant_backend_type is not UNSET:
-            field_dict["AI_ASSISTANT_BACKEND_TYPE"] = ai_assistant_backend_type
-        if ai_assistant_api_url is not UNSET:
-            field_dict["AI_ASSISTANT_API_URL"] = ai_assistant_api_url
-        if ai_assistant_api_token is not UNSET:
-            field_dict["AI_ASSISTANT_API_TOKEN"] = ai_assistant_api_token
-        if ai_assistant_model is not UNSET:
-            field_dict["AI_ASSISTANT_MODEL"] = ai_assistant_model
-        if ai_assistant_completion_kwargs is not UNSET:
-            field_dict["AI_ASSISTANT_COMPLETION_KWARGS"] = ai_assistant_completion_kwargs
-        if ai_assistant_token_limit_daily is not UNSET:
-            field_dict["AI_ASSISTANT_TOKEN_LIMIT_DAILY"] = ai_assistant_token_limit_daily
-        if ai_assistant_token_limit_weekly is not UNSET:
-            field_dict["AI_ASSISTANT_TOKEN_LIMIT_WEEKLY"] = ai_assistant_token_limit_weekly
-        if ai_assistant_token_limit_monthly is not UNSET:
-            field_dict["AI_ASSISTANT_TOKEN_LIMIT_MONTHLY"] = ai_assistant_token_limit_monthly
-        if ai_assistant_global_daily_token_budget is not UNSET:
-            field_dict["AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET"] = ai_assistant_global_daily_token_budget
-        if ai_assistant_global_requests_per_minute is not UNSET:
-            field_dict["AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE"] = ai_assistant_global_requests_per_minute
-        if ai_assistant_session_retention_days is not UNSET:
-            field_dict["AI_ASSISTANT_SESSION_RETENTION_DAYS"] = ai_assistant_session_retention_days
-        if ai_assistant_history_limit is not UNSET:
-            field_dict["AI_ASSISTANT_HISTORY_LIMIT"] = ai_assistant_history_limit
-        if ai_assistant_stream_timeout_seconds is not UNSET:
-            field_dict["AI_ASSISTANT_STREAM_TIMEOUT_SECONDS"] = ai_assistant_stream_timeout_seconds
-        if ai_assistant_show_reasoning is not UNSET:
-            field_dict["AI_ASSISTANT_SHOW_REASONING"] = ai_assistant_show_reasoning
-        if ai_assistant_injection_allowlist is not UNSET:
-            field_dict["AI_ASSISTANT_INJECTION_ALLOWLIST"] = ai_assistant_injection_allowlist
-        if ai_assistant_name is not UNSET:
-            field_dict["AI_ASSISTANT_NAME"] = ai_assistant_name
-        if ai_assistant_system_prompt_custom_instructions is not UNSET:
-            field_dict["AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS"] = (
-                ai_assistant_system_prompt_custom_instructions
+        if deactivate_user_if_no_roles is not UNSET:
+            field_dict["DEACTIVATE_USER_IF_NO_ROLES"] = deactivate_user_if_no_roles
+        if invitation_disable_multiple_roles is not UNSET:
+            field_dict["INVITATION_DISABLE_MULTIPLE_ROLES"] = invitation_disable_multiple_roles
+        if only_one_project_manager is not UNSET:
+            field_dict["ONLY_ONE_PROJECT_MANAGER"] = only_one_project_manager
+        if project_name_regex is not UNSET:
+            field_dict["PROJECT_NAME_REGEX"] = project_name_regex
+        if project_name_regex_error_message is not UNSET:
+            field_dict["PROJECT_NAME_REGEX_ERROR_MESSAGE"] = project_name_regex_error_message
+        if project_end_date_mandatory is not UNSET:
+            field_dict["PROJECT_END_DATE_MANDATORY"] = project_end_date_mandatory
+        if affiliation_required_at_project_creation is not UNSET:
+            field_dict["AFFILIATION_REQUIRED_AT_PROJECT_CREATION"] = affiliation_required_at_project_creation
+        if enable_project_digest is not UNSET:
+            field_dict["ENABLE_PROJECT_DIGEST"] = enable_project_digest
+        if countries is not UNSET:
+            field_dict["COUNTRIES"] = countries
+        if vat_taxation_enabled is not UNSET:
+            field_dict["VAT_TAXATION_ENABLED"] = vat_taxation_enabled
+        if ssh_key_allowed_types is not UNSET:
+            field_dict["SSH_KEY_ALLOWED_TYPES"] = ssh_key_allowed_types
+        if ssh_key_min_rsa_key_size is not UNSET:
+            field_dict["SSH_KEY_MIN_RSA_KEY_SIZE"] = ssh_key_min_rsa_key_size
+        if operator_report_emails is not UNSET:
+            field_dict["OPERATOR_REPORT_EMAILS"] = operator_report_emails
+        if operator_report_day_of_week is not UNSET:
+            field_dict["OPERATOR_REPORT_DAY_OF_WEEK"] = operator_report_day_of_week
+        if operator_report_max_email_size_mb is not UNSET:
+            field_dict["OPERATOR_REPORT_MAX_EMAIL_SIZE_MB"] = operator_report_max_email_size_mb
+        if user_actions_enabled is not UNSET:
+            field_dict["USER_ACTIONS_ENABLED"] = user_actions_enabled
+        if user_actions_pending_order_hours is not UNSET:
+            field_dict["USER_ACTIONS_PENDING_ORDER_HOURS"] = user_actions_pending_order_hours
+        if user_actions_high_urgency_notification is not UNSET:
+            field_dict["USER_ACTIONS_HIGH_URGENCY_NOTIFICATION"] = user_actions_high_urgency_notification
+        if user_actions_notification_threshold is not UNSET:
+            field_dict["USER_ACTIONS_NOTIFICATION_THRESHOLD"] = user_actions_notification_threshold
+        if user_actions_execution_retention_days is not UNSET:
+            field_dict["USER_ACTIONS_EXECUTION_RETENTION_DAYS"] = user_actions_execution_retention_days
+        if user_actions_default_expiration_reminders is not UNSET:
+            field_dict["USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS"] = user_actions_default_expiration_reminders
+        if enable_strict_check_accepting_invitation is not UNSET:
+            field_dict["ENABLE_STRICT_CHECK_ACCEPTING_INVITATION"] = enable_strict_check_accepting_invitation
+        if invitation_reminder_hours_before_expiration is not UNSET:
+            field_dict["INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION"] = invitation_reminder_hours_before_expiration
+        if invitation_allowed_fields is not UNSET:
+            field_dict["INVITATION_ALLOWED_FIELDS"] = invitation_allowed_fields
+        if oidc_matchmaking_by_email is not UNSET:
+            field_dict["OIDC_MATCHMAKING_BY_EMAIL"] = oidc_matchmaking_by_email
+        if scim_membership_sync_enabled is not UNSET:
+            field_dict["SCIM_MEMBERSHIP_SYNC_ENABLED"] = scim_membership_sync_enabled
+        if scim_api_url is not UNSET:
+            field_dict["SCIM_API_URL"] = scim_api_url
+        if scim_api_key is not UNSET:
+            field_dict["SCIM_API_KEY"] = scim_api_key
+        if scim_urn_namespace is not UNSET:
+            field_dict["SCIM_URN_NAMESPACE"] = scim_urn_namespace
+        if scim_inbound_enabled is not UNSET:
+            field_dict["SCIM_INBOUND_ENABLED"] = scim_inbound_enabled
+        if scim_inbound_source_name is not UNSET:
+            field_dict["SCIM_INBOUND_SOURCE_NAME"] = scim_inbound_source_name
+        if scim_inbound_allowed_attributes is not UNSET:
+            field_dict["SCIM_INBOUND_ALLOWED_ATTRIBUTES"] = scim_inbound_allowed_attributes
+        if scim_inbound_ssh_keys_enabled is not UNSET:
+            field_dict["SCIM_INBOUND_SSH_KEYS_ENABLED"] = scim_inbound_ssh_keys_enabled
+        if scim_user_match_waldur_attribute is not UNSET:
+            field_dict["SCIM_USER_MATCH_WALDUR_ATTRIBUTE"] = scim_user_match_waldur_attribute
+        if scim_user_match_scim_attribute is not UNSET:
+            field_dict["SCIM_USER_MATCH_SCIM_ATTRIBUTE"] = scim_user_match_scim_attribute
+        if scim_pull_api_url is not UNSET:
+            field_dict["SCIM_PULL_API_URL"] = scim_pull_api_url
+        if scim_pull_api_key is not UNSET:
+            field_dict["SCIM_PULL_API_KEY"] = scim_pull_api_key
+        if scim_pull_source_name is not UNSET:
+            field_dict["SCIM_PULL_SOURCE_NAME"] = scim_pull_source_name
+        if default_idp is not UNSET:
+            field_dict["DEFAULT_IDP"] = default_idp
+        if auto_approve_user_tos is not UNSET:
+            field_dict["AUTO_APPROVE_USER_TOS"] = auto_approve_user_tos
+        if oidc_block_creation_of_uninvited_users is not UNSET:
+            field_dict["OIDC_BLOCK_CREATION_OF_UNINVITED_USERS"] = oidc_block_creation_of_uninvited_users
+        if oidc_block_creation_of_uninvited_users_response_message is not UNSET:
+            field_dict["OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE"] = (
+                oidc_block_creation_of_uninvited_users_response_message
             )
-        if anonymous_chat_user_slug_salt is not UNSET:
-            field_dict["ANONYMOUS_CHAT_USER_SLUG_SALT"] = anonymous_chat_user_slug_salt
-        if anonymous_chat_feedback_token_secret is not UNSET:
-            field_dict["ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET"] = anonymous_chat_feedback_token_secret
-        if anonymous_chat_catalog_max_entries is not UNSET:
-            field_dict["ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES"] = anonymous_chat_catalog_max_entries
-        if anonymous_chat_review_enabled is not UNSET:
-            field_dict["ANONYMOUS_CHAT_REVIEW_ENABLED"] = anonymous_chat_review_enabled
-        if anonymous_chat_review_daily_token_budget is not UNSET:
-            field_dict["ANONYMOUS_CHAT_REVIEW_DAILY_TOKEN_BUDGET"] = anonymous_chat_review_daily_token_budget
-        if anonymous_chat_artifact_retention_days is not UNSET:
-            field_dict["ANONYMOUS_CHAT_ARTIFACT_RETENTION_DAYS"] = anonymous_chat_artifact_retention_days
+        if oidc_allowed_user_email_patterns is not UNSET:
+            field_dict["OIDC_ALLOWED_USER_EMAIL_PATTERNS"] = oidc_allowed_user_email_patterns
+        if oidc_blocked_login_response_message is not UNSET:
+            field_dict["OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE"] = oidc_blocked_login_response_message
+        if oidc_default_logout_url is not UNSET:
+            field_dict["OIDC_DEFAULT_LOGOUT_URL"] = oidc_default_logout_url
+        if waldur_auth_social_role_claim is not UNSET:
+            field_dict["WALDUR_AUTH_SOCIAL_ROLE_CLAIM"] = waldur_auth_social_role_claim
+        if oidc_access_token_enabled is not UNSET:
+            field_dict["OIDC_ACCESS_TOKEN_ENABLED"] = oidc_access_token_enabled
+        if remote_eduteams_refresh_token is not UNSET:
+            field_dict["REMOTE_EDUTEAMS_REFRESH_TOKEN"] = remote_eduteams_refresh_token
+        if firecrest_allowed_api_urls is not UNSET:
+            field_dict["FIRECREST_ALLOWED_API_URLS"] = firecrest_allowed_api_urls
+        if slurm_monitor_allowed_api_urls is not UNSET:
+            field_dict["SLURM_MONITOR_ALLOWED_API_URLS"] = slurm_monitor_allowed_api_urls
+        if oidc_token_max_idle_days is not UNSET:
+            field_dict["OIDC_TOKEN_MAX_IDLE_DAYS"] = oidc_token_max_idle_days
+        if freeipa_enabled is not UNSET:
+            field_dict["FREEIPA_ENABLED"] = freeipa_enabled
+        if freeipa_username_prefix is not UNSET:
+            field_dict["FREEIPA_USERNAME_PREFIX"] = freeipa_username_prefix
+        if freeipa_groupname_prefix is not UNSET:
+            field_dict["FREEIPA_GROUPNAME_PREFIX"] = freeipa_groupname_prefix
+        if freeipa_blacklisted_usernames is not UNSET:
+            field_dict["FREEIPA_BLACKLISTED_USERNAMES"] = freeipa_blacklisted_usernames
+        if freeipa_group_synchronization_enabled is not UNSET:
+            field_dict["FREEIPA_GROUP_SYNCHRONIZATION_ENABLED"] = freeipa_group_synchronization_enabled
+        if freeipa_hostname is not UNSET:
+            field_dict["FREEIPA_HOSTNAME"] = freeipa_hostname
+        if freeipa_username is not UNSET:
+            field_dict["FREEIPA_USERNAME"] = freeipa_username
+        if freeipa_password is not UNSET:
+            field_dict["FREEIPA_PASSWORD"] = freeipa_password
+        if freeipa_verify_ssl is not UNSET:
+            field_dict["FREEIPA_VERIFY_SSL"] = freeipa_verify_ssl
+        if mcp_enabled is not UNSET:
+            field_dict["MCP_ENABLED"] = mcp_enabled
+        if mcp_resource_urls is not UNSET:
+            field_dict["MCP_RESOURCE_URLS"] = mcp_resource_urls
+        if openportal_membership_sync_mode is not UNSET:
+            field_dict["OPENPORTAL_MEMBERSHIP_SYNC_MODE"] = openportal_membership_sync_mode
+        if openstack_log_calls_enabled is not UNSET:
+            field_dict["OPENSTACK_LOG_CALLS_ENABLED"] = openstack_log_calls_enabled
+        if openstack_log_calls_threshold_ms is not UNSET:
+            field_dict["OPENSTACK_LOG_CALLS_THRESHOLD_MS"] = openstack_log_calls_threshold_ms
+        if sram_integration_enabled is not UNSET:
+            field_dict["SRAM_INTEGRATION_ENABLED"] = sram_integration_enabled
+        if sram_placeholder_role_template is not UNSET:
+            field_dict["SRAM_PLACEHOLDER_ROLE_TEMPLATE"] = sram_placeholder_role_template
+        if arrow_auto_reconciliation is not UNSET:
+            field_dict["ARROW_AUTO_RECONCILIATION"] = arrow_auto_reconciliation
+        if arrow_consumption_sync_enabled is not UNSET:
+            field_dict["ARROW_CONSUMPTION_SYNC_ENABLED"] = arrow_consumption_sync_enabled
+        if feedback_screenshot_retention_days is not UNSET:
+            field_dict["FEEDBACK_SCREENSHOT_RETENTION_DAYS"] = feedback_screenshot_retention_days
+        if send_invoices_on_finalization is not UNSET:
+            field_dict["SEND_INVOICES_ON_FINALIZATION"] = send_invoices_on_finalization
+        if affiliates_enabled is not UNSET:
+            field_dict["AFFILIATES_ENABLED"] = affiliates_enabled
+        if vat_oss_enabled is not UNSET:
+            field_dict["VAT_OSS_ENABLED"] = vat_oss_enabled
+        if currency_name is not UNSET:
+            field_dict["CURRENCY_NAME"] = currency_name
+        if marketplace_landing_page is not UNSET:
+            field_dict["MARKETPLACE_LANDING_PAGE"] = marketplace_landing_page
+        if marketplace_layout_mode is not UNSET:
+            field_dict["MARKETPLACE_LAYOUT_MODE"] = marketplace_layout_mode
+        if marketplace_card_style is not UNSET:
+            field_dict["MARKETPLACE_CARD_STYLE"] = marketplace_card_style
+        if anonymous_user_can_view_offerings is not UNSET:
+            field_dict["ANONYMOUS_USER_CAN_VIEW_OFFERINGS"] = anonymous_user_can_view_offerings
+        if restricted_offering_visibility_mode is not UNSET:
+            field_dict["RESTRICTED_OFFERING_VISIBILITY_MODE"] = restricted_offering_visibility_mode
+        if enforce_user_consent_for_offerings is not UNSET:
+            field_dict["ENFORCE_USER_CONSENT_FOR_OFFERINGS"] = enforce_user_consent_for_offerings
+        if disabled_offering_types is not UNSET:
+            field_dict["DISABLED_OFFERING_TYPES"] = disabled_offering_types
+        if telemetry_url is not UNSET:
+            field_dict["TELEMETRY_URL"] = telemetry_url
+        if telemetry_version is not UNSET:
+            field_dict["TELEMETRY_VERSION"] = telemetry_version
+        if telemetry_deployment_id is not UNSET:
+            field_dict["TELEMETRY_DEPLOYMENT_ID"] = telemetry_deployment_id
+        if s3_browser_allowed_endpoints is not UNSET:
+            field_dict["S3_BROWSER_ALLOWED_ENDPOINTS"] = s3_browser_allowed_endpoints
+        if s3_browser_verify_tls is not UNSET:
+            field_dict["S3_BROWSER_VERIFY_TLS"] = s3_browser_verify_tls
+        if s3_browser_max_upload_size_mb is not UNSET:
+            field_dict["S3_BROWSER_MAX_UPLOAD_SIZE_MB"] = s3_browser_max_upload_size_mb
+        if waldur_support_enabled is not UNSET:
+            field_dict["WALDUR_SUPPORT_ENABLED"] = waldur_support_enabled
+        if waldur_support_active_backend_type is not UNSET:
+            field_dict["WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE"] = waldur_support_active_backend_type
+        if waldur_support_display_request_type is not UNSET:
+            field_dict["WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE"] = waldur_support_display_request_type
+        if waldur_support_issue_key_prefix is not UNSET:
+            field_dict["WALDUR_SUPPORT_ISSUE_KEY_PREFIX"] = waldur_support_issue_key_prefix
+        if waldur_support_provider_routing_enabled is not UNSET:
+            field_dict["WALDUR_SUPPORT_PROVIDER_ROUTING_ENABLED"] = waldur_support_provider_routing_enabled
+        if enable_issues_for_user_ssh_key_changes is not UNSET:
+            field_dict["ENABLE_ISSUES_FOR_USER_SSH_KEY_CHANGES"] = enable_issues_for_user_ssh_key_changes
+        if enforce_offering_user_profile_completeness is not UNSET:
+            field_dict["ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS"] = enforce_offering_user_profile_completeness
+        if offering_user_stuck_after_hours is not UNSET:
+            field_dict["OFFERING_USER_STUCK_AFTER_HOURS"] = offering_user_stuck_after_hours
+        if enable_mock_service_account_backend is not UNSET:
+            field_dict["ENABLE_MOCK_SERVICE_ACCOUNT_BACKEND"] = enable_mock_service_account_backend
+        if enable_mock_course_account_backend is not UNSET:
+            field_dict["ENABLE_MOCK_COURSE_ACCOUNT_BACKEND"] = enable_mock_course_account_backend
+        if show_offering_cover_image is not UNSET:
+            field_dict["SHOW_OFFERING_COVER_IMAGE"] = show_offering_cover_image
+        if allow_service_provider_offering_management is not UNSET:
+            field_dict["ALLOW_SERVICE_PROVIDER_OFFERING_MANAGEMENT"] = allow_service_provider_offering_management
+        if thumbnail_size is not UNSET:
+            field_dict["THUMBNAIL_SIZE"] = thumbnail_size
+        if enable_markdown_image_upload is not UNSET:
+            field_dict["ENABLE_MARKDOWN_IMAGE_UPLOAD"] = enable_markdown_image_upload
+        if markdown_image_max_size_mb is not UNSET:
+            field_dict["MARKDOWN_IMAGE_MAX_SIZE_MB"] = markdown_image_max_size_mb
+        if default_offering_user_attributes is not UNSET:
+            field_dict["DEFAULT_OFFERING_USER_ATTRIBUTES"] = default_offering_user_attributes
+        if enable_order_start_date is not UNSET:
+            field_dict["ENABLE_ORDER_START_DATE"] = enable_order_start_date
+        if notify_staff_about_approvals is not UNSET:
+            field_dict["NOTIFY_STAFF_ABOUT_APPROVALS"] = notify_staff_about_approvals
+        if posix_id_pool_utilization_threshold is not UNSET:
+            field_dict["POSIX_ID_POOL_UTILIZATION_THRESHOLD"] = posix_id_pool_utilization_threshold
+        if disable_sending_notifications_about_resource_update is not UNSET:
+            field_dict["DISABLE_SENDING_NOTIFICATIONS_ABOUT_RESOURCE_UPDATE"] = (
+                disable_sending_notifications_about_resource_update
+            )
+        if enable_stale_resource_notifications is not UNSET:
+            field_dict["ENABLE_STALE_RESOURCE_NOTIFICATIONS"] = enable_stale_resource_notifications
+        if resource_ending_email_reminders is not UNSET:
+            field_dict["RESOURCE_ENDING_EMAIL_REMINDERS"] = resource_ending_email_reminders
+        if software_catalog_update_existing_packages is not UNSET:
+            field_dict["SOFTWARE_CATALOG_UPDATE_EXISTING_PACKAGES"] = software_catalog_update_existing_packages
+        if software_catalog_cleanup_enabled is not UNSET:
+            field_dict["SOFTWARE_CATALOG_CLEANUP_ENABLED"] = software_catalog_cleanup_enabled
+        if software_catalog_retention_days is not UNSET:
+            field_dict["SOFTWARE_CATALOG_RETENTION_DAYS"] = software_catalog_retention_days
+        if software_catalog_push_max_entries is not UNSET:
+            field_dict["SOFTWARE_CATALOG_PUSH_MAX_ENTRIES"] = software_catalog_push_max_entries
+        if software_catalog_push_max_catalogs is not UNSET:
+            field_dict["SOFTWARE_CATALOG_PUSH_MAX_CATALOGS"] = software_catalog_push_max_catalogs
         if software_catalog_eessi_update_enabled is not UNSET:
             field_dict["SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED"] = software_catalog_eessi_update_enabled
         if software_catalog_eessi_version is not UNSET:
@@ -2397,60 +2271,62 @@ class ConstanceSettings:
             field_dict["SOFTWARE_CATALOG_SPACK_VERSION"] = software_catalog_spack_version
         if software_catalog_spack_data_url is not UNSET:
             field_dict["SOFTWARE_CATALOG_SPACK_DATA_URL"] = software_catalog_spack_data_url
-        if software_catalog_update_existing_packages is not UNSET:
-            field_dict["SOFTWARE_CATALOG_UPDATE_EXISTING_PACKAGES"] = software_catalog_update_existing_packages
-        if software_catalog_cleanup_enabled is not UNSET:
-            field_dict["SOFTWARE_CATALOG_CLEANUP_ENABLED"] = software_catalog_cleanup_enabled
-        if software_catalog_retention_days is not UNSET:
-            field_dict["SOFTWARE_CATALOG_RETENTION_DAYS"] = software_catalog_retention_days
-        if software_catalog_push_max_entries is not UNSET:
-            field_dict["SOFTWARE_CATALOG_PUSH_MAX_ENTRIES"] = software_catalog_push_max_entries
-        if software_catalog_push_max_catalogs is not UNSET:
-            field_dict["SOFTWARE_CATALOG_PUSH_MAX_CATALOGS"] = software_catalog_push_max_catalogs
-        if system_log_enabled is not UNSET:
-            field_dict["SYSTEM_LOG_ENABLED"] = system_log_enabled
-        if system_log_max_rows_per_source is not UNSET:
-            field_dict["SYSTEM_LOG_MAX_ROWS_PER_SOURCE"] = system_log_max_rows_per_source
-        if table_growth_monitoring_enabled is not UNSET:
-            field_dict["TABLE_GROWTH_MONITORING_ENABLED"] = table_growth_monitoring_enabled
-        if table_growth_weekly_threshold_percent is not UNSET:
-            field_dict["TABLE_GROWTH_WEEKLY_THRESHOLD_PERCENT"] = table_growth_weekly_threshold_percent
-        if table_growth_monthly_threshold_percent is not UNSET:
-            field_dict["TABLE_GROWTH_MONTHLY_THRESHOLD_PERCENT"] = table_growth_monthly_threshold_percent
-        if table_growth_retention_days is not UNSET:
-            field_dict["TABLE_GROWTH_RETENTION_DAYS"] = table_growth_retention_days
-        if table_growth_min_size_bytes is not UNSET:
-            field_dict["TABLE_GROWTH_MIN_SIZE_BYTES"] = table_growth_min_size_bytes
-        if user_revision_retention_days is not UNSET:
-            field_dict["USER_REVISION_RETENTION_DAYS"] = user_revision_retention_days
-        if user_revision_keep_minimum is not UNSET:
-            field_dict["USER_REVISION_KEEP_MINIMUM"] = user_revision_keep_minimum
-        if user_actions_enabled is not UNSET:
-            field_dict["USER_ACTIONS_ENABLED"] = user_actions_enabled
-        if user_actions_pending_order_hours is not UNSET:
-            field_dict["USER_ACTIONS_PENDING_ORDER_HOURS"] = user_actions_pending_order_hours
-        if user_actions_high_urgency_notification is not UNSET:
-            field_dict["USER_ACTIONS_HIGH_URGENCY_NOTIFICATION"] = user_actions_high_urgency_notification
-        if user_actions_notification_threshold is not UNSET:
-            field_dict["USER_ACTIONS_NOTIFICATION_THRESHOLD"] = user_actions_notification_threshold
-        if user_actions_execution_retention_days is not UNSET:
-            field_dict["USER_ACTIONS_EXECUTION_RETENTION_DAYS"] = user_actions_execution_retention_days
-        if user_actions_default_expiration_reminders is not UNSET:
-            field_dict["USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS"] = user_actions_default_expiration_reminders
-        if openstack_log_calls_enabled is not UNSET:
-            field_dict["OPENSTACK_LOG_CALLS_ENABLED"] = openstack_log_calls_enabled
-        if openstack_log_calls_threshold_ms is not UNSET:
-            field_dict["OPENSTACK_LOG_CALLS_THRESHOLD_MS"] = openstack_log_calls_threshold_ms
-        if user_data_access_logging_enabled is not UNSET:
-            field_dict["USER_DATA_ACCESS_LOGGING_ENABLED"] = user_data_access_logging_enabled
-        if user_data_access_log_retention_days is not UNSET:
-            field_dict["USER_DATA_ACCESS_LOG_RETENTION_DAYS"] = user_data_access_log_retention_days
-        if user_data_access_log_self_access is not UNSET:
-            field_dict["USER_DATA_ACCESS_LOG_SELF_ACCESS"] = user_data_access_log_self_access
-        if arrow_auto_reconciliation is not UNSET:
-            field_dict["ARROW_AUTO_RECONCILIATION"] = arrow_auto_reconciliation
-        if arrow_consumption_sync_enabled is not UNSET:
-            field_dict["ARROW_CONSUMPTION_SYNC_ENABLED"] = arrow_consumption_sync_enabled
+        if usage_poll_record_retention_months is not UNSET:
+            field_dict["USAGE_POLL_RECORD_RETENTION_MONTHS"] = usage_poll_record_retention_months
+        if ai_assistant_enabled is not UNSET:
+            field_dict["AI_ASSISTANT_ENABLED"] = ai_assistant_enabled
+        if ai_assistant_enabled_roles is not UNSET:
+            field_dict["AI_ASSISTANT_ENABLED_ROLES"] = ai_assistant_enabled_roles
+        if ai_assistant_name is not UNSET:
+            field_dict["AI_ASSISTANT_NAME"] = ai_assistant_name
+        if ai_assistant_system_prompt_custom_instructions is not UNSET:
+            field_dict["AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS"] = (
+                ai_assistant_system_prompt_custom_instructions
+            )
+        if docs_search_enabled is not UNSET:
+            field_dict["DOCS_SEARCH_ENABLED"] = docs_search_enabled
+        if ai_assistant_api_url is not UNSET:
+            field_dict["AI_ASSISTANT_API_URL"] = ai_assistant_api_url
+        if ai_assistant_api_token is not UNSET:
+            field_dict["AI_ASSISTANT_API_TOKEN"] = ai_assistant_api_token
+        if ai_assistant_backend_type is not UNSET:
+            field_dict["AI_ASSISTANT_BACKEND_TYPE"] = ai_assistant_backend_type
+        if ai_assistant_model is not UNSET:
+            field_dict["AI_ASSISTANT_MODEL"] = ai_assistant_model
+        if ai_assistant_completion_kwargs is not UNSET:
+            field_dict["AI_ASSISTANT_COMPLETION_KWARGS"] = ai_assistant_completion_kwargs
+        if ai_assistant_stream_timeout_seconds is not UNSET:
+            field_dict["AI_ASSISTANT_STREAM_TIMEOUT_SECONDS"] = ai_assistant_stream_timeout_seconds
+        if ai_assistant_show_reasoning is not UNSET:
+            field_dict["AI_ASSISTANT_SHOW_REASONING"] = ai_assistant_show_reasoning
+        if ai_assistant_token_limit_daily is not UNSET:
+            field_dict["AI_ASSISTANT_TOKEN_LIMIT_DAILY"] = ai_assistant_token_limit_daily
+        if ai_assistant_token_limit_weekly is not UNSET:
+            field_dict["AI_ASSISTANT_TOKEN_LIMIT_WEEKLY"] = ai_assistant_token_limit_weekly
+        if ai_assistant_token_limit_monthly is not UNSET:
+            field_dict["AI_ASSISTANT_TOKEN_LIMIT_MONTHLY"] = ai_assistant_token_limit_monthly
+        if ai_assistant_global_daily_token_budget is not UNSET:
+            field_dict["AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET"] = ai_assistant_global_daily_token_budget
+        if ai_assistant_global_requests_per_minute is not UNSET:
+            field_dict["AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE"] = ai_assistant_global_requests_per_minute
+        if ai_assistant_history_limit is not UNSET:
+            field_dict["AI_ASSISTANT_HISTORY_LIMIT"] = ai_assistant_history_limit
+        if ai_assistant_session_retention_days is not UNSET:
+            field_dict["AI_ASSISTANT_SESSION_RETENTION_DAYS"] = ai_assistant_session_retention_days
+        if ai_assistant_injection_allowlist is not UNSET:
+            field_dict["AI_ASSISTANT_INJECTION_ALLOWLIST"] = ai_assistant_injection_allowlist
+        if anonymous_chat_catalog_max_entries is not UNSET:
+            field_dict["ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES"] = anonymous_chat_catalog_max_entries
+        if anonymous_chat_review_enabled is not UNSET:
+            field_dict["ANONYMOUS_CHAT_REVIEW_ENABLED"] = anonymous_chat_review_enabled
+        if anonymous_chat_review_daily_token_budget is not UNSET:
+            field_dict["ANONYMOUS_CHAT_REVIEW_DAILY_TOKEN_BUDGET"] = anonymous_chat_review_daily_token_budget
+        if anonymous_chat_artifact_retention_days is not UNSET:
+            field_dict["ANONYMOUS_CHAT_ARTIFACT_RETENTION_DAYS"] = anonymous_chat_artifact_retention_days
+        if anonymous_chat_user_slug_salt is not UNSET:
+            field_dict["ANONYMOUS_CHAT_USER_SLUG_SALT"] = anonymous_chat_user_slug_salt
+        if anonymous_chat_feedback_token_secret is not UNSET:
+            field_dict["ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET"] = anonymous_chat_feedback_token_secret
         if metrics_late_data_days is not UNSET:
             field_dict["METRICS_LATE_DATA_DAYS"] = metrics_late_data_days
         if metrics_max_series_per_resource_metric is not UNSET:
@@ -2463,86 +2339,68 @@ class ConstanceSettings:
             field_dict["METRICS_DEFAULT_RETENTION_POLICY"] = metrics_default_retention_policy
         if metrics_archive_grace_days is not UNSET:
             field_dict["METRICS_ARCHIVE_GRACE_DAYS"] = metrics_archive_grace_days
-        if usage_poll_record_retention_months is not UNSET:
-            field_dict["USAGE_POLL_RECORD_RETENTION_MONTHS"] = usage_poll_record_retention_months
-        if slurm_policy_evaluation_log_retention_days is not UNSET:
-            field_dict["SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS"] = slurm_policy_evaluation_log_retention_days
-        if slurm_policy_command_history_retention_days is not UNSET:
-            field_dict["SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS"] = slurm_policy_command_history_retention_days
-        if slurm_policy_command_history_max_per_resource is not UNSET:
-            field_dict["SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE"] = slurm_policy_command_history_max_per_resource
-        if firecrest_allowed_api_urls is not UNSET:
-            field_dict["FIRECREST_ALLOWED_API_URLS"] = firecrest_allowed_api_urls
-        if slurm_monitor_allowed_api_urls is not UNSET:
-            field_dict["SLURM_MONITOR_ALLOWED_API_URLS"] = slurm_monitor_allowed_api_urls
-        if oidc_token_max_idle_days is not UNSET:
-            field_dict["OIDC_TOKEN_MAX_IDLE_DAYS"] = oidc_token_max_idle_days
-        if federated_identity_sync_enabled is not UNSET:
-            field_dict["FEDERATED_IDENTITY_SYNC_ENABLED"] = federated_identity_sync_enabled
-        if federated_identity_sync_allowed_attributes is not UNSET:
-            field_dict["FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES"] = federated_identity_sync_allowed_attributes
-        if federated_identity_authoritative_isd is not UNSET:
-            field_dict["FEDERATED_IDENTITY_AUTHORITATIVE_ISD"] = federated_identity_authoritative_isd
-        if federated_identity_locked_fields is not UNSET:
-            field_dict["FEDERATED_IDENTITY_LOCKED_FIELDS"] = federated_identity_locked_fields
-        if federated_identity_deactivation_policy is not UNSET:
-            field_dict["FEDERATED_IDENTITY_DEACTIVATION_POLICY"] = federated_identity_deactivation_policy
-        if enable_project_digest is not UNSET:
-            field_dict["ENABLE_PROJECT_DIGEST"] = enable_project_digest
-        if ssh_key_allowed_types is not UNSET:
-            field_dict["SSH_KEY_ALLOWED_TYPES"] = ssh_key_allowed_types
-        if ssh_key_min_rsa_key_size is not UNSET:
-            field_dict["SSH_KEY_MIN_RSA_KEY_SIZE"] = ssh_key_min_rsa_key_size
-        if enabled_reporting_screens is not UNSET:
-            field_dict["ENABLED_REPORTING_SCREENS"] = enabled_reporting_screens
-        if posix_id_pool_utilization_threshold is not UNSET:
-            field_dict["POSIX_ID_POOL_UTILIZATION_THRESHOLD"] = posix_id_pool_utilization_threshold
-        if affiliates_enabled is not UNSET:
-            field_dict["AFFILIATES_ENABLED"] = affiliates_enabled
-        if vat_taxation_enabled is not UNSET:
-            field_dict["VAT_TAXATION_ENABLED"] = vat_taxation_enabled
-        if vat_oss_enabled is not UNSET:
-            field_dict["VAT_OSS_ENABLED"] = vat_oss_enabled
+        if script_run_mode is not UNSET:
+            field_dict["SCRIPT_RUN_MODE"] = script_run_mode
+        if script_pull_min_interval is not UNSET:
+            field_dict["SCRIPT_PULL_MIN_INTERVAL"] = script_pull_min_interval
+        if docker_client is not UNSET:
+            field_dict["DOCKER_CLIENT"] = docker_client
+        if docker_run_options is not UNSET:
+            field_dict["DOCKER_RUN_OPTIONS"] = docker_run_options
+        if docker_remove_container is not UNSET:
+            field_dict["DOCKER_REMOVE_CONTAINER"] = docker_remove_container
+        if docker_images is not UNSET:
+            field_dict["DOCKER_IMAGES"] = docker_images
+        if k8s_namespace is not UNSET:
+            field_dict["K8S_NAMESPACE"] = k8s_namespace
+        if k8s_config_path is not UNSET:
+            field_dict["K8S_CONFIG_PATH"] = k8s_config_path
+        if k8s_job_timeout is not UNSET:
+            field_dict["K8S_JOB_TIMEOUT"] = k8s_job_timeout
+        if k8s_job_ephemeral_storage_limit is not UNSET:
+            field_dict["K8S_JOB_EPHEMERAL_STORAGE_LIMIT"] = k8s_job_ephemeral_storage_limit
+        if site_agent_log_max_rows_per_identity is not UNSET:
+            field_dict["SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY"] = site_agent_log_max_rows_per_identity
         if matrix_enabled is not UNSET:
             field_dict["MATRIX_ENABLED"] = matrix_enabled
         if matrix_chat_notifications_enabled is not UNSET:
             field_dict["MATRIX_CHAT_NOTIFICATIONS_ENABLED"] = matrix_chat_notifications_enabled
         if matrix_auto_create_project_rooms is not UNSET:
             field_dict["MATRIX_AUTO_CREATE_PROJECT_ROOMS"] = matrix_auto_create_project_rooms
-        if matrix_homeserver_url is not UNSET:
-            field_dict["MATRIX_HOMESERVER_URL"] = matrix_homeserver_url
-        if matrix_homeserver_public_url is not UNSET:
-            field_dict["MATRIX_HOMESERVER_PUBLIC_URL"] = matrix_homeserver_public_url
-        if matrix_homeserver_domain is not UNSET:
-            field_dict["MATRIX_HOMESERVER_DOMAIN"] = matrix_homeserver_domain
-        if matrix_appservice_as_token is not UNSET:
-            field_dict["MATRIX_APPSERVICE_AS_TOKEN"] = matrix_appservice_as_token
-        if matrix_appservice_hs_token is not UNSET:
-            field_dict["MATRIX_APPSERVICE_HS_TOKEN"] = matrix_appservice_hs_token
-        if matrix_appservice_sender_localpart is not UNSET:
-            field_dict["MATRIX_APPSERVICE_SENDER_LOCALPART"] = matrix_appservice_sender_localpart
         if matrix_tokens_managed_by is not UNSET:
             field_dict["MATRIX_TOKENS_MANAGED_BY"] = matrix_tokens_managed_by
         if matrix_history_export_enabled is not UNSET:
             field_dict["MATRIX_HISTORY_EXPORT_ENABLED"] = matrix_history_export_enabled
         if matrix_export_media is not UNSET:
             field_dict["MATRIX_EXPORT_MEDIA"] = matrix_export_media
+        if matrix_history_export_retention_days is not UNSET:
+            field_dict["MATRIX_HISTORY_EXPORT_RETENTION_DAYS"] = matrix_history_export_retention_days
         if matrix_ticket_context_messages is not UNSET:
             field_dict["MATRIX_TICKET_CONTEXT_MESSAGES"] = matrix_ticket_context_messages
         if matrix_ticket_draft_ttl_minutes is not UNSET:
             field_dict["MATRIX_TICKET_DRAFT_TTL_MINUTES"] = matrix_ticket_draft_ttl_minutes
-        if matrix_history_export_retention_days is not UNSET:
-            field_dict["MATRIX_HISTORY_EXPORT_RETENTION_DAYS"] = matrix_history_export_retention_days
         if matrix_chat_mail_morning_hour is not UNSET:
             field_dict["MATRIX_CHAT_MAIL_MORNING_HOUR"] = matrix_chat_mail_morning_hour
-        if matrix_user_registration_secret is not UNSET:
-            field_dict["MATRIX_USER_REGISTRATION_SECRET"] = matrix_user_registration_secret
         if matrix_user_id_format is not UNSET:
             field_dict["MATRIX_USER_ID_FORMAT"] = matrix_user_id_format
         if matrix_external_login_method is not UNSET:
             field_dict["MATRIX_EXTERNAL_LOGIN_METHOD"] = matrix_external_login_method
         if matrix_sso_registration_method is not UNSET:
             field_dict["MATRIX_SSO_REGISTRATION_METHOD"] = matrix_sso_registration_method
+        if matrix_homeserver_url is not UNSET:
+            field_dict["MATRIX_HOMESERVER_URL"] = matrix_homeserver_url
+        if matrix_homeserver_public_url is not UNSET:
+            field_dict["MATRIX_HOMESERVER_PUBLIC_URL"] = matrix_homeserver_public_url
+        if matrix_homeserver_domain is not UNSET:
+            field_dict["MATRIX_HOMESERVER_DOMAIN"] = matrix_homeserver_domain
+        if matrix_appservice_sender_localpart is not UNSET:
+            field_dict["MATRIX_APPSERVICE_SENDER_LOCALPART"] = matrix_appservice_sender_localpart
+        if matrix_appservice_as_token is not UNSET:
+            field_dict["MATRIX_APPSERVICE_AS_TOKEN"] = matrix_appservice_as_token
+        if matrix_appservice_hs_token is not UNSET:
+            field_dict["MATRIX_APPSERVICE_HS_TOKEN"] = matrix_appservice_hs_token
+        if matrix_user_registration_secret is not UNSET:
+            field_dict["MATRIX_USER_REGISTRATION_SECRET"] = matrix_user_registration_secret
         if matrix_livekit_key is not UNSET:
             field_dict["MATRIX_LIVEKIT_KEY"] = matrix_livekit_key
         if matrix_livekit_secret is not UNSET:
@@ -2551,38 +2409,180 @@ class ConstanceSettings:
             field_dict["MATRIX_LIVEKIT_URL"] = matrix_livekit_url
         if matrix_livekit_public_url is not UNSET:
             field_dict["MATRIX_LIVEKIT_PUBLIC_URL"] = matrix_livekit_public_url
-        if site_agent_log_max_rows_per_identity is not UNSET:
-            field_dict["SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY"] = site_agent_log_max_rows_per_identity
-        if feedback_screenshot_retention_days is not UNSET:
-            field_dict["FEEDBACK_SCREENSHOT_RETENTION_DAYS"] = feedback_screenshot_retention_days
-        if api_token_max_lifetime_minutes is not UNSET:
-            field_dict["API_TOKEN_MAX_LIFETIME_MINUTES"] = api_token_max_lifetime_minutes
-        if password_failures_per_address_limit is not UNSET:
-            field_dict["PASSWORD_FAILURES_PER_ADDRESS_LIMIT"] = password_failures_per_address_limit
-        if password_failures_per_address_window_minutes is not UNSET:
-            field_dict["PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES"] = password_failures_per_address_window_minutes
-        if password_failures_per_address_cooloff_minutes is not UNSET:
-            field_dict["PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES"] = password_failures_per_address_cooloff_minutes
-        if reauthentication_grant_lifetime_seconds is not UNSET:
-            field_dict["REAUTHENTICATION_GRANT_LIFETIME_SECONDS"] = reauthentication_grant_lifetime_seconds
-        if reauthentication_reveal_reuse_seconds is not UNSET:
-            field_dict["REAUTHENTICATION_REVEAL_REUSE_SECONDS"] = reauthentication_reveal_reuse_seconds
-        if mcp_enabled is not UNSET:
-            field_dict["MCP_ENABLED"] = mcp_enabled
-        if mcp_resource_urls is not UNSET:
-            field_dict["MCP_RESOURCE_URLS"] = mcp_resource_urls
-        if event_consumer_ephemeral_idle_hours is not UNSET:
-            field_dict["EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS"] = event_consumer_ephemeral_idle_hours
-        if pat_enabled is not UNSET:
-            field_dict["PAT_ENABLED"] = pat_enabled
-        if pat_max_lifetime_days is not UNSET:
-            field_dict["PAT_MAX_LIFETIME_DAYS"] = pat_max_lifetime_days
-        if pat_max_tokens_per_user is not UNSET:
-            field_dict["PAT_MAX_TOKENS_PER_USER"] = pat_max_tokens_per_user
-        if pat_max_acl_entries is not UNSET:
-            field_dict["PAT_MAX_ACL_ENTRIES"] = pat_max_acl_entries
-        if pat_max_audit_events_per_hour is not UNSET:
-            field_dict["PAT_MAX_AUDIT_EVENTS_PER_HOUR"] = pat_max_audit_events_per_hour
+        if maintenance_announcement_notify_before_minutes is not UNSET:
+            field_dict["MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES"] = (
+                maintenance_announcement_notify_before_minutes
+            )
+        if maintenance_announcement_trailing_buffer_minutes is not UNSET:
+            field_dict["MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES"] = (
+                maintenance_announcement_trailing_buffer_minutes
+            )
+        if slurm_policy_evaluation_log_retention_days is not UNSET:
+            field_dict["SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS"] = slurm_policy_evaluation_log_retention_days
+        if slurm_policy_command_history_retention_days is not UNSET:
+            field_dict["SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS"] = slurm_policy_command_history_retention_days
+        if slurm_policy_command_history_max_per_resource is not UNSET:
+            field_dict["SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE"] = slurm_policy_command_history_max_per_resource
+        if proposal_review_duration is not UNSET:
+            field_dict["PROPOSAL_REVIEW_DURATION"] = proposal_review_duration
+        if proposal_dashboard_reviews_due_within_days is not UNSET:
+            field_dict["PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS"] = proposal_dashboard_reviews_due_within_days
+        if default_proposal_required_fields is not UNSET:
+            field_dict["DEFAULT_PROPOSAL_REQUIRED_FIELDS"] = default_proposal_required_fields
+        if default_proposal_hidden_fields is not UNSET:
+            field_dict["DEFAULT_PROPOSAL_HIDDEN_FIELDS"] = default_proposal_hidden_fields
+        if default_call_user_attributes is not UNSET:
+            field_dict["DEFAULT_CALL_USER_ATTRIBUTES"] = default_call_user_attributes
+        if reviewer_profiles_enabled is not UNSET:
+            field_dict["REVIEWER_PROFILES_ENABLED"] = reviewer_profiles_enabled
+        if reviewer_publication_requires_approval is not UNSET:
+            field_dict["REVIEWER_PUBLICATION_REQUIRES_APPROVAL"] = reviewer_publication_requires_approval
+        if coi_detection_enabled is not UNSET:
+            field_dict["COI_DETECTION_ENABLED"] = coi_detection_enabled
+        if coi_disclosure_required is not UNSET:
+            field_dict["COI_DISCLOSURE_REQUIRED"] = coi_disclosure_required
+        if automated_matching_enabled is not UNSET:
+            field_dict["AUTOMATED_MATCHING_ENABLED"] = automated_matching_enabled
+        if orcid_api_url is not UNSET:
+            field_dict["ORCID_API_URL"] = orcid_api_url
+        if orcid_auth_url is not UNSET:
+            field_dict["ORCID_AUTH_URL"] = orcid_auth_url
+        if orcid_sandbox_mode is not UNSET:
+            field_dict["ORCID_SANDBOX_MODE"] = orcid_sandbox_mode
+        if orcid_client_id is not UNSET:
+            field_dict["ORCID_CLIENT_ID"] = orcid_client_id
+        if orcid_client_secret is not UNSET:
+            field_dict["ORCID_CLIENT_SECRET"] = orcid_client_secret
+        if orcid_redirect_uri is not UNSET:
+            field_dict["ORCID_REDIRECT_URI"] = orcid_redirect_uri
+        if crossref_mailto is not UNSET:
+            field_dict["CROSSREF_MAILTO"] = crossref_mailto
+        if semantic_scholar_api_key is not UNSET:
+            field_dict["SEMANTIC_SCHOLAR_API_KEY"] = semantic_scholar_api_key
+        if waldur_support_auto_assign is not UNSET:
+            field_dict["WALDUR_SUPPORT_AUTO_ASSIGN"] = waldur_support_auto_assign
+        if waldur_support_auto_assign_strategy is not UNSET:
+            field_dict["WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY"] = waldur_support_auto_assign_strategy
+        if waldur_support_sla_enabled is not UNSET:
+            field_dict["WALDUR_SUPPORT_SLA_ENABLED"] = waldur_support_sla_enabled
+        if waldur_support_sla_response_hours is not UNSET:
+            field_dict["WALDUR_SUPPORT_SLA_RESPONSE_HOURS"] = waldur_support_sla_response_hours
+        if waldur_support_sla_resolution_hours is not UNSET:
+            field_dict["WALDUR_SUPPORT_SLA_RESOLUTION_HOURS"] = waldur_support_sla_resolution_hours
+        if atlassian_api_url is not UNSET:
+            field_dict["ATLASSIAN_API_URL"] = atlassian_api_url
+        if atlassian_username is not UNSET:
+            field_dict["ATLASSIAN_USERNAME"] = atlassian_username
+        if atlassian_password is not UNSET:
+            field_dict["ATLASSIAN_PASSWORD"] = atlassian_password
+        if atlassian_email is not UNSET:
+            field_dict["ATLASSIAN_EMAIL"] = atlassian_email
+        if atlassian_token is not UNSET:
+            field_dict["ATLASSIAN_TOKEN"] = atlassian_token
+        if atlassian_personal_access_token is not UNSET:
+            field_dict["ATLASSIAN_PERSONAL_ACCESS_TOKEN"] = atlassian_personal_access_token
+        if atlassian_oauth2_client_id is not UNSET:
+            field_dict["ATLASSIAN_OAUTH2_CLIENT_ID"] = atlassian_oauth2_client_id
+        if atlassian_oauth2_client_secret is not UNSET:
+            field_dict["ATLASSIAN_OAUTH2_CLIENT_SECRET"] = atlassian_oauth2_client_secret
+        if atlassian_oauth2_access_token is not UNSET:
+            field_dict["ATLASSIAN_OAUTH2_ACCESS_TOKEN"] = atlassian_oauth2_access_token
+        if atlassian_oauth2_token_type is not UNSET:
+            field_dict["ATLASSIAN_OAUTH2_TOKEN_TYPE"] = atlassian_oauth2_token_type
+        if atlassian_verify_ssl is not UNSET:
+            field_dict["ATLASSIAN_VERIFY_SSL"] = atlassian_verify_ssl
+        if jira_webhook_shared_secret is not UNSET:
+            field_dict["JIRA_WEBHOOK_SHARED_SECRET"] = jira_webhook_shared_secret
+        if atlassian_project_id is not UNSET:
+            field_dict["ATLASSIAN_PROJECT_ID"] = atlassian_project_id
+        if atlassian_default_offering_issue_type is not UNSET:
+            field_dict["ATLASSIAN_DEFAULT_OFFERING_ISSUE_TYPE"] = atlassian_default_offering_issue_type
+        if atlassian_excluded_attachment_types is not UNSET:
+            field_dict["ATLASSIAN_EXCLUDED_ATTACHMENT_TYPES"] = atlassian_excluded_attachment_types
+        if atlassian_affected_resource_field is not UNSET:
+            field_dict["ATLASSIAN_AFFECTED_RESOURCE_FIELD"] = atlassian_affected_resource_field
+        if atlassian_description_template is not UNSET:
+            field_dict["ATLASSIAN_DESCRIPTION_TEMPLATE"] = atlassian_description_template
+        if atlassian_summary_template is not UNSET:
+            field_dict["ATLASSIAN_SUMMARY_TEMPLATE"] = atlassian_summary_template
+        if atlassian_impact_field is not UNSET:
+            field_dict["ATLASSIAN_IMPACT_FIELD"] = atlassian_impact_field
+        if atlassian_organisation_field is not UNSET:
+            field_dict["ATLASSIAN_ORGANISATION_FIELD"] = atlassian_organisation_field
+        if atlassian_resolution_sla_field is not UNSET:
+            field_dict["ATLASSIAN_RESOLUTION_SLA_FIELD"] = atlassian_resolution_sla_field
+        if atlassian_project_field is not UNSET:
+            field_dict["ATLASSIAN_PROJECT_FIELD"] = atlassian_project_field
+        if atlassian_reporter_field is not UNSET:
+            field_dict["ATLASSIAN_REPORTER_FIELD"] = atlassian_reporter_field
+        if atlassian_caller_field is not UNSET:
+            field_dict["ATLASSIAN_CALLER_FIELD"] = atlassian_caller_field
+        if atlassian_sla_field is not UNSET:
+            field_dict["ATLASSIAN_SLA_FIELD"] = atlassian_sla_field
+        if atlassian_linked_issue_type is not UNSET:
+            field_dict["ATLASSIAN_LINKED_ISSUE_TYPE"] = atlassian_linked_issue_type
+        if atlassian_satisfaction_field is not UNSET:
+            field_dict["ATLASSIAN_SATISFACTION_FIELD"] = atlassian_satisfaction_field
+        if atlassian_request_feedback_field is not UNSET:
+            field_dict["ATLASSIAN_REQUEST_FEEDBACK_FIELD"] = atlassian_request_feedback_field
+        if atlassian_template_field is not UNSET:
+            field_dict["ATLASSIAN_TEMPLATE_FIELD"] = atlassian_template_field
+        if atlassian_waldur_backend_id_field is not UNSET:
+            field_dict["ATLASSIAN_WALDUR_BACKEND_ID_FIELD"] = atlassian_waldur_backend_id_field
+        if atlassian_custom_issue_field_mapping_enabled is not UNSET:
+            field_dict["ATLASSIAN_CUSTOM_ISSUE_FIELD_MAPPING_ENABLED"] = atlassian_custom_issue_field_mapping_enabled
+        if atlassian_shared_username is not UNSET:
+            field_dict["ATLASSIAN_SHARED_USERNAME"] = atlassian_shared_username
+        if atlassian_use_old_api is not UNSET:
+            field_dict["ATLASSIAN_USE_OLD_API"] = atlassian_use_old_api
+        if atlassian_map_waldur_users_to_servicedesk_agents is not UNSET:
+            field_dict["ATLASSIAN_MAP_WALDUR_USERS_TO_SERVICEDESK_AGENTS"] = (
+                atlassian_map_waldur_users_to_servicedesk_agents
+            )
+        if zammad_api_url is not UNSET:
+            field_dict["ZAMMAD_API_URL"] = zammad_api_url
+        if zammad_token is not UNSET:
+            field_dict["ZAMMAD_TOKEN"] = zammad_token
+        if zammad_webhook_shared_secret is not UNSET:
+            field_dict["ZAMMAD_WEBHOOK_SHARED_SECRET"] = zammad_webhook_shared_secret
+        if zammad_group is not UNSET:
+            field_dict["ZAMMAD_GROUP"] = zammad_group
+        if zammad_article_type is not UNSET:
+            field_dict["ZAMMAD_ARTICLE_TYPE"] = zammad_article_type
+        if zammad_comment_marker is not UNSET:
+            field_dict["ZAMMAD_COMMENT_MARKER"] = zammad_comment_marker
+        if zammad_comment_prefix is not UNSET:
+            field_dict["ZAMMAD_COMMENT_PREFIX"] = zammad_comment_prefix
+        if zammad_comment_cooldown_duration is not UNSET:
+            field_dict["ZAMMAD_COMMENT_COOLDOWN_DURATION"] = zammad_comment_cooldown_duration
+        if smax_api_url is not UNSET:
+            field_dict["SMAX_API_URL"] = smax_api_url
+        if smax_tenant_id is not UNSET:
+            field_dict["SMAX_TENANT_ID"] = smax_tenant_id
+        if smax_login is not UNSET:
+            field_dict["SMAX_LOGIN"] = smax_login
+        if smax_password is not UNSET:
+            field_dict["SMAX_PASSWORD"] = smax_password
+        if smax_verify_ssl is not UNSET:
+            field_dict["SMAX_VERIFY_SSL"] = smax_verify_ssl
+        if smax_certificate is not UNSET:
+            field_dict["SMAX_CERTIFICATE"] = smax_certificate
+        if smax_webhook_shared_secret is not UNSET:
+            field_dict["SMAX_WEBHOOK_SHARED_SECRET"] = smax_webhook_shared_secret
+        if smax_organisation_field is not UNSET:
+            field_dict["SMAX_ORGANISATION_FIELD"] = smax_organisation_field
+        if smax_project_field is not UNSET:
+            field_dict["SMAX_PROJECT_FIELD"] = smax_project_field
+        if smax_affected_resource_field is not UNSET:
+            field_dict["SMAX_AFFECTED_RESOURCE_FIELD"] = smax_affected_resource_field
+        if smax_requests_offering is not UNSET:
+            field_dict["SMAX_REQUESTS_OFFERING"] = smax_requests_offering
+        if smax_seconds_to_wait is not UNSET:
+            field_dict["SMAX_SECONDS_TO_WAIT"] = smax_seconds_to_wait
+        if smax_times_to_pull is not UNSET:
+            field_dict["SMAX_TIMES_TO_PULL"] = smax_times_to_pull
+        if smax_creation_source_name is not UNSET:
+            field_dict["SMAX_CREATION_SOURCE_NAME"] = smax_creation_source_name
 
         return field_dict
 
@@ -2591,605 +2591,49 @@ class ConstanceSettings:
         from ..models.constance_settings_loginlogomultilingual import ConstanceSettingsLOGINLOGOMULTILINGUAL
 
         d = dict(src_dict)
+        pat_enabled = d.pop("PAT_ENABLED", UNSET)
+
+        pat_max_lifetime_days = d.pop("PAT_MAX_LIFETIME_DAYS", UNSET)
+
+        pat_max_tokens_per_user = d.pop("PAT_MAX_TOKENS_PER_USER", UNSET)
+
+        pat_max_acl_entries = d.pop("PAT_MAX_ACL_ENTRIES", UNSET)
+
+        pat_max_audit_events_per_hour = d.pop("PAT_MAX_AUDIT_EVENTS_PER_HOUR", UNSET)
+
         site_name = d.pop("SITE_NAME", UNSET)
 
-        site_description = d.pop("SITE_DESCRIPTION", UNSET)
-
         homeport_url = d.pop("HOMEPORT_URL", UNSET)
-
-        rancher_username_input_label = d.pop("RANCHER_USERNAME_INPUT_LABEL", UNSET)
-
-        disclaimer_area_text = d.pop("DISCLAIMER_AREA_TEXT", UNSET)
-
-        about_us_page_enabled = d.pop("ABOUT_US_PAGE_ENABLED", UNSET)
-
-        about_us_page_content = d.pop("ABOUT_US_PAGE_CONTENT", UNSET)
 
         site_email = d.pop("SITE_EMAIL", UNSET)
 
         site_phone = d.pop("SITE_PHONE", UNSET)
 
-        currency_name = d.pop("CURRENCY_NAME", UNSET)
+        common_footer_text = d.pop("COMMON_FOOTER_TEXT", UNSET)
 
-        thumbnail_size = d.pop("THUMBNAIL_SIZE", UNSET)
-
-        enable_markdown_image_upload = d.pop("ENABLE_MARKDOWN_IMAGE_UPLOAD", UNSET)
-
-        markdown_image_max_size_mb = d.pop("MARKDOWN_IMAGE_MAX_SIZE_MB", UNSET)
-
-        anonymous_user_can_view_offerings = d.pop("ANONYMOUS_USER_CAN_VIEW_OFFERINGS", UNSET)
-
-        show_offering_cover_image = d.pop("SHOW_OFFERING_COVER_IMAGE", UNSET)
-
-        _restricted_offering_visibility_mode = d.pop("RESTRICTED_OFFERING_VISIBILITY_MODE", UNSET)
-        restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum]
-        if isinstance(_restricted_offering_visibility_mode, Unset):
-            restricted_offering_visibility_mode = UNSET
-        else:
-            restricted_offering_visibility_mode = OfferingVisibilityModeEnum(_restricted_offering_visibility_mode)
-
-        _service_access_mode = d.pop("SERVICE_ACCESS_MODE", UNSET)
-        service_access_mode: Union[Unset, ServiceAccessModeEnum]
-        if isinstance(_service_access_mode, Unset):
-            service_access_mode = UNSET
-        else:
-            service_access_mode = ServiceAccessModeEnum(_service_access_mode)
-
-        _openportal_membership_sync_mode = d.pop("OPENPORTAL_MEMBERSHIP_SYNC_MODE", UNSET)
-        openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum]
-        if isinstance(_openportal_membership_sync_mode, Unset):
-            openportal_membership_sync_mode = UNSET
-        else:
-            openportal_membership_sync_mode = OpenPortalMembershipSyncModeEnum(_openportal_membership_sync_mode)
-
-        allow_service_provider_offering_management = d.pop("ALLOW_SERVICE_PROVIDER_OFFERING_MANAGEMENT", UNSET)
-
-        notify_staff_about_approvals = d.pop("NOTIFY_STAFF_ABOUT_APPROVALS", UNSET)
-
-        notify_about_resource_change = d.pop("NOTIFY_ABOUT_RESOURCE_CHANGE", UNSET)
-
-        disable_sending_notifications_about_resource_update = d.pop(
-            "DISABLE_SENDING_NOTIFICATIONS_ABOUT_RESOURCE_UPDATE", UNSET
-        )
-
-        marketplace_landing_page = d.pop("MARKETPLACE_LANDING_PAGE", UNSET)
-
-        _marketplace_layout_mode = d.pop("MARKETPLACE_LAYOUT_MODE", UNSET)
-        marketplace_layout_mode: Union[Unset, MarketplaceLayoutModeEnum]
-        if isinstance(_marketplace_layout_mode, Unset):
-            marketplace_layout_mode = UNSET
-        else:
-            marketplace_layout_mode = MarketplaceLayoutModeEnum(_marketplace_layout_mode)
-
-        _marketplace_card_style = d.pop("MARKETPLACE_CARD_STYLE", UNSET)
-        marketplace_card_style: Union[Unset, MarketplaceCardStyleEnum]
-        if isinstance(_marketplace_card_style, Unset):
-            marketplace_card_style = UNSET
-        else:
-            marketplace_card_style = MarketplaceCardStyleEnum(_marketplace_card_style)
-
-        resource_ending_email_reminders = cast(list[str], d.pop("RESOURCE_ENDING_EMAIL_REMINDERS", UNSET))
-
-        enable_stale_resource_notifications = d.pop("ENABLE_STALE_RESOURCE_NOTIFICATIONS", UNSET)
-
-        send_invoices_on_finalization = d.pop("SEND_INVOICES_ON_FINALIZATION", UNSET)
-
-        enable_issues_for_user_ssh_key_changes = d.pop("ENABLE_ISSUES_FOR_USER_SSH_KEY_CHANGES", UNSET)
-
-        telemetry_url = d.pop("TELEMETRY_URL", UNSET)
-
-        telemetry_version = d.pop("TELEMETRY_VERSION", UNSET)
-
-        telemetry_deployment_id = d.pop("TELEMETRY_DEPLOYMENT_ID", UNSET)
-
-        check_for_updates = d.pop("CHECK_FOR_UPDATES", UNSET)
-
-        version_update_notification_emails = d.pop("VERSION_UPDATE_NOTIFICATION_EMAILS", UNSET)
-
-        _script_run_mode = d.pop("SCRIPT_RUN_MODE", UNSET)
-        script_run_mode: Union[Unset, ScriptRunModeEnum]
-        if isinstance(_script_run_mode, Unset):
-            script_run_mode = UNSET
-        else:
-            script_run_mode = ScriptRunModeEnum(_script_run_mode)
-
-        docker_client = d.pop("DOCKER_CLIENT", UNSET)
-
-        docker_run_options = d.pop("DOCKER_RUN_OPTIONS", UNSET)
-
-        docker_remove_container = d.pop("DOCKER_REMOVE_CONTAINER", UNSET)
-
-        docker_images = d.pop("DOCKER_IMAGES", UNSET)
-
-        k8s_namespace = d.pop("K8S_NAMESPACE", UNSET)
-
-        k8s_config_path = d.pop("K8S_CONFIG_PATH", UNSET)
-
-        k8s_job_timeout = d.pop("K8S_JOB_TIMEOUT", UNSET)
-
-        k8s_job_ephemeral_storage_limit = d.pop("K8S_JOB_EPHEMERAL_STORAGE_LIMIT", UNSET)
-
-        script_pull_min_interval = d.pop("SCRIPT_PULL_MIN_INTERVAL", UNSET)
-
-        enable_strict_check_accepting_invitation = d.pop("ENABLE_STRICT_CHECK_ACCEPTING_INVITATION", UNSET)
-
-        invitation_disable_multiple_roles = d.pop("INVITATION_DISABLE_MULTIPLE_ROLES", UNSET)
-
-        invitation_reminder_hours_before_expiration = d.pop("INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION", UNSET)
-
-        only_one_project_manager = d.pop("ONLY_ONE_PROJECT_MANAGER", UNSET)
-
-        def _parse_default_idp(data: object) -> Union[BlankEnum, DefaultIdpEnum, Unset]:
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                default_idp_type_0 = DefaultIdpEnum(data)
-
-                return default_idp_type_0
-            except:  # noqa: E722
-                pass
-            if not isinstance(data, str):
-                raise TypeError()
-            default_idp_type_1 = BlankEnum(data)
-
-            return default_idp_type_1
-
-        default_idp = _parse_default_idp(d.pop("DEFAULT_IDP", UNSET))
-
-        docs_url = d.pop("DOCS_URL", UNSET)
-
-        docs_search_enabled = d.pop("DOCS_SEARCH_ENABLED", UNSET)
+        common_footer_html = d.pop("COMMON_FOOTER_HTML", UNSET)
 
         short_page_title = d.pop("SHORT_PAGE_TITLE", UNSET)
 
         full_page_title = d.pop("FULL_PAGE_TITLE", UNSET)
 
-        project_end_date_mandatory = d.pop("PROJECT_END_DATE_MANDATORY", UNSET)
+        site_description = d.pop("SITE_DESCRIPTION", UNSET)
 
-        affiliation_required_at_project_creation = d.pop("AFFILIATION_REQUIRED_AT_PROJECT_CREATION", UNSET)
+        rancher_username_input_label = d.pop("RANCHER_USERNAME_INPUT_LABEL", UNSET)
 
-        project_name_regex = d.pop("PROJECT_NAME_REGEX", UNSET)
+        disclaimer_area_text = d.pop("DISCLAIMER_AREA_TEXT", UNSET)
 
-        project_name_regex_error_message = d.pop("PROJECT_NAME_REGEX_ERROR_MESSAGE", UNSET)
+        api_token_max_lifetime_minutes = d.pop("API_TOKEN_MAX_LIFETIME_MINUTES", UNSET)
 
-        enable_order_start_date = d.pop("ENABLE_ORDER_START_DATE", UNSET)
+        reauthentication_grant_lifetime_seconds = d.pop("REAUTHENTICATION_GRANT_LIFETIME_SECONDS", UNSET)
 
-        brand_color = d.pop("BRAND_COLOR", UNSET)
+        reauthentication_reveal_reuse_seconds = d.pop("REAUTHENTICATION_REVEAL_REUSE_SECONDS", UNSET)
 
-        hero_link_label = d.pop("HERO_LINK_LABEL", UNSET)
+        password_failures_per_address_limit = d.pop("PASSWORD_FAILURES_PER_ADDRESS_LIMIT", UNSET)
 
-        hero_link_url = d.pop("HERO_LINK_URL", UNSET)
+        password_failures_per_address_window_minutes = d.pop("PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES", UNSET)
 
-        support_portal_url = d.pop("SUPPORT_PORTAL_URL", UNSET)
-
-        common_footer_text = d.pop("COMMON_FOOTER_TEXT", UNSET)
-
-        common_footer_html = d.pop("COMMON_FOOTER_HTML", UNSET)
-
-        language_choices = d.pop("LANGUAGE_CHOICES", UNSET)
-
-        disable_dark_theme = d.pop("DISABLE_DARK_THEME", UNSET)
-
-        def _parse_powered_by_logo(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        powered_by_logo = _parse_powered_by_logo(d.pop("POWERED_BY_LOGO", UNSET))
-
-        def _parse_hero_image(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        hero_image = _parse_hero_image(d.pop("HERO_IMAGE", UNSET))
-
-        def _parse_marketplace_hero_image(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        marketplace_hero_image = _parse_marketplace_hero_image(d.pop("MARKETPLACE_HERO_IMAGE", UNSET))
-
-        def _parse_call_management_hero_image(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        call_management_hero_image = _parse_call_management_hero_image(d.pop("CALL_MANAGEMENT_HERO_IMAGE", UNSET))
-
-        def _parse_sidebar_logo(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        sidebar_logo = _parse_sidebar_logo(d.pop("SIDEBAR_LOGO", UNSET))
-
-        def _parse_sidebar_logo_dark(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        sidebar_logo_dark = _parse_sidebar_logo_dark(d.pop("SIDEBAR_LOGO_DARK", UNSET))
-
-        def _parse_sidebar_logo_mobile(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        sidebar_logo_mobile = _parse_sidebar_logo_mobile(d.pop("SIDEBAR_LOGO_MOBILE", UNSET))
-
-        _sidebar_style = d.pop("SIDEBAR_STYLE", UNSET)
-        sidebar_style: Union[Unset, SidebarStyleEnum]
-        if isinstance(_sidebar_style, Unset):
-            sidebar_style = UNSET
-        else:
-            sidebar_style = SidebarStyleEnum(_sidebar_style)
-
-        _font_family = d.pop("FONT_FAMILY", UNSET)
-        font_family: Union[Unset, FontFamilyEnum]
-        if isinstance(_font_family, Unset):
-            font_family = UNSET
-        else:
-            font_family = FontFamilyEnum(_font_family)
-
-        def _parse_login_logo(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        login_logo = _parse_login_logo(d.pop("LOGIN_LOGO", UNSET))
-
-        def _parse_login_logo_dark(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        login_logo_dark = _parse_login_logo_dark(d.pop("LOGIN_LOGO_DARK", UNSET))
-
-        _login_logo_multilingual = d.pop("LOGIN_LOGO_MULTILINGUAL", UNSET)
-        login_logo_multilingual: Union[Unset, ConstanceSettingsLOGINLOGOMULTILINGUAL]
-        if isinstance(_login_logo_multilingual, Unset):
-            login_logo_multilingual = UNSET
-        else:
-            login_logo_multilingual = ConstanceSettingsLOGINLOGOMULTILINGUAL.from_dict(_login_logo_multilingual)
-
-        _login_page_layout = d.pop("LOGIN_PAGE_LAYOUT", UNSET)
-        login_page_layout: Union[Unset, LoginPageLayoutEnum]
-        if isinstance(_login_page_layout, Unset):
-            login_page_layout = UNSET
-        else:
-            login_page_layout = LoginPageLayoutEnum(_login_page_layout)
-
-        login_page_video_url = d.pop("LOGIN_PAGE_VIDEO_URL", UNSET)
-
-        login_page_stats = cast(list[Any], d.pop("LOGIN_PAGE_STATS", UNSET))
-
-        login_page_carousel_slides = cast(list[Any], d.pop("LOGIN_PAGE_CAROUSEL_SLIDES", UNSET))
-
-        login_page_news = cast(list[Any], d.pop("LOGIN_PAGE_NEWS", UNSET))
-
-        def _parse_favicon(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        favicon = _parse_favicon(d.pop("FAVICON", UNSET))
-
-        def _parse_offering_logo_placeholder(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        offering_logo_placeholder = _parse_offering_logo_placeholder(d.pop("OFFERING_LOGO_PLACEHOLDER", UNSET))
-
-        def _parse_disclaimer_area_logo(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        disclaimer_area_logo = _parse_disclaimer_area_logo(d.pop("DISCLAIMER_AREA_LOGO", UNSET))
-
-        waldur_support_enabled = d.pop("WALDUR_SUPPORT_ENABLED", UNSET)
-
-        _waldur_support_active_backend_type = d.pop("WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE", UNSET)
-        waldur_support_active_backend_type: Union[Unset, SupportBackendTypeEnum]
-        if isinstance(_waldur_support_active_backend_type, Unset):
-            waldur_support_active_backend_type = UNSET
-        else:
-            waldur_support_active_backend_type = SupportBackendTypeEnum(_waldur_support_active_backend_type)
-
-        waldur_support_display_request_type = d.pop("WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE", UNSET)
-
-        waldur_support_issue_key_prefix = d.pop("WALDUR_SUPPORT_ISSUE_KEY_PREFIX", UNSET)
-
-        waldur_support_provider_routing_enabled = d.pop("WALDUR_SUPPORT_PROVIDER_ROUTING_ENABLED", UNSET)
-
-        waldur_support_auto_assign = d.pop("WALDUR_SUPPORT_AUTO_ASSIGN", UNSET)
-
-        waldur_support_auto_assign_strategy = d.pop("WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY", UNSET)
-
-        waldur_support_sla_enabled = d.pop("WALDUR_SUPPORT_SLA_ENABLED", UNSET)
-
-        waldur_support_sla_response_hours = d.pop("WALDUR_SUPPORT_SLA_RESPONSE_HOURS", UNSET)
-
-        waldur_support_sla_resolution_hours = d.pop("WALDUR_SUPPORT_SLA_RESOLUTION_HOURS", UNSET)
-
-        atlassian_map_waldur_users_to_servicedesk_agents = d.pop(
-            "ATLASSIAN_MAP_WALDUR_USERS_TO_SERVICEDESK_AGENTS", UNSET
-        )
-
-        atlassian_api_url = d.pop("ATLASSIAN_API_URL", UNSET)
-
-        atlassian_username = d.pop("ATLASSIAN_USERNAME", UNSET)
-
-        atlassian_password = d.pop("ATLASSIAN_PASSWORD", UNSET)
-
-        atlassian_email = d.pop("ATLASSIAN_EMAIL", UNSET)
-
-        atlassian_use_old_api = d.pop("ATLASSIAN_USE_OLD_API", UNSET)
-
-        atlassian_token = d.pop("ATLASSIAN_TOKEN", UNSET)
-
-        atlassian_personal_access_token = d.pop("ATLASSIAN_PERSONAL_ACCESS_TOKEN", UNSET)
-
-        atlassian_oauth2_client_id = d.pop("ATLASSIAN_OAUTH2_CLIENT_ID", UNSET)
-
-        atlassian_oauth2_client_secret = d.pop("ATLASSIAN_OAUTH2_CLIENT_SECRET", UNSET)
-
-        atlassian_oauth2_access_token = d.pop("ATLASSIAN_OAUTH2_ACCESS_TOKEN", UNSET)
-
-        atlassian_oauth2_token_type = d.pop("ATLASSIAN_OAUTH2_TOKEN_TYPE", UNSET)
-
-        atlassian_verify_ssl = d.pop("ATLASSIAN_VERIFY_SSL", UNSET)
-
-        atlassian_project_id = d.pop("ATLASSIAN_PROJECT_ID", UNSET)
-
-        atlassian_shared_username = d.pop("ATLASSIAN_SHARED_USERNAME", UNSET)
-
-        atlassian_custom_issue_field_mapping_enabled = d.pop("ATLASSIAN_CUSTOM_ISSUE_FIELD_MAPPING_ENABLED", UNSET)
-
-        atlassian_default_offering_issue_type = d.pop("ATLASSIAN_DEFAULT_OFFERING_ISSUE_TYPE", UNSET)
-
-        atlassian_excluded_attachment_types = d.pop("ATLASSIAN_EXCLUDED_ATTACHMENT_TYPES", UNSET)
-
-        atlassian_description_template = d.pop("ATLASSIAN_DESCRIPTION_TEMPLATE", UNSET)
-
-        atlassian_summary_template = d.pop("ATLASSIAN_SUMMARY_TEMPLATE", UNSET)
-
-        atlassian_affected_resource_field = d.pop("ATLASSIAN_AFFECTED_RESOURCE_FIELD", UNSET)
-
-        atlassian_impact_field = d.pop("ATLASSIAN_IMPACT_FIELD", UNSET)
-
-        atlassian_organisation_field = d.pop("ATLASSIAN_ORGANISATION_FIELD", UNSET)
-
-        atlassian_resolution_sla_field = d.pop("ATLASSIAN_RESOLUTION_SLA_FIELD", UNSET)
-
-        atlassian_project_field = d.pop("ATLASSIAN_PROJECT_FIELD", UNSET)
-
-        atlassian_reporter_field = d.pop("ATLASSIAN_REPORTER_FIELD", UNSET)
-
-        atlassian_caller_field = d.pop("ATLASSIAN_CALLER_FIELD", UNSET)
-
-        atlassian_sla_field = d.pop("ATLASSIAN_SLA_FIELD", UNSET)
-
-        atlassian_linked_issue_type = d.pop("ATLASSIAN_LINKED_ISSUE_TYPE", UNSET)
-
-        atlassian_satisfaction_field = d.pop("ATLASSIAN_SATISFACTION_FIELD", UNSET)
-
-        atlassian_request_feedback_field = d.pop("ATLASSIAN_REQUEST_FEEDBACK_FIELD", UNSET)
-
-        atlassian_template_field = d.pop("ATLASSIAN_TEMPLATE_FIELD", UNSET)
-
-        atlassian_waldur_backend_id_field = d.pop("ATLASSIAN_WALDUR_BACKEND_ID_FIELD", UNSET)
-
-        jira_webhook_shared_secret = d.pop("JIRA_WEBHOOK_SHARED_SECRET", UNSET)
-
-        zammad_api_url = d.pop("ZAMMAD_API_URL", UNSET)
-
-        zammad_token = d.pop("ZAMMAD_TOKEN", UNSET)
-
-        zammad_group = d.pop("ZAMMAD_GROUP", UNSET)
-
-        _zammad_article_type = d.pop("ZAMMAD_ARTICLE_TYPE", UNSET)
-        zammad_article_type: Union[Unset, ZammadArticleTypeEnum]
-        if isinstance(_zammad_article_type, Unset):
-            zammad_article_type = UNSET
-        else:
-            zammad_article_type = ZammadArticleTypeEnum(_zammad_article_type)
-
-        zammad_comment_marker = d.pop("ZAMMAD_COMMENT_MARKER", UNSET)
-
-        zammad_comment_prefix = d.pop("ZAMMAD_COMMENT_PREFIX", UNSET)
-
-        zammad_comment_cooldown_duration = d.pop("ZAMMAD_COMMENT_COOLDOWN_DURATION", UNSET)
-
-        zammad_webhook_shared_secret = d.pop("ZAMMAD_WEBHOOK_SHARED_SECRET", UNSET)
-
-        smax_api_url = d.pop("SMAX_API_URL", UNSET)
-
-        smax_tenant_id = d.pop("SMAX_TENANT_ID", UNSET)
-
-        smax_login = d.pop("SMAX_LOGIN", UNSET)
-
-        smax_password = d.pop("SMAX_PASSWORD", UNSET)
-
-        smax_organisation_field = d.pop("SMAX_ORGANISATION_FIELD", UNSET)
-
-        smax_project_field = d.pop("SMAX_PROJECT_FIELD", UNSET)
-
-        smax_affected_resource_field = d.pop("SMAX_AFFECTED_RESOURCE_FIELD", UNSET)
-
-        smax_times_to_pull = d.pop("SMAX_TIMES_TO_PULL", UNSET)
-
-        smax_seconds_to_wait = d.pop("SMAX_SECONDS_TO_WAIT", UNSET)
-
-        smax_creation_source_name = d.pop("SMAX_CREATION_SOURCE_NAME", UNSET)
-
-        smax_requests_offering = d.pop("SMAX_REQUESTS_OFFERING", UNSET)
-
-        smax_verify_ssl = d.pop("SMAX_VERIFY_SSL", UNSET)
-
-        smax_certificate = d.pop("SMAX_CERTIFICATE", UNSET)
-
-        smax_webhook_shared_secret = d.pop("SMAX_WEBHOOK_SHARED_SECRET", UNSET)
-
-        enable_mock_service_account_backend = d.pop("ENABLE_MOCK_SERVICE_ACCOUNT_BACKEND", UNSET)
-
-        enable_mock_course_account_backend = d.pop("ENABLE_MOCK_COURSE_ACCOUNT_BACKEND", UNSET)
-
-        proposal_review_duration = d.pop("PROPOSAL_REVIEW_DURATION", UNSET)
-
-        proposal_dashboard_reviews_due_within_days = d.pop("PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS", UNSET)
-
-        orcid_client_id = d.pop("ORCID_CLIENT_ID", UNSET)
-
-        orcid_client_secret = d.pop("ORCID_CLIENT_SECRET", UNSET)
-
-        orcid_redirect_uri = d.pop("ORCID_REDIRECT_URI", UNSET)
-
-        orcid_api_url = d.pop("ORCID_API_URL", UNSET)
-
-        orcid_auth_url = d.pop("ORCID_AUTH_URL", UNSET)
-
-        orcid_sandbox_mode = d.pop("ORCID_SANDBOX_MODE", UNSET)
-
-        semantic_scholar_api_key = d.pop("SEMANTIC_SCHOLAR_API_KEY", UNSET)
-
-        crossref_mailto = d.pop("CROSSREF_MAILTO", UNSET)
-
-        reviewer_profiles_enabled = d.pop("REVIEWER_PROFILES_ENABLED", UNSET)
-
-        reviewer_publication_requires_approval = d.pop("REVIEWER_PUBLICATION_REQUIRES_APPROVAL", UNSET)
-
-        coi_detection_enabled = d.pop("COI_DETECTION_ENABLED", UNSET)
-
-        coi_disclosure_required = d.pop("COI_DISCLOSURE_REQUIRED", UNSET)
-
-        automated_matching_enabled = d.pop("AUTOMATED_MATCHING_ENABLED", UNSET)
-
-        user_table_columns = d.pop("USER_TABLE_COLUMNS", UNSET)
-
-        auto_approve_user_tos = d.pop("AUTO_APPROVE_USER_TOS", UNSET)
-
-        freeipa_enabled = d.pop("FREEIPA_ENABLED", UNSET)
-
-        freeipa_hostname = d.pop("FREEIPA_HOSTNAME", UNSET)
-
-        freeipa_username = d.pop("FREEIPA_USERNAME", UNSET)
-
-        freeipa_password = d.pop("FREEIPA_PASSWORD", UNSET)
-
-        freeipa_verify_ssl = d.pop("FREEIPA_VERIFY_SSL", UNSET)
-
-        freeipa_username_prefix = d.pop("FREEIPA_USERNAME_PREFIX", UNSET)
-
-        freeipa_groupname_prefix = d.pop("FREEIPA_GROUPNAME_PREFIX", UNSET)
-
-        freeipa_blacklisted_usernames = cast(list[str], d.pop("FREEIPA_BLACKLISTED_USERNAMES", UNSET))
-
-        freeipa_group_synchronization_enabled = d.pop("FREEIPA_GROUP_SYNCHRONIZATION_ENABLED", UNSET)
-
-        scim_membership_sync_enabled = d.pop("SCIM_MEMBERSHIP_SYNC_ENABLED", UNSET)
-
-        s3_browser_allowed_endpoints = d.pop("S3_BROWSER_ALLOWED_ENDPOINTS", UNSET)
-
-        s3_browser_verify_tls = d.pop("S3_BROWSER_VERIFY_TLS", UNSET)
-
-        s3_browser_max_upload_size_mb = d.pop("S3_BROWSER_MAX_UPLOAD_SIZE_MB", UNSET)
-
-        scim_api_url = d.pop("SCIM_API_URL", UNSET)
-
-        scim_api_key = d.pop("SCIM_API_KEY", UNSET)
-
-        scim_urn_namespace = d.pop("SCIM_URN_NAMESPACE", UNSET)
-
-        scim_inbound_enabled = d.pop("SCIM_INBOUND_ENABLED", UNSET)
-
-        scim_inbound_source_name = d.pop("SCIM_INBOUND_SOURCE_NAME", UNSET)
-
-        scim_inbound_allowed_attributes = []
-        _scim_inbound_allowed_attributes = d.pop("SCIM_INBOUND_ALLOWED_ATTRIBUTES", UNSET)
-        for scim_inbound_allowed_attributes_item_data in _scim_inbound_allowed_attributes or []:
-
-            def _parse_scim_inbound_allowed_attributes_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    scim_inbound_allowed_attributes_item_type_0 = UserAttributeEnum(data)
-
-                    return scim_inbound_allowed_attributes_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                scim_inbound_allowed_attributes_item_type_1 = BlankEnum(data)
-
-                return scim_inbound_allowed_attributes_item_type_1
-
-            scim_inbound_allowed_attributes_item = _parse_scim_inbound_allowed_attributes_item(
-                scim_inbound_allowed_attributes_item_data
-            )
-
-            scim_inbound_allowed_attributes.append(scim_inbound_allowed_attributes_item)
-
-        scim_inbound_ssh_keys_enabled = d.pop("SCIM_INBOUND_SSH_KEYS_ENABLED", UNSET)
-
-        _scim_user_match_waldur_attribute = d.pop("SCIM_USER_MATCH_WALDUR_ATTRIBUTE", UNSET)
-        scim_user_match_waldur_attribute: Union[Unset, ScimUserMatchAttributeEnum]
-        if isinstance(_scim_user_match_waldur_attribute, Unset):
-            scim_user_match_waldur_attribute = UNSET
-        else:
-            scim_user_match_waldur_attribute = ScimUserMatchAttributeEnum(_scim_user_match_waldur_attribute)
-
-        scim_user_match_scim_attribute = d.pop("SCIM_USER_MATCH_SCIM_ATTRIBUTE", UNSET)
-
-        sram_integration_enabled = d.pop("SRAM_INTEGRATION_ENABLED", UNSET)
-
-        sram_placeholder_role_template = d.pop("SRAM_PLACEHOLDER_ROLE_TEMPLATE", UNSET)
-
-        scim_pull_api_url = d.pop("SCIM_PULL_API_URL", UNSET)
-
-        scim_pull_api_key = d.pop("SCIM_PULL_API_KEY", UNSET)
-
-        scim_pull_source_name = d.pop("SCIM_PULL_SOURCE_NAME", UNSET)
-
-        def _parse_keycloak_icon(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        keycloak_icon = _parse_keycloak_icon(d.pop("KEYCLOAK_ICON", UNSET))
-
-        countries = cast(list[str], d.pop("COUNTRIES", UNSET))
+        password_failures_per_address_cooloff_minutes = d.pop("PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES", UNSET)
 
         oidc_introspection_url = d.pop("OIDC_INTROSPECTION_URL", UNSET)
 
@@ -3202,155 +2646,6 @@ class ConstanceSettings:
         oidc_cache_timeout = d.pop("OIDC_CACHE_TIMEOUT", UNSET)
 
         oidc_registration_method = d.pop("OIDC_REGISTRATION_METHOD", UNSET)
-
-        oidc_access_token_enabled = d.pop("OIDC_ACCESS_TOKEN_ENABLED", UNSET)
-
-        oidc_block_creation_of_uninvited_users = d.pop("OIDC_BLOCK_CREATION_OF_UNINVITED_USERS", UNSET)
-
-        oidc_block_creation_of_uninvited_users_response_message = d.pop(
-            "OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE", UNSET
-        )
-
-        oidc_blocked_login_response_message = d.pop("OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE", UNSET)
-
-        oidc_allowed_user_email_patterns = cast(list[str], d.pop("OIDC_ALLOWED_USER_EMAIL_PATTERNS", UNSET))
-
-        oidc_matchmaking_by_email = d.pop("OIDC_MATCHMAKING_BY_EMAIL", UNSET)
-
-        oidc_default_logout_url = d.pop("OIDC_DEFAULT_LOGOUT_URL", UNSET)
-
-        deactivate_user_if_no_roles = d.pop("DEACTIVATE_USER_IF_NO_ROLES", UNSET)
-
-        waldur_auth_social_role_claim = d.pop("WALDUR_AUTH_SOCIAL_ROLE_CLAIM", UNSET)
-
-        remote_eduteams_refresh_token = d.pop("REMOTE_EDUTEAMS_REFRESH_TOKEN", UNSET)
-
-        default_offering_user_attributes = []
-        _default_offering_user_attributes = d.pop("DEFAULT_OFFERING_USER_ATTRIBUTES", UNSET)
-        for default_offering_user_attributes_item_data in _default_offering_user_attributes or []:
-
-            def _parse_default_offering_user_attributes_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    default_offering_user_attributes_item_type_0 = UserAttributeEnum(data)
-
-                    return default_offering_user_attributes_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                default_offering_user_attributes_item_type_1 = BlankEnum(data)
-
-                return default_offering_user_attributes_item_type_1
-
-            default_offering_user_attributes_item = _parse_default_offering_user_attributes_item(
-                default_offering_user_attributes_item_data
-            )
-
-            default_offering_user_attributes.append(default_offering_user_attributes_item)
-
-        default_call_user_attributes = []
-        _default_call_user_attributes = d.pop("DEFAULT_CALL_USER_ATTRIBUTES", UNSET)
-        for default_call_user_attributes_item_data in _default_call_user_attributes or []:
-
-            def _parse_default_call_user_attributes_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    default_call_user_attributes_item_type_0 = UserAttributeEnum(data)
-
-                    return default_call_user_attributes_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                default_call_user_attributes_item_type_1 = BlankEnum(data)
-
-                return default_call_user_attributes_item_type_1
-
-            default_call_user_attributes_item = _parse_default_call_user_attributes_item(
-                default_call_user_attributes_item_data
-            )
-
-            default_call_user_attributes.append(default_call_user_attributes_item)
-
-        default_proposal_required_fields = []
-        _default_proposal_required_fields = d.pop("DEFAULT_PROPOSAL_REQUIRED_FIELDS", UNSET)
-        for default_proposal_required_fields_item_data in _default_proposal_required_fields or []:
-
-            def _parse_default_proposal_required_fields_item(
-                data: object,
-            ) -> Union[BlankEnum, ProposalConfigurableFieldEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    default_proposal_required_fields_item_type_0 = ProposalConfigurableFieldEnum(data)
-
-                    return default_proposal_required_fields_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                default_proposal_required_fields_item_type_1 = BlankEnum(data)
-
-                return default_proposal_required_fields_item_type_1
-
-            default_proposal_required_fields_item = _parse_default_proposal_required_fields_item(
-                default_proposal_required_fields_item_data
-            )
-
-            default_proposal_required_fields.append(default_proposal_required_fields_item)
-
-        default_proposal_hidden_fields = []
-        _default_proposal_hidden_fields = d.pop("DEFAULT_PROPOSAL_HIDDEN_FIELDS", UNSET)
-        for default_proposal_hidden_fields_item_data in _default_proposal_hidden_fields or []:
-
-            def _parse_default_proposal_hidden_fields_item(
-                data: object,
-            ) -> Union[BlankEnum, ProposalConfigurableFieldEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    default_proposal_hidden_fields_item_type_0 = ProposalConfigurableFieldEnum(data)
-
-                    return default_proposal_hidden_fields_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                default_proposal_hidden_fields_item_type_1 = BlankEnum(data)
-
-                return default_proposal_hidden_fields_item_type_1
-
-            default_proposal_hidden_fields_item = _parse_default_proposal_hidden_fields_item(
-                default_proposal_hidden_fields_item_data
-            )
-
-            default_proposal_hidden_fields.append(default_proposal_hidden_fields_item)
-
-        invitation_allowed_fields = []
-        _invitation_allowed_fields = d.pop("INVITATION_ALLOWED_FIELDS", UNSET)
-        for invitation_allowed_fields_item_data in _invitation_allowed_fields or []:
-
-            def _parse_invitation_allowed_fields_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    invitation_allowed_fields_item_type_0 = UserAttributeEnum(data)
-
-                    return invitation_allowed_fields_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                invitation_allowed_fields_item_type_1 = BlankEnum(data)
-
-                return invitation_allowed_fields_item_type_1
-
-            invitation_allowed_fields_item = _parse_invitation_allowed_fields_item(invitation_allowed_fields_item_data)
-
-            invitation_allowed_fields.append(invitation_allowed_fields_item)
 
         enabled_user_profile_attributes = []
         _enabled_user_profile_attributes = d.pop("ENABLED_USER_PROFILE_ATTRIBUTES", UNSET)
@@ -3402,197 +2697,212 @@ class ConstanceSettings:
 
         enforce_mandatory_user_attributes = d.pop("ENFORCE_MANDATORY_USER_ATTRIBUTES", UNSET)
 
-        maintenance_announcement_notify_before_minutes = d.pop("MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES", UNSET)
+        user_revision_retention_days = d.pop("USER_REVISION_RETENTION_DAYS", UNSET)
 
-        maintenance_announcement_trailing_buffer_minutes = d.pop(
-            "MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES", UNSET
-        )
+        user_revision_keep_minimum = d.pop("USER_REVISION_KEEP_MINIMUM", UNSET)
 
-        notifications_match_by_address = d.pop("NOTIFICATIONS_MATCH_BY_ADDRESS", UNSET)
+        docs_url = d.pop("DOCS_URL", UNSET)
 
-        enforce_user_consent_for_offerings = d.pop("ENFORCE_USER_CONSENT_FOR_OFFERINGS", UNSET)
+        hero_link_label = d.pop("HERO_LINK_LABEL", UNSET)
 
-        enforce_offering_user_profile_completeness = d.pop("ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS", UNSET)
+        hero_link_url = d.pop("HERO_LINK_URL", UNSET)
 
-        offering_user_stuck_after_hours = d.pop("OFFERING_USER_STUCK_AFTER_HOURS", UNSET)
+        support_portal_url = d.pop("SUPPORT_PORTAL_URL", UNSET)
 
-        disabled_offering_types = []
-        _disabled_offering_types = d.pop("DISABLED_OFFERING_TYPES", UNSET)
-        for disabled_offering_types_item_data in _disabled_offering_types or []:
+        _sidebar_style = d.pop("SIDEBAR_STYLE", UNSET)
+        sidebar_style: Union[Unset, SidebarStyleEnum]
+        if isinstance(_sidebar_style, Unset):
+            sidebar_style = UNSET
+        else:
+            sidebar_style = SidebarStyleEnum(_sidebar_style)
 
-            def _parse_disabled_offering_types_item(data: object) -> Union[BlankEnum, OfferingTypeEnum]:
+        _font_family = d.pop("FONT_FAMILY", UNSET)
+        font_family: Union[Unset, FontFamilyEnum]
+        if isinstance(_font_family, Unset):
+            font_family = UNSET
+        else:
+            font_family = FontFamilyEnum(_font_family)
+
+        brand_color = d.pop("BRAND_COLOR", UNSET)
+
+        disable_dark_theme = d.pop("DISABLE_DARK_THEME", UNSET)
+
+        language_choices = d.pop("LANGUAGE_CHOICES", UNSET)
+
+        enabled_reporting_screens = []
+        _enabled_reporting_screens = d.pop("ENABLED_REPORTING_SCREENS", UNSET)
+        for enabled_reporting_screens_item_data in _enabled_reporting_screens or []:
+
+            def _parse_enabled_reporting_screens_item(data: object) -> Union[BlankEnum, ReportingScreenEnum]:
                 try:
                     if not isinstance(data, str):
                         raise TypeError()
-                    disabled_offering_types_item_type_0 = OfferingTypeEnum(data)
+                    enabled_reporting_screens_item_type_0 = ReportingScreenEnum(data)
 
-                    return disabled_offering_types_item_type_0
+                    return enabled_reporting_screens_item_type_0
                 except:  # noqa: E722
                     pass
                 if not isinstance(data, str):
                     raise TypeError()
-                disabled_offering_types_item_type_1 = BlankEnum(data)
+                enabled_reporting_screens_item_type_1 = BlankEnum(data)
 
-                return disabled_offering_types_item_type_1
+                return enabled_reporting_screens_item_type_1
 
-            disabled_offering_types_item = _parse_disabled_offering_types_item(disabled_offering_types_item_data)
+            enabled_reporting_screens_item = _parse_enabled_reporting_screens_item(enabled_reporting_screens_item_data)
 
-            disabled_offering_types.append(disabled_offering_types_item)
+            enabled_reporting_screens.append(enabled_reporting_screens_item)
 
-        onboarding_validation_methods = []
-        _onboarding_validation_methods = d.pop("ONBOARDING_VALIDATION_METHODS", UNSET)
-        for onboarding_validation_methods_item_data in _onboarding_validation_methods or []:
+        user_table_columns = d.pop("USER_TABLE_COLUMNS", UNSET)
 
-            def _parse_onboarding_validation_methods_item(data: object) -> Union[BlankEnum, OnboardingValidationEnum]:
-                try:
-                    if not isinstance(data, str):
-                        raise TypeError()
-                    onboarding_validation_methods_item_type_0 = OnboardingValidationEnum(data)
-
-                    return onboarding_validation_methods_item_type_0
-                except:  # noqa: E722
-                    pass
-                if not isinstance(data, str):
-                    raise TypeError()
-                onboarding_validation_methods_item_type_1 = BlankEnum(data)
-
-                return onboarding_validation_methods_item_type_1
-
-            onboarding_validation_methods_item = _parse_onboarding_validation_methods_item(
-                onboarding_validation_methods_item_data
-            )
-
-            onboarding_validation_methods.append(onboarding_validation_methods_item)
-
-        onboarding_verification_expiry_hours = d.pop("ONBOARDING_VERIFICATION_EXPIRY_HOURS", UNSET)
-
-        operator_report_emails = d.pop("OPERATOR_REPORT_EMAILS", UNSET)
-
-        _operator_report_day_of_week = d.pop("OPERATOR_REPORT_DAY_OF_WEEK", UNSET)
-        operator_report_day_of_week: Union[Unset, OperatorReportDayOfWeekEnum]
-        if isinstance(_operator_report_day_of_week, Unset):
-            operator_report_day_of_week = UNSET
+        _service_access_mode = d.pop("SERVICE_ACCESS_MODE", UNSET)
+        service_access_mode: Union[Unset, ServiceAccessModeEnum]
+        if isinstance(_service_access_mode, Unset):
+            service_access_mode = UNSET
         else:
-            operator_report_day_of_week = OperatorReportDayOfWeekEnum(_operator_report_day_of_week)
+            service_access_mode = ServiceAccessModeEnum(_service_access_mode)
 
-        operator_report_max_email_size_mb = d.pop("OPERATOR_REPORT_MAX_EMAIL_SIZE_MB", UNSET)
+        def _parse_sidebar_logo(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_notification_emails = d.pop("ONBOARDING_NOTIFICATION_EMAILS", UNSET)
+        sidebar_logo = _parse_sidebar_logo(d.pop("SIDEBAR_LOGO", UNSET))
 
-        onboarding_ariregister_base_url = d.pop("ONBOARDING_ARIREGISTER_BASE_URL", UNSET)
+        def _parse_sidebar_logo_mobile(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_ariregister_username = d.pop("ONBOARDING_ARIREGISTER_USERNAME", UNSET)
+        sidebar_logo_mobile = _parse_sidebar_logo_mobile(d.pop("SIDEBAR_LOGO_MOBILE", UNSET))
 
-        onboarding_ariregister_password = d.pop("ONBOARDING_ARIREGISTER_PASSWORD", UNSET)
+        def _parse_sidebar_logo_dark(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_ariregister_timeout = d.pop("ONBOARDING_ARIREGISTER_TIMEOUT", UNSET)
+        sidebar_logo_dark = _parse_sidebar_logo_dark(d.pop("SIDEBAR_LOGO_DARK", UNSET))
 
-        onboarding_wico_api_url = d.pop("ONBOARDING_WICO_API_URL", UNSET)
+        def _parse_powered_by_logo(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_wico_token = d.pop("ONBOARDING_WICO_TOKEN", UNSET)
+        powered_by_logo = _parse_powered_by_logo(d.pop("POWERED_BY_LOGO", UNSET))
 
-        onboarding_bolagsverket_api_url = d.pop("ONBOARDING_BOLAGSVERKET_API_URL", UNSET)
+        def _parse_hero_image(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_bolagsverket_token_api_url = d.pop("ONBOARDING_BOLAGSVERKET_TOKEN_API_URL", UNSET)
+        hero_image = _parse_hero_image(d.pop("HERO_IMAGE", UNSET))
 
-        onboarding_bolagsverket_client_id = d.pop("ONBOARDING_BOLAGSVERKET_CLIENT_ID", UNSET)
+        def _parse_marketplace_hero_image(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_bolagsverket_client_secret = d.pop("ONBOARDING_BOLAGSVERKET_CLIENT_SECRET", UNSET)
+        marketplace_hero_image = _parse_marketplace_hero_image(d.pop("MARKETPLACE_HERO_IMAGE", UNSET))
 
-        onboarding_breg_api_url = d.pop("ONBOARDING_BREG_API_URL", UNSET)
+        def _parse_call_management_hero_image(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_dnb_api_url = d.pop("ONBOARDING_DNB_API_URL", UNSET)
+        call_management_hero_image = _parse_call_management_hero_image(d.pop("CALL_MANAGEMENT_HERO_IMAGE", UNSET))
 
-        onboarding_dnb_rts_api_url = d.pop("ONBOARDING_DNB_RTS_API_URL", UNSET)
+        def _parse_login_logo(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_dnb_token_url = d.pop("ONBOARDING_DNB_TOKEN_URL", UNSET)
+        login_logo = _parse_login_logo(d.pop("LOGIN_LOGO", UNSET))
 
-        onboarding_dnb_client_id = d.pop("ONBOARDING_DNB_CLIENT_ID", UNSET)
+        def _parse_login_logo_dark(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        onboarding_dnb_client_secret = d.pop("ONBOARDING_DNB_CLIENT_SECRET", UNSET)
+        login_logo_dark = _parse_login_logo_dark(d.pop("LOGIN_LOGO_DARK", UNSET))
 
-        ai_assistant_enabled = d.pop("AI_ASSISTANT_ENABLED", UNSET)
-
-        _ai_assistant_enabled_roles = d.pop("AI_ASSISTANT_ENABLED_ROLES", UNSET)
-        ai_assistant_enabled_roles: Union[Unset, AiAssistantEnabledRolesEnum]
-        if isinstance(_ai_assistant_enabled_roles, Unset):
-            ai_assistant_enabled_roles = UNSET
+        _login_logo_multilingual = d.pop("LOGIN_LOGO_MULTILINGUAL", UNSET)
+        login_logo_multilingual: Union[Unset, ConstanceSettingsLOGINLOGOMULTILINGUAL]
+        if isinstance(_login_logo_multilingual, Unset):
+            login_logo_multilingual = UNSET
         else:
-            ai_assistant_enabled_roles = AiAssistantEnabledRolesEnum(_ai_assistant_enabled_roles)
+            login_logo_multilingual = ConstanceSettingsLOGINLOGOMULTILINGUAL.from_dict(_login_logo_multilingual)
 
-        ai_assistant_backend_type = d.pop("AI_ASSISTANT_BACKEND_TYPE", UNSET)
+        def _parse_favicon(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        ai_assistant_api_url = d.pop("AI_ASSISTANT_API_URL", UNSET)
+        favicon = _parse_favicon(d.pop("FAVICON", UNSET))
 
-        ai_assistant_api_token = d.pop("AI_ASSISTANT_API_TOKEN", UNSET)
+        def _parse_offering_logo_placeholder(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        ai_assistant_model = d.pop("AI_ASSISTANT_MODEL", UNSET)
+        offering_logo_placeholder = _parse_offering_logo_placeholder(d.pop("OFFERING_LOGO_PLACEHOLDER", UNSET))
 
-        ai_assistant_completion_kwargs = d.pop("AI_ASSISTANT_COMPLETION_KWARGS", UNSET)
+        def _parse_keycloak_icon(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        ai_assistant_token_limit_daily = d.pop("AI_ASSISTANT_TOKEN_LIMIT_DAILY", UNSET)
+        keycloak_icon = _parse_keycloak_icon(d.pop("KEYCLOAK_ICON", UNSET))
 
-        ai_assistant_token_limit_weekly = d.pop("AI_ASSISTANT_TOKEN_LIMIT_WEEKLY", UNSET)
+        def _parse_disclaimer_area_logo(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
 
-        ai_assistant_token_limit_monthly = d.pop("AI_ASSISTANT_TOKEN_LIMIT_MONTHLY", UNSET)
+        disclaimer_area_logo = _parse_disclaimer_area_logo(d.pop("DISCLAIMER_AREA_LOGO", UNSET))
 
-        ai_assistant_global_daily_token_budget = d.pop("AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET", UNSET)
+        _login_page_layout = d.pop("LOGIN_PAGE_LAYOUT", UNSET)
+        login_page_layout: Union[Unset, LoginPageLayoutEnum]
+        if isinstance(_login_page_layout, Unset):
+            login_page_layout = UNSET
+        else:
+            login_page_layout = LoginPageLayoutEnum(_login_page_layout)
 
-        ai_assistant_global_requests_per_minute = d.pop("AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE", UNSET)
+        login_page_video_url = d.pop("LOGIN_PAGE_VIDEO_URL", UNSET)
 
-        ai_assistant_session_retention_days = d.pop("AI_ASSISTANT_SESSION_RETENTION_DAYS", UNSET)
+        login_page_stats = cast(list[Any], d.pop("LOGIN_PAGE_STATS", UNSET))
 
-        ai_assistant_history_limit = d.pop("AI_ASSISTANT_HISTORY_LIMIT", UNSET)
+        login_page_carousel_slides = cast(list[Any], d.pop("LOGIN_PAGE_CAROUSEL_SLIDES", UNSET))
 
-        ai_assistant_stream_timeout_seconds = d.pop("AI_ASSISTANT_STREAM_TIMEOUT_SECONDS", UNSET)
+        login_page_news = cast(list[Any], d.pop("LOGIN_PAGE_NEWS", UNSET))
 
-        ai_assistant_show_reasoning = d.pop("AI_ASSISTANT_SHOW_REASONING", UNSET)
+        about_us_page_enabled = d.pop("ABOUT_US_PAGE_ENABLED", UNSET)
 
-        ai_assistant_injection_allowlist = d.pop("AI_ASSISTANT_INJECTION_ALLOWLIST", UNSET)
-
-        ai_assistant_name = d.pop("AI_ASSISTANT_NAME", UNSET)
-
-        ai_assistant_system_prompt_custom_instructions = d.pop("AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS", UNSET)
-
-        anonymous_chat_user_slug_salt = d.pop("ANONYMOUS_CHAT_USER_SLUG_SALT", UNSET)
-
-        anonymous_chat_feedback_token_secret = d.pop("ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET", UNSET)
-
-        anonymous_chat_catalog_max_entries = d.pop("ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES", UNSET)
-
-        anonymous_chat_review_enabled = d.pop("ANONYMOUS_CHAT_REVIEW_ENABLED", UNSET)
-
-        anonymous_chat_review_daily_token_budget = d.pop("ANONYMOUS_CHAT_REVIEW_DAILY_TOKEN_BUDGET", UNSET)
-
-        anonymous_chat_artifact_retention_days = d.pop("ANONYMOUS_CHAT_ARTIFACT_RETENTION_DAYS", UNSET)
-
-        software_catalog_eessi_update_enabled = d.pop("SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED", UNSET)
-
-        software_catalog_eessi_version = d.pop("SOFTWARE_CATALOG_EESSI_VERSION", UNSET)
-
-        software_catalog_eessi_api_url = d.pop("SOFTWARE_CATALOG_EESSI_API_URL", UNSET)
-
-        software_catalog_eessi_include_extensions = d.pop("SOFTWARE_CATALOG_EESSI_INCLUDE_EXTENSIONS", UNSET)
-
-        software_catalog_spack_update_enabled = d.pop("SOFTWARE_CATALOG_SPACK_UPDATE_ENABLED", UNSET)
-
-        software_catalog_spack_version = d.pop("SOFTWARE_CATALOG_SPACK_VERSION", UNSET)
-
-        software_catalog_spack_data_url = d.pop("SOFTWARE_CATALOG_SPACK_DATA_URL", UNSET)
-
-        software_catalog_update_existing_packages = d.pop("SOFTWARE_CATALOG_UPDATE_EXISTING_PACKAGES", UNSET)
-
-        software_catalog_cleanup_enabled = d.pop("SOFTWARE_CATALOG_CLEANUP_ENABLED", UNSET)
-
-        software_catalog_retention_days = d.pop("SOFTWARE_CATALOG_RETENTION_DAYS", UNSET)
-
-        software_catalog_push_max_entries = d.pop("SOFTWARE_CATALOG_PUSH_MAX_ENTRIES", UNSET)
-
-        software_catalog_push_max_catalogs = d.pop("SOFTWARE_CATALOG_PUSH_MAX_CATALOGS", UNSET)
-
-        system_log_enabled = d.pop("SYSTEM_LOG_ENABLED", UNSET)
-
-        system_log_max_rows_per_source = d.pop("SYSTEM_LOG_MAX_ROWS_PER_SOURCE", UNSET)
+        about_us_page_content = d.pop("ABOUT_US_PAGE_CONTENT", UNSET)
 
         table_growth_monitoring_enabled = d.pop("TABLE_GROWTH_MONITORING_ENABLED", UNSET)
 
@@ -3604,63 +2914,9 @@ class ConstanceSettings:
 
         table_growth_min_size_bytes = d.pop("TABLE_GROWTH_MIN_SIZE_BYTES", UNSET)
 
-        user_revision_retention_days = d.pop("USER_REVISION_RETENTION_DAYS", UNSET)
+        check_for_updates = d.pop("CHECK_FOR_UPDATES", UNSET)
 
-        user_revision_keep_minimum = d.pop("USER_REVISION_KEEP_MINIMUM", UNSET)
-
-        user_actions_enabled = d.pop("USER_ACTIONS_ENABLED", UNSET)
-
-        user_actions_pending_order_hours = d.pop("USER_ACTIONS_PENDING_ORDER_HOURS", UNSET)
-
-        user_actions_high_urgency_notification = d.pop("USER_ACTIONS_HIGH_URGENCY_NOTIFICATION", UNSET)
-
-        user_actions_notification_threshold = d.pop("USER_ACTIONS_NOTIFICATION_THRESHOLD", UNSET)
-
-        user_actions_execution_retention_days = d.pop("USER_ACTIONS_EXECUTION_RETENTION_DAYS", UNSET)
-
-        user_actions_default_expiration_reminders = cast(
-            list[str], d.pop("USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS", UNSET)
-        )
-
-        openstack_log_calls_enabled = d.pop("OPENSTACK_LOG_CALLS_ENABLED", UNSET)
-
-        openstack_log_calls_threshold_ms = d.pop("OPENSTACK_LOG_CALLS_THRESHOLD_MS", UNSET)
-
-        user_data_access_logging_enabled = d.pop("USER_DATA_ACCESS_LOGGING_ENABLED", UNSET)
-
-        user_data_access_log_retention_days = d.pop("USER_DATA_ACCESS_LOG_RETENTION_DAYS", UNSET)
-
-        user_data_access_log_self_access = d.pop("USER_DATA_ACCESS_LOG_SELF_ACCESS", UNSET)
-
-        arrow_auto_reconciliation = d.pop("ARROW_AUTO_RECONCILIATION", UNSET)
-
-        arrow_consumption_sync_enabled = d.pop("ARROW_CONSUMPTION_SYNC_ENABLED", UNSET)
-
-        metrics_late_data_days = d.pop("METRICS_LATE_DATA_DAYS", UNSET)
-
-        metrics_max_series_per_resource_metric = d.pop("METRICS_MAX_SERIES_PER_RESOURCE_METRIC", UNSET)
-
-        metrics_max_points_per_request = d.pop("METRICS_MAX_POINTS_PER_REQUEST", UNSET)
-
-        metrics_max_otlp_body_bytes = d.pop("METRICS_MAX_OTLP_BODY_BYTES", UNSET)
-
-        metrics_default_retention_policy = d.pop("METRICS_DEFAULT_RETENTION_POLICY", UNSET)
-
-        metrics_archive_grace_days = d.pop("METRICS_ARCHIVE_GRACE_DAYS", UNSET)
-
-        usage_poll_record_retention_months = d.pop("USAGE_POLL_RECORD_RETENTION_MONTHS", UNSET)
-
-        slurm_policy_evaluation_log_retention_days = d.pop("SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS", UNSET)
-
-        slurm_policy_command_history_retention_days = d.pop("SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS", UNSET)
-
-        slurm_policy_command_history_max_per_resource = d.pop("SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE", UNSET)
-
-        firecrest_allowed_api_urls = d.pop("FIRECREST_ALLOWED_API_URLS", UNSET)
-
-        slurm_monitor_allowed_api_urls = d.pop("SLURM_MONITOR_ALLOWED_API_URLS", UNSET)
-
-        oidc_token_max_idle_days = d.pop("OIDC_TOKEN_MAX_IDLE_DAYS", UNSET)
+        version_update_notification_emails = d.pop("VERSION_UPDATE_NOTIFICATION_EMAILS", UNSET)
 
         federated_identity_sync_enabled = d.pop("FEDERATED_IDENTITY_SYNC_ENABLED", UNSET)
 
@@ -3727,7 +2983,102 @@ class ConstanceSettings:
                 _federated_identity_deactivation_policy
             )
 
+        notify_about_resource_change = d.pop("NOTIFY_ABOUT_RESOURCE_CHANGE", UNSET)
+
+        notifications_match_by_address = d.pop("NOTIFICATIONS_MATCH_BY_ADDRESS", UNSET)
+
+        event_consumer_ephemeral_idle_hours = d.pop("EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS", UNSET)
+
+        user_data_access_logging_enabled = d.pop("USER_DATA_ACCESS_LOGGING_ENABLED", UNSET)
+
+        user_data_access_log_retention_days = d.pop("USER_DATA_ACCESS_LOG_RETENTION_DAYS", UNSET)
+
+        user_data_access_log_self_access = d.pop("USER_DATA_ACCESS_LOG_SELF_ACCESS", UNSET)
+
+        system_log_enabled = d.pop("SYSTEM_LOG_ENABLED", UNSET)
+
+        system_log_max_rows_per_source = d.pop("SYSTEM_LOG_MAX_ROWS_PER_SOURCE", UNSET)
+
+        onboarding_validation_methods = []
+        _onboarding_validation_methods = d.pop("ONBOARDING_VALIDATION_METHODS", UNSET)
+        for onboarding_validation_methods_item_data in _onboarding_validation_methods or []:
+
+            def _parse_onboarding_validation_methods_item(data: object) -> Union[BlankEnum, OnboardingValidationEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    onboarding_validation_methods_item_type_0 = OnboardingValidationEnum(data)
+
+                    return onboarding_validation_methods_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                onboarding_validation_methods_item_type_1 = BlankEnum(data)
+
+                return onboarding_validation_methods_item_type_1
+
+            onboarding_validation_methods_item = _parse_onboarding_validation_methods_item(
+                onboarding_validation_methods_item_data
+            )
+
+            onboarding_validation_methods.append(onboarding_validation_methods_item)
+
+        onboarding_verification_expiry_hours = d.pop("ONBOARDING_VERIFICATION_EXPIRY_HOURS", UNSET)
+
+        onboarding_notification_emails = d.pop("ONBOARDING_NOTIFICATION_EMAILS", UNSET)
+
+        onboarding_ariregister_base_url = d.pop("ONBOARDING_ARIREGISTER_BASE_URL", UNSET)
+
+        onboarding_ariregister_username = d.pop("ONBOARDING_ARIREGISTER_USERNAME", UNSET)
+
+        onboarding_ariregister_password = d.pop("ONBOARDING_ARIREGISTER_PASSWORD", UNSET)
+
+        onboarding_ariregister_timeout = d.pop("ONBOARDING_ARIREGISTER_TIMEOUT", UNSET)
+
+        onboarding_wico_api_url = d.pop("ONBOARDING_WICO_API_URL", UNSET)
+
+        onboarding_wico_token = d.pop("ONBOARDING_WICO_TOKEN", UNSET)
+
+        onboarding_bolagsverket_api_url = d.pop("ONBOARDING_BOLAGSVERKET_API_URL", UNSET)
+
+        onboarding_bolagsverket_token_api_url = d.pop("ONBOARDING_BOLAGSVERKET_TOKEN_API_URL", UNSET)
+
+        onboarding_bolagsverket_client_id = d.pop("ONBOARDING_BOLAGSVERKET_CLIENT_ID", UNSET)
+
+        onboarding_bolagsverket_client_secret = d.pop("ONBOARDING_BOLAGSVERKET_CLIENT_SECRET", UNSET)
+
+        onboarding_breg_api_url = d.pop("ONBOARDING_BREG_API_URL", UNSET)
+
+        onboarding_dnb_api_url = d.pop("ONBOARDING_DNB_API_URL", UNSET)
+
+        onboarding_dnb_rts_api_url = d.pop("ONBOARDING_DNB_RTS_API_URL", UNSET)
+
+        onboarding_dnb_token_url = d.pop("ONBOARDING_DNB_TOKEN_URL", UNSET)
+
+        onboarding_dnb_client_id = d.pop("ONBOARDING_DNB_CLIENT_ID", UNSET)
+
+        onboarding_dnb_client_secret = d.pop("ONBOARDING_DNB_CLIENT_SECRET", UNSET)
+
+        deactivate_user_if_no_roles = d.pop("DEACTIVATE_USER_IF_NO_ROLES", UNSET)
+
+        invitation_disable_multiple_roles = d.pop("INVITATION_DISABLE_MULTIPLE_ROLES", UNSET)
+
+        only_one_project_manager = d.pop("ONLY_ONE_PROJECT_MANAGER", UNSET)
+
+        project_name_regex = d.pop("PROJECT_NAME_REGEX", UNSET)
+
+        project_name_regex_error_message = d.pop("PROJECT_NAME_REGEX_ERROR_MESSAGE", UNSET)
+
+        project_end_date_mandatory = d.pop("PROJECT_END_DATE_MANDATORY", UNSET)
+
+        affiliation_required_at_project_creation = d.pop("AFFILIATION_REQUIRED_AT_PROJECT_CREATION", UNSET)
+
         enable_project_digest = d.pop("ENABLE_PROJECT_DIGEST", UNSET)
+
+        countries = cast(list[str], d.pop("COUNTRIES", UNSET))
+
+        vat_taxation_enabled = d.pop("VAT_TAXATION_ENABLED", UNSET)
 
         ssh_key_allowed_types = []
         _ssh_key_allowed_types = d.pop("SSH_KEY_ALLOWED_TYPES", UNSET)
@@ -3754,36 +3105,467 @@ class ConstanceSettings:
 
         ssh_key_min_rsa_key_size = d.pop("SSH_KEY_MIN_RSA_KEY_SIZE", UNSET)
 
-        enabled_reporting_screens = []
-        _enabled_reporting_screens = d.pop("ENABLED_REPORTING_SCREENS", UNSET)
-        for enabled_reporting_screens_item_data in _enabled_reporting_screens or []:
+        operator_report_emails = d.pop("OPERATOR_REPORT_EMAILS", UNSET)
 
-            def _parse_enabled_reporting_screens_item(data: object) -> Union[BlankEnum, ReportingScreenEnum]:
+        _operator_report_day_of_week = d.pop("OPERATOR_REPORT_DAY_OF_WEEK", UNSET)
+        operator_report_day_of_week: Union[Unset, OperatorReportDayOfWeekEnum]
+        if isinstance(_operator_report_day_of_week, Unset):
+            operator_report_day_of_week = UNSET
+        else:
+            operator_report_day_of_week = OperatorReportDayOfWeekEnum(_operator_report_day_of_week)
+
+        operator_report_max_email_size_mb = d.pop("OPERATOR_REPORT_MAX_EMAIL_SIZE_MB", UNSET)
+
+        user_actions_enabled = d.pop("USER_ACTIONS_ENABLED", UNSET)
+
+        user_actions_pending_order_hours = d.pop("USER_ACTIONS_PENDING_ORDER_HOURS", UNSET)
+
+        user_actions_high_urgency_notification = d.pop("USER_ACTIONS_HIGH_URGENCY_NOTIFICATION", UNSET)
+
+        user_actions_notification_threshold = d.pop("USER_ACTIONS_NOTIFICATION_THRESHOLD", UNSET)
+
+        user_actions_execution_retention_days = d.pop("USER_ACTIONS_EXECUTION_RETENTION_DAYS", UNSET)
+
+        user_actions_default_expiration_reminders = cast(
+            list[str], d.pop("USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS", UNSET)
+        )
+
+        enable_strict_check_accepting_invitation = d.pop("ENABLE_STRICT_CHECK_ACCEPTING_INVITATION", UNSET)
+
+        invitation_reminder_hours_before_expiration = d.pop("INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION", UNSET)
+
+        invitation_allowed_fields = []
+        _invitation_allowed_fields = d.pop("INVITATION_ALLOWED_FIELDS", UNSET)
+        for invitation_allowed_fields_item_data in _invitation_allowed_fields or []:
+
+            def _parse_invitation_allowed_fields_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
                 try:
                     if not isinstance(data, str):
                         raise TypeError()
-                    enabled_reporting_screens_item_type_0 = ReportingScreenEnum(data)
+                    invitation_allowed_fields_item_type_0 = UserAttributeEnum(data)
 
-                    return enabled_reporting_screens_item_type_0
+                    return invitation_allowed_fields_item_type_0
                 except:  # noqa: E722
                     pass
                 if not isinstance(data, str):
                     raise TypeError()
-                enabled_reporting_screens_item_type_1 = BlankEnum(data)
+                invitation_allowed_fields_item_type_1 = BlankEnum(data)
 
-                return enabled_reporting_screens_item_type_1
+                return invitation_allowed_fields_item_type_1
 
-            enabled_reporting_screens_item = _parse_enabled_reporting_screens_item(enabled_reporting_screens_item_data)
+            invitation_allowed_fields_item = _parse_invitation_allowed_fields_item(invitation_allowed_fields_item_data)
 
-            enabled_reporting_screens.append(enabled_reporting_screens_item)
+            invitation_allowed_fields.append(invitation_allowed_fields_item)
 
-        posix_id_pool_utilization_threshold = d.pop("POSIX_ID_POOL_UTILIZATION_THRESHOLD", UNSET)
+        oidc_matchmaking_by_email = d.pop("OIDC_MATCHMAKING_BY_EMAIL", UNSET)
+
+        scim_membership_sync_enabled = d.pop("SCIM_MEMBERSHIP_SYNC_ENABLED", UNSET)
+
+        scim_api_url = d.pop("SCIM_API_URL", UNSET)
+
+        scim_api_key = d.pop("SCIM_API_KEY", UNSET)
+
+        scim_urn_namespace = d.pop("SCIM_URN_NAMESPACE", UNSET)
+
+        scim_inbound_enabled = d.pop("SCIM_INBOUND_ENABLED", UNSET)
+
+        scim_inbound_source_name = d.pop("SCIM_INBOUND_SOURCE_NAME", UNSET)
+
+        scim_inbound_allowed_attributes = []
+        _scim_inbound_allowed_attributes = d.pop("SCIM_INBOUND_ALLOWED_ATTRIBUTES", UNSET)
+        for scim_inbound_allowed_attributes_item_data in _scim_inbound_allowed_attributes or []:
+
+            def _parse_scim_inbound_allowed_attributes_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    scim_inbound_allowed_attributes_item_type_0 = UserAttributeEnum(data)
+
+                    return scim_inbound_allowed_attributes_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                scim_inbound_allowed_attributes_item_type_1 = BlankEnum(data)
+
+                return scim_inbound_allowed_attributes_item_type_1
+
+            scim_inbound_allowed_attributes_item = _parse_scim_inbound_allowed_attributes_item(
+                scim_inbound_allowed_attributes_item_data
+            )
+
+            scim_inbound_allowed_attributes.append(scim_inbound_allowed_attributes_item)
+
+        scim_inbound_ssh_keys_enabled = d.pop("SCIM_INBOUND_SSH_KEYS_ENABLED", UNSET)
+
+        _scim_user_match_waldur_attribute = d.pop("SCIM_USER_MATCH_WALDUR_ATTRIBUTE", UNSET)
+        scim_user_match_waldur_attribute: Union[Unset, ScimUserMatchAttributeEnum]
+        if isinstance(_scim_user_match_waldur_attribute, Unset):
+            scim_user_match_waldur_attribute = UNSET
+        else:
+            scim_user_match_waldur_attribute = ScimUserMatchAttributeEnum(_scim_user_match_waldur_attribute)
+
+        scim_user_match_scim_attribute = d.pop("SCIM_USER_MATCH_SCIM_ATTRIBUTE", UNSET)
+
+        scim_pull_api_url = d.pop("SCIM_PULL_API_URL", UNSET)
+
+        scim_pull_api_key = d.pop("SCIM_PULL_API_KEY", UNSET)
+
+        scim_pull_source_name = d.pop("SCIM_PULL_SOURCE_NAME", UNSET)
+
+        def _parse_default_idp(data: object) -> Union[BlankEnum, DefaultIdpEnum, Unset]:
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_idp_type_0 = DefaultIdpEnum(data)
+
+                return default_idp_type_0
+            except:  # noqa: E722
+                pass
+            if not isinstance(data, str):
+                raise TypeError()
+            default_idp_type_1 = BlankEnum(data)
+
+            return default_idp_type_1
+
+        default_idp = _parse_default_idp(d.pop("DEFAULT_IDP", UNSET))
+
+        auto_approve_user_tos = d.pop("AUTO_APPROVE_USER_TOS", UNSET)
+
+        oidc_block_creation_of_uninvited_users = d.pop("OIDC_BLOCK_CREATION_OF_UNINVITED_USERS", UNSET)
+
+        oidc_block_creation_of_uninvited_users_response_message = d.pop(
+            "OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE", UNSET
+        )
+
+        oidc_allowed_user_email_patterns = cast(list[str], d.pop("OIDC_ALLOWED_USER_EMAIL_PATTERNS", UNSET))
+
+        oidc_blocked_login_response_message = d.pop("OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE", UNSET)
+
+        oidc_default_logout_url = d.pop("OIDC_DEFAULT_LOGOUT_URL", UNSET)
+
+        waldur_auth_social_role_claim = d.pop("WALDUR_AUTH_SOCIAL_ROLE_CLAIM", UNSET)
+
+        oidc_access_token_enabled = d.pop("OIDC_ACCESS_TOKEN_ENABLED", UNSET)
+
+        remote_eduteams_refresh_token = d.pop("REMOTE_EDUTEAMS_REFRESH_TOKEN", UNSET)
+
+        firecrest_allowed_api_urls = d.pop("FIRECREST_ALLOWED_API_URLS", UNSET)
+
+        slurm_monitor_allowed_api_urls = d.pop("SLURM_MONITOR_ALLOWED_API_URLS", UNSET)
+
+        oidc_token_max_idle_days = d.pop("OIDC_TOKEN_MAX_IDLE_DAYS", UNSET)
+
+        freeipa_enabled = d.pop("FREEIPA_ENABLED", UNSET)
+
+        freeipa_username_prefix = d.pop("FREEIPA_USERNAME_PREFIX", UNSET)
+
+        freeipa_groupname_prefix = d.pop("FREEIPA_GROUPNAME_PREFIX", UNSET)
+
+        freeipa_blacklisted_usernames = cast(list[str], d.pop("FREEIPA_BLACKLISTED_USERNAMES", UNSET))
+
+        freeipa_group_synchronization_enabled = d.pop("FREEIPA_GROUP_SYNCHRONIZATION_ENABLED", UNSET)
+
+        freeipa_hostname = d.pop("FREEIPA_HOSTNAME", UNSET)
+
+        freeipa_username = d.pop("FREEIPA_USERNAME", UNSET)
+
+        freeipa_password = d.pop("FREEIPA_PASSWORD", UNSET)
+
+        freeipa_verify_ssl = d.pop("FREEIPA_VERIFY_SSL", UNSET)
+
+        mcp_enabled = d.pop("MCP_ENABLED", UNSET)
+
+        mcp_resource_urls = d.pop("MCP_RESOURCE_URLS", UNSET)
+
+        _openportal_membership_sync_mode = d.pop("OPENPORTAL_MEMBERSHIP_SYNC_MODE", UNSET)
+        openportal_membership_sync_mode: Union[Unset, OpenPortalMembershipSyncModeEnum]
+        if isinstance(_openportal_membership_sync_mode, Unset):
+            openportal_membership_sync_mode = UNSET
+        else:
+            openportal_membership_sync_mode = OpenPortalMembershipSyncModeEnum(_openportal_membership_sync_mode)
+
+        openstack_log_calls_enabled = d.pop("OPENSTACK_LOG_CALLS_ENABLED", UNSET)
+
+        openstack_log_calls_threshold_ms = d.pop("OPENSTACK_LOG_CALLS_THRESHOLD_MS", UNSET)
+
+        sram_integration_enabled = d.pop("SRAM_INTEGRATION_ENABLED", UNSET)
+
+        sram_placeholder_role_template = d.pop("SRAM_PLACEHOLDER_ROLE_TEMPLATE", UNSET)
+
+        arrow_auto_reconciliation = d.pop("ARROW_AUTO_RECONCILIATION", UNSET)
+
+        arrow_consumption_sync_enabled = d.pop("ARROW_CONSUMPTION_SYNC_ENABLED", UNSET)
+
+        feedback_screenshot_retention_days = d.pop("FEEDBACK_SCREENSHOT_RETENTION_DAYS", UNSET)
+
+        send_invoices_on_finalization = d.pop("SEND_INVOICES_ON_FINALIZATION", UNSET)
 
         affiliates_enabled = d.pop("AFFILIATES_ENABLED", UNSET)
 
-        vat_taxation_enabled = d.pop("VAT_TAXATION_ENABLED", UNSET)
-
         vat_oss_enabled = d.pop("VAT_OSS_ENABLED", UNSET)
+
+        currency_name = d.pop("CURRENCY_NAME", UNSET)
+
+        marketplace_landing_page = d.pop("MARKETPLACE_LANDING_PAGE", UNSET)
+
+        _marketplace_layout_mode = d.pop("MARKETPLACE_LAYOUT_MODE", UNSET)
+        marketplace_layout_mode: Union[Unset, MarketplaceLayoutModeEnum]
+        if isinstance(_marketplace_layout_mode, Unset):
+            marketplace_layout_mode = UNSET
+        else:
+            marketplace_layout_mode = MarketplaceLayoutModeEnum(_marketplace_layout_mode)
+
+        _marketplace_card_style = d.pop("MARKETPLACE_CARD_STYLE", UNSET)
+        marketplace_card_style: Union[Unset, MarketplaceCardStyleEnum]
+        if isinstance(_marketplace_card_style, Unset):
+            marketplace_card_style = UNSET
+        else:
+            marketplace_card_style = MarketplaceCardStyleEnum(_marketplace_card_style)
+
+        anonymous_user_can_view_offerings = d.pop("ANONYMOUS_USER_CAN_VIEW_OFFERINGS", UNSET)
+
+        _restricted_offering_visibility_mode = d.pop("RESTRICTED_OFFERING_VISIBILITY_MODE", UNSET)
+        restricted_offering_visibility_mode: Union[Unset, OfferingVisibilityModeEnum]
+        if isinstance(_restricted_offering_visibility_mode, Unset):
+            restricted_offering_visibility_mode = UNSET
+        else:
+            restricted_offering_visibility_mode = OfferingVisibilityModeEnum(_restricted_offering_visibility_mode)
+
+        enforce_user_consent_for_offerings = d.pop("ENFORCE_USER_CONSENT_FOR_OFFERINGS", UNSET)
+
+        disabled_offering_types = []
+        _disabled_offering_types = d.pop("DISABLED_OFFERING_TYPES", UNSET)
+        for disabled_offering_types_item_data in _disabled_offering_types or []:
+
+            def _parse_disabled_offering_types_item(data: object) -> Union[BlankEnum, OfferingTypeEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    disabled_offering_types_item_type_0 = OfferingTypeEnum(data)
+
+                    return disabled_offering_types_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                disabled_offering_types_item_type_1 = BlankEnum(data)
+
+                return disabled_offering_types_item_type_1
+
+            disabled_offering_types_item = _parse_disabled_offering_types_item(disabled_offering_types_item_data)
+
+            disabled_offering_types.append(disabled_offering_types_item)
+
+        telemetry_url = d.pop("TELEMETRY_URL", UNSET)
+
+        telemetry_version = d.pop("TELEMETRY_VERSION", UNSET)
+
+        telemetry_deployment_id = d.pop("TELEMETRY_DEPLOYMENT_ID", UNSET)
+
+        s3_browser_allowed_endpoints = d.pop("S3_BROWSER_ALLOWED_ENDPOINTS", UNSET)
+
+        s3_browser_verify_tls = d.pop("S3_BROWSER_VERIFY_TLS", UNSET)
+
+        s3_browser_max_upload_size_mb = d.pop("S3_BROWSER_MAX_UPLOAD_SIZE_MB", UNSET)
+
+        waldur_support_enabled = d.pop("WALDUR_SUPPORT_ENABLED", UNSET)
+
+        _waldur_support_active_backend_type = d.pop("WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE", UNSET)
+        waldur_support_active_backend_type: Union[Unset, SupportBackendTypeEnum]
+        if isinstance(_waldur_support_active_backend_type, Unset):
+            waldur_support_active_backend_type = UNSET
+        else:
+            waldur_support_active_backend_type = SupportBackendTypeEnum(_waldur_support_active_backend_type)
+
+        waldur_support_display_request_type = d.pop("WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE", UNSET)
+
+        waldur_support_issue_key_prefix = d.pop("WALDUR_SUPPORT_ISSUE_KEY_PREFIX", UNSET)
+
+        waldur_support_provider_routing_enabled = d.pop("WALDUR_SUPPORT_PROVIDER_ROUTING_ENABLED", UNSET)
+
+        enable_issues_for_user_ssh_key_changes = d.pop("ENABLE_ISSUES_FOR_USER_SSH_KEY_CHANGES", UNSET)
+
+        enforce_offering_user_profile_completeness = d.pop("ENFORCE_OFFERING_USER_PROFILE_COMPLETENESS", UNSET)
+
+        offering_user_stuck_after_hours = d.pop("OFFERING_USER_STUCK_AFTER_HOURS", UNSET)
+
+        enable_mock_service_account_backend = d.pop("ENABLE_MOCK_SERVICE_ACCOUNT_BACKEND", UNSET)
+
+        enable_mock_course_account_backend = d.pop("ENABLE_MOCK_COURSE_ACCOUNT_BACKEND", UNSET)
+
+        show_offering_cover_image = d.pop("SHOW_OFFERING_COVER_IMAGE", UNSET)
+
+        allow_service_provider_offering_management = d.pop("ALLOW_SERVICE_PROVIDER_OFFERING_MANAGEMENT", UNSET)
+
+        thumbnail_size = d.pop("THUMBNAIL_SIZE", UNSET)
+
+        enable_markdown_image_upload = d.pop("ENABLE_MARKDOWN_IMAGE_UPLOAD", UNSET)
+
+        markdown_image_max_size_mb = d.pop("MARKDOWN_IMAGE_MAX_SIZE_MB", UNSET)
+
+        default_offering_user_attributes = []
+        _default_offering_user_attributes = d.pop("DEFAULT_OFFERING_USER_ATTRIBUTES", UNSET)
+        for default_offering_user_attributes_item_data in _default_offering_user_attributes or []:
+
+            def _parse_default_offering_user_attributes_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    default_offering_user_attributes_item_type_0 = UserAttributeEnum(data)
+
+                    return default_offering_user_attributes_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_offering_user_attributes_item_type_1 = BlankEnum(data)
+
+                return default_offering_user_attributes_item_type_1
+
+            default_offering_user_attributes_item = _parse_default_offering_user_attributes_item(
+                default_offering_user_attributes_item_data
+            )
+
+            default_offering_user_attributes.append(default_offering_user_attributes_item)
+
+        enable_order_start_date = d.pop("ENABLE_ORDER_START_DATE", UNSET)
+
+        notify_staff_about_approvals = d.pop("NOTIFY_STAFF_ABOUT_APPROVALS", UNSET)
+
+        posix_id_pool_utilization_threshold = d.pop("POSIX_ID_POOL_UTILIZATION_THRESHOLD", UNSET)
+
+        disable_sending_notifications_about_resource_update = d.pop(
+            "DISABLE_SENDING_NOTIFICATIONS_ABOUT_RESOURCE_UPDATE", UNSET
+        )
+
+        enable_stale_resource_notifications = d.pop("ENABLE_STALE_RESOURCE_NOTIFICATIONS", UNSET)
+
+        resource_ending_email_reminders = cast(list[str], d.pop("RESOURCE_ENDING_EMAIL_REMINDERS", UNSET))
+
+        software_catalog_update_existing_packages = d.pop("SOFTWARE_CATALOG_UPDATE_EXISTING_PACKAGES", UNSET)
+
+        software_catalog_cleanup_enabled = d.pop("SOFTWARE_CATALOG_CLEANUP_ENABLED", UNSET)
+
+        software_catalog_retention_days = d.pop("SOFTWARE_CATALOG_RETENTION_DAYS", UNSET)
+
+        software_catalog_push_max_entries = d.pop("SOFTWARE_CATALOG_PUSH_MAX_ENTRIES", UNSET)
+
+        software_catalog_push_max_catalogs = d.pop("SOFTWARE_CATALOG_PUSH_MAX_CATALOGS", UNSET)
+
+        software_catalog_eessi_update_enabled = d.pop("SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED", UNSET)
+
+        software_catalog_eessi_version = d.pop("SOFTWARE_CATALOG_EESSI_VERSION", UNSET)
+
+        software_catalog_eessi_api_url = d.pop("SOFTWARE_CATALOG_EESSI_API_URL", UNSET)
+
+        software_catalog_eessi_include_extensions = d.pop("SOFTWARE_CATALOG_EESSI_INCLUDE_EXTENSIONS", UNSET)
+
+        software_catalog_spack_update_enabled = d.pop("SOFTWARE_CATALOG_SPACK_UPDATE_ENABLED", UNSET)
+
+        software_catalog_spack_version = d.pop("SOFTWARE_CATALOG_SPACK_VERSION", UNSET)
+
+        software_catalog_spack_data_url = d.pop("SOFTWARE_CATALOG_SPACK_DATA_URL", UNSET)
+
+        usage_poll_record_retention_months = d.pop("USAGE_POLL_RECORD_RETENTION_MONTHS", UNSET)
+
+        ai_assistant_enabled = d.pop("AI_ASSISTANT_ENABLED", UNSET)
+
+        _ai_assistant_enabled_roles = d.pop("AI_ASSISTANT_ENABLED_ROLES", UNSET)
+        ai_assistant_enabled_roles: Union[Unset, AiAssistantEnabledRolesEnum]
+        if isinstance(_ai_assistant_enabled_roles, Unset):
+            ai_assistant_enabled_roles = UNSET
+        else:
+            ai_assistant_enabled_roles = AiAssistantEnabledRolesEnum(_ai_assistant_enabled_roles)
+
+        ai_assistant_name = d.pop("AI_ASSISTANT_NAME", UNSET)
+
+        ai_assistant_system_prompt_custom_instructions = d.pop("AI_ASSISTANT_SYSTEM_PROMPT_CUSTOM_INSTRUCTIONS", UNSET)
+
+        docs_search_enabled = d.pop("DOCS_SEARCH_ENABLED", UNSET)
+
+        ai_assistant_api_url = d.pop("AI_ASSISTANT_API_URL", UNSET)
+
+        ai_assistant_api_token = d.pop("AI_ASSISTANT_API_TOKEN", UNSET)
+
+        ai_assistant_backend_type = d.pop("AI_ASSISTANT_BACKEND_TYPE", UNSET)
+
+        ai_assistant_model = d.pop("AI_ASSISTANT_MODEL", UNSET)
+
+        ai_assistant_completion_kwargs = d.pop("AI_ASSISTANT_COMPLETION_KWARGS", UNSET)
+
+        ai_assistant_stream_timeout_seconds = d.pop("AI_ASSISTANT_STREAM_TIMEOUT_SECONDS", UNSET)
+
+        ai_assistant_show_reasoning = d.pop("AI_ASSISTANT_SHOW_REASONING", UNSET)
+
+        ai_assistant_token_limit_daily = d.pop("AI_ASSISTANT_TOKEN_LIMIT_DAILY", UNSET)
+
+        ai_assistant_token_limit_weekly = d.pop("AI_ASSISTANT_TOKEN_LIMIT_WEEKLY", UNSET)
+
+        ai_assistant_token_limit_monthly = d.pop("AI_ASSISTANT_TOKEN_LIMIT_MONTHLY", UNSET)
+
+        ai_assistant_global_daily_token_budget = d.pop("AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET", UNSET)
+
+        ai_assistant_global_requests_per_minute = d.pop("AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE", UNSET)
+
+        ai_assistant_history_limit = d.pop("AI_ASSISTANT_HISTORY_LIMIT", UNSET)
+
+        ai_assistant_session_retention_days = d.pop("AI_ASSISTANT_SESSION_RETENTION_DAYS", UNSET)
+
+        ai_assistant_injection_allowlist = d.pop("AI_ASSISTANT_INJECTION_ALLOWLIST", UNSET)
+
+        anonymous_chat_catalog_max_entries = d.pop("ANONYMOUS_CHAT_CATALOG_MAX_ENTRIES", UNSET)
+
+        anonymous_chat_review_enabled = d.pop("ANONYMOUS_CHAT_REVIEW_ENABLED", UNSET)
+
+        anonymous_chat_review_daily_token_budget = d.pop("ANONYMOUS_CHAT_REVIEW_DAILY_TOKEN_BUDGET", UNSET)
+
+        anonymous_chat_artifact_retention_days = d.pop("ANONYMOUS_CHAT_ARTIFACT_RETENTION_DAYS", UNSET)
+
+        anonymous_chat_user_slug_salt = d.pop("ANONYMOUS_CHAT_USER_SLUG_SALT", UNSET)
+
+        anonymous_chat_feedback_token_secret = d.pop("ANONYMOUS_CHAT_FEEDBACK_TOKEN_SECRET", UNSET)
+
+        metrics_late_data_days = d.pop("METRICS_LATE_DATA_DAYS", UNSET)
+
+        metrics_max_series_per_resource_metric = d.pop("METRICS_MAX_SERIES_PER_RESOURCE_METRIC", UNSET)
+
+        metrics_max_points_per_request = d.pop("METRICS_MAX_POINTS_PER_REQUEST", UNSET)
+
+        metrics_max_otlp_body_bytes = d.pop("METRICS_MAX_OTLP_BODY_BYTES", UNSET)
+
+        metrics_default_retention_policy = d.pop("METRICS_DEFAULT_RETENTION_POLICY", UNSET)
+
+        metrics_archive_grace_days = d.pop("METRICS_ARCHIVE_GRACE_DAYS", UNSET)
+
+        _script_run_mode = d.pop("SCRIPT_RUN_MODE", UNSET)
+        script_run_mode: Union[Unset, ScriptRunModeEnum]
+        if isinstance(_script_run_mode, Unset):
+            script_run_mode = UNSET
+        else:
+            script_run_mode = ScriptRunModeEnum(_script_run_mode)
+
+        script_pull_min_interval = d.pop("SCRIPT_PULL_MIN_INTERVAL", UNSET)
+
+        docker_client = d.pop("DOCKER_CLIENT", UNSET)
+
+        docker_run_options = d.pop("DOCKER_RUN_OPTIONS", UNSET)
+
+        docker_remove_container = d.pop("DOCKER_REMOVE_CONTAINER", UNSET)
+
+        docker_images = d.pop("DOCKER_IMAGES", UNSET)
+
+        k8s_namespace = d.pop("K8S_NAMESPACE", UNSET)
+
+        k8s_config_path = d.pop("K8S_CONFIG_PATH", UNSET)
+
+        k8s_job_timeout = d.pop("K8S_JOB_TIMEOUT", UNSET)
+
+        k8s_job_ephemeral_storage_limit = d.pop("K8S_JOB_EPHEMERAL_STORAGE_LIMIT", UNSET)
+
+        site_agent_log_max_rows_per_identity = d.pop("SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY", UNSET)
 
         matrix_enabled = d.pop("MATRIX_ENABLED", UNSET)
 
@@ -3791,33 +3573,19 @@ class ConstanceSettings:
 
         matrix_auto_create_project_rooms = d.pop("MATRIX_AUTO_CREATE_PROJECT_ROOMS", UNSET)
 
-        matrix_homeserver_url = d.pop("MATRIX_HOMESERVER_URL", UNSET)
-
-        matrix_homeserver_public_url = d.pop("MATRIX_HOMESERVER_PUBLIC_URL", UNSET)
-
-        matrix_homeserver_domain = d.pop("MATRIX_HOMESERVER_DOMAIN", UNSET)
-
-        matrix_appservice_as_token = d.pop("MATRIX_APPSERVICE_AS_TOKEN", UNSET)
-
-        matrix_appservice_hs_token = d.pop("MATRIX_APPSERVICE_HS_TOKEN", UNSET)
-
-        matrix_appservice_sender_localpart = d.pop("MATRIX_APPSERVICE_SENDER_LOCALPART", UNSET)
-
         matrix_tokens_managed_by = d.pop("MATRIX_TOKENS_MANAGED_BY", UNSET)
 
         matrix_history_export_enabled = d.pop("MATRIX_HISTORY_EXPORT_ENABLED", UNSET)
 
         matrix_export_media = d.pop("MATRIX_EXPORT_MEDIA", UNSET)
 
+        matrix_history_export_retention_days = d.pop("MATRIX_HISTORY_EXPORT_RETENTION_DAYS", UNSET)
+
         matrix_ticket_context_messages = d.pop("MATRIX_TICKET_CONTEXT_MESSAGES", UNSET)
 
         matrix_ticket_draft_ttl_minutes = d.pop("MATRIX_TICKET_DRAFT_TTL_MINUTES", UNSET)
 
-        matrix_history_export_retention_days = d.pop("MATRIX_HISTORY_EXPORT_RETENTION_DAYS", UNSET)
-
         matrix_chat_mail_morning_hour = d.pop("MATRIX_CHAT_MAIL_MORNING_HOUR", UNSET)
-
-        matrix_user_registration_secret = d.pop("MATRIX_USER_REGISTRATION_SECRET", UNSET)
 
         matrix_user_id_format = d.pop("MATRIX_USER_ID_FORMAT", UNSET)
 
@@ -3830,6 +3598,20 @@ class ConstanceSettings:
 
         matrix_sso_registration_method = d.pop("MATRIX_SSO_REGISTRATION_METHOD", UNSET)
 
+        matrix_homeserver_url = d.pop("MATRIX_HOMESERVER_URL", UNSET)
+
+        matrix_homeserver_public_url = d.pop("MATRIX_HOMESERVER_PUBLIC_URL", UNSET)
+
+        matrix_homeserver_domain = d.pop("MATRIX_HOMESERVER_DOMAIN", UNSET)
+
+        matrix_appservice_sender_localpart = d.pop("MATRIX_APPSERVICE_SENDER_LOCALPART", UNSET)
+
+        matrix_appservice_as_token = d.pop("MATRIX_APPSERVICE_AS_TOKEN", UNSET)
+
+        matrix_appservice_hs_token = d.pop("MATRIX_APPSERVICE_HS_TOKEN", UNSET)
+
+        matrix_user_registration_secret = d.pop("MATRIX_USER_REGISTRATION_SECRET", UNSET)
+
         matrix_livekit_key = d.pop("MATRIX_LIVEKIT_KEY", UNSET)
 
         matrix_livekit_secret = d.pop("MATRIX_LIVEKIT_SECRET", UNSET)
@@ -3838,275 +3620,345 @@ class ConstanceSettings:
 
         matrix_livekit_public_url = d.pop("MATRIX_LIVEKIT_PUBLIC_URL", UNSET)
 
-        site_agent_log_max_rows_per_identity = d.pop("SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY", UNSET)
+        maintenance_announcement_notify_before_minutes = d.pop("MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES", UNSET)
 
-        feedback_screenshot_retention_days = d.pop("FEEDBACK_SCREENSHOT_RETENTION_DAYS", UNSET)
+        maintenance_announcement_trailing_buffer_minutes = d.pop(
+            "MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES", UNSET
+        )
 
-        api_token_max_lifetime_minutes = d.pop("API_TOKEN_MAX_LIFETIME_MINUTES", UNSET)
+        slurm_policy_evaluation_log_retention_days = d.pop("SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS", UNSET)
 
-        password_failures_per_address_limit = d.pop("PASSWORD_FAILURES_PER_ADDRESS_LIMIT", UNSET)
+        slurm_policy_command_history_retention_days = d.pop("SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS", UNSET)
 
-        password_failures_per_address_window_minutes = d.pop("PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES", UNSET)
+        slurm_policy_command_history_max_per_resource = d.pop("SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE", UNSET)
 
-        password_failures_per_address_cooloff_minutes = d.pop("PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES", UNSET)
+        proposal_review_duration = d.pop("PROPOSAL_REVIEW_DURATION", UNSET)
 
-        reauthentication_grant_lifetime_seconds = d.pop("REAUTHENTICATION_GRANT_LIFETIME_SECONDS", UNSET)
+        proposal_dashboard_reviews_due_within_days = d.pop("PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS", UNSET)
 
-        reauthentication_reveal_reuse_seconds = d.pop("REAUTHENTICATION_REVEAL_REUSE_SECONDS", UNSET)
+        default_proposal_required_fields = []
+        _default_proposal_required_fields = d.pop("DEFAULT_PROPOSAL_REQUIRED_FIELDS", UNSET)
+        for default_proposal_required_fields_item_data in _default_proposal_required_fields or []:
 
-        mcp_enabled = d.pop("MCP_ENABLED", UNSET)
+            def _parse_default_proposal_required_fields_item(
+                data: object,
+            ) -> Union[BlankEnum, ProposalConfigurableFieldEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    default_proposal_required_fields_item_type_0 = ProposalConfigurableFieldEnum(data)
 
-        mcp_resource_urls = d.pop("MCP_RESOURCE_URLS", UNSET)
+                    return default_proposal_required_fields_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_proposal_required_fields_item_type_1 = BlankEnum(data)
 
-        event_consumer_ephemeral_idle_hours = d.pop("EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS", UNSET)
+                return default_proposal_required_fields_item_type_1
 
-        pat_enabled = d.pop("PAT_ENABLED", UNSET)
+            default_proposal_required_fields_item = _parse_default_proposal_required_fields_item(
+                default_proposal_required_fields_item_data
+            )
 
-        pat_max_lifetime_days = d.pop("PAT_MAX_LIFETIME_DAYS", UNSET)
+            default_proposal_required_fields.append(default_proposal_required_fields_item)
 
-        pat_max_tokens_per_user = d.pop("PAT_MAX_TOKENS_PER_USER", UNSET)
+        default_proposal_hidden_fields = []
+        _default_proposal_hidden_fields = d.pop("DEFAULT_PROPOSAL_HIDDEN_FIELDS", UNSET)
+        for default_proposal_hidden_fields_item_data in _default_proposal_hidden_fields or []:
 
-        pat_max_acl_entries = d.pop("PAT_MAX_ACL_ENTRIES", UNSET)
+            def _parse_default_proposal_hidden_fields_item(
+                data: object,
+            ) -> Union[BlankEnum, ProposalConfigurableFieldEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    default_proposal_hidden_fields_item_type_0 = ProposalConfigurableFieldEnum(data)
 
-        pat_max_audit_events_per_hour = d.pop("PAT_MAX_AUDIT_EVENTS_PER_HOUR", UNSET)
+                    return default_proposal_hidden_fields_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_proposal_hidden_fields_item_type_1 = BlankEnum(data)
+
+                return default_proposal_hidden_fields_item_type_1
+
+            default_proposal_hidden_fields_item = _parse_default_proposal_hidden_fields_item(
+                default_proposal_hidden_fields_item_data
+            )
+
+            default_proposal_hidden_fields.append(default_proposal_hidden_fields_item)
+
+        default_call_user_attributes = []
+        _default_call_user_attributes = d.pop("DEFAULT_CALL_USER_ATTRIBUTES", UNSET)
+        for default_call_user_attributes_item_data in _default_call_user_attributes or []:
+
+            def _parse_default_call_user_attributes_item(data: object) -> Union[BlankEnum, UserAttributeEnum]:
+                try:
+                    if not isinstance(data, str):
+                        raise TypeError()
+                    default_call_user_attributes_item_type_0 = UserAttributeEnum(data)
+
+                    return default_call_user_attributes_item_type_0
+                except:  # noqa: E722
+                    pass
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_call_user_attributes_item_type_1 = BlankEnum(data)
+
+                return default_call_user_attributes_item_type_1
+
+            default_call_user_attributes_item = _parse_default_call_user_attributes_item(
+                default_call_user_attributes_item_data
+            )
+
+            default_call_user_attributes.append(default_call_user_attributes_item)
+
+        reviewer_profiles_enabled = d.pop("REVIEWER_PROFILES_ENABLED", UNSET)
+
+        reviewer_publication_requires_approval = d.pop("REVIEWER_PUBLICATION_REQUIRES_APPROVAL", UNSET)
+
+        coi_detection_enabled = d.pop("COI_DETECTION_ENABLED", UNSET)
+
+        coi_disclosure_required = d.pop("COI_DISCLOSURE_REQUIRED", UNSET)
+
+        automated_matching_enabled = d.pop("AUTOMATED_MATCHING_ENABLED", UNSET)
+
+        orcid_api_url = d.pop("ORCID_API_URL", UNSET)
+
+        orcid_auth_url = d.pop("ORCID_AUTH_URL", UNSET)
+
+        orcid_sandbox_mode = d.pop("ORCID_SANDBOX_MODE", UNSET)
+
+        orcid_client_id = d.pop("ORCID_CLIENT_ID", UNSET)
+
+        orcid_client_secret = d.pop("ORCID_CLIENT_SECRET", UNSET)
+
+        orcid_redirect_uri = d.pop("ORCID_REDIRECT_URI", UNSET)
+
+        crossref_mailto = d.pop("CROSSREF_MAILTO", UNSET)
+
+        semantic_scholar_api_key = d.pop("SEMANTIC_SCHOLAR_API_KEY", UNSET)
+
+        waldur_support_auto_assign = d.pop("WALDUR_SUPPORT_AUTO_ASSIGN", UNSET)
+
+        waldur_support_auto_assign_strategy = d.pop("WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY", UNSET)
+
+        waldur_support_sla_enabled = d.pop("WALDUR_SUPPORT_SLA_ENABLED", UNSET)
+
+        waldur_support_sla_response_hours = d.pop("WALDUR_SUPPORT_SLA_RESPONSE_HOURS", UNSET)
+
+        waldur_support_sla_resolution_hours = d.pop("WALDUR_SUPPORT_SLA_RESOLUTION_HOURS", UNSET)
+
+        atlassian_api_url = d.pop("ATLASSIAN_API_URL", UNSET)
+
+        atlassian_username = d.pop("ATLASSIAN_USERNAME", UNSET)
+
+        atlassian_password = d.pop("ATLASSIAN_PASSWORD", UNSET)
+
+        atlassian_email = d.pop("ATLASSIAN_EMAIL", UNSET)
+
+        atlassian_token = d.pop("ATLASSIAN_TOKEN", UNSET)
+
+        atlassian_personal_access_token = d.pop("ATLASSIAN_PERSONAL_ACCESS_TOKEN", UNSET)
+
+        atlassian_oauth2_client_id = d.pop("ATLASSIAN_OAUTH2_CLIENT_ID", UNSET)
+
+        atlassian_oauth2_client_secret = d.pop("ATLASSIAN_OAUTH2_CLIENT_SECRET", UNSET)
+
+        atlassian_oauth2_access_token = d.pop("ATLASSIAN_OAUTH2_ACCESS_TOKEN", UNSET)
+
+        atlassian_oauth2_token_type = d.pop("ATLASSIAN_OAUTH2_TOKEN_TYPE", UNSET)
+
+        atlassian_verify_ssl = d.pop("ATLASSIAN_VERIFY_SSL", UNSET)
+
+        jira_webhook_shared_secret = d.pop("JIRA_WEBHOOK_SHARED_SECRET", UNSET)
+
+        atlassian_project_id = d.pop("ATLASSIAN_PROJECT_ID", UNSET)
+
+        atlassian_default_offering_issue_type = d.pop("ATLASSIAN_DEFAULT_OFFERING_ISSUE_TYPE", UNSET)
+
+        atlassian_excluded_attachment_types = d.pop("ATLASSIAN_EXCLUDED_ATTACHMENT_TYPES", UNSET)
+
+        atlassian_affected_resource_field = d.pop("ATLASSIAN_AFFECTED_RESOURCE_FIELD", UNSET)
+
+        atlassian_description_template = d.pop("ATLASSIAN_DESCRIPTION_TEMPLATE", UNSET)
+
+        atlassian_summary_template = d.pop("ATLASSIAN_SUMMARY_TEMPLATE", UNSET)
+
+        atlassian_impact_field = d.pop("ATLASSIAN_IMPACT_FIELD", UNSET)
+
+        atlassian_organisation_field = d.pop("ATLASSIAN_ORGANISATION_FIELD", UNSET)
+
+        atlassian_resolution_sla_field = d.pop("ATLASSIAN_RESOLUTION_SLA_FIELD", UNSET)
+
+        atlassian_project_field = d.pop("ATLASSIAN_PROJECT_FIELD", UNSET)
+
+        atlassian_reporter_field = d.pop("ATLASSIAN_REPORTER_FIELD", UNSET)
+
+        atlassian_caller_field = d.pop("ATLASSIAN_CALLER_FIELD", UNSET)
+
+        atlassian_sla_field = d.pop("ATLASSIAN_SLA_FIELD", UNSET)
+
+        atlassian_linked_issue_type = d.pop("ATLASSIAN_LINKED_ISSUE_TYPE", UNSET)
+
+        atlassian_satisfaction_field = d.pop("ATLASSIAN_SATISFACTION_FIELD", UNSET)
+
+        atlassian_request_feedback_field = d.pop("ATLASSIAN_REQUEST_FEEDBACK_FIELD", UNSET)
+
+        atlassian_template_field = d.pop("ATLASSIAN_TEMPLATE_FIELD", UNSET)
+
+        atlassian_waldur_backend_id_field = d.pop("ATLASSIAN_WALDUR_BACKEND_ID_FIELD", UNSET)
+
+        atlassian_custom_issue_field_mapping_enabled = d.pop("ATLASSIAN_CUSTOM_ISSUE_FIELD_MAPPING_ENABLED", UNSET)
+
+        atlassian_shared_username = d.pop("ATLASSIAN_SHARED_USERNAME", UNSET)
+
+        atlassian_use_old_api = d.pop("ATLASSIAN_USE_OLD_API", UNSET)
+
+        atlassian_map_waldur_users_to_servicedesk_agents = d.pop(
+            "ATLASSIAN_MAP_WALDUR_USERS_TO_SERVICEDESK_AGENTS", UNSET
+        )
+
+        zammad_api_url = d.pop("ZAMMAD_API_URL", UNSET)
+
+        zammad_token = d.pop("ZAMMAD_TOKEN", UNSET)
+
+        zammad_webhook_shared_secret = d.pop("ZAMMAD_WEBHOOK_SHARED_SECRET", UNSET)
+
+        zammad_group = d.pop("ZAMMAD_GROUP", UNSET)
+
+        _zammad_article_type = d.pop("ZAMMAD_ARTICLE_TYPE", UNSET)
+        zammad_article_type: Union[Unset, ZammadArticleTypeEnum]
+        if isinstance(_zammad_article_type, Unset):
+            zammad_article_type = UNSET
+        else:
+            zammad_article_type = ZammadArticleTypeEnum(_zammad_article_type)
+
+        zammad_comment_marker = d.pop("ZAMMAD_COMMENT_MARKER", UNSET)
+
+        zammad_comment_prefix = d.pop("ZAMMAD_COMMENT_PREFIX", UNSET)
+
+        zammad_comment_cooldown_duration = d.pop("ZAMMAD_COMMENT_COOLDOWN_DURATION", UNSET)
+
+        smax_api_url = d.pop("SMAX_API_URL", UNSET)
+
+        smax_tenant_id = d.pop("SMAX_TENANT_ID", UNSET)
+
+        smax_login = d.pop("SMAX_LOGIN", UNSET)
+
+        smax_password = d.pop("SMAX_PASSWORD", UNSET)
+
+        smax_verify_ssl = d.pop("SMAX_VERIFY_SSL", UNSET)
+
+        smax_certificate = d.pop("SMAX_CERTIFICATE", UNSET)
+
+        smax_webhook_shared_secret = d.pop("SMAX_WEBHOOK_SHARED_SECRET", UNSET)
+
+        smax_organisation_field = d.pop("SMAX_ORGANISATION_FIELD", UNSET)
+
+        smax_project_field = d.pop("SMAX_PROJECT_FIELD", UNSET)
+
+        smax_affected_resource_field = d.pop("SMAX_AFFECTED_RESOURCE_FIELD", UNSET)
+
+        smax_requests_offering = d.pop("SMAX_REQUESTS_OFFERING", UNSET)
+
+        smax_seconds_to_wait = d.pop("SMAX_SECONDS_TO_WAIT", UNSET)
+
+        smax_times_to_pull = d.pop("SMAX_TIMES_TO_PULL", UNSET)
+
+        smax_creation_source_name = d.pop("SMAX_CREATION_SOURCE_NAME", UNSET)
 
         constance_settings = cls(
+            pat_enabled=pat_enabled,
+            pat_max_lifetime_days=pat_max_lifetime_days,
+            pat_max_tokens_per_user=pat_max_tokens_per_user,
+            pat_max_acl_entries=pat_max_acl_entries,
+            pat_max_audit_events_per_hour=pat_max_audit_events_per_hour,
             site_name=site_name,
-            site_description=site_description,
             homeport_url=homeport_url,
-            rancher_username_input_label=rancher_username_input_label,
-            disclaimer_area_text=disclaimer_area_text,
-            about_us_page_enabled=about_us_page_enabled,
-            about_us_page_content=about_us_page_content,
             site_email=site_email,
             site_phone=site_phone,
-            currency_name=currency_name,
-            thumbnail_size=thumbnail_size,
-            enable_markdown_image_upload=enable_markdown_image_upload,
-            markdown_image_max_size_mb=markdown_image_max_size_mb,
-            anonymous_user_can_view_offerings=anonymous_user_can_view_offerings,
-            show_offering_cover_image=show_offering_cover_image,
-            restricted_offering_visibility_mode=restricted_offering_visibility_mode,
-            service_access_mode=service_access_mode,
-            openportal_membership_sync_mode=openportal_membership_sync_mode,
-            allow_service_provider_offering_management=allow_service_provider_offering_management,
-            notify_staff_about_approvals=notify_staff_about_approvals,
-            notify_about_resource_change=notify_about_resource_change,
-            disable_sending_notifications_about_resource_update=disable_sending_notifications_about_resource_update,
-            marketplace_landing_page=marketplace_landing_page,
-            marketplace_layout_mode=marketplace_layout_mode,
-            marketplace_card_style=marketplace_card_style,
-            resource_ending_email_reminders=resource_ending_email_reminders,
-            enable_stale_resource_notifications=enable_stale_resource_notifications,
-            send_invoices_on_finalization=send_invoices_on_finalization,
-            enable_issues_for_user_ssh_key_changes=enable_issues_for_user_ssh_key_changes,
-            telemetry_url=telemetry_url,
-            telemetry_version=telemetry_version,
-            telemetry_deployment_id=telemetry_deployment_id,
-            check_for_updates=check_for_updates,
-            version_update_notification_emails=version_update_notification_emails,
-            script_run_mode=script_run_mode,
-            docker_client=docker_client,
-            docker_run_options=docker_run_options,
-            docker_remove_container=docker_remove_container,
-            docker_images=docker_images,
-            k8s_namespace=k8s_namespace,
-            k8s_config_path=k8s_config_path,
-            k8s_job_timeout=k8s_job_timeout,
-            k8s_job_ephemeral_storage_limit=k8s_job_ephemeral_storage_limit,
-            script_pull_min_interval=script_pull_min_interval,
-            enable_strict_check_accepting_invitation=enable_strict_check_accepting_invitation,
-            invitation_disable_multiple_roles=invitation_disable_multiple_roles,
-            invitation_reminder_hours_before_expiration=invitation_reminder_hours_before_expiration,
-            only_one_project_manager=only_one_project_manager,
-            default_idp=default_idp,
-            docs_url=docs_url,
-            docs_search_enabled=docs_search_enabled,
-            short_page_title=short_page_title,
-            full_page_title=full_page_title,
-            project_end_date_mandatory=project_end_date_mandatory,
-            affiliation_required_at_project_creation=affiliation_required_at_project_creation,
-            project_name_regex=project_name_regex,
-            project_name_regex_error_message=project_name_regex_error_message,
-            enable_order_start_date=enable_order_start_date,
-            brand_color=brand_color,
-            hero_link_label=hero_link_label,
-            hero_link_url=hero_link_url,
-            support_portal_url=support_portal_url,
             common_footer_text=common_footer_text,
             common_footer_html=common_footer_html,
-            language_choices=language_choices,
-            disable_dark_theme=disable_dark_theme,
-            powered_by_logo=powered_by_logo,
-            hero_image=hero_image,
-            marketplace_hero_image=marketplace_hero_image,
-            call_management_hero_image=call_management_hero_image,
-            sidebar_logo=sidebar_logo,
-            sidebar_logo_dark=sidebar_logo_dark,
-            sidebar_logo_mobile=sidebar_logo_mobile,
-            sidebar_style=sidebar_style,
-            font_family=font_family,
-            login_logo=login_logo,
-            login_logo_dark=login_logo_dark,
-            login_logo_multilingual=login_logo_multilingual,
-            login_page_layout=login_page_layout,
-            login_page_video_url=login_page_video_url,
-            login_page_stats=login_page_stats,
-            login_page_carousel_slides=login_page_carousel_slides,
-            login_page_news=login_page_news,
-            favicon=favicon,
-            offering_logo_placeholder=offering_logo_placeholder,
-            disclaimer_area_logo=disclaimer_area_logo,
-            waldur_support_enabled=waldur_support_enabled,
-            waldur_support_active_backend_type=waldur_support_active_backend_type,
-            waldur_support_display_request_type=waldur_support_display_request_type,
-            waldur_support_issue_key_prefix=waldur_support_issue_key_prefix,
-            waldur_support_provider_routing_enabled=waldur_support_provider_routing_enabled,
-            waldur_support_auto_assign=waldur_support_auto_assign,
-            waldur_support_auto_assign_strategy=waldur_support_auto_assign_strategy,
-            waldur_support_sla_enabled=waldur_support_sla_enabled,
-            waldur_support_sla_response_hours=waldur_support_sla_response_hours,
-            waldur_support_sla_resolution_hours=waldur_support_sla_resolution_hours,
-            atlassian_map_waldur_users_to_servicedesk_agents=atlassian_map_waldur_users_to_servicedesk_agents,
-            atlassian_api_url=atlassian_api_url,
-            atlassian_username=atlassian_username,
-            atlassian_password=atlassian_password,
-            atlassian_email=atlassian_email,
-            atlassian_use_old_api=atlassian_use_old_api,
-            atlassian_token=atlassian_token,
-            atlassian_personal_access_token=atlassian_personal_access_token,
-            atlassian_oauth2_client_id=atlassian_oauth2_client_id,
-            atlassian_oauth2_client_secret=atlassian_oauth2_client_secret,
-            atlassian_oauth2_access_token=atlassian_oauth2_access_token,
-            atlassian_oauth2_token_type=atlassian_oauth2_token_type,
-            atlassian_verify_ssl=atlassian_verify_ssl,
-            atlassian_project_id=atlassian_project_id,
-            atlassian_shared_username=atlassian_shared_username,
-            atlassian_custom_issue_field_mapping_enabled=atlassian_custom_issue_field_mapping_enabled,
-            atlassian_default_offering_issue_type=atlassian_default_offering_issue_type,
-            atlassian_excluded_attachment_types=atlassian_excluded_attachment_types,
-            atlassian_description_template=atlassian_description_template,
-            atlassian_summary_template=atlassian_summary_template,
-            atlassian_affected_resource_field=atlassian_affected_resource_field,
-            atlassian_impact_field=atlassian_impact_field,
-            atlassian_organisation_field=atlassian_organisation_field,
-            atlassian_resolution_sla_field=atlassian_resolution_sla_field,
-            atlassian_project_field=atlassian_project_field,
-            atlassian_reporter_field=atlassian_reporter_field,
-            atlassian_caller_field=atlassian_caller_field,
-            atlassian_sla_field=atlassian_sla_field,
-            atlassian_linked_issue_type=atlassian_linked_issue_type,
-            atlassian_satisfaction_field=atlassian_satisfaction_field,
-            atlassian_request_feedback_field=atlassian_request_feedback_field,
-            atlassian_template_field=atlassian_template_field,
-            atlassian_waldur_backend_id_field=atlassian_waldur_backend_id_field,
-            jira_webhook_shared_secret=jira_webhook_shared_secret,
-            zammad_api_url=zammad_api_url,
-            zammad_token=zammad_token,
-            zammad_group=zammad_group,
-            zammad_article_type=zammad_article_type,
-            zammad_comment_marker=zammad_comment_marker,
-            zammad_comment_prefix=zammad_comment_prefix,
-            zammad_comment_cooldown_duration=zammad_comment_cooldown_duration,
-            zammad_webhook_shared_secret=zammad_webhook_shared_secret,
-            smax_api_url=smax_api_url,
-            smax_tenant_id=smax_tenant_id,
-            smax_login=smax_login,
-            smax_password=smax_password,
-            smax_organisation_field=smax_organisation_field,
-            smax_project_field=smax_project_field,
-            smax_affected_resource_field=smax_affected_resource_field,
-            smax_times_to_pull=smax_times_to_pull,
-            smax_seconds_to_wait=smax_seconds_to_wait,
-            smax_creation_source_name=smax_creation_source_name,
-            smax_requests_offering=smax_requests_offering,
-            smax_verify_ssl=smax_verify_ssl,
-            smax_certificate=smax_certificate,
-            smax_webhook_shared_secret=smax_webhook_shared_secret,
-            enable_mock_service_account_backend=enable_mock_service_account_backend,
-            enable_mock_course_account_backend=enable_mock_course_account_backend,
-            proposal_review_duration=proposal_review_duration,
-            proposal_dashboard_reviews_due_within_days=proposal_dashboard_reviews_due_within_days,
-            orcid_client_id=orcid_client_id,
-            orcid_client_secret=orcid_client_secret,
-            orcid_redirect_uri=orcid_redirect_uri,
-            orcid_api_url=orcid_api_url,
-            orcid_auth_url=orcid_auth_url,
-            orcid_sandbox_mode=orcid_sandbox_mode,
-            semantic_scholar_api_key=semantic_scholar_api_key,
-            crossref_mailto=crossref_mailto,
-            reviewer_profiles_enabled=reviewer_profiles_enabled,
-            reviewer_publication_requires_approval=reviewer_publication_requires_approval,
-            coi_detection_enabled=coi_detection_enabled,
-            coi_disclosure_required=coi_disclosure_required,
-            automated_matching_enabled=automated_matching_enabled,
-            user_table_columns=user_table_columns,
-            auto_approve_user_tos=auto_approve_user_tos,
-            freeipa_enabled=freeipa_enabled,
-            freeipa_hostname=freeipa_hostname,
-            freeipa_username=freeipa_username,
-            freeipa_password=freeipa_password,
-            freeipa_verify_ssl=freeipa_verify_ssl,
-            freeipa_username_prefix=freeipa_username_prefix,
-            freeipa_groupname_prefix=freeipa_groupname_prefix,
-            freeipa_blacklisted_usernames=freeipa_blacklisted_usernames,
-            freeipa_group_synchronization_enabled=freeipa_group_synchronization_enabled,
-            scim_membership_sync_enabled=scim_membership_sync_enabled,
-            s3_browser_allowed_endpoints=s3_browser_allowed_endpoints,
-            s3_browser_verify_tls=s3_browser_verify_tls,
-            s3_browser_max_upload_size_mb=s3_browser_max_upload_size_mb,
-            scim_api_url=scim_api_url,
-            scim_api_key=scim_api_key,
-            scim_urn_namespace=scim_urn_namespace,
-            scim_inbound_enabled=scim_inbound_enabled,
-            scim_inbound_source_name=scim_inbound_source_name,
-            scim_inbound_allowed_attributes=scim_inbound_allowed_attributes,
-            scim_inbound_ssh_keys_enabled=scim_inbound_ssh_keys_enabled,
-            scim_user_match_waldur_attribute=scim_user_match_waldur_attribute,
-            scim_user_match_scim_attribute=scim_user_match_scim_attribute,
-            sram_integration_enabled=sram_integration_enabled,
-            sram_placeholder_role_template=sram_placeholder_role_template,
-            scim_pull_api_url=scim_pull_api_url,
-            scim_pull_api_key=scim_pull_api_key,
-            scim_pull_source_name=scim_pull_source_name,
-            keycloak_icon=keycloak_icon,
-            countries=countries,
+            short_page_title=short_page_title,
+            full_page_title=full_page_title,
+            site_description=site_description,
+            rancher_username_input_label=rancher_username_input_label,
+            disclaimer_area_text=disclaimer_area_text,
+            api_token_max_lifetime_minutes=api_token_max_lifetime_minutes,
+            reauthentication_grant_lifetime_seconds=reauthentication_grant_lifetime_seconds,
+            reauthentication_reveal_reuse_seconds=reauthentication_reveal_reuse_seconds,
+            password_failures_per_address_limit=password_failures_per_address_limit,
+            password_failures_per_address_window_minutes=password_failures_per_address_window_minutes,
+            password_failures_per_address_cooloff_minutes=password_failures_per_address_cooloff_minutes,
             oidc_introspection_url=oidc_introspection_url,
             oidc_client_id=oidc_client_id,
             oidc_client_secret=oidc_client_secret,
             oidc_user_field=oidc_user_field,
             oidc_cache_timeout=oidc_cache_timeout,
             oidc_registration_method=oidc_registration_method,
-            oidc_access_token_enabled=oidc_access_token_enabled,
-            oidc_block_creation_of_uninvited_users=oidc_block_creation_of_uninvited_users,
-            oidc_block_creation_of_uninvited_users_response_message=oidc_block_creation_of_uninvited_users_response_message,
-            oidc_blocked_login_response_message=oidc_blocked_login_response_message,
-            oidc_allowed_user_email_patterns=oidc_allowed_user_email_patterns,
-            oidc_matchmaking_by_email=oidc_matchmaking_by_email,
-            oidc_default_logout_url=oidc_default_logout_url,
-            deactivate_user_if_no_roles=deactivate_user_if_no_roles,
-            waldur_auth_social_role_claim=waldur_auth_social_role_claim,
-            remote_eduteams_refresh_token=remote_eduteams_refresh_token,
-            default_offering_user_attributes=default_offering_user_attributes,
-            default_call_user_attributes=default_call_user_attributes,
-            default_proposal_required_fields=default_proposal_required_fields,
-            default_proposal_hidden_fields=default_proposal_hidden_fields,
-            invitation_allowed_fields=invitation_allowed_fields,
             enabled_user_profile_attributes=enabled_user_profile_attributes,
             mandatory_user_attributes=mandatory_user_attributes,
             enforce_mandatory_user_attributes=enforce_mandatory_user_attributes,
-            maintenance_announcement_notify_before_minutes=maintenance_announcement_notify_before_minutes,
-            maintenance_announcement_trailing_buffer_minutes=maintenance_announcement_trailing_buffer_minutes,
+            user_revision_retention_days=user_revision_retention_days,
+            user_revision_keep_minimum=user_revision_keep_minimum,
+            docs_url=docs_url,
+            hero_link_label=hero_link_label,
+            hero_link_url=hero_link_url,
+            support_portal_url=support_portal_url,
+            sidebar_style=sidebar_style,
+            font_family=font_family,
+            brand_color=brand_color,
+            disable_dark_theme=disable_dark_theme,
+            language_choices=language_choices,
+            enabled_reporting_screens=enabled_reporting_screens,
+            user_table_columns=user_table_columns,
+            service_access_mode=service_access_mode,
+            sidebar_logo=sidebar_logo,
+            sidebar_logo_mobile=sidebar_logo_mobile,
+            sidebar_logo_dark=sidebar_logo_dark,
+            powered_by_logo=powered_by_logo,
+            hero_image=hero_image,
+            marketplace_hero_image=marketplace_hero_image,
+            call_management_hero_image=call_management_hero_image,
+            login_logo=login_logo,
+            login_logo_dark=login_logo_dark,
+            login_logo_multilingual=login_logo_multilingual,
+            favicon=favicon,
+            offering_logo_placeholder=offering_logo_placeholder,
+            keycloak_icon=keycloak_icon,
+            disclaimer_area_logo=disclaimer_area_logo,
+            login_page_layout=login_page_layout,
+            login_page_video_url=login_page_video_url,
+            login_page_stats=login_page_stats,
+            login_page_carousel_slides=login_page_carousel_slides,
+            login_page_news=login_page_news,
+            about_us_page_enabled=about_us_page_enabled,
+            about_us_page_content=about_us_page_content,
+            table_growth_monitoring_enabled=table_growth_monitoring_enabled,
+            table_growth_weekly_threshold_percent=table_growth_weekly_threshold_percent,
+            table_growth_monthly_threshold_percent=table_growth_monthly_threshold_percent,
+            table_growth_retention_days=table_growth_retention_days,
+            table_growth_min_size_bytes=table_growth_min_size_bytes,
+            check_for_updates=check_for_updates,
+            version_update_notification_emails=version_update_notification_emails,
+            federated_identity_sync_enabled=federated_identity_sync_enabled,
+            federated_identity_sync_allowed_attributes=federated_identity_sync_allowed_attributes,
+            federated_identity_authoritative_isd=federated_identity_authoritative_isd,
+            federated_identity_locked_fields=federated_identity_locked_fields,
+            federated_identity_deactivation_policy=federated_identity_deactivation_policy,
+            notify_about_resource_change=notify_about_resource_change,
             notifications_match_by_address=notifications_match_by_address,
-            enforce_user_consent_for_offerings=enforce_user_consent_for_offerings,
-            enforce_offering_user_profile_completeness=enforce_offering_user_profile_completeness,
-            offering_user_stuck_after_hours=offering_user_stuck_after_hours,
-            disabled_offering_types=disabled_offering_types,
+            event_consumer_ephemeral_idle_hours=event_consumer_ephemeral_idle_hours,
+            user_data_access_logging_enabled=user_data_access_logging_enabled,
+            user_data_access_log_retention_days=user_data_access_log_retention_days,
+            user_data_access_log_self_access=user_data_access_log_self_access,
+            system_log_enabled=system_log_enabled,
+            system_log_max_rows_per_source=system_log_max_rows_per_source,
             onboarding_validation_methods=onboarding_validation_methods,
             onboarding_verification_expiry_hours=onboarding_verification_expiry_hours,
-            operator_report_emails=operator_report_emails,
-            operator_report_day_of_week=operator_report_day_of_week,
-            operator_report_max_email_size_mb=operator_report_max_email_size_mb,
             onboarding_notification_emails=onboarding_notification_emails,
             onboarding_ariregister_base_url=onboarding_ariregister_base_url,
             onboarding_ariregister_username=onboarding_ariregister_username,
@@ -4124,31 +3976,120 @@ class ConstanceSettings:
             onboarding_dnb_token_url=onboarding_dnb_token_url,
             onboarding_dnb_client_id=onboarding_dnb_client_id,
             onboarding_dnb_client_secret=onboarding_dnb_client_secret,
-            ai_assistant_enabled=ai_assistant_enabled,
-            ai_assistant_enabled_roles=ai_assistant_enabled_roles,
-            ai_assistant_backend_type=ai_assistant_backend_type,
-            ai_assistant_api_url=ai_assistant_api_url,
-            ai_assistant_api_token=ai_assistant_api_token,
-            ai_assistant_model=ai_assistant_model,
-            ai_assistant_completion_kwargs=ai_assistant_completion_kwargs,
-            ai_assistant_token_limit_daily=ai_assistant_token_limit_daily,
-            ai_assistant_token_limit_weekly=ai_assistant_token_limit_weekly,
-            ai_assistant_token_limit_monthly=ai_assistant_token_limit_monthly,
-            ai_assistant_global_daily_token_budget=ai_assistant_global_daily_token_budget,
-            ai_assistant_global_requests_per_minute=ai_assistant_global_requests_per_minute,
-            ai_assistant_session_retention_days=ai_assistant_session_retention_days,
-            ai_assistant_history_limit=ai_assistant_history_limit,
-            ai_assistant_stream_timeout_seconds=ai_assistant_stream_timeout_seconds,
-            ai_assistant_show_reasoning=ai_assistant_show_reasoning,
-            ai_assistant_injection_allowlist=ai_assistant_injection_allowlist,
-            ai_assistant_name=ai_assistant_name,
-            ai_assistant_system_prompt_custom_instructions=ai_assistant_system_prompt_custom_instructions,
-            anonymous_chat_user_slug_salt=anonymous_chat_user_slug_salt,
-            anonymous_chat_feedback_token_secret=anonymous_chat_feedback_token_secret,
-            anonymous_chat_catalog_max_entries=anonymous_chat_catalog_max_entries,
-            anonymous_chat_review_enabled=anonymous_chat_review_enabled,
-            anonymous_chat_review_daily_token_budget=anonymous_chat_review_daily_token_budget,
-            anonymous_chat_artifact_retention_days=anonymous_chat_artifact_retention_days,
+            deactivate_user_if_no_roles=deactivate_user_if_no_roles,
+            invitation_disable_multiple_roles=invitation_disable_multiple_roles,
+            only_one_project_manager=only_one_project_manager,
+            project_name_regex=project_name_regex,
+            project_name_regex_error_message=project_name_regex_error_message,
+            project_end_date_mandatory=project_end_date_mandatory,
+            affiliation_required_at_project_creation=affiliation_required_at_project_creation,
+            enable_project_digest=enable_project_digest,
+            countries=countries,
+            vat_taxation_enabled=vat_taxation_enabled,
+            ssh_key_allowed_types=ssh_key_allowed_types,
+            ssh_key_min_rsa_key_size=ssh_key_min_rsa_key_size,
+            operator_report_emails=operator_report_emails,
+            operator_report_day_of_week=operator_report_day_of_week,
+            operator_report_max_email_size_mb=operator_report_max_email_size_mb,
+            user_actions_enabled=user_actions_enabled,
+            user_actions_pending_order_hours=user_actions_pending_order_hours,
+            user_actions_high_urgency_notification=user_actions_high_urgency_notification,
+            user_actions_notification_threshold=user_actions_notification_threshold,
+            user_actions_execution_retention_days=user_actions_execution_retention_days,
+            user_actions_default_expiration_reminders=user_actions_default_expiration_reminders,
+            enable_strict_check_accepting_invitation=enable_strict_check_accepting_invitation,
+            invitation_reminder_hours_before_expiration=invitation_reminder_hours_before_expiration,
+            invitation_allowed_fields=invitation_allowed_fields,
+            oidc_matchmaking_by_email=oidc_matchmaking_by_email,
+            scim_membership_sync_enabled=scim_membership_sync_enabled,
+            scim_api_url=scim_api_url,
+            scim_api_key=scim_api_key,
+            scim_urn_namespace=scim_urn_namespace,
+            scim_inbound_enabled=scim_inbound_enabled,
+            scim_inbound_source_name=scim_inbound_source_name,
+            scim_inbound_allowed_attributes=scim_inbound_allowed_attributes,
+            scim_inbound_ssh_keys_enabled=scim_inbound_ssh_keys_enabled,
+            scim_user_match_waldur_attribute=scim_user_match_waldur_attribute,
+            scim_user_match_scim_attribute=scim_user_match_scim_attribute,
+            scim_pull_api_url=scim_pull_api_url,
+            scim_pull_api_key=scim_pull_api_key,
+            scim_pull_source_name=scim_pull_source_name,
+            default_idp=default_idp,
+            auto_approve_user_tos=auto_approve_user_tos,
+            oidc_block_creation_of_uninvited_users=oidc_block_creation_of_uninvited_users,
+            oidc_block_creation_of_uninvited_users_response_message=oidc_block_creation_of_uninvited_users_response_message,
+            oidc_allowed_user_email_patterns=oidc_allowed_user_email_patterns,
+            oidc_blocked_login_response_message=oidc_blocked_login_response_message,
+            oidc_default_logout_url=oidc_default_logout_url,
+            waldur_auth_social_role_claim=waldur_auth_social_role_claim,
+            oidc_access_token_enabled=oidc_access_token_enabled,
+            remote_eduteams_refresh_token=remote_eduteams_refresh_token,
+            firecrest_allowed_api_urls=firecrest_allowed_api_urls,
+            slurm_monitor_allowed_api_urls=slurm_monitor_allowed_api_urls,
+            oidc_token_max_idle_days=oidc_token_max_idle_days,
+            freeipa_enabled=freeipa_enabled,
+            freeipa_username_prefix=freeipa_username_prefix,
+            freeipa_groupname_prefix=freeipa_groupname_prefix,
+            freeipa_blacklisted_usernames=freeipa_blacklisted_usernames,
+            freeipa_group_synchronization_enabled=freeipa_group_synchronization_enabled,
+            freeipa_hostname=freeipa_hostname,
+            freeipa_username=freeipa_username,
+            freeipa_password=freeipa_password,
+            freeipa_verify_ssl=freeipa_verify_ssl,
+            mcp_enabled=mcp_enabled,
+            mcp_resource_urls=mcp_resource_urls,
+            openportal_membership_sync_mode=openportal_membership_sync_mode,
+            openstack_log_calls_enabled=openstack_log_calls_enabled,
+            openstack_log_calls_threshold_ms=openstack_log_calls_threshold_ms,
+            sram_integration_enabled=sram_integration_enabled,
+            sram_placeholder_role_template=sram_placeholder_role_template,
+            arrow_auto_reconciliation=arrow_auto_reconciliation,
+            arrow_consumption_sync_enabled=arrow_consumption_sync_enabled,
+            feedback_screenshot_retention_days=feedback_screenshot_retention_days,
+            send_invoices_on_finalization=send_invoices_on_finalization,
+            affiliates_enabled=affiliates_enabled,
+            vat_oss_enabled=vat_oss_enabled,
+            currency_name=currency_name,
+            marketplace_landing_page=marketplace_landing_page,
+            marketplace_layout_mode=marketplace_layout_mode,
+            marketplace_card_style=marketplace_card_style,
+            anonymous_user_can_view_offerings=anonymous_user_can_view_offerings,
+            restricted_offering_visibility_mode=restricted_offering_visibility_mode,
+            enforce_user_consent_for_offerings=enforce_user_consent_for_offerings,
+            disabled_offering_types=disabled_offering_types,
+            telemetry_url=telemetry_url,
+            telemetry_version=telemetry_version,
+            telemetry_deployment_id=telemetry_deployment_id,
+            s3_browser_allowed_endpoints=s3_browser_allowed_endpoints,
+            s3_browser_verify_tls=s3_browser_verify_tls,
+            s3_browser_max_upload_size_mb=s3_browser_max_upload_size_mb,
+            waldur_support_enabled=waldur_support_enabled,
+            waldur_support_active_backend_type=waldur_support_active_backend_type,
+            waldur_support_display_request_type=waldur_support_display_request_type,
+            waldur_support_issue_key_prefix=waldur_support_issue_key_prefix,
+            waldur_support_provider_routing_enabled=waldur_support_provider_routing_enabled,
+            enable_issues_for_user_ssh_key_changes=enable_issues_for_user_ssh_key_changes,
+            enforce_offering_user_profile_completeness=enforce_offering_user_profile_completeness,
+            offering_user_stuck_after_hours=offering_user_stuck_after_hours,
+            enable_mock_service_account_backend=enable_mock_service_account_backend,
+            enable_mock_course_account_backend=enable_mock_course_account_backend,
+            show_offering_cover_image=show_offering_cover_image,
+            allow_service_provider_offering_management=allow_service_provider_offering_management,
+            thumbnail_size=thumbnail_size,
+            enable_markdown_image_upload=enable_markdown_image_upload,
+            markdown_image_max_size_mb=markdown_image_max_size_mb,
+            default_offering_user_attributes=default_offering_user_attributes,
+            enable_order_start_date=enable_order_start_date,
+            notify_staff_about_approvals=notify_staff_about_approvals,
+            posix_id_pool_utilization_threshold=posix_id_pool_utilization_threshold,
+            disable_sending_notifications_about_resource_update=disable_sending_notifications_about_resource_update,
+            enable_stale_resource_notifications=enable_stale_resource_notifications,
+            resource_ending_email_reminders=resource_ending_email_reminders,
+            software_catalog_update_existing_packages=software_catalog_update_existing_packages,
+            software_catalog_cleanup_enabled=software_catalog_cleanup_enabled,
+            software_catalog_retention_days=software_catalog_retention_days,
+            software_catalog_push_max_entries=software_catalog_push_max_entries,
+            software_catalog_push_max_catalogs=software_catalog_push_max_catalogs,
             software_catalog_eessi_update_enabled=software_catalog_eessi_update_enabled,
             software_catalog_eessi_version=software_catalog_eessi_version,
             software_catalog_eessi_api_url=software_catalog_eessi_api_url,
@@ -4156,99 +4097,158 @@ class ConstanceSettings:
             software_catalog_spack_update_enabled=software_catalog_spack_update_enabled,
             software_catalog_spack_version=software_catalog_spack_version,
             software_catalog_spack_data_url=software_catalog_spack_data_url,
-            software_catalog_update_existing_packages=software_catalog_update_existing_packages,
-            software_catalog_cleanup_enabled=software_catalog_cleanup_enabled,
-            software_catalog_retention_days=software_catalog_retention_days,
-            software_catalog_push_max_entries=software_catalog_push_max_entries,
-            software_catalog_push_max_catalogs=software_catalog_push_max_catalogs,
-            system_log_enabled=system_log_enabled,
-            system_log_max_rows_per_source=system_log_max_rows_per_source,
-            table_growth_monitoring_enabled=table_growth_monitoring_enabled,
-            table_growth_weekly_threshold_percent=table_growth_weekly_threshold_percent,
-            table_growth_monthly_threshold_percent=table_growth_monthly_threshold_percent,
-            table_growth_retention_days=table_growth_retention_days,
-            table_growth_min_size_bytes=table_growth_min_size_bytes,
-            user_revision_retention_days=user_revision_retention_days,
-            user_revision_keep_minimum=user_revision_keep_minimum,
-            user_actions_enabled=user_actions_enabled,
-            user_actions_pending_order_hours=user_actions_pending_order_hours,
-            user_actions_high_urgency_notification=user_actions_high_urgency_notification,
-            user_actions_notification_threshold=user_actions_notification_threshold,
-            user_actions_execution_retention_days=user_actions_execution_retention_days,
-            user_actions_default_expiration_reminders=user_actions_default_expiration_reminders,
-            openstack_log_calls_enabled=openstack_log_calls_enabled,
-            openstack_log_calls_threshold_ms=openstack_log_calls_threshold_ms,
-            user_data_access_logging_enabled=user_data_access_logging_enabled,
-            user_data_access_log_retention_days=user_data_access_log_retention_days,
-            user_data_access_log_self_access=user_data_access_log_self_access,
-            arrow_auto_reconciliation=arrow_auto_reconciliation,
-            arrow_consumption_sync_enabled=arrow_consumption_sync_enabled,
+            usage_poll_record_retention_months=usage_poll_record_retention_months,
+            ai_assistant_enabled=ai_assistant_enabled,
+            ai_assistant_enabled_roles=ai_assistant_enabled_roles,
+            ai_assistant_name=ai_assistant_name,
+            ai_assistant_system_prompt_custom_instructions=ai_assistant_system_prompt_custom_instructions,
+            docs_search_enabled=docs_search_enabled,
+            ai_assistant_api_url=ai_assistant_api_url,
+            ai_assistant_api_token=ai_assistant_api_token,
+            ai_assistant_backend_type=ai_assistant_backend_type,
+            ai_assistant_model=ai_assistant_model,
+            ai_assistant_completion_kwargs=ai_assistant_completion_kwargs,
+            ai_assistant_stream_timeout_seconds=ai_assistant_stream_timeout_seconds,
+            ai_assistant_show_reasoning=ai_assistant_show_reasoning,
+            ai_assistant_token_limit_daily=ai_assistant_token_limit_daily,
+            ai_assistant_token_limit_weekly=ai_assistant_token_limit_weekly,
+            ai_assistant_token_limit_monthly=ai_assistant_token_limit_monthly,
+            ai_assistant_global_daily_token_budget=ai_assistant_global_daily_token_budget,
+            ai_assistant_global_requests_per_minute=ai_assistant_global_requests_per_minute,
+            ai_assistant_history_limit=ai_assistant_history_limit,
+            ai_assistant_session_retention_days=ai_assistant_session_retention_days,
+            ai_assistant_injection_allowlist=ai_assistant_injection_allowlist,
+            anonymous_chat_catalog_max_entries=anonymous_chat_catalog_max_entries,
+            anonymous_chat_review_enabled=anonymous_chat_review_enabled,
+            anonymous_chat_review_daily_token_budget=anonymous_chat_review_daily_token_budget,
+            anonymous_chat_artifact_retention_days=anonymous_chat_artifact_retention_days,
+            anonymous_chat_user_slug_salt=anonymous_chat_user_slug_salt,
+            anonymous_chat_feedback_token_secret=anonymous_chat_feedback_token_secret,
             metrics_late_data_days=metrics_late_data_days,
             metrics_max_series_per_resource_metric=metrics_max_series_per_resource_metric,
             metrics_max_points_per_request=metrics_max_points_per_request,
             metrics_max_otlp_body_bytes=metrics_max_otlp_body_bytes,
             metrics_default_retention_policy=metrics_default_retention_policy,
             metrics_archive_grace_days=metrics_archive_grace_days,
-            usage_poll_record_retention_months=usage_poll_record_retention_months,
-            slurm_policy_evaluation_log_retention_days=slurm_policy_evaluation_log_retention_days,
-            slurm_policy_command_history_retention_days=slurm_policy_command_history_retention_days,
-            slurm_policy_command_history_max_per_resource=slurm_policy_command_history_max_per_resource,
-            firecrest_allowed_api_urls=firecrest_allowed_api_urls,
-            slurm_monitor_allowed_api_urls=slurm_monitor_allowed_api_urls,
-            oidc_token_max_idle_days=oidc_token_max_idle_days,
-            federated_identity_sync_enabled=federated_identity_sync_enabled,
-            federated_identity_sync_allowed_attributes=federated_identity_sync_allowed_attributes,
-            federated_identity_authoritative_isd=federated_identity_authoritative_isd,
-            federated_identity_locked_fields=federated_identity_locked_fields,
-            federated_identity_deactivation_policy=federated_identity_deactivation_policy,
-            enable_project_digest=enable_project_digest,
-            ssh_key_allowed_types=ssh_key_allowed_types,
-            ssh_key_min_rsa_key_size=ssh_key_min_rsa_key_size,
-            enabled_reporting_screens=enabled_reporting_screens,
-            posix_id_pool_utilization_threshold=posix_id_pool_utilization_threshold,
-            affiliates_enabled=affiliates_enabled,
-            vat_taxation_enabled=vat_taxation_enabled,
-            vat_oss_enabled=vat_oss_enabled,
+            script_run_mode=script_run_mode,
+            script_pull_min_interval=script_pull_min_interval,
+            docker_client=docker_client,
+            docker_run_options=docker_run_options,
+            docker_remove_container=docker_remove_container,
+            docker_images=docker_images,
+            k8s_namespace=k8s_namespace,
+            k8s_config_path=k8s_config_path,
+            k8s_job_timeout=k8s_job_timeout,
+            k8s_job_ephemeral_storage_limit=k8s_job_ephemeral_storage_limit,
+            site_agent_log_max_rows_per_identity=site_agent_log_max_rows_per_identity,
             matrix_enabled=matrix_enabled,
             matrix_chat_notifications_enabled=matrix_chat_notifications_enabled,
             matrix_auto_create_project_rooms=matrix_auto_create_project_rooms,
-            matrix_homeserver_url=matrix_homeserver_url,
-            matrix_homeserver_public_url=matrix_homeserver_public_url,
-            matrix_homeserver_domain=matrix_homeserver_domain,
-            matrix_appservice_as_token=matrix_appservice_as_token,
-            matrix_appservice_hs_token=matrix_appservice_hs_token,
-            matrix_appservice_sender_localpart=matrix_appservice_sender_localpart,
             matrix_tokens_managed_by=matrix_tokens_managed_by,
             matrix_history_export_enabled=matrix_history_export_enabled,
             matrix_export_media=matrix_export_media,
+            matrix_history_export_retention_days=matrix_history_export_retention_days,
             matrix_ticket_context_messages=matrix_ticket_context_messages,
             matrix_ticket_draft_ttl_minutes=matrix_ticket_draft_ttl_minutes,
-            matrix_history_export_retention_days=matrix_history_export_retention_days,
             matrix_chat_mail_morning_hour=matrix_chat_mail_morning_hour,
-            matrix_user_registration_secret=matrix_user_registration_secret,
             matrix_user_id_format=matrix_user_id_format,
             matrix_external_login_method=matrix_external_login_method,
             matrix_sso_registration_method=matrix_sso_registration_method,
+            matrix_homeserver_url=matrix_homeserver_url,
+            matrix_homeserver_public_url=matrix_homeserver_public_url,
+            matrix_homeserver_domain=matrix_homeserver_domain,
+            matrix_appservice_sender_localpart=matrix_appservice_sender_localpart,
+            matrix_appservice_as_token=matrix_appservice_as_token,
+            matrix_appservice_hs_token=matrix_appservice_hs_token,
+            matrix_user_registration_secret=matrix_user_registration_secret,
             matrix_livekit_key=matrix_livekit_key,
             matrix_livekit_secret=matrix_livekit_secret,
             matrix_livekit_url=matrix_livekit_url,
             matrix_livekit_public_url=matrix_livekit_public_url,
-            site_agent_log_max_rows_per_identity=site_agent_log_max_rows_per_identity,
-            feedback_screenshot_retention_days=feedback_screenshot_retention_days,
-            api_token_max_lifetime_minutes=api_token_max_lifetime_minutes,
-            password_failures_per_address_limit=password_failures_per_address_limit,
-            password_failures_per_address_window_minutes=password_failures_per_address_window_minutes,
-            password_failures_per_address_cooloff_minutes=password_failures_per_address_cooloff_minutes,
-            reauthentication_grant_lifetime_seconds=reauthentication_grant_lifetime_seconds,
-            reauthentication_reveal_reuse_seconds=reauthentication_reveal_reuse_seconds,
-            mcp_enabled=mcp_enabled,
-            mcp_resource_urls=mcp_resource_urls,
-            event_consumer_ephemeral_idle_hours=event_consumer_ephemeral_idle_hours,
-            pat_enabled=pat_enabled,
-            pat_max_lifetime_days=pat_max_lifetime_days,
-            pat_max_tokens_per_user=pat_max_tokens_per_user,
-            pat_max_acl_entries=pat_max_acl_entries,
-            pat_max_audit_events_per_hour=pat_max_audit_events_per_hour,
+            maintenance_announcement_notify_before_minutes=maintenance_announcement_notify_before_minutes,
+            maintenance_announcement_trailing_buffer_minutes=maintenance_announcement_trailing_buffer_minutes,
+            slurm_policy_evaluation_log_retention_days=slurm_policy_evaluation_log_retention_days,
+            slurm_policy_command_history_retention_days=slurm_policy_command_history_retention_days,
+            slurm_policy_command_history_max_per_resource=slurm_policy_command_history_max_per_resource,
+            proposal_review_duration=proposal_review_duration,
+            proposal_dashboard_reviews_due_within_days=proposal_dashboard_reviews_due_within_days,
+            default_proposal_required_fields=default_proposal_required_fields,
+            default_proposal_hidden_fields=default_proposal_hidden_fields,
+            default_call_user_attributes=default_call_user_attributes,
+            reviewer_profiles_enabled=reviewer_profiles_enabled,
+            reviewer_publication_requires_approval=reviewer_publication_requires_approval,
+            coi_detection_enabled=coi_detection_enabled,
+            coi_disclosure_required=coi_disclosure_required,
+            automated_matching_enabled=automated_matching_enabled,
+            orcid_api_url=orcid_api_url,
+            orcid_auth_url=orcid_auth_url,
+            orcid_sandbox_mode=orcid_sandbox_mode,
+            orcid_client_id=orcid_client_id,
+            orcid_client_secret=orcid_client_secret,
+            orcid_redirect_uri=orcid_redirect_uri,
+            crossref_mailto=crossref_mailto,
+            semantic_scholar_api_key=semantic_scholar_api_key,
+            waldur_support_auto_assign=waldur_support_auto_assign,
+            waldur_support_auto_assign_strategy=waldur_support_auto_assign_strategy,
+            waldur_support_sla_enabled=waldur_support_sla_enabled,
+            waldur_support_sla_response_hours=waldur_support_sla_response_hours,
+            waldur_support_sla_resolution_hours=waldur_support_sla_resolution_hours,
+            atlassian_api_url=atlassian_api_url,
+            atlassian_username=atlassian_username,
+            atlassian_password=atlassian_password,
+            atlassian_email=atlassian_email,
+            atlassian_token=atlassian_token,
+            atlassian_personal_access_token=atlassian_personal_access_token,
+            atlassian_oauth2_client_id=atlassian_oauth2_client_id,
+            atlassian_oauth2_client_secret=atlassian_oauth2_client_secret,
+            atlassian_oauth2_access_token=atlassian_oauth2_access_token,
+            atlassian_oauth2_token_type=atlassian_oauth2_token_type,
+            atlassian_verify_ssl=atlassian_verify_ssl,
+            jira_webhook_shared_secret=jira_webhook_shared_secret,
+            atlassian_project_id=atlassian_project_id,
+            atlassian_default_offering_issue_type=atlassian_default_offering_issue_type,
+            atlassian_excluded_attachment_types=atlassian_excluded_attachment_types,
+            atlassian_affected_resource_field=atlassian_affected_resource_field,
+            atlassian_description_template=atlassian_description_template,
+            atlassian_summary_template=atlassian_summary_template,
+            atlassian_impact_field=atlassian_impact_field,
+            atlassian_organisation_field=atlassian_organisation_field,
+            atlassian_resolution_sla_field=atlassian_resolution_sla_field,
+            atlassian_project_field=atlassian_project_field,
+            atlassian_reporter_field=atlassian_reporter_field,
+            atlassian_caller_field=atlassian_caller_field,
+            atlassian_sla_field=atlassian_sla_field,
+            atlassian_linked_issue_type=atlassian_linked_issue_type,
+            atlassian_satisfaction_field=atlassian_satisfaction_field,
+            atlassian_request_feedback_field=atlassian_request_feedback_field,
+            atlassian_template_field=atlassian_template_field,
+            atlassian_waldur_backend_id_field=atlassian_waldur_backend_id_field,
+            atlassian_custom_issue_field_mapping_enabled=atlassian_custom_issue_field_mapping_enabled,
+            atlassian_shared_username=atlassian_shared_username,
+            atlassian_use_old_api=atlassian_use_old_api,
+            atlassian_map_waldur_users_to_servicedesk_agents=atlassian_map_waldur_users_to_servicedesk_agents,
+            zammad_api_url=zammad_api_url,
+            zammad_token=zammad_token,
+            zammad_webhook_shared_secret=zammad_webhook_shared_secret,
+            zammad_group=zammad_group,
+            zammad_article_type=zammad_article_type,
+            zammad_comment_marker=zammad_comment_marker,
+            zammad_comment_prefix=zammad_comment_prefix,
+            zammad_comment_cooldown_duration=zammad_comment_cooldown_duration,
+            smax_api_url=smax_api_url,
+            smax_tenant_id=smax_tenant_id,
+            smax_login=smax_login,
+            smax_password=smax_password,
+            smax_verify_ssl=smax_verify_ssl,
+            smax_certificate=smax_certificate,
+            smax_webhook_shared_secret=smax_webhook_shared_secret,
+            smax_organisation_field=smax_organisation_field,
+            smax_project_field=smax_project_field,
+            smax_affected_resource_field=smax_affected_resource_field,
+            smax_requests_offering=smax_requests_offering,
+            smax_seconds_to_wait=smax_seconds_to_wait,
+            smax_times_to_pull=smax_times_to_pull,
+            smax_creation_source_name=smax_creation_source_name,
         )
 
         constance_settings.additional_properties = d

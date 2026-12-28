@@ -242,6 +242,7 @@ from .assignment_import_row import AssignmentImportRow
 from .assignment_import_row_status_enum import AssignmentImportRowStatusEnum
 from .assignment_import_totals import AssignmentImportTotals
 from .assignment_item import AssignmentItem
+from .assignment_item_accept_request import AssignmentItemAcceptRequest
 from .assignment_item_decline_request import AssignmentItemDeclineRequest
 from .assignment_item_o_enum import AssignmentItemOEnum
 from .assignment_item_request import AssignmentItemRequest
@@ -4899,6 +4900,7 @@ __all__ = (
     "AssignmentImportRowStatusEnum",
     "AssignmentImportTotals",
     "AssignmentItem",
+    "AssignmentItemAcceptRequest",
     "AssignmentItemDeclineRequest",
     "AssignmentItemOEnum",
     "AssignmentItemRequest",
