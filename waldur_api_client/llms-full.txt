@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.16.dev.20261228182136
+# Version: 8.1.5-rc.17.dev.20261229183116
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -23428,6 +23428,27 @@ Request body: yes
 DELETE /api/organization-groups/{uuid}/
 Path parameters:
   - uuid
+
+============================================================
+## os-notifications  (module: waldur_api_client.api.os_notifications)
+============================================================
+
+### os_notifications_config_retrieve
+GET /api/os-notifications/config/
+Summary: Get OS notification configuration
+Description: Whether OS notifications are enabled and, when they are, the VAPID public key to pass to PushManager.subscribe as applicationServerKey.
+
+### os_notifications_subscriptions_create
+POST /api/os-notifications/subscriptions/
+Summary: Subscribe this browser to OS notifications
+Description: Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+Request body: yes
+
+### os_notifications_subscriptions_unsubscribe
+POST /api/os-notifications/subscriptions/unsubscribe/
+Summary: Unsubscribe this browser from OS notifications
+Description: Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+Request body: yes
 
 ============================================================
 ## otlp  (module: waldur_api_client.api.otlp)

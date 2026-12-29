@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.16.dev.20261228182136).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.17.dev.20261229183116).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -322,6 +322,7 @@ waldur_api_client/
 - **openstack-volume-types** (5 endpoints)
 - **openstack-volumes** (14 endpoints)
 - **organization-groups** (7 endpoints)
+- **os-notifications** (3 endpoints)
 - **otlp** (1 endpoint)
 - **override-settings** (3 endpoints)
 - **passkeys** (12 endpoints)

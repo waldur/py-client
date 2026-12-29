@@ -3648,6 +3648,13 @@ Module: `waldur_api_client.api.organization_groups`
 - `organization_groups_partial_update` PATCH `/api/organization-groups/{uuid}/` (path: uuid | request body)
 - `organization_groups_destroy` DELETE `/api/organization-groups/{uuid}/` (path: uuid)
 
+## os-notifications
+Module: `waldur_api_client.api.os_notifications`
+
+- `os_notifications_config_retrieve` GET `/api/os-notifications/config/` — Get OS notification configuration (no params)
+- `os_notifications_subscriptions_create` POST `/api/os-notifications/subscriptions/` — Subscribe this browser to OS notifications (request body)
+- `os_notifications_subscriptions_unsubscribe` POST `/api/os-notifications/subscriptions/unsubscribe/` — Unsubscribe this browser from OS notifications (request body)
+
 ## otlp
 Module: `waldur_api_client.api.otlp`
 

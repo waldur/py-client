@@ -146,6 +146,7 @@ class ConstanceSettings:
         onboarding_dnb_token_url (Union[Unset, str]):
         onboarding_dnb_client_id (Union[Unset, str]):
         onboarding_dnb_client_secret (Union[Unset, str]):
+        os_notifications_enabled (Union[Unset, bool]):
         deactivate_user_if_no_roles (Union[Unset, bool]):
         invitation_disable_multiple_roles (Union[Unset, bool]):
         only_one_project_manager (Union[Unset, bool]):
@@ -526,6 +527,7 @@ class ConstanceSettings:
     onboarding_dnb_token_url: Union[Unset, str] = UNSET
     onboarding_dnb_client_id: Union[Unset, str] = UNSET
     onboarding_dnb_client_secret: Union[Unset, str] = UNSET
+    os_notifications_enabled: Union[Unset, bool] = UNSET
     deactivate_user_if_no_roles: Union[Unset, bool] = UNSET
     invitation_disable_multiple_roles: Union[Unset, bool] = UNSET
     only_one_project_manager: Union[Unset, bool] = UNSET
@@ -1145,6 +1147,8 @@ class ConstanceSettings:
         onboarding_dnb_client_id = self.onboarding_dnb_client_id
 
         onboarding_dnb_client_secret = self.onboarding_dnb_client_secret
+
+        os_notifications_enabled = self.os_notifications_enabled
 
         deactivate_user_if_no_roles = self.deactivate_user_if_no_roles
 
@@ -2025,6 +2029,8 @@ class ConstanceSettings:
             field_dict["ONBOARDING_DNB_CLIENT_ID"] = onboarding_dnb_client_id
         if onboarding_dnb_client_secret is not UNSET:
             field_dict["ONBOARDING_DNB_CLIENT_SECRET"] = onboarding_dnb_client_secret
+        if os_notifications_enabled is not UNSET:
+            field_dict["OS_NOTIFICATIONS_ENABLED"] = os_notifications_enabled
         if deactivate_user_if_no_roles is not UNSET:
             field_dict["DEACTIVATE_USER_IF_NO_ROLES"] = deactivate_user_if_no_roles
         if invitation_disable_multiple_roles is not UNSET:
@@ -3060,6 +3066,8 @@ class ConstanceSettings:
 
         onboarding_dnb_client_secret = d.pop("ONBOARDING_DNB_CLIENT_SECRET", UNSET)
 
+        os_notifications_enabled = d.pop("OS_NOTIFICATIONS_ENABLED", UNSET)
+
         deactivate_user_if_no_roles = d.pop("DEACTIVATE_USER_IF_NO_ROLES", UNSET)
 
         invitation_disable_multiple_roles = d.pop("INVITATION_DISABLE_MULTIPLE_ROLES", UNSET)
@@ -3976,6 +3984,7 @@ class ConstanceSettings:
             onboarding_dnb_token_url=onboarding_dnb_token_url,
             onboarding_dnb_client_id=onboarding_dnb_client_id,
             onboarding_dnb_client_secret=onboarding_dnb_client_secret,
+            os_notifications_enabled=os_notifications_enabled,
             deactivate_user_if_no_roles=deactivate_user_if_no_roles,
             invitation_disable_multiple_roles=invitation_disable_multiple_roles,
             only_one_project_manager=only_one_project_manager,
