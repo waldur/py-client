@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.17.dev.20261229183116
+# Version: 8.1.5-rc.17.dev.20261229205034
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
