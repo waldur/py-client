@@ -2259,6 +2259,7 @@ from .offering_overview_update_request import OfferingOverviewUpdateRequest
 from .offering_partition import OfferingPartition
 from .offering_partition_request import OfferingPartitionRequest
 from .offering_pause_request import OfferingPauseRequest
+from .offering_pci_aliases import OfferingPciAliases
 from .offering_permission import OfferingPermission
 from .offering_permission_o_enum import OfferingPermissionOEnum
 from .offering_profile import OfferingProfile
@@ -2421,6 +2422,7 @@ from .open_stack_fixed_ip_request import OpenStackFixedIpRequest
 from .open_stack_flavor import OpenStackFlavor
 from .open_stack_flavor_field_enum import OpenStackFlavorFieldEnum
 from .open_stack_flavor_o_enum import OpenStackFlavorOEnum
+from .open_stack_flavor_pci_aliases import OpenStackFlavorPciAliases
 from .open_stack_floating_ip import OpenStackFloatingIP
 from .open_stack_floating_ip_attach_request import OpenStackFloatingIPAttachRequest
 from .open_stack_floating_ip_description_update_request import OpenStackFloatingIPDescriptionUpdateRequest
@@ -4039,6 +4041,7 @@ from .send_assignment_batch_response import SendAssignmentBatchResponse
 from .send_invitations_response import SendInvitationsResponse
 from .send_notification_response import SendNotificationResponse
 from .sentiment_enum import SentimentEnum
+from .server_component_usage import ServerComponentUsage
 from .server_info import ServerInfo
 from .service_access_mode_enum import ServiceAccessModeEnum
 from .service_account_state import ServiceAccountState
@@ -6877,6 +6880,7 @@ __all__ = (
     "OfferingPartition",
     "OfferingPartitionRequest",
     "OfferingPauseRequest",
+    "OfferingPciAliases",
     "OfferingPermission",
     "OfferingPermissionOEnum",
     "OfferingProfile",
@@ -7036,6 +7040,7 @@ __all__ = (
     "OpenStackFlavor",
     "OpenStackFlavorFieldEnum",
     "OpenStackFlavorOEnum",
+    "OpenStackFlavorPciAliases",
     "OpenstackFlavorsUsageStatsRetrieveResponse200",
     "OpenStackFloatingIP",
     "OpenStackFloatingIPAttachRequest",
@@ -8555,6 +8560,7 @@ __all__ = (
     "SendInvitationsResponse",
     "SendNotificationResponse",
     "SentimentEnum",
+    "ServerComponentUsage",
     "ServerInfo",
     "ServiceAccessModeEnum",
     "ServiceAccountState",

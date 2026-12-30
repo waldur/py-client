@@ -7,6 +7,7 @@ class OpenStackFlavorFieldEnum(str, Enum):
     DISK = "disk"
     DISPLAY_NAME = "display_name"
     NAME = "name"
+    PCI_ALIASES = "pci_aliases"
     RAM = "ram"
     SETTINGS = "settings"
     URL = "url"

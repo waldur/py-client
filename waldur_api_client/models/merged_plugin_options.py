@@ -214,6 +214,10 @@ class MergedPluginOptions:
         bill_inactive_instances (Union[Unset, bool]): Bill the cores, RAM and other compute of instances that are not
             running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is
             billed either way.
+        bill_flavor_gpus (Union[Unset, bool]): Bill GPUs by usage. The GPU model and count are read from
+            pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose
+            type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever
+            bill_inactive_instances says; offloaded servers do not.
         deployment_mode (Union[Unset, DeploymentModeEnum]):
         flavors_regex (Union[Unset, str]): Regular expression to limit flavors list
         openstack_offering_uuid_list (Union[Unset, list[str]]): List of UUID of OpenStack offerings where tenant can be
@@ -414,6 +418,7 @@ class MergedPluginOptions:
     instance_metrics_poll_interval_minutes: Union[Unset, int] = UNSET
     billing_source: Union[Unset, BillingSourceEnum] = UNSET
     bill_inactive_instances: Union[Unset, bool] = UNSET
+    bill_flavor_gpus: Union[Unset, bool] = UNSET
     deployment_mode: Union[Unset, DeploymentModeEnum] = UNSET
     flavors_regex: Union[Unset, str] = UNSET
     openstack_offering_uuid_list: Union[Unset, list[str]] = UNSET
@@ -742,6 +747,8 @@ class MergedPluginOptions:
 
         bill_inactive_instances = self.bill_inactive_instances
 
+        bill_flavor_gpus = self.bill_flavor_gpus
+
         deployment_mode: Union[Unset, str] = UNSET
         if not isinstance(self.deployment_mode, Unset):
             deployment_mode = self.deployment_mode.value
@@ -1063,6 +1070,8 @@ class MergedPluginOptions:
             field_dict["billing_source"] = billing_source
         if bill_inactive_instances is not UNSET:
             field_dict["bill_inactive_instances"] = bill_inactive_instances
+        if bill_flavor_gpus is not UNSET:
+            field_dict["bill_flavor_gpus"] = bill_flavor_gpus
         if deployment_mode is not UNSET:
             field_dict["deployment_mode"] = deployment_mode
         if flavors_regex is not UNSET:
@@ -1563,6 +1572,8 @@ class MergedPluginOptions:
 
         bill_inactive_instances = d.pop("bill_inactive_instances", UNSET)
 
+        bill_flavor_gpus = d.pop("bill_flavor_gpus", UNSET)
+
         _deployment_mode = d.pop("deployment_mode", UNSET)
         deployment_mode: Union[Unset, DeploymentModeEnum]
         if isinstance(_deployment_mode, Unset):
@@ -1868,6 +1879,7 @@ class MergedPluginOptions:
             instance_metrics_poll_interval_minutes=instance_metrics_poll_interval_minutes,
             billing_source=billing_source,
             bill_inactive_instances=bill_inactive_instances,
+            bill_flavor_gpus=bill_flavor_gpus,
             deployment_mode=deployment_mode,
             flavors_regex=flavors_regex,
             openstack_offering_uuid_list=openstack_offering_uuid_list,

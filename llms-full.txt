@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.17.dev.20261230113024
+# Version: 8.1.5-rc.17.dev.20261230143710
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -10622,6 +10622,46 @@ Summary: Read an instance's metrics now
 Description: Refused while the last read, or the last one asked for, is less than five minutes old.
 Path parameters:
   - uuid — UUID of the instance or volume resource.
+
+============================================================
+## marketplace-openstack-offering-pci-aliases  (module: waldur_api_client.api.marketplace_openstack_offering_pci_aliases)
+============================================================
+
+### marketplace_openstack_offering_pci_aliases_retrieve
+GET /api/marketplace-openstack-offering-pci-aliases/{uuid}/
+Summary: List the GPU models of an offering's cloud
+Description: PCI device aliases requested by the flavors of the cloud behind an OpenStack tenant offering, for the offering's provider.
+Path parameters:
+  - uuid
+
+============================================================
+## marketplace-openstack-server-usages  (module: waldur_api_client.api.marketplace_openstack_server_usages)
+============================================================
+
+### marketplace_openstack_server_usages_list
+GET /api/marketplace-openstack-server-usages/
+Query parameters (5):
+  - billing_period_month — Billing period month
+  - billing_period_year — Billing period year
+  - component_type — Component type
+  - plan_uuid — Plan UUID
+  - resource_uuid — Resource UUID
+
+### marketplace_openstack_server_usages_count
+HEAD /api/marketplace-openstack-server-usages/
+Summary: Get number of items in the collection matching the request parameters
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (5):
+  - billing_period_month — Billing period month
+  - billing_period_year — Billing period year
+  - component_type — Component type
+  - plan_uuid — Plan UUID
+  - resource_uuid — Resource UUID
+
+### marketplace_openstack_server_usages_retrieve
+GET /api/marketplace-openstack-server-usages/{uuid}/
+Path parameters:
+  - uuid
 
 ============================================================
 ## marketplace-orders  (module: waldur_api_client.api.marketplace_orders)

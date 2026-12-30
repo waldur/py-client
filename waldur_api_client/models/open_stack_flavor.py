@@ -1,11 +1,15 @@
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar, Union
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.open_stack_flavor_pci_aliases import OpenStackFlavorPciAliases
+
 
 T = TypeVar("T", bound="OpenStackFlavor")
 
@@ -21,6 +25,7 @@ class OpenStackFlavor:
         cores (Union[Unset, int]): Number of cores in a VM
         ram (Union[Unset, int]): Memory size in MiB
         disk (Union[Unset, int]): Root disk size in MiB
+        pci_aliases (Union[Unset, OpenStackFlavorPciAliases]): Number of PCI devices, such as GPUs, by alias.
         backend_id (Union[Unset, str]):
         display_name (Union[Unset, str]):
     """
@@ -32,6 +37,7 @@ class OpenStackFlavor:
     cores: Union[Unset, int] = UNSET
     ram: Union[Unset, int] = UNSET
     disk: Union[Unset, int] = UNSET
+    pci_aliases: Union[Unset, "OpenStackFlavorPciAliases"] = UNSET
     backend_id: Union[Unset, str] = UNSET
     display_name: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -52,6 +58,10 @@ class OpenStackFlavor:
         ram = self.ram
 
         disk = self.disk
+
+        pci_aliases: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.pci_aliases, Unset):
+            pci_aliases = self.pci_aliases.to_dict()
 
         backend_id = self.backend_id
 
@@ -74,6 +84,8 @@ class OpenStackFlavor:
             field_dict["ram"] = ram
         if disk is not UNSET:
             field_dict["disk"] = disk
+        if pci_aliases is not UNSET:
+            field_dict["pci_aliases"] = pci_aliases
         if backend_id is not UNSET:
             field_dict["backend_id"] = backend_id
         if display_name is not UNSET:
@@ -83,6 +95,8 @@ class OpenStackFlavor:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.open_stack_flavor_pci_aliases import OpenStackFlavorPciAliases
+
         d = dict(src_dict)
         url = d.pop("url", UNSET)
 
@@ -103,6 +117,13 @@ class OpenStackFlavor:
 
         disk = d.pop("disk", UNSET)
 
+        _pci_aliases = d.pop("pci_aliases", UNSET)
+        pci_aliases: Union[Unset, OpenStackFlavorPciAliases]
+        if isinstance(_pci_aliases, Unset):
+            pci_aliases = UNSET
+        else:
+            pci_aliases = OpenStackFlavorPciAliases.from_dict(_pci_aliases)
+
         backend_id = d.pop("backend_id", UNSET)
 
         display_name = d.pop("display_name", UNSET)
@@ -115,6 +136,7 @@ class OpenStackFlavor:
             cores=cores,
             ram=ram,
             disk=disk,
+            pci_aliases=pci_aliases,
             backend_id=backend_id,
             display_name=display_name,
         )
