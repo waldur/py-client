@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.17.dev.20261230143710
+# Version: 8.1.5-rc.18.dev.20261230191313
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -26695,11 +26695,12 @@ Path parameters:
 ### proposal_protected_calls_notification_preview_retrieve
 GET /api/proposal-protected-calls/{uuid}/notification_preview/
 Summary: Preview a mail of the call
-Description: The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure ...
+Description: The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is nam...
 Path parameters:
   - uuid
-Query parameters (7):
+Query parameters (8):
   - days_before
+  - event — The event of a mail sent without a rule, as the workflow description names it in `always_sent`. Tells apart the mails that share a mail type; `mail_type` and `variant` choose among those one event sends.
   - mail_type
   - recipient
   - round — A round of the call whose schedule gives the example deadline; the latest round by default.

@@ -16,6 +16,7 @@ def _get_kwargs(
     uuid: UUID,
     *,
     days_before: Union[Unset, int] = UNSET,
+    event: Union[Unset, str] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
@@ -26,6 +27,8 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["days_before"] = days_before
+
+    params["event"] = event
 
     params["mail_type"] = mail_type
 
@@ -87,6 +90,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     days_before: Union[Unset, int] = UNSET,
+    event: Union[Unset, str] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
@@ -96,14 +100,15 @@ def sync_detailed(
 ) -> Response[NotificationPreview]:
     """Preview a mail of the call
 
-     The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send,
-    rendered with the real templates and the call's own wording, on a synthetic proposal of the call:
-    subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who
-    configure the call, staff and support.
+     The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or
+    a mail type would send, rendered with the real templates and the call's own wording, on a synthetic
+    proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named.
+    For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
         days_before (Union[Unset, int]):
+        event (Union[Unset, str]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
         round_ (Union[Unset, UUID]):
@@ -122,6 +127,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         uuid=uuid,
         days_before=days_before,
+        event=event,
         mail_type=mail_type,
         recipient=recipient,
         round_=round_,
@@ -142,6 +148,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     days_before: Union[Unset, int] = UNSET,
+    event: Union[Unset, str] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
@@ -151,14 +158,15 @@ def sync(
 ) -> NotificationPreview:
     """Preview a mail of the call
 
-     The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send,
-    rendered with the real templates and the call's own wording, on a synthetic proposal of the call:
-    subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who
-    configure the call, staff and support.
+     The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or
+    a mail type would send, rendered with the real templates and the call's own wording, on a synthetic
+    proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named.
+    For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
         days_before (Union[Unset, int]):
+        event (Union[Unset, str]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
         round_ (Union[Unset, UUID]):
@@ -178,6 +186,7 @@ def sync(
         uuid=uuid,
         client=client,
         days_before=days_before,
+        event=event,
         mail_type=mail_type,
         recipient=recipient,
         round_=round_,
@@ -192,6 +201,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     days_before: Union[Unset, int] = UNSET,
+    event: Union[Unset, str] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
@@ -201,14 +211,15 @@ async def asyncio_detailed(
 ) -> Response[NotificationPreview]:
     """Preview a mail of the call
 
-     The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send,
-    rendered with the real templates and the call's own wording, on a synthetic proposal of the call:
-    subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who
-    configure the call, staff and support.
+     The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or
+    a mail type would send, rendered with the real templates and the call's own wording, on a synthetic
+    proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named.
+    For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
         days_before (Union[Unset, int]):
+        event (Union[Unset, str]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
         round_ (Union[Unset, UUID]):
@@ -227,6 +238,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         uuid=uuid,
         days_before=days_before,
+        event=event,
         mail_type=mail_type,
         recipient=recipient,
         round_=round_,
@@ -245,6 +257,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     days_before: Union[Unset, int] = UNSET,
+    event: Union[Unset, str] = UNSET,
     mail_type: Union[Unset, str] = UNSET,
     recipient: Union[Unset, RecipientEnum] = UNSET,
     round_: Union[Unset, UUID] = UNSET,
@@ -254,14 +267,15 @@ async def asyncio(
 ) -> NotificationPreview:
     """Preview a mail of the call
 
-     The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send,
-    rendered with the real templates and the call's own wording, on a synthetic proposal of the call:
-    subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who
-    configure the call, staff and support.
+     The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or
+    a mail type would send, rendered with the real templates and the call's own wording, on a synthetic
+    proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named.
+    For those who configure the call, staff and support.
 
     Args:
         uuid (UUID):
         days_before (Union[Unset, int]):
+        event (Union[Unset, str]):
         mail_type (Union[Unset, str]):
         recipient (Union[Unset, RecipientEnum]):
         round_ (Union[Unset, UUID]):
@@ -282,6 +296,7 @@ async def asyncio(
             uuid=uuid,
             client=client,
             days_before=days_before,
+            event=event,
             mail_type=mail_type,
             recipient=recipient,
             round_=round_,

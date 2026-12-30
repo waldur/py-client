@@ -24,6 +24,9 @@ class NotificationPreviewDraftRequest:
         days_before (Union[Unset, int]):
         mail_type (Union[Unset, str]):
         variant (Union[Unset, str]):
+        event (Union[Unset, str]): The event of a mail sent without a rule, as the workflow description names it in
+            `always_sent`. Tells apart the mails that share a mail type; `mail_type` and `variant` choose among those one
+            event sends.
         round_ (Union[None, UUID, Unset]): A round of the call whose schedule gives the example deadline; the latest
             round by default.
         for_step (Union[Unset, bool]): Whether the draft is the step's own wording, not the call's. Default: False.
@@ -38,6 +41,7 @@ class NotificationPreviewDraftRequest:
     days_before: Union[Unset, int] = UNSET
     mail_type: Union[Unset, str] = UNSET
     variant: Union[Unset, str] = UNSET
+    event: Union[Unset, str] = UNSET
     round_: Union[None, UUID, Unset] = UNSET
     for_step: Union[Unset, bool] = False
     body_html: Union[Unset, str] = ""
@@ -63,6 +67,8 @@ class NotificationPreviewDraftRequest:
         mail_type = self.mail_type
 
         variant = self.variant
+
+        event = self.event
 
         round_: Union[None, Unset, str]
         if isinstance(self.round_, Unset):
@@ -96,6 +102,8 @@ class NotificationPreviewDraftRequest:
             field_dict["mail_type"] = mail_type
         if variant is not UNSET:
             field_dict["variant"] = variant
+        if event is not UNSET:
+            field_dict["event"] = event
         if round_ is not UNSET:
             field_dict["round"] = round_
         if for_step is not UNSET:
@@ -134,6 +142,8 @@ class NotificationPreviewDraftRequest:
 
         variant = d.pop("variant", UNSET)
 
+        event = d.pop("event", UNSET)
+
         def _parse_round_(data: object) -> Union[None, UUID, Unset]:
             if data is None:
                 return data
@@ -164,6 +174,7 @@ class NotificationPreviewDraftRequest:
             days_before=days_before,
             mail_type=mail_type,
             variant=variant,
+            event=event,
             round_=round_,
             for_step=for_step,
             body_html=body_html,

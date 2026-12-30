@@ -4067,7 +4067,7 @@ Module: `waldur_api_client.api.proposal_protected_calls`
 - `proposal_protected_calls_notification_overrides_update` PUT `/api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_notification_overrides_partial_update` PATCH `/api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/` (path: obj_uuid, uuid | request body)
 - `proposal_protected_calls_notification_overrides_destroy` DELETE `/api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/` (path: obj_uuid, uuid)
-- `proposal_protected_calls_notification_preview_retrieve` GET `/api/proposal-protected-calls/{uuid}/notification_preview/` — Preview a mail of the call (path: uuid | 7 query params)
+- `proposal_protected_calls_notification_preview_retrieve` GET `/api/proposal-protected-calls/{uuid}/notification_preview/` — Preview a mail of the call (path: uuid | 8 query params)
 - `proposal_protected_calls_notification_preview_draft` POST `/api/proposal-protected-calls/{uuid}/notification_preview_draft/` — Preview a draft of the call's wording of a mail (path: uuid | request body)
 - `proposal_protected_calls_notification_preview_send` POST `/api/proposal-protected-calls/{uuid}/notification_preview_send/` — Mail a preview of a mail of the call to oneself (path: uuid | request body)
 - `proposal_protected_calls_notification_settings_list` GET `/api/proposal-protected-calls/{uuid}/notification_settings/` — Every mail the call may switch off, and whether it is sent (path: uuid)
