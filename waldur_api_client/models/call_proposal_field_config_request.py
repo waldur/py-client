@@ -1,5 +1,5 @@
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,6 +7,10 @@ from attrs import field as _attrs_field
 from ..models.proposal_field_state_enum import ProposalFieldStateEnum
 from ..models.supporting_documentation_types_enum import SupportingDocumentationTypesEnum
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.proposal_field_labels_request import ProposalFieldLabelsRequest
+
 
 T = TypeVar("T", bound="CallProposalFieldConfigRequest")
 
@@ -27,6 +31,7 @@ class CallProposalFieldConfigRequest:
         supporting_documents_max_pdf_pages (Union[None, Unset, int]): How many pages a supporting document in PDF may
             have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other
             formats are not counted.
+        labels (Union[Unset, ProposalFieldLabelsRequest]):
     """
 
     field_project_summary: Union[Unset, ProposalFieldStateEnum] = UNSET
@@ -37,6 +42,7 @@ class CallProposalFieldConfigRequest:
     minimum_supporting_documents: Union[Unset, int] = UNSET
     supporting_documentation_types: Union[Unset, list[SupportingDocumentationTypesEnum]] = UNSET
     supporting_documents_max_pdf_pages: Union[None, Unset, int] = UNSET
+    labels: Union[Unset, "ProposalFieldLabelsRequest"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -75,6 +81,10 @@ class CallProposalFieldConfigRequest:
         else:
             supporting_documents_max_pdf_pages = self.supporting_documents_max_pdf_pages
 
+        labels: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.labels, Unset):
+            labels = self.labels.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -94,11 +104,15 @@ class CallProposalFieldConfigRequest:
             field_dict["supporting_documentation_types"] = supporting_documentation_types
         if supporting_documents_max_pdf_pages is not UNSET:
             field_dict["supporting_documents_max_pdf_pages"] = supporting_documents_max_pdf_pages
+        if labels is not UNSET:
+            field_dict["labels"] = labels
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.proposal_field_labels_request import ProposalFieldLabelsRequest
+
         d = dict(src_dict)
         _field_project_summary = d.pop("field_project_summary", UNSET)
         field_project_summary: Union[Unset, ProposalFieldStateEnum]
@@ -157,6 +171,13 @@ class CallProposalFieldConfigRequest:
             d.pop("supporting_documents_max_pdf_pages", UNSET)
         )
 
+        _labels = d.pop("labels", UNSET)
+        labels: Union[Unset, ProposalFieldLabelsRequest]
+        if isinstance(_labels, Unset):
+            labels = UNSET
+        else:
+            labels = ProposalFieldLabelsRequest.from_dict(_labels)
+
         call_proposal_field_config_request = cls(
             field_project_summary=field_project_summary,
             field_description=field_description,
@@ -166,6 +187,7 @@ class CallProposalFieldConfigRequest:
             minimum_supporting_documents=minimum_supporting_documents,
             supporting_documentation_types=supporting_documentation_types,
             supporting_documents_max_pdf_pages=supporting_documents_max_pdf_pages,
+            labels=labels,
         )
 
         call_proposal_field_config_request.additional_properties = d

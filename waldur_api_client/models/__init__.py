@@ -3234,6 +3234,8 @@ from .proposal_documentation_request_form import ProposalDocumentationRequestFor
 from .proposal_documentation_request_multipart import ProposalDocumentationRequestMultipart
 from .proposal_feedback_request import ProposalFeedbackRequest
 from .proposal_field_enum import ProposalFieldEnum
+from .proposal_field_labels import ProposalFieldLabels
+from .proposal_field_labels_request import ProposalFieldLabelsRequest
 from .proposal_field_metadata import ProposalFieldMetadata
 from .proposal_field_state_enum import ProposalFieldStateEnum
 from .proposal_o_enum import ProposalOEnum
@@ -7774,6 +7776,8 @@ __all__ = (
     "ProposalDocumentationRequestMultipart",
     "ProposalFeedbackRequest",
     "ProposalFieldEnum",
+    "ProposalFieldLabels",
+    "ProposalFieldLabelsRequest",
     "ProposalFieldMetadata",
     "ProposalFieldStateEnum",
     "ProposalOEnum",
