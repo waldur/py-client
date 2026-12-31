@@ -61,8 +61,7 @@ def sync_detailed(
     """Recover a soft-deleted resource project
 
      Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores
-    the team members captured at soft-delete time, or sends them new invitations. Pass
-    ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+    the team members captured at soft-delete time, or sends them new invitations.
 
     Args:
         uuid (UUID):
@@ -97,8 +96,7 @@ def sync(
     """Recover a soft-deleted resource project
 
      Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores
-    the team members captured at soft-delete time, or sends them new invitations. Pass
-    ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+    the team members captured at soft-delete time, or sends them new invitations.
 
     Args:
         uuid (UUID):
@@ -128,8 +126,7 @@ async def asyncio_detailed(
     """Recover a soft-deleted resource project
 
      Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores
-    the team members captured at soft-delete time, or sends them new invitations. Pass
-    ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+    the team members captured at soft-delete time, or sends them new invitations.
 
     Args:
         uuid (UUID):
@@ -162,8 +159,7 @@ async def asyncio(
     """Recover a soft-deleted resource project
 
      Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores
-    the team members captured at soft-delete time, or sends them new invitations. Pass
-    ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+    the team members captured at soft-delete time, or sends them new invitations.
 
     Args:
         uuid (UUID):

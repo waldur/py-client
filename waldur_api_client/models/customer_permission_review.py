@@ -1,11 +1,15 @@
 import datetime
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
+
+if TYPE_CHECKING:
+    from ..models.reviewed_member import ReviewedMember
+
 
 T = TypeVar("T", bound="CustomerPermissionReview")
 
@@ -21,6 +25,8 @@ class CustomerPermissionReview:
         is_pending (bool):
         created (datetime.datetime):
         closed (Union[None, datetime.datetime]):
+        confirmed_members (list['ReviewedMember']): Who was on the team when the review was completed.
+        removed_members (list['ReviewedMember']): Who lost their role while the review was open.
         customer_uuid (UUID):
         customer_name (str):
     """
@@ -32,6 +38,8 @@ class CustomerPermissionReview:
     is_pending: bool
     created: datetime.datetime
     closed: Union[None, datetime.datetime]
+    confirmed_members: list["ReviewedMember"]
+    removed_members: list["ReviewedMember"]
     customer_uuid: UUID
     customer_name: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -60,6 +68,16 @@ class CustomerPermissionReview:
         else:
             closed = self.closed
 
+        confirmed_members = []
+        for confirmed_members_item_data in self.confirmed_members:
+            confirmed_members_item = confirmed_members_item_data.to_dict()
+            confirmed_members.append(confirmed_members_item)
+
+        removed_members = []
+        for removed_members_item_data in self.removed_members:
+            removed_members_item = removed_members_item_data.to_dict()
+            removed_members.append(removed_members_item)
+
         customer_uuid = str(self.customer_uuid)
 
         customer_name = self.customer_name
@@ -75,6 +93,8 @@ class CustomerPermissionReview:
                 "is_pending": is_pending,
                 "created": created,
                 "closed": closed,
+                "confirmed_members": confirmed_members,
+                "removed_members": removed_members,
                 "customer_uuid": customer_uuid,
                 "customer_name": customer_name,
             }
@@ -84,6 +104,8 @@ class CustomerPermissionReview:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.reviewed_member import ReviewedMember
+
         d = dict(src_dict)
         url = d.pop("url")
 
@@ -130,6 +152,20 @@ class CustomerPermissionReview:
 
         closed = _parse_closed(d.pop("closed"))
 
+        confirmed_members = []
+        _confirmed_members = d.pop("confirmed_members")
+        for confirmed_members_item_data in _confirmed_members:
+            confirmed_members_item = ReviewedMember.from_dict(confirmed_members_item_data)
+
+            confirmed_members.append(confirmed_members_item)
+
+        removed_members = []
+        _removed_members = d.pop("removed_members")
+        for removed_members_item_data in _removed_members:
+            removed_members_item = ReviewedMember.from_dict(removed_members_item_data)
+
+            removed_members.append(removed_members_item)
+
         customer_uuid = UUID(d.pop("customer_uuid"))
 
         customer_name = d.pop("customer_name")
@@ -142,6 +178,8 @@ class CustomerPermissionReview:
             is_pending=is_pending,
             created=created,
             closed=closed,
+            confirmed_members=confirmed_members,
+            removed_members=removed_members,
             customer_uuid=customer_uuid,
             customer_name=customer_name,
         )

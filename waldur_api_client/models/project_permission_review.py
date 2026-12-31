@@ -1,11 +1,15 @@
 import datetime
 from collections.abc import Mapping as _Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
+
+if TYPE_CHECKING:
+    from ..models.reviewed_member import ReviewedMember
+
 
 T = TypeVar("T", bound="ProjectPermissionReview")
 
@@ -21,8 +25,13 @@ class ProjectPermissionReview:
         is_pending (bool):
         created (datetime.datetime):
         closed (Union[None, datetime.datetime]):
+        confirmed_members (list['ReviewedMember']): Who was on the team when the review was completed.
+        removed_members (list['ReviewedMember']): Who lost their role while the review was open.
         project_uuid (UUID):
         project_name (str):
+        is_overdue (bool): Still pending a month after it opened. From then on it also reaches the people in the
+            organization who may remove members.
+        show_popup (bool): Whether the organization shows the review as a pop-up.
     """
 
     url: str
@@ -32,8 +41,12 @@ class ProjectPermissionReview:
     is_pending: bool
     created: datetime.datetime
     closed: Union[None, datetime.datetime]
+    confirmed_members: list["ReviewedMember"]
+    removed_members: list["ReviewedMember"]
     project_uuid: UUID
     project_name: str
+    is_overdue: bool
+    show_popup: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,9 +73,23 @@ class ProjectPermissionReview:
         else:
             closed = self.closed
 
+        confirmed_members = []
+        for confirmed_members_item_data in self.confirmed_members:
+            confirmed_members_item = confirmed_members_item_data.to_dict()
+            confirmed_members.append(confirmed_members_item)
+
+        removed_members = []
+        for removed_members_item_data in self.removed_members:
+            removed_members_item = removed_members_item_data.to_dict()
+            removed_members.append(removed_members_item)
+
         project_uuid = str(self.project_uuid)
 
         project_name = self.project_name
+
+        is_overdue = self.is_overdue
+
+        show_popup = self.show_popup
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -75,8 +102,12 @@ class ProjectPermissionReview:
                 "is_pending": is_pending,
                 "created": created,
                 "closed": closed,
+                "confirmed_members": confirmed_members,
+                "removed_members": removed_members,
                 "project_uuid": project_uuid,
                 "project_name": project_name,
+                "is_overdue": is_overdue,
+                "show_popup": show_popup,
             }
         )
 
@@ -84,6 +115,8 @@ class ProjectPermissionReview:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.reviewed_member import ReviewedMember
+
         d = dict(src_dict)
         url = d.pop("url")
 
@@ -130,9 +163,27 @@ class ProjectPermissionReview:
 
         closed = _parse_closed(d.pop("closed"))
 
+        confirmed_members = []
+        _confirmed_members = d.pop("confirmed_members")
+        for confirmed_members_item_data in _confirmed_members:
+            confirmed_members_item = ReviewedMember.from_dict(confirmed_members_item_data)
+
+            confirmed_members.append(confirmed_members_item)
+
+        removed_members = []
+        _removed_members = d.pop("removed_members")
+        for removed_members_item_data in _removed_members:
+            removed_members_item = ReviewedMember.from_dict(removed_members_item_data)
+
+            removed_members.append(removed_members_item)
+
         project_uuid = UUID(d.pop("project_uuid"))
 
         project_name = d.pop("project_name")
+
+        is_overdue = d.pop("is_overdue")
+
+        show_popup = d.pop("show_popup")
 
         project_permission_review = cls(
             url=url,
@@ -142,8 +193,12 @@ class ProjectPermissionReview:
             is_pending=is_pending,
             created=created,
             closed=closed,
+            confirmed_members=confirmed_members,
+            removed_members=removed_members,
             project_uuid=project_uuid,
             project_name=project_name,
+            is_overdue=is_overdue,
+            show_popup=show_popup,
         )
 
         project_permission_review.additional_properties = d

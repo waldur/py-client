@@ -44,7 +44,8 @@ def sync_detailed(
 ) -> Response[Any]:
     """Cancel an invitation
 
-     Cancels a pending or planned (pending_project) invitation.
+     Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its
+    applicant cannot cancel an invitation to its team that a call manager or staff sent.
 
     Args:
         uuid (UUID):
@@ -75,7 +76,8 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """Cancel an invitation
 
-     Cancels a pending or planned (pending_project) invitation.
+     Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its
+    applicant cannot cancel an invitation to its team that a call manager or staff sent.
 
     Args:
         uuid (UUID):

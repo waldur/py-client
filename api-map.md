@@ -713,6 +713,7 @@ Module: `waldur_api_client.api.customers`
 - `customers_history_at_retrieve` GET `/api/customers/{uuid}/history/at/` — Get object state at a specific timestamp (path: uuid | 1 query param)
 - `customers_list_users_list` GET `/api/customers/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
 - `customers_list_users_count` HEAD `/api/customers/{uuid}/list_users/` — List users and their roles in a scope (path: uuid | 11 query params)
+- `customers_membership_review` POST `/api/customers/{uuid}/membership-review/` — Update membership review settings (path: uuid | request body)
 - `customers_project_digest_config_retrieve` GET `/api/customers/{uuid}/project-digest-config/` — Get project digest configuration (path: uuid)
 - `customers_project_digest_config_preview` POST `/api/customers/{uuid}/project-digest-config/preview/` — Preview digest for a project (path: uuid | request body)
 - `customers_project_digest_config_send_test` POST `/api/customers/{uuid}/project-digest-config/send-test/` — Send a test digest email (path: uuid)
@@ -3769,8 +3770,8 @@ Module: `waldur_api_client.api.project_end_date_change_requests`
 ## project-permissions-reviews
 Module: `waldur_api_client.api.project_permissions_reviews`
 
-- `project_permissions_reviews_list` GET `/api/project-permissions-reviews/` (5 query params)
-- `project_permissions_reviews_count` HEAD `/api/project-permissions-reviews/` — Get number of items in the collection matching the request parameters (5 query params)
+- `project_permissions_reviews_list` GET `/api/project-permissions-reviews/` (6 query params)
+- `project_permissions_reviews_count` HEAD `/api/project-permissions-reviews/` — Get number of items in the collection matching the request parameters (6 query params)
 - `project_permissions_reviews_retrieve` GET `/api/project-permissions-reviews/{uuid}/` (path: uuid)
 - `project_permissions_reviews_close` POST `/api/project-permissions-reviews/{uuid}/close/` — Close project permission review (path: uuid)
 

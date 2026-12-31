@@ -901,6 +901,8 @@ from .customer_mapping_input_request import CustomerMappingInputRequest
 from .customer_mapping_suggestion import CustomerMappingSuggestion
 from .customer_member_count import CustomerMemberCount
 from .customer_member_summary import CustomerMemberSummary
+from .customer_membership_review import CustomerMembershipReview
+from .customer_membership_review_request import CustomerMembershipReviewRequest
 from .customer_oecd_code_stats import CustomerOecdCodeStats
 from .customer_order_auto_approval import CustomerOrderAutoApproval
 from .customer_order_auto_approval_request import CustomerOrderAutoApprovalRequest
@@ -3820,6 +3822,7 @@ from .review_scale import ReviewScale
 from .review_score_aggregation_enum import ReviewScoreAggregationEnum
 from .review_submit_request import ReviewSubmitRequest
 from .review_submit_request_criteria_scores import ReviewSubmitRequestCriteriaScores
+from .reviewed_member import ReviewedMember
 from .reviewer_affiliation import ReviewerAffiliation
 from .reviewer_affiliation_request import ReviewerAffiliationRequest
 from .reviewer_bid import ReviewerBid
@@ -5565,6 +5568,8 @@ __all__ = (
     "CustomerMappingInputRequest",
     "CustomerMappingSuggestion",
     "CustomerMemberCount",
+    "CustomerMembershipReview",
+    "CustomerMembershipReviewRequest",
     "CustomerMemberSummary",
     "CustomerOecdCodeStats",
     "CustomerOrderAutoApproval",
@@ -8334,6 +8339,7 @@ __all__ = (
     "ReturnContributionRequest",
     "ReviewCommentRequest",
     "ReviewCriterion",
+    "ReviewedMember",
     "ReviewerAffiliation",
     "ReviewerAffiliationRequest",
     "ReviewerBid",

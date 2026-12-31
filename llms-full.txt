@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.18.dev.20261230191313
+# Version: 8.1.5-rc.18.dev.20261231201446
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -4089,6 +4089,14 @@ Query parameters (11):
   - user_slug — User slug
   - user_url — User URL
   - username — User username
+
+### customers_membership_review
+POST /api/customers/{uuid}/membership-review/
+Summary: Update membership review settings
+Description: Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+Path parameters:
+  - uuid
+Request body: yes
 
 ### customers_project_digest_config_retrieve
 GET /api/customers/{uuid}/project-digest-config/
@@ -14638,7 +14646,7 @@ Query parameters (11):
 ### marketplace_resource_projects_recover
 POST /api/marketplace-resource-projects/{uuid}/recover/
 Summary: Recover a soft-deleted resource project
-Description: Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+Description: Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 Path parameters:
   - uuid
 Request body: yes
@@ -23970,7 +23978,8 @@ Request body: yes
 
 ### project_permissions_reviews_list
 GET /api/project-permissions-reviews/
-Query parameters (5):
+Query parameters (6):
+  - assigned_to_me — Only the reviews that ask the current user
   - closed
   - is_pending — Is pending
   - o — Ordering
@@ -23981,7 +23990,8 @@ Query parameters (5):
 HEAD /api/project-permissions-reviews/
 Summary: Get number of items in the collection matching the request parameters
 Description: Get number of items in the collection matching the request parameters.
-Query parameters (5):
+Query parameters (6):
+  - assigned_to_me — Only the reviews that ask the current user
   - closed
   - is_pending — Is pending
   - o — Ordering
@@ -32115,7 +32125,7 @@ Request body: yes
 ### user_invitations_cancel
 POST /api/user-invitations/{uuid}/cancel/
 Summary: Cancel an invitation
-Description: Cancels a pending or planned (pending_project) invitation.
+Description: Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its applicant cannot cancel an invitation to its team that a call manager or staff sent.
 Path parameters:
   - uuid
 

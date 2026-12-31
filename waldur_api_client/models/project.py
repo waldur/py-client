@@ -59,6 +59,10 @@ class Project:
         oecd_fos_2007_code (Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]):
         oecd_fos_2007_label (Union[Unset, str]): Human-readable label for the OECD FOS 2007 classification code
         is_industry (Union[Unset, bool]):
+        membership_review_enabled (Union[None, Unset, bool]): Review project members every quarter. Empty follows the
+            organization.
+        customer_membership_review_enabled (Union[Unset, bool]): The organization's setting, followed while the
+            project's own is empty.
         image (Union[None, Unset, str]):
         max_service_accounts (Union[None, Unset, int]): Maximum number of service accounts allowed
         kind (Union[Unset, ProjectKindEnum]):
@@ -130,6 +134,8 @@ class Project:
     oecd_fos_2007_code: Union[BlankEnum, None, OecdFos2007CodeEnum, Unset] = UNSET
     oecd_fos_2007_label: Union[Unset, str] = UNSET
     is_industry: Union[Unset, bool] = UNSET
+    membership_review_enabled: Union[None, Unset, bool] = UNSET
+    customer_membership_review_enabled: Union[Unset, bool] = UNSET
     image: Union[None, Unset, str] = UNSET
     max_service_accounts: Union[None, Unset, int] = UNSET
     kind: Union[Unset, ProjectKindEnum] = UNSET
@@ -272,6 +278,14 @@ class Project:
         oecd_fos_2007_label = self.oecd_fos_2007_label
 
         is_industry = self.is_industry
+
+        membership_review_enabled: Union[None, Unset, bool]
+        if isinstance(self.membership_review_enabled, Unset):
+            membership_review_enabled = UNSET
+        else:
+            membership_review_enabled = self.membership_review_enabled
+
+        customer_membership_review_enabled = self.customer_membership_review_enabled
 
         image: Union[None, Unset, str]
         if isinstance(self.image, Unset):
@@ -485,6 +499,10 @@ class Project:
             field_dict["oecd_fos_2007_label"] = oecd_fos_2007_label
         if is_industry is not UNSET:
             field_dict["is_industry"] = is_industry
+        if membership_review_enabled is not UNSET:
+            field_dict["membership_review_enabled"] = membership_review_enabled
+        if customer_membership_review_enabled is not UNSET:
+            field_dict["customer_membership_review_enabled"] = customer_membership_review_enabled
         if image is not UNSET:
             field_dict["image"] = image
         if max_service_accounts is not UNSET:
@@ -740,6 +758,17 @@ class Project:
         oecd_fos_2007_label = d.pop("oecd_fos_2007_label", UNSET)
 
         is_industry = d.pop("is_industry", UNSET)
+
+        def _parse_membership_review_enabled(data: object) -> Union[None, Unset, bool]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, bool], data)
+
+        membership_review_enabled = _parse_membership_review_enabled(d.pop("membership_review_enabled", UNSET))
+
+        customer_membership_review_enabled = d.pop("customer_membership_review_enabled", UNSET)
 
         def _parse_image(data: object) -> Union[None, Unset, str]:
             if data is None:
@@ -1005,6 +1034,8 @@ class Project:
             oecd_fos_2007_code=oecd_fos_2007_code,
             oecd_fos_2007_label=oecd_fos_2007_label,
             is_industry=is_industry,
+            membership_review_enabled=membership_review_enabled,
+            customer_membership_review_enabled=customer_membership_review_enabled,
             image=image,
             max_service_accounts=max_service_accounts,
             kind=kind,

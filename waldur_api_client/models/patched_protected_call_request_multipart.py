@@ -60,7 +60,6 @@ class PatchedProtectedCallRequestMultipart:
         project_name_template (Union[None, Unset, str]): Name given to the project an accepted proposal creates.
             Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start},
             {round_slug}, {org_slug}, {year}. Empty means {call_prefix} - {round_start} - {proposal_name}.
-        created_by (Union[None, Unset, str]):
         reference_code (Union[Unset, str]):
         compliance_checklist (Union[None, UUID, Unset]): Compliance checklist that proposals must complete before
             submission
@@ -156,7 +155,6 @@ class PatchedProtectedCallRequestMultipart:
     resource_template_selection_mode: Union[Unset, ResourceTemplateSelectionModeEnum] = UNSET
     single_proposal_manager: Union[Unset, bool] = UNSET
     project_name_template: Union[None, Unset, str] = UNSET
-    created_by: Union[None, Unset, str] = UNSET
     reference_code: Union[Unset, str] = UNSET
     compliance_checklist: Union[None, UUID, Unset] = UNSET
     panel_chair: Union[None, UUID, Unset] = UNSET
@@ -261,12 +259,6 @@ class PatchedProtectedCallRequestMultipart:
             project_name_template = UNSET
         else:
             project_name_template = self.project_name_template
-
-        created_by: Union[None, Unset, str]
-        if isinstance(self.created_by, Unset):
-            created_by = UNSET
-        else:
-            created_by = self.created_by
 
         reference_code = self.reference_code
 
@@ -477,8 +469,6 @@ class PatchedProtectedCallRequestMultipart:
             field_dict["single_proposal_manager"] = single_proposal_manager
         if project_name_template is not UNSET:
             field_dict["project_name_template"] = project_name_template
-        if created_by is not UNSET:
-            field_dict["created_by"] = created_by
         if reference_code is not UNSET:
             field_dict["reference_code"] = reference_code
         if compliance_checklist is not UNSET:
@@ -650,12 +640,6 @@ class PatchedProtectedCallRequestMultipart:
                 files.append(("project_name_template", (None, str(self.project_name_template).encode(), "text/plain")))
             else:
                 files.append(("project_name_template", (None, str(self.project_name_template).encode(), "text/plain")))
-
-        if not isinstance(self.created_by, Unset):
-            if isinstance(self.created_by, str):
-                files.append(("created_by", (None, str(self.created_by).encode(), "text/plain")))
-            else:
-                files.append(("created_by", (None, str(self.created_by).encode(), "text/plain")))
 
         if not isinstance(self.reference_code, Unset):
             files.append(("reference_code", (None, str(self.reference_code).encode(), "text/plain")))
@@ -988,15 +972,6 @@ class PatchedProtectedCallRequestMultipart:
 
         project_name_template = _parse_project_name_template(d.pop("project_name_template", UNSET))
 
-        def _parse_created_by(data: object) -> Union[None, Unset, str]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(Union[None, Unset, str], data)
-
-        created_by = _parse_created_by(d.pop("created_by", UNSET))
-
         reference_code = d.pop("reference_code", UNSET)
 
         def _parse_compliance_checklist(data: object) -> Union[None, UUID, Unset]:
@@ -1260,7 +1235,6 @@ class PatchedProtectedCallRequestMultipart:
             resource_template_selection_mode=resource_template_selection_mode,
             single_proposal_manager=single_proposal_manager,
             project_name_template=project_name_template,
-            created_by=created_by,
             reference_code=reference_code,
             compliance_checklist=compliance_checklist,
             panel_chair=panel_chair,

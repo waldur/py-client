@@ -15,6 +15,7 @@ from ...utils import parse_link_header
 
 def _get_kwargs(
     *,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -24,6 +25,8 @@ def _get_kwargs(
     reviewer_uuid: Union[Unset, UUID] = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
+
+    params["assigned_to_me"] = assigned_to_me
 
     json_closed: Union[Unset, str] = UNSET
     if not isinstance(closed, Unset):
@@ -97,6 +100,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -107,6 +111,7 @@ def sync_detailed(
 ) -> Response[list["ProjectPermissionReview"]]:
     """
     Args:
+        assigned_to_me (Union[Unset, bool]):
         closed (Union[Unset, datetime.datetime]):
         is_pending (Union[Unset, bool]):
         o (Union[Unset, list[CustomerPermissionReviewOEnum]]):
@@ -124,6 +129,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        assigned_to_me=assigned_to_me,
         closed=closed,
         is_pending=is_pending,
         o=o,
@@ -143,6 +149,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -153,6 +160,7 @@ def sync(
 ) -> list["ProjectPermissionReview"]:
     """
     Args:
+        assigned_to_me (Union[Unset, bool]):
         closed (Union[Unset, datetime.datetime]):
         is_pending (Union[Unset, bool]):
         o (Union[Unset, list[CustomerPermissionReviewOEnum]]):
@@ -171,6 +179,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        assigned_to_me=assigned_to_me,
         closed=closed,
         is_pending=is_pending,
         o=o,
@@ -184,6 +193,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -194,6 +204,7 @@ async def asyncio_detailed(
 ) -> Response[list["ProjectPermissionReview"]]:
     """
     Args:
+        assigned_to_me (Union[Unset, bool]):
         closed (Union[Unset, datetime.datetime]):
         is_pending (Union[Unset, bool]):
         o (Union[Unset, list[CustomerPermissionReviewOEnum]]):
@@ -211,6 +222,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        assigned_to_me=assigned_to_me,
         closed=closed,
         is_pending=is_pending,
         o=o,
@@ -228,6 +240,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -238,6 +251,7 @@ async def asyncio(
 ) -> list["ProjectPermissionReview"]:
     """
     Args:
+        assigned_to_me (Union[Unset, bool]):
         closed (Union[Unset, datetime.datetime]):
         is_pending (Union[Unset, bool]):
         o (Union[Unset, list[CustomerPermissionReviewOEnum]]):
@@ -257,6 +271,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            assigned_to_me=assigned_to_me,
             closed=closed,
             is_pending=is_pending,
             o=o,
@@ -271,6 +286,7 @@ async def asyncio(
 def sync_all(
     *,
     client: AuthenticatedClient,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -285,6 +301,7 @@ def sync_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        assigned_to_me (Union[Unset, bool]):
         closed (Union[Unset, datetime.datetime]):
         is_pending (Union[Unset, bool]):
         o (Union[Unset, list[CustomerPermissionReviewOEnum]]):
@@ -304,6 +321,7 @@ def sync_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        assigned_to_me=assigned_to_me,
         closed=closed,
         is_pending=is_pending,
         o=o,
@@ -356,6 +374,7 @@ def sync_all(
 async def asyncio_all(
     *,
     client: AuthenticatedClient,
+    assigned_to_me: Union[Unset, bool] = UNSET,
     closed: Union[Unset, datetime.datetime] = UNSET,
     is_pending: Union[Unset, bool] = UNSET,
     o: Union[Unset, list[CustomerPermissionReviewOEnum]] = UNSET,
@@ -370,6 +389,7 @@ async def asyncio_all(
      Note: page_size will be set to 100 (the maximum allowed) automatically.
 
     Args:
+        assigned_to_me (Union[Unset, bool]):
         closed (Union[Unset, datetime.datetime]):
         is_pending (Union[Unset, bool]):
         o (Union[Unset, list[CustomerPermissionReviewOEnum]]):
@@ -389,6 +409,7 @@ async def asyncio_all(
 
     # Get initial request kwargs
     kwargs = _get_kwargs(
+        assigned_to_me=assigned_to_me,
         closed=closed,
         is_pending=is_pending,
         o=o,

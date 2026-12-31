@@ -44,6 +44,12 @@ class CustomerRequestForm:
             be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning
             it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation
             sent early stays valid until the invitation lifetime has passed after the start date.
+        membership_review_enabled (Union[Unset, bool]): Every quarter, the people who may remove members of a project
+            confirm who still belongs to it. A project's own setting wins.
+        membership_review_popup (Union[Unset, bool]): Show a due membership review as a pop-up when a reviewer opens the
+            project, once per session.
+        membership_review_emails (Union[Unset, bool]): Email reviewers when a membership review is due and when it is
+            overdue.
         user_email_patterns (Union[Unset, list[str]]):
         user_affiliations (Union[Unset, list[str]]):
         user_identity_sources (Union[Unset, list[str]]):
@@ -101,6 +107,9 @@ class CustomerRequestForm:
     project_metadata_checklist: Union[None, UUID, Unset] = UNSET
     grace_period_days: Union[None, Unset, int] = UNSET
     allow_project_invitations_before_start: Union[Unset, bool] = UNSET
+    membership_review_enabled: Union[Unset, bool] = UNSET
+    membership_review_popup: Union[Unset, bool] = UNSET
+    membership_review_emails: Union[Unset, bool] = UNSET
     user_email_patterns: Union[Unset, list[str]] = UNSET
     user_affiliations: Union[Unset, list[str]] = UNSET
     user_identity_sources: Union[Unset, list[str]] = UNSET
@@ -198,6 +207,12 @@ class CustomerRequestForm:
             grace_period_days = self.grace_period_days
 
         allow_project_invitations_before_start = self.allow_project_invitations_before_start
+
+        membership_review_enabled = self.membership_review_enabled
+
+        membership_review_popup = self.membership_review_popup
+
+        membership_review_emails = self.membership_review_emails
 
         user_email_patterns: Union[Unset, list[str]] = UNSET
         if not isinstance(self.user_email_patterns, Unset):
@@ -336,6 +351,12 @@ class CustomerRequestForm:
             field_dict["grace_period_days"] = grace_period_days
         if allow_project_invitations_before_start is not UNSET:
             field_dict["allow_project_invitations_before_start"] = allow_project_invitations_before_start
+        if membership_review_enabled is not UNSET:
+            field_dict["membership_review_enabled"] = membership_review_enabled
+        if membership_review_popup is not UNSET:
+            field_dict["membership_review_popup"] = membership_review_popup
+        if membership_review_emails is not UNSET:
+            field_dict["membership_review_emails"] = membership_review_emails
         if user_email_patterns is not UNSET:
             field_dict["user_email_patterns"] = user_email_patterns
         if user_affiliations is not UNSET:
@@ -505,6 +526,12 @@ class CustomerRequestForm:
 
         allow_project_invitations_before_start = d.pop("allow_project_invitations_before_start", UNSET)
 
+        membership_review_enabled = d.pop("membership_review_enabled", UNSET)
+
+        membership_review_popup = d.pop("membership_review_popup", UNSET)
+
+        membership_review_emails = d.pop("membership_review_emails", UNSET)
+
         user_email_patterns = cast(list[str], d.pop("user_email_patterns", UNSET))
 
         user_affiliations = cast(list[str], d.pop("user_affiliations", UNSET))
@@ -631,6 +658,9 @@ class CustomerRequestForm:
             project_metadata_checklist=project_metadata_checklist,
             grace_period_days=grace_period_days,
             allow_project_invitations_before_start=allow_project_invitations_before_start,
+            membership_review_enabled=membership_review_enabled,
+            membership_review_popup=membership_review_popup,
+            membership_review_emails=membership_review_emails,
             user_email_patterns=user_email_patterns,
             user_affiliations=user_affiliations,
             user_identity_sources=user_identity_sources,

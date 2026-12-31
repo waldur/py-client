@@ -33,6 +33,8 @@ class PatchedProjectRequest:
             permission.
         oecd_fos_2007_code (Union[BlankEnum, None, OecdFos2007CodeEnum, Unset]):
         is_industry (Union[Unset, bool]):
+        membership_review_enabled (Union[None, Unset, bool]): Review project members every quarter. Empty follows the
+            organization.
         image (Union[File, None, Unset]):
         kind (Union[Unset, ProjectKindEnum]):
         staff_notes (Union[Unset, str]): Internal notes visible only to staff and support users (HTML content will be
@@ -59,6 +61,7 @@ class PatchedProjectRequest:
     end_date: Union[None, Unset, datetime.date] = UNSET
     oecd_fos_2007_code: Union[BlankEnum, None, OecdFos2007CodeEnum, Unset] = UNSET
     is_industry: Union[Unset, bool] = UNSET
+    membership_review_enabled: Union[None, Unset, bool] = UNSET
     image: Union[File, None, Unset] = UNSET
     kind: Union[Unset, ProjectKindEnum] = UNSET
     staff_notes: Union[Unset, str] = UNSET
@@ -115,6 +118,12 @@ class PatchedProjectRequest:
             oecd_fos_2007_code = self.oecd_fos_2007_code
 
         is_industry = self.is_industry
+
+        membership_review_enabled: Union[None, Unset, bool]
+        if isinstance(self.membership_review_enabled, Unset):
+            membership_review_enabled = UNSET
+        else:
+            membership_review_enabled = self.membership_review_enabled
 
         image: Union[None, Unset, types.FileTypes]
         if isinstance(self.image, Unset):
@@ -198,6 +207,8 @@ class PatchedProjectRequest:
             field_dict["oecd_fos_2007_code"] = oecd_fos_2007_code
         if is_industry is not UNSET:
             field_dict["is_industry"] = is_industry
+        if membership_review_enabled is not UNSET:
+            field_dict["membership_review_enabled"] = membership_review_enabled
         if image is not UNSET:
             field_dict["image"] = image
         if kind is not UNSET:
@@ -306,6 +317,15 @@ class PatchedProjectRequest:
 
         is_industry = d.pop("is_industry", UNSET)
 
+        def _parse_membership_review_enabled(data: object) -> Union[None, Unset, bool]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, bool], data)
+
+        membership_review_enabled = _parse_membership_review_enabled(d.pop("membership_review_enabled", UNSET))
+
         def _parse_image(data: object) -> Union[File, None, Unset]:
             if data is None:
                 return data
@@ -397,6 +417,7 @@ class PatchedProjectRequest:
             end_date=end_date,
             oecd_fos_2007_code=oecd_fos_2007_code,
             is_industry=is_industry,
+            membership_review_enabled=membership_review_enabled,
             image=image,
             kind=kind,
             staff_notes=staff_notes,
