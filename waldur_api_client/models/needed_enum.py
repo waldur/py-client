@@ -19,6 +19,7 @@ class NeededEnum(str, Enum):
     RELEASE_REPORT = "release_report"
     RESPOND = "respond"
     REVIEW = "review"
+    SET_PANEL = "set_panel"
     SUBMIT_CHANGES = "submit_changes"
     WRITE_ROUND_REPORT = "write_round_report"
 
