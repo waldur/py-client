@@ -188,6 +188,8 @@ from .anonymous_chat_stream_request_request import AnonymousChatStreamRequestReq
 from .anonymous_chat_user_aggregate import AnonymousChatUserAggregate
 from .answer import Answer
 from .answer_answer_data import AnswerAnswerData
+from .answer_conflict import AnswerConflict
+from .answer_conflict_response import AnswerConflictResponse
 from .answer_file_upload_request import AnswerFileUploadRequest
 from .answer_file_upload_response import AnswerFileUploadResponse
 from .answer_submit_request import AnswerSubmitRequest
@@ -1312,6 +1314,7 @@ from .execute_action_response import ExecuteActionResponse
 from .execute_action_response_metadata import ExecuteActionResponseMetadata
 from .execution_mode_enum import ExecutionModeEnum
 from .execution_state_enum import ExecutionStateEnum
+from .expected_project_details_request import ExpectedProjectDetailsRequest
 from .expert_assignment import ExpertAssignment
 from .expert_assignment_kind_enum import ExpertAssignmentKindEnum
 from .expert_availability import ExpertAvailability
@@ -3129,6 +3132,9 @@ from .project_credit_earlier_invoices import ProjectCreditEarlierInvoices
 from .project_credit_o_enum import ProjectCreditOEnum
 from .project_credit_request import ProjectCreditRequest
 from .project_detail import ProjectDetail
+from .project_details_conflict import ProjectDetailsConflict
+from .project_details_conflict_response import ProjectDetailsConflictResponse
+from .project_details_conflict_value_type_0 import ProjectDetailsConflictValueType0
 from .project_details_response import ProjectDetailsResponse
 from .project_digest_config import ProjectDigestConfig
 from .project_digest_config_request import ProjectDigestConfigRequest
@@ -3242,6 +3248,7 @@ from .proposal_field_labels import ProposalFieldLabels
 from .proposal_field_labels_request import ProposalFieldLabelsRequest
 from .proposal_field_metadata import ProposalFieldMetadata
 from .proposal_field_state_enum import ProposalFieldStateEnum
+from .proposal_form_answer_submit_response import ProposalFormAnswerSubmitResponse
 from .proposal_o_enum import ProposalOEnum
 from .proposal_preview_as_request import ProposalPreviewAsRequest
 from .proposal_preview_role import ProposalPreviewRole
@@ -3991,6 +3998,7 @@ from .saml_2_logout_complete_request import Saml2LogoutCompleteRequest
 from .saml_2_provider import Saml2Provider
 from .save_settings_request_request import SaveSettingsRequestRequest
 from .save_settings_response import SaveSettingsResponse
+from .saved_answer_version import SavedAnswerVersion
 from .saved_filter import SavedFilter
 from .saved_filter_filter_params import SavedFilterFilterParams
 from .saved_filter_request import SavedFilterRequest
@@ -4540,6 +4548,8 @@ from .version_changelog_summary import VersionChangelogSummary
 from .version_history import VersionHistory
 from .version_history_revision_user_type_0 import VersionHistoryRevisionUserType0
 from .version_history_serialized_data import VersionHistorySerializedData
+from .versioned_answer_submit_request import VersionedAnswerSubmitRequest
+from .versioned_answer_submit_response import VersionedAnswerSubmitResponse
 from .view_enum import ViewEnum
 from .visibility_enum import VisibilityEnum
 from .visible_invitation_details import VisibleInvitationDetails
@@ -4864,6 +4874,8 @@ __all__ = (
     "AnonymousChatUserAggregate",
     "Answer",
     "AnswerAnswerData",
+    "AnswerConflict",
+    "AnswerConflictResponse",
     "AnswerFileUploadRequest",
     "AnswerFileUploadResponse",
     "AnswerSubmitRequest",
@@ -5974,6 +5986,7 @@ __all__ = (
     "ExecuteActionResponseMetadata",
     "ExecutionModeEnum",
     "ExecutionStateEnum",
+    "ExpectedProjectDetailsRequest",
     "ExpertAssignment",
     "ExpertAssignmentKindEnum",
     "ExpertAvailability",
@@ -7685,6 +7698,9 @@ __all__ = (
     "ProjectCreditOEnum",
     "ProjectCreditRequest",
     "ProjectDetail",
+    "ProjectDetailsConflict",
+    "ProjectDetailsConflictResponse",
+    "ProjectDetailsConflictValueType0",
     "ProjectDetailsResponse",
     "ProjectDigestConfig",
     "ProjectDigestConfigRequest",
@@ -7790,6 +7806,7 @@ __all__ = (
     "ProposalFieldLabelsRequest",
     "ProposalFieldMetadata",
     "ProposalFieldStateEnum",
+    "ProposalFormAnswerSubmitResponse",
     "ProposalOEnum",
     "ProposalPreviewAsRequest",
     "ProposalPreviewRole",
@@ -8511,6 +8528,7 @@ __all__ = (
     "Saml2LogoutComplete",
     "Saml2LogoutCompleteRequest",
     "Saml2Provider",
+    "SavedAnswerVersion",
     "SavedFilter",
     "SavedFilterFilterParams",
     "SavedFilterRequest",
@@ -9043,6 +9061,8 @@ __all__ = (
     "Version",
     "VersionAdoption",
     "VersionChangelogSummary",
+    "VersionedAnswerSubmitRequest",
+    "VersionedAnswerSubmitResponse",
     "VersionHistory",
     "VersionHistoryRevisionUserType0",
     "VersionHistorySerializedData",

@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.18.dev.20261231201446
+# Version: 8.1.5-rc.18.dev.20270101174728
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -10551,7 +10551,7 @@ Path parameters:
 ### marketplace_offering_users_submit_answers
 POST /api/marketplace-offering-users/{uuid}/submit_answers/
 Summary: Submit checklist answers
-Description: Submit checklist answers.
+Description: Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 Path parameters:
   - uuid
 Request body: yes
@@ -20449,7 +20449,7 @@ Query parameters (2):
 ### openportal_unmanaged_projects_submit_answers
 POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/
 Summary: Submit checklist answers
-Description: Submit checklist answers.
+Description: Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 Path parameters:
   - uuid
 Request body: yes
@@ -24415,7 +24415,7 @@ Query parameters (2):
 ### projects_submit_answers
 POST /api/projects/{uuid}/submit_answers/
 Summary: Submit checklist answers
-Description: Submit checklist answers.
+Description: Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 Path parameters:
   - uuid
 Request body: yes
@@ -25871,7 +25871,7 @@ Path parameters:
 ### proposal_proposals_submit_answers
 POST /api/proposal-proposals/{uuid}/submit_answers/
 Summary: Submit checklist answers
-Description: Submit checklist answers.
+Description: Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 Path parameters:
   - uuid
 Request body: yes
@@ -25934,7 +25934,7 @@ Query parameters (1):
 ### proposal_proposals_update_project_details
 POST /api/proposal-proposals/{uuid}/update_project_details/
 Summary: Update project details of a proposal
-Description: Update project details of a proposal.
+Description: Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 Path parameters:
   - uuid
 Request body: yes

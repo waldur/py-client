@@ -19,7 +19,7 @@ class PatchedOpenStackTenantRequest:
             in this tenant
         default_volume_type_name (Union[Unset, str]): Volume type name to use when creating volumes.
         skip_creation_of_default_subnet (Union[Unset, bool]):  Default: False.
-        skip_creation_of_default_router (Union[Unset, bool]):  Default: False.
+        skip_creation_of_default_router (Union[Unset, bool]):
     """
 
     name: Union[Unset, str] = UNSET
@@ -27,7 +27,7 @@ class PatchedOpenStackTenantRequest:
     availability_zone: Union[Unset, str] = UNSET
     default_volume_type_name: Union[Unset, str] = UNSET
     skip_creation_of_default_subnet: Union[Unset, bool] = False
-    skip_creation_of_default_router: Union[Unset, bool] = False
+    skip_creation_of_default_router: Union[Unset, bool] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -1,6 +1,6 @@
 from collections.abc import Mapping as _Mapping
 from io import BytesIO
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, Union, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,19 +16,24 @@ class OrderConsumerInfoRequestMultipart:
     """
     Attributes:
         consumer_message (Union[Unset, str]):
-        consumer_message_attachment (Union[Unset, File]):
+        consumer_message_attachment (Union[File, None, Unset]):
     """
 
     consumer_message: Union[Unset, str] = UNSET
-    consumer_message_attachment: Union[Unset, File] = UNSET
+    consumer_message_attachment: Union[File, None, Unset] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         consumer_message = self.consumer_message
 
-        consumer_message_attachment: Union[Unset, types.FileTypes] = UNSET
-        if not isinstance(self.consumer_message_attachment, Unset):
+        consumer_message_attachment: Union[None, Unset, types.FileTypes]
+        if isinstance(self.consumer_message_attachment, Unset):
+            consumer_message_attachment = UNSET
+        elif isinstance(self.consumer_message_attachment, File):
             consumer_message_attachment = self.consumer_message_attachment.to_tuple()
+
+        else:
+            consumer_message_attachment = self.consumer_message_attachment
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,7 +52,15 @@ class OrderConsumerInfoRequestMultipart:
             files.append(("consumer_message", (None, str(self.consumer_message).encode(), "text/plain")))
 
         if not isinstance(self.consumer_message_attachment, Unset):
-            files.append(("consumer_message_attachment", self.consumer_message_attachment.to_tuple()))
+            if isinstance(self.consumer_message_attachment, File):
+                files.append(("consumer_message_attachment", self.consumer_message_attachment.to_tuple()))
+            else:
+                files.append(
+                    (
+                        "consumer_message_attachment",
+                        (None, str(self.consumer_message_attachment).encode(), "text/plain"),
+                    )
+                )
 
         for prop_name, prop in self.additional_properties.items():
             files.append((prop_name, (None, str(prop).encode(), "text/plain")))
@@ -59,12 +72,22 @@ class OrderConsumerInfoRequestMultipart:
         d = dict(src_dict)
         consumer_message = d.pop("consumer_message", UNSET)
 
-        _consumer_message_attachment = d.pop("consumer_message_attachment", UNSET)
-        consumer_message_attachment: Union[Unset, File]
-        if isinstance(_consumer_message_attachment, Unset):
-            consumer_message_attachment = UNSET
-        else:
-            consumer_message_attachment = File(payload=BytesIO(_consumer_message_attachment))
+        def _parse_consumer_message_attachment(data: object) -> Union[File, None, Unset]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, bytes):
+                    raise TypeError()
+                consumer_message_attachment_type_0 = File(payload=BytesIO(data))
+
+                return consumer_message_attachment_type_0
+            except:  # noqa: E722
+                pass
+            return cast(Union[File, None, Unset], data)
+
+        consumer_message_attachment = _parse_consumer_message_attachment(d.pop("consumer_message_attachment", UNSET))
 
         order_consumer_info_request_multipart = cls(
             consumer_message=consumer_message,

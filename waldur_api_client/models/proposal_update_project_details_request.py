@@ -7,6 +7,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.expected_project_details_request import ExpectedProjectDetailsRequest
     from ..models.proposal_science_field_request import ProposalScienceFieldRequest
 
 
@@ -17,7 +18,7 @@ T = TypeVar("T", bound="ProposalUpdateProjectDetailsRequest")
 class ProposalUpdateProjectDetailsRequest:
     """
     Attributes:
-        name (str):
+        name (Union[Unset, str]):
         description (Union[Unset, str]):
         project_summary (Union[Unset, str]):
         science_fields (Union[Unset, list['ProposalScienceFieldRequest']]): The proposal's science fields, in order.
@@ -26,14 +27,16 @@ class ProposalUpdateProjectDetailsRequest:
             allowed_duration_months.
         contact_emails (Union[Unset, str]): Comma-separated email addresses copied on every mail to the applicant about
             the proposal, while its call asks for them (field_contact_emails).
+        expected (Union[Unset, ExpectedProjectDetailsRequest]):
     """
 
-    name: str
+    name: Union[Unset, str] = UNSET
     description: Union[Unset, str] = UNSET
     project_summary: Union[Unset, str] = UNSET
     science_fields: Union[Unset, list["ProposalScienceFieldRequest"]] = UNSET
     requested_duration_months: Union[None, Unset, int] = UNSET
     contact_emails: Union[Unset, str] = UNSET
+    expected: Union[Unset, "ExpectedProjectDetailsRequest"] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,13 +61,15 @@ class ProposalUpdateProjectDetailsRequest:
 
         contact_emails = self.contact_emails
 
+        expected: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.expected, Unset):
+            expected = self.expected.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "name": name,
-            }
-        )
+        field_dict.update({})
+        if name is not UNSET:
+            field_dict["name"] = name
         if description is not UNSET:
             field_dict["description"] = description
         if project_summary is not UNSET:
@@ -75,15 +80,18 @@ class ProposalUpdateProjectDetailsRequest:
             field_dict["requested_duration_months"] = requested_duration_months
         if contact_emails is not UNSET:
             field_dict["contact_emails"] = contact_emails
+        if expected is not UNSET:
+            field_dict["expected"] = expected
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: _Mapping[str, Any]) -> T:
+        from ..models.expected_project_details_request import ExpectedProjectDetailsRequest
         from ..models.proposal_science_field_request import ProposalScienceFieldRequest
 
         d = dict(src_dict)
-        name = d.pop("name")
+        name = d.pop("name", UNSET)
 
         description = d.pop("description", UNSET)
 
@@ -107,6 +115,13 @@ class ProposalUpdateProjectDetailsRequest:
 
         contact_emails = d.pop("contact_emails", UNSET)
 
+        _expected = d.pop("expected", UNSET)
+        expected: Union[Unset, ExpectedProjectDetailsRequest]
+        if isinstance(_expected, Unset):
+            expected = UNSET
+        else:
+            expected = ExpectedProjectDetailsRequest.from_dict(_expected)
+
         proposal_update_project_details_request = cls(
             name=name,
             description=description,
@@ -114,6 +129,7 @@ class ProposalUpdateProjectDetailsRequest:
             science_fields=science_fields,
             requested_duration_months=requested_duration_months,
             contact_emails=contact_emails,
+            expected=expected,
         )
 
         proposal_update_project_details_request.additional_properties = d

@@ -1,11 +1,12 @@
 from http import HTTPStatus
-from typing import Any, Union
+from typing import Any, Union, cast
 from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.project_details_conflict_response import ProjectDetailsConflictResponse
 from ...models.proposal_update_project_details_request import ProposalUpdateProjectDetailsRequest
 from ...types import Response
 
@@ -30,15 +31,24 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Any:
+def _parse_response(
+    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+) -> Union[Any, ProjectDetailsConflictResponse]:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
     if response.status_code == 200:
-        return None
+        response_200 = cast(Any, None)
+        return response_200
+    if response.status_code == 409:
+        response_409 = ProjectDetailsConflictResponse.from_dict(response.json())
+
+        return response_409
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+def _build_response(
+    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+) -> Response[Union[Any, ProjectDetailsConflictResponse]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,8 +62,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ProposalUpdateProjectDetailsRequest,
-) -> Response[Any]:
-    """Update project details of a proposal.
+) -> Response[Union[Any, ProjectDetailsConflictResponse]]:
+    """Update project details of a proposal. A field named in expected is saved only if it still holds that
+    value: otherwise nothing is saved, and the 409 names each such field with its current value.
 
     Args:
         uuid (UUID):
@@ -64,7 +75,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[Union[Any, ProjectDetailsConflictResponse]]
     """
 
     kwargs = _get_kwargs(
@@ -79,13 +90,14 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
     body: ProposalUpdateProjectDetailsRequest,
-) -> Response[Any]:
-    """Update project details of a proposal.
+) -> Union[Any, ProjectDetailsConflictResponse]:
+    """Update project details of a proposal. A field named in expected is saved only if it still holds that
+    value: otherwise nothing is saved, and the 409 names each such field with its current value.
 
     Args:
         uuid (UUID):
@@ -96,7 +108,35 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Union[Any, ProjectDetailsConflictResponse]
+    """
+
+    return sync_detailed(
+        uuid=uuid,
+        client=client,
+        body=body,
+    ).parsed
+
+
+async def asyncio_detailed(
+    uuid: UUID,
+    *,
+    client: AuthenticatedClient,
+    body: ProposalUpdateProjectDetailsRequest,
+) -> Response[Union[Any, ProjectDetailsConflictResponse]]:
+    """Update project details of a proposal. A field named in expected is saved only if it still holds that
+    value: otherwise nothing is saved, and the 409 names each such field with its current value.
+
+    Args:
+        uuid (UUID):
+        body (ProposalUpdateProjectDetailsRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Union[Any, ProjectDetailsConflictResponse]]
     """
 
     kwargs = _get_kwargs(
@@ -107,3 +147,33 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    uuid: UUID,
+    *,
+    client: AuthenticatedClient,
+    body: ProposalUpdateProjectDetailsRequest,
+) -> Union[Any, ProjectDetailsConflictResponse]:
+    """Update project details of a proposal. A field named in expected is saved only if it still holds that
+    value: otherwise nothing is saved, and the 409 names each such field with its current value.
+
+    Args:
+        uuid (UUID):
+        body (ProposalUpdateProjectDetailsRequest):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Union[Any, ProjectDetailsConflictResponse]
+    """
+
+    return (
+        await asyncio_detailed(
+            uuid=uuid,
+            client=client,
+            body=body,
+        )
+    ).parsed

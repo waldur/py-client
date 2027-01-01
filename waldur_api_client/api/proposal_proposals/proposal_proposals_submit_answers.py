@@ -6,15 +6,16 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.answer_submit_request import AnswerSubmitRequest
-from ...models.proposal_checklist_answer_submit_response import ProposalChecklistAnswerSubmitResponse
+from ...models.answer_conflict_response import AnswerConflictResponse
+from ...models.proposal_form_answer_submit_response import ProposalFormAnswerSubmitResponse
+from ...models.versioned_answer_submit_request import VersionedAnswerSubmitRequest
 from ...types import Response
 
 
 def _get_kwargs(
     uuid: UUID,
     *,
-    body: list["AnswerSubmitRequest"],
+    body: list["VersionedAnswerSubmitRequest"],
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -36,11 +37,11 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ProposalChecklistAnswerSubmitResponse]:
+) -> Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]:
     if response.status_code == 404:
         raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
     if response.status_code == 200:
-        response_200 = ProposalChecklistAnswerSubmitResponse.from_dict(response.json())
+        response_200 = ProposalFormAnswerSubmitResponse.from_dict(response.json())
 
         return response_200
     if response.status_code == 400:
@@ -49,12 +50,16 @@ def _parse_response(
     if response.status_code == 404:
         response_404 = response.json()
         return response_404
+    if response.status_code == 409:
+        response_409 = AnswerConflictResponse.from_dict(response.json())
+
+        return response_409
     raise errors.UnexpectedStatus(response.status_code, response.content, response.url)
 
 
 def _build_response(
     *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]:
+) -> Response[Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -67,20 +72,21 @@ def sync_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: list["AnswerSubmitRequest"],
-) -> Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]:
-    """Submit checklist answers.
+    body: list["VersionedAnswerSubmitRequest"],
+) -> Response[Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]]:
+    """Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it
+    since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 
     Args:
         uuid (UUID):
-        body (list['AnswerSubmitRequest']):
+        body (list['VersionedAnswerSubmitRequest']):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]
+        Response[Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]]
     """
 
     kwargs = _get_kwargs(
@@ -99,20 +105,21 @@ def sync(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: list["AnswerSubmitRequest"],
-) -> Union[Any, ProposalChecklistAnswerSubmitResponse]:
-    """Submit checklist answers.
+    body: list["VersionedAnswerSubmitRequest"],
+) -> Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]:
+    """Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it
+    since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 
     Args:
         uuid (UUID):
-        body (list['AnswerSubmitRequest']):
+        body (list['VersionedAnswerSubmitRequest']):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ProposalChecklistAnswerSubmitResponse]
+        Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]
     """
 
     return sync_detailed(
@@ -126,20 +133,21 @@ async def asyncio_detailed(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: list["AnswerSubmitRequest"],
-) -> Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]:
-    """Submit checklist answers.
+    body: list["VersionedAnswerSubmitRequest"],
+) -> Response[Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]]:
+    """Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it
+    since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 
     Args:
         uuid (UUID):
-        body (list['AnswerSubmitRequest']):
+        body (list['VersionedAnswerSubmitRequest']):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ProposalChecklistAnswerSubmitResponse]]
+        Response[Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]]
     """
 
     kwargs = _get_kwargs(
@@ -156,20 +164,21 @@ async def asyncio(
     uuid: UUID,
     *,
     client: AuthenticatedClient,
-    body: list["AnswerSubmitRequest"],
-) -> Union[Any, ProposalChecklistAnswerSubmitResponse]:
-    """Submit checklist answers.
+    body: list["VersionedAnswerSubmitRequest"],
+) -> Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]:
+    """Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it
+    since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 
     Args:
         uuid (UUID):
-        body (list['AnswerSubmitRequest']):
+        body (list['VersionedAnswerSubmitRequest']):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ProposalChecklistAnswerSubmitResponse]
+        Union[AnswerConflictResponse, Any, ProposalFormAnswerSubmitResponse]
     """
 
     return (

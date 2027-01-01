@@ -12,6 +12,7 @@ class MyNotificationSectionEnum(str, Enum):
     MATRIX_CHAT = "matrix_chat"
     ONBOARDING = "onboarding"
     OPENPORTAL = "openportal"
+    POLICY_NOTIFICATIONS = "policy_notifications"
     PROPOSAL = "proposal"
     STRUCTURE = "structure"
     SUPPORT = "support"

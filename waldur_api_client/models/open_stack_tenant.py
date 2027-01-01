@@ -66,7 +66,7 @@ class OpenStackTenant:
         user_password (Union[Unset, str]): Password of the tenant user
         quotas (Union[Unset, list['Quota']]):
         default_volume_type_name (Union[Unset, str]): Volume type name to use when creating volumes.
-        skip_creation_of_default_router (Union[Unset, bool]):  Default: False.
+        skip_creation_of_default_router (Union[Unset, bool]):
         is_managed (Union[Unset, bool]): False for an OpenStack project that Waldur does not manage but that shares
             networks with managed tenants. Waldur only reads such a project: it holds no credentials for it and never
             provisions, pulls with tenant credentials, bills or deletes it.
@@ -120,7 +120,7 @@ class OpenStackTenant:
     user_password: Union[Unset, str] = UNSET
     quotas: Union[Unset, list["Quota"]] = UNSET
     default_volume_type_name: Union[Unset, str] = UNSET
-    skip_creation_of_default_router: Union[Unset, bool] = False
+    skip_creation_of_default_router: Union[Unset, bool] = UNSET
     is_managed: Union[Unset, bool] = UNSET
     marketplace_offering_uuid: Union[None, Unset, str] = UNSET
     marketplace_offering_name: Union[None, Unset, str] = UNSET
