@@ -14,9 +14,15 @@ class OpenStackFloatingIPRequest:
     """
     Attributes:
         router (Union[None, Unset, str]): Optional router to use for external network detection
+        dns_name (Union[Unset, str]): Host label Neutron publishes the address under, in the zone named dns_domain. Set
+            when the floating IP is created.
+        dns_domain (Union[Unset, str]): Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set
+            when the floating IP is created.
     """
 
     router: Union[None, Unset, str] = UNSET
+    dns_name: Union[Unset, str] = UNSET
+    dns_domain: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -26,11 +32,19 @@ class OpenStackFloatingIPRequest:
         else:
             router = self.router
 
+        dns_name = self.dns_name
+
+        dns_domain = self.dns_domain
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if router is not UNSET:
             field_dict["router"] = router
+        if dns_name is not UNSET:
+            field_dict["dns_name"] = dns_name
+        if dns_domain is not UNSET:
+            field_dict["dns_domain"] = dns_domain
 
         return field_dict
 
@@ -47,8 +61,14 @@ class OpenStackFloatingIPRequest:
 
         router = _parse_router(d.pop("router", UNSET))
 
+        dns_name = d.pop("dns_name", UNSET)
+
+        dns_domain = d.pop("dns_domain", UNSET)
+
         open_stack_floating_ip_request = cls(
             router=router,
+            dns_name=dns_name,
+            dns_domain=dns_domain,
         )
 
         open_stack_floating_ip_request.additional_properties = d

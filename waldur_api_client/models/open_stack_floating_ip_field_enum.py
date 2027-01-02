@@ -13,6 +13,8 @@ class OpenStackFloatingIPFieldEnum(str, Enum):
     CUSTOMER_NATIVE_NAME = "customer_native_name"
     CUSTOMER_UUID = "customer_uuid"
     DESCRIPTION = "description"
+    DNS_DOMAIN = "dns_domain"
+    DNS_NAME = "dns_name"
     ERROR_MESSAGE = "error_message"
     ERROR_TRACEBACK = "error_traceback"
     EXTERNAL_ADDRESS = "external_address"

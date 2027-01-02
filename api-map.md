@@ -3186,6 +3186,37 @@ Module: `waldur_api_client.api.openstack_backups`
 - `openstack_backups_set_ok` POST `/api/openstack-backups/{uuid}/set_ok/` — Mark resource as OK (path: uuid)
 - `openstack_backups_unlink` POST `/api/openstack-backups/{uuid}/unlink/` — Unlink resource (path: uuid)
 
+## openstack-dns-recordsets
+Module: `waldur_api_client.api.openstack_dns_recordsets`
+
+- `openstack_dns_recordsets_list` GET `/api/openstack-dns-recordsets/` — List DNS recordsets (23 query params)
+- `openstack_dns_recordsets_count` HEAD `/api/openstack-dns-recordsets/` — List DNS recordsets (22 query params)
+- `openstack_dns_recordsets_retrieve` GET `/api/openstack-dns-recordsets/{uuid}/` — Get DNS recordset details (path: uuid | 1 query param)
+- `openstack_dns_recordsets_update` PUT `/api/openstack-dns-recordsets/{uuid}/` — Update DNS recordset (path: uuid | request body)
+- `openstack_dns_recordsets_partial_update` PATCH `/api/openstack-dns-recordsets/{uuid}/` — Partially update DNS recordset (path: uuid | request body)
+- `openstack_dns_recordsets_destroy` DELETE `/api/openstack-dns-recordsets/{uuid}/` — Delete DNS recordset (path: uuid)
+- `openstack_dns_recordsets_pull` POST `/api/openstack-dns-recordsets/{uuid}/pull/` — Synchronize resource state (path: uuid)
+- `openstack_dns_recordsets_set_erred` POST `/api/openstack-dns-recordsets/{uuid}/set_erred/` — Mark resource as ERRED (path: uuid | request body)
+- `openstack_dns_recordsets_set_ok` POST `/api/openstack-dns-recordsets/{uuid}/set_ok/` — Mark resource as OK (path: uuid)
+- `openstack_dns_recordsets_unlink` POST `/api/openstack-dns-recordsets/{uuid}/unlink/` — Unlink resource (path: uuid)
+
+## openstack-dns-zones
+Module: `waldur_api_client.api.openstack_dns_zones`
+
+- `openstack_dns_zones_list` GET `/api/openstack-dns-zones/` — List DNS zones (20 query params)
+- `openstack_dns_zones_count` HEAD `/api/openstack-dns-zones/` — List DNS zones (19 query params)
+- `openstack_dns_zones_retrieve` GET `/api/openstack-dns-zones/{uuid}/` — Get DNS zone details (path: uuid | 1 query param)
+- `openstack_dns_zones_update` PUT `/api/openstack-dns-zones/{uuid}/` — Update DNS zone (path: uuid | request body)
+- `openstack_dns_zones_partial_update` PATCH `/api/openstack-dns-zones/{uuid}/` — Partially update DNS zone (path: uuid | request body)
+- `openstack_dns_zones_destroy` DELETE `/api/openstack-dns-zones/{uuid}/` — Delete DNS zone (path: uuid)
+- `openstack_dns_zones_create_recordset` POST `/api/openstack-dns-zones/{uuid}/create_recordset/` — Create DNS recordset (path: uuid | request body)
+- `openstack_dns_zones_pull` POST `/api/openstack-dns-zones/{uuid}/pull/` — Synchronize resource state (path: uuid)
+- `openstack_dns_zones_set_erred` POST `/api/openstack-dns-zones/{uuid}/set_erred/` — Mark resource as ERRED (path: uuid | request body)
+- `openstack_dns_zones_set_ok` POST `/api/openstack-dns-zones/{uuid}/set_ok/` — Mark resource as OK (path: uuid)
+- `openstack_dns_zones_share` POST `/api/openstack-dns-zones/{uuid}/share/` — Share DNS zone (path: uuid | request body)
+- `openstack_dns_zones_unlink` POST `/api/openstack-dns-zones/{uuid}/unlink/` — Unlink resource (path: uuid)
+- `openstack_dns_zones_unshare` POST `/api/openstack-dns-zones/{uuid}/unshare/` — Unshare DNS zone (path: uuid | request body)
+
 ## openstack-external-networks
 Module: `waldur_api_client.api.openstack_external_networks`
 
@@ -3503,11 +3534,13 @@ Module: `waldur_api_client.api.openstack_tenants`
 - `openstack_tenants_backend_instances_list` GET `/api/openstack-tenants/{uuid}/backend_instances/` — List backend instances (path: uuid | 17 query params)
 - `openstack_tenants_backend_volumes_list` GET `/api/openstack-tenants/{uuid}/backend_volumes/` — List backend volumes (path: uuid | 17 query params)
 - `openstack_tenants_change_password` POST `/api/openstack-tenants/{uuid}/change_password/` — Change tenant user password (path: uuid | request body)
+- `openstack_tenants_create_dns_zone` POST `/api/openstack-tenants/{uuid}/create_dns_zone/` — Create DNS zone (path: uuid | request body)
 - `openstack_tenants_create_floating_ip` POST `/api/openstack-tenants/{uuid}/create_floating_ip/` — Create floating IP for tenant (path: uuid | request body)
 - `openstack_tenants_create_network` POST `/api/openstack-tenants/{uuid}/create_network/` — Create network for tenant (path: uuid | request body)
 - `openstack_tenants_create_security_group` POST `/api/openstack-tenants/{uuid}/create_security_group/` — Create security group (path: uuid | request body)
 - `openstack_tenants_create_server_group` POST `/api/openstack-tenants/{uuid}/create_server_group/` — Create server group (path: uuid | request body)
 - `openstack_tenants_pull` POST `/api/openstack-tenants/{uuid}/pull/` — Synchronize resource state (path: uuid)
+- `openstack_tenants_pull_dns_zones` POST `/api/openstack-tenants/{uuid}/pull_dns_zones/` — Pull DNS zones (path: uuid)
 - `openstack_tenants_pull_floating_ips` POST `/api/openstack-tenants/{uuid}/pull_floating_ips/` — Pull floating IPs (path: uuid)
 - `openstack_tenants_pull_quotas` POST `/api/openstack-tenants/{uuid}/pull_quotas/` — Pull tenant quotas (path: uuid)
 - `openstack_tenants_pull_security_groups` POST `/api/openstack-tenants/{uuid}/pull_security_groups/` — Pull security groups (path: uuid)

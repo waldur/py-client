@@ -1043,6 +1043,8 @@ from .disk_format_enum import DiskFormatEnum
 from .display_limit_config import DisplayLimitConfig
 from .display_limit_config_request import DisplayLimitConfigRequest
 from .dlq_queue import DLQQueue
+from .dns_zone_share_create_request import DnsZoneShareCreateRequest
+from .dns_zone_share_delete_request import DnsZoneShareDeleteRequest
 from .docs_search_disabled import DocsSearchDisabled
 from .docs_search_hit import DocsSearchHit
 from .docs_search_response import DocsSearchResponse
@@ -2398,6 +2400,19 @@ from .open_stack_create_instance_port_request import OpenStackCreateInstancePort
 from .open_stack_create_port_request import OpenStackCreatePortRequest
 from .open_stack_credentials_request import OpenStackCredentialsRequest
 from .open_stack_data_volume_request import OpenStackDataVolumeRequest
+from .open_stack_dns_record_set import OpenStackDnsRecordSet
+from .open_stack_dns_record_set_field_enum import OpenStackDnsRecordSetFieldEnum
+from .open_stack_dns_record_set_marketplace_offering_plugin_options_type_0 import (
+    OpenStackDnsRecordSetMarketplaceOfferingPluginOptionsType0,
+)
+from .open_stack_dns_record_set_request import OpenStackDnsRecordSetRequest
+from .open_stack_dns_zone import OpenStackDnsZone
+from .open_stack_dns_zone_field_enum import OpenStackDnsZoneFieldEnum
+from .open_stack_dns_zone_marketplace_offering_plugin_options_type_0 import (
+    OpenStackDnsZoneMarketplaceOfferingPluginOptionsType0,
+)
+from .open_stack_dns_zone_request import OpenStackDnsZoneRequest
+from .open_stack_dns_zone_share import OpenStackDnsZoneShare
 from .open_stack_fixed_ip import OpenStackFixedIp
 from .open_stack_fixed_ip_request import OpenStackFixedIpRequest
 from .open_stack_flavor import OpenStackFlavor
@@ -2860,6 +2875,8 @@ from .patched_onboarding_justification_request import PatchedOnboardingJustifica
 from .patched_onboarding_question_metadata_request import PatchedOnboardingQuestionMetadataRequest
 from .patched_onboarding_verification_request import PatchedOnboardingVerificationRequest
 from .patched_open_stack_backup_request import PatchedOpenStackBackupRequest
+from .patched_open_stack_dns_record_set_request import PatchedOpenStackDnsRecordSetRequest
+from .patched_open_stack_dns_zone_request import PatchedOpenStackDnsZoneRequest
 from .patched_open_stack_instance_request import PatchedOpenStackInstanceRequest
 from .patched_open_stack_network_request import PatchedOpenStackNetworkRequest
 from .patched_open_stack_port_request import PatchedOpenStackPortRequest
@@ -3522,6 +3539,7 @@ from .recipient_enum import RecipientEnum
 from .recommended_component import RecommendedComponent
 from .recommended_offering import RecommendedOffering
 from .reconcile_request_request import ReconcileRequestRequest
+from .record_type_enum import RecordTypeEnum
 from .reevaluate_result import ReevaluateResult
 from .reference_number_request import ReferenceNumberRequest
 from .registration_source_enum import RegistrationSourceEnum
@@ -4663,6 +4681,7 @@ from .zammad_ticket_reference import ZammadTicketReference
 from .zammad_ticket_reference_request import ZammadTicketReferenceRequest
 from .zammad_web_hook_receiver import ZammadWebHookReceiver
 from .zammad_web_hook_receiver_request import ZammadWebHookReceiverRequest
+from .zone_type_enum import ZoneTypeEnum
 
 __all__ = (
     "AcceptStepContributionRequest",
@@ -5692,6 +5711,8 @@ __all__ = (
     "DisplayLimitConfig",
     "DisplayLimitConfigRequest",
     "DLQQueue",
+    "DnsZoneShareCreateRequest",
+    "DnsZoneShareDeleteRequest",
     "DocsSearchDisabled",
     "DocsSearchHit",
     "DocsSearchResponse",
@@ -7004,6 +7025,15 @@ __all__ = (
     "OpenStackCreatePortRequest",
     "OpenStackCredentialsRequest",
     "OpenStackDataVolumeRequest",
+    "OpenStackDnsRecordSet",
+    "OpenStackDnsRecordSetFieldEnum",
+    "OpenStackDnsRecordSetMarketplaceOfferingPluginOptionsType0",
+    "OpenStackDnsRecordSetRequest",
+    "OpenStackDnsZone",
+    "OpenStackDnsZoneFieldEnum",
+    "OpenStackDnsZoneMarketplaceOfferingPluginOptionsType0",
+    "OpenStackDnsZoneRequest",
+    "OpenStackDnsZoneShare",
     "OpenStackFixedIp",
     "OpenStackFixedIpRequest",
     "OpenStackFlavor",
@@ -7413,6 +7443,8 @@ __all__ = (
     "PatchedOnboardingQuestionMetadataRequest",
     "PatchedOnboardingVerificationRequest",
     "PatchedOpenStackBackupRequest",
+    "PatchedOpenStackDnsRecordSetRequest",
+    "PatchedOpenStackDnsZoneRequest",
     "PatchedOpenStackInstanceRequest",
     "PatchedOpenStackNetworkRequest",
     "PatchedOpenStackPortRequest",
@@ -8043,6 +8075,7 @@ __all__ = (
     "RecommendedComponent",
     "RecommendedOffering",
     "ReconcileRequestRequest",
+    "RecordTypeEnum",
     "ReevaluateResult",
     "ReferenceNumberRequest",
     "RegistrationSourceEnum",
@@ -9156,4 +9189,5 @@ __all__ = (
     "ZammadTicketReferenceRequest",
     "ZammadWebHookReceiver",
     "ZammadWebHookReceiverRequest",
+    "ZoneTypeEnum",
 )

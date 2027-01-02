@@ -59,6 +59,10 @@ class OpenStackFloatingIP:
         external_address (Union[None, Unset, str]): Optional address that maps to floating IP's address in external
             networks
         port_fixed_ips (Union[Unset, list['OpenStackFixedIp']]):
+        dns_name (Union[Unset, str]): Host label Neutron publishes the address under, in the zone named dns_domain. Set
+            when the floating IP is created.
+        dns_domain (Union[Unset, str]): Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set
+            when the floating IP is created.
         marketplace_offering_uuid (Union[None, Unset, str]):
         marketplace_offering_name (Union[None, Unset, str]):
         marketplace_offering_type (Union[None, Unset, str]):
@@ -110,6 +114,8 @@ class OpenStackFloatingIP:
     port: Union[Unset, str] = UNSET
     external_address: Union[None, Unset, str] = UNSET
     port_fixed_ips: Union[Unset, list["OpenStackFixedIp"]] = UNSET
+    dns_name: Union[Unset, str] = UNSET
+    dns_domain: Union[Unset, str] = UNSET
     marketplace_offering_uuid: Union[None, Unset, str] = UNSET
     marketplace_offering_name: Union[None, Unset, str] = UNSET
     marketplace_offering_type: Union[None, Unset, str] = UNSET
@@ -236,6 +242,10 @@ class OpenStackFloatingIP:
             for port_fixed_ips_item_data in self.port_fixed_ips:
                 port_fixed_ips_item = port_fixed_ips_item_data.to_dict()
                 port_fixed_ips.append(port_fixed_ips_item)
+
+        dns_name = self.dns_name
+
+        dns_domain = self.dns_domain
 
         marketplace_offering_uuid: Union[None, Unset, str]
         if isinstance(self.marketplace_offering_uuid, Unset):
@@ -396,6 +406,10 @@ class OpenStackFloatingIP:
             field_dict["external_address"] = external_address
         if port_fixed_ips is not UNSET:
             field_dict["port_fixed_ips"] = port_fixed_ips
+        if dns_name is not UNSET:
+            field_dict["dns_name"] = dns_name
+        if dns_domain is not UNSET:
+            field_dict["dns_domain"] = dns_domain
         if marketplace_offering_uuid is not UNSET:
             field_dict["marketplace_offering_uuid"] = marketplace_offering_uuid
         if marketplace_offering_name is not UNSET:
@@ -577,6 +591,10 @@ class OpenStackFloatingIP:
 
             port_fixed_ips.append(port_fixed_ips_item)
 
+        dns_name = d.pop("dns_name", UNSET)
+
+        dns_domain = d.pop("dns_domain", UNSET)
+
         def _parse_marketplace_offering_uuid(data: object) -> Union[None, Unset, str]:
             if data is None:
                 return data
@@ -752,6 +770,8 @@ class OpenStackFloatingIP:
             port=port,
             external_address=external_address,
             port_fixed_ips=port_fixed_ips,
+            dns_name=dns_name,
+            dns_domain=dns_domain,
             marketplace_offering_uuid=marketplace_offering_uuid,
             marketplace_offering_name=marketplace_offering_name,
             marketplace_offering_type=marketplace_offering_type,

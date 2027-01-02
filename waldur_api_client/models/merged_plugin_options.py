@@ -202,6 +202,8 @@ class MergedPluginOptions:
         snapshot_size_limit_gb (Union[Unset, int]): Default limit for snapshot size in GB
         lbaas_enabled (Union[Unset, bool]): If True, Octavia LBaaS (load balancers) is intended to be available for
             tenants from this offering.
+        dns_enabled (Union[Unset, bool]): If True, Designate DNS zones are intended to be available for tenants from
+            this offering.
         usage_poll_interval_minutes (Union[Unset, int]): Interval in minutes between usage polling for this offering
             (default: 60)
         instance_metrics_enabled (Union[Unset, bool]): Collect custom metrics of the instances in tenants of this
@@ -412,6 +414,7 @@ class MergedPluginOptions:
     storage_mode: Union[Unset, StorageModeEnum] = UNSET
     snapshot_size_limit_gb: Union[Unset, int] = UNSET
     lbaas_enabled: Union[Unset, bool] = UNSET
+    dns_enabled: Union[Unset, bool] = UNSET
     usage_poll_interval_minutes: Union[Unset, int] = UNSET
     instance_metrics_enabled: Union[Unset, bool] = UNSET
     instance_metrics: Union[Unset, list[InstanceMetricsEnum]] = UNSET
@@ -727,6 +730,8 @@ class MergedPluginOptions:
         snapshot_size_limit_gb = self.snapshot_size_limit_gb
 
         lbaas_enabled = self.lbaas_enabled
+
+        dns_enabled = self.dns_enabled
 
         usage_poll_interval_minutes = self.usage_poll_interval_minutes
 
@@ -1058,6 +1063,8 @@ class MergedPluginOptions:
             field_dict["snapshot_size_limit_gb"] = snapshot_size_limit_gb
         if lbaas_enabled is not UNSET:
             field_dict["lbaas_enabled"] = lbaas_enabled
+        if dns_enabled is not UNSET:
+            field_dict["dns_enabled"] = dns_enabled
         if usage_poll_interval_minutes is not UNSET:
             field_dict["usage_poll_interval_minutes"] = usage_poll_interval_minutes
         if instance_metrics_enabled is not UNSET:
@@ -1550,6 +1557,8 @@ class MergedPluginOptions:
 
         lbaas_enabled = d.pop("lbaas_enabled", UNSET)
 
+        dns_enabled = d.pop("dns_enabled", UNSET)
+
         usage_poll_interval_minutes = d.pop("usage_poll_interval_minutes", UNSET)
 
         instance_metrics_enabled = d.pop("instance_metrics_enabled", UNSET)
@@ -1873,6 +1882,7 @@ class MergedPluginOptions:
             storage_mode=storage_mode,
             snapshot_size_limit_gb=snapshot_size_limit_gb,
             lbaas_enabled=lbaas_enabled,
+            dns_enabled=dns_enabled,
             usage_poll_interval_minutes=usage_poll_interval_minutes,
             instance_metrics_enabled=instance_metrics_enabled,
             instance_metrics=instance_metrics,

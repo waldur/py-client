@@ -1,5 +1,5 @@
 # Waldur API — Full Endpoint Reference
-# Version: 8.1.5-rc.18.dev.20270102073206
+# Version: 8.1.5-rc.18.dev.20270102112317
 #
 # Import pattern:
 #   from waldur_api_client.api.<domain> import <operation_id>
@@ -20213,6 +20213,267 @@ Path parameters:
   - uuid
 
 ============================================================
+## openstack-dns-recordsets  (module: waldur_api_client.api.openstack_dns_recordsets)
+============================================================
+
+### openstack_dns_recordsets_list
+GET /api/openstack-dns-recordsets/
+Summary: List DNS recordsets
+Description: Recordsets of the Designate zones you can see, SOA and NS included.
+Query parameters (23):
+  - backend_id — Backend ID
+  - can_manage — Can manage
+  - customer — Customer UUID
+  - customer_abbreviation — Customer abbreviation
+  - customer_name — Customer name
+  - customer_native_name — Customer native name
+  - customer_uuid — Customer UUID
+  - description — Description
+  - external_ip — External IP
+  - field
+  - name — Name
+  - name_exact — Name (exact)
+  - project — Project UUID
+  - project_name — Project name
+  - project_uuid — Project UUID
+  - record_type — Record type
+  - service_settings_name — Service settings name
+  - service_settings_uuid — Service settings UUID
+  - state — State
+  - tenant — Tenant URL
+  - tenant_uuid — Tenant UUID
+  - zone — DNS zone URL
+  - zone_uuid — DNS zone UUID
+
+### openstack_dns_recordsets_count
+HEAD /api/openstack-dns-recordsets/
+Summary: List DNS recordsets
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (22):
+  - backend_id — Backend ID
+  - can_manage — Can manage
+  - customer — Customer UUID
+  - customer_abbreviation — Customer abbreviation
+  - customer_name — Customer name
+  - customer_native_name — Customer native name
+  - customer_uuid — Customer UUID
+  - description — Description
+  - external_ip — External IP
+  - name — Name
+  - name_exact — Name (exact)
+  - project — Project UUID
+  - project_name — Project name
+  - project_uuid — Project UUID
+  - record_type — Record type
+  - service_settings_name — Service settings name
+  - service_settings_uuid — Service settings UUID
+  - state — State
+  - tenant — Tenant URL
+  - tenant_uuid — Tenant UUID
+  - zone — DNS zone URL
+  - zone_uuid — DNS zone UUID
+
+### openstack_dns_recordsets_retrieve
+GET /api/openstack-dns-recordsets/{uuid}/
+Summary: Get DNS recordset details
+Path parameters:
+  - uuid
+Query parameters (1):
+  - field
+
+### openstack_dns_recordsets_update
+PUT /api/openstack-dns-recordsets/{uuid}/
+Summary: Update DNS recordset
+Description: Replace the records, TTL or description. Name and type are fixed.
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_recordsets_partial_update
+PATCH /api/openstack-dns-recordsets/{uuid}/
+Summary: Partially update DNS recordset
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_recordsets_destroy
+DELETE /api/openstack-dns-recordsets/{uuid}/
+Summary: Delete DNS recordset
+Path parameters:
+  - uuid
+
+### openstack_dns_recordsets_pull
+POST /api/openstack-dns-recordsets/{uuid}/pull/
+Summary: Synchronize resource state
+Description: Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+Path parameters:
+  - uuid
+
+### openstack_dns_recordsets_set_erred
+POST /api/openstack-dns-recordsets/{uuid}/set_erred/
+Summary: Mark resource as ERRED
+Description: Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_recordsets_set_ok
+POST /api/openstack-dns-recordsets/{uuid}/set_ok/
+Summary: Mark resource as OK
+Description: Manually transition the resource to OK state and clear error fields. Staff-only operation.
+Path parameters:
+  - uuid
+
+### openstack_dns_recordsets_unlink
+POST /api/openstack-dns-recordsets/{uuid}/unlink/
+Summary: Unlink resource
+Description: Delete resource from the database without scheduling operations on backend
+        and without checking current state of the resource. It is intended to be used
+        for removing resource stuck in transitioning state.
+Path parameters:
+  - uuid
+
+============================================================
+## openstack-dns-zones  (module: waldur_api_client.api.openstack_dns_zones)
+============================================================
+
+### openstack_dns_zones_list
+GET /api/openstack-dns-zones/
+Summary: List DNS zones
+Description: Designate zones of the OpenStack tenants you can see.
+Query parameters (20):
+  - backend_id — Backend ID
+  - can_manage — Can manage
+  - customer — Customer UUID
+  - customer_abbreviation — Customer abbreviation
+  - customer_name — Customer name
+  - customer_native_name — Customer native name
+  - customer_uuid — Customer UUID
+  - description — Description
+  - external_ip — External IP
+  - field
+  - name — Name
+  - name_exact — Name (exact)
+  - project — Project UUID
+  - project_name — Project name
+  - project_uuid — Project UUID
+  - service_settings_name — Service settings name
+  - service_settings_uuid — Service settings UUID
+  - state — State
+  - tenant — Tenant URL
+  - tenant_uuid — Tenant UUID
+
+### openstack_dns_zones_count
+HEAD /api/openstack-dns-zones/
+Summary: List DNS zones
+Description: Get number of items in the collection matching the request parameters.
+Query parameters (19):
+  - backend_id — Backend ID
+  - can_manage — Can manage
+  - customer — Customer UUID
+  - customer_abbreviation — Customer abbreviation
+  - customer_name — Customer name
+  - customer_native_name — Customer native name
+  - customer_uuid — Customer UUID
+  - description — Description
+  - external_ip — External IP
+  - name — Name
+  - name_exact — Name (exact)
+  - project — Project UUID
+  - project_name — Project name
+  - project_uuid — Project UUID
+  - service_settings_name — Service settings name
+  - service_settings_uuid — Service settings UUID
+  - state — State
+  - tenant — Tenant URL
+  - tenant_uuid — Tenant UUID
+
+### openstack_dns_zones_retrieve
+GET /api/openstack-dns-zones/{uuid}/
+Summary: Get DNS zone details
+Path parameters:
+  - uuid
+Query parameters (1):
+  - field
+
+### openstack_dns_zones_update
+PUT /api/openstack-dns-zones/{uuid}/
+Summary: Update DNS zone
+Description: Change the zone's contact email, default TTL or description.
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_zones_partial_update
+PATCH /api/openstack-dns-zones/{uuid}/
+Summary: Partially update DNS zone
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_zones_destroy
+DELETE /api/openstack-dns-zones/{uuid}/
+Summary: Delete DNS zone
+Description: Delete the zone and all its recordsets from Designate.
+Path parameters:
+  - uuid
+
+### openstack_dns_zones_create_recordset
+POST /api/openstack-dns-zones/{uuid}/create_recordset/
+Summary: Create DNS recordset
+Description: Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_zones_pull
+POST /api/openstack-dns-zones/{uuid}/pull/
+Summary: Synchronize resource state
+Description: Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+Path parameters:
+  - uuid
+
+### openstack_dns_zones_set_erred
+POST /api/openstack-dns-zones/{uuid}/set_erred/
+Summary: Mark resource as ERRED
+Description: Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_zones_set_ok
+POST /api/openstack-dns-zones/{uuid}/set_ok/
+Summary: Mark resource as OK
+Description: Manually transition the resource to OK state and clear error fields. Staff-only operation.
+Path parameters:
+  - uuid
+
+### openstack_dns_zones_share
+POST /api/openstack-dns-zones/{uuid}/share/
+Summary: Share DNS zone
+Description: Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+Path parameters:
+  - uuid
+Request body: yes
+
+### openstack_dns_zones_unlink
+POST /api/openstack-dns-zones/{uuid}/unlink/
+Summary: Unlink resource
+Description: Delete resource from the database without scheduling operations on backend
+        and without checking current state of the resource. It is intended to be used
+        for removing resource stuck in transitioning state.
+Path parameters:
+  - uuid
+
+### openstack_dns_zones_unshare
+POST /api/openstack-dns-zones/{uuid}/unshare/
+Summary: Unshare DNS zone
+Description: Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+Path parameters:
+  - uuid
+Request body: yes
+
+============================================================
 ## openstack-external-networks  (module: waldur_api_client.api.openstack_external_networks)
 ============================================================
 
@@ -22560,6 +22821,14 @@ Path parameters:
   - uuid
 Request body: yes
 
+### openstack_tenants_create_dns_zone
+POST /api/openstack-tenants/{uuid}/create_dns_zone/
+Summary: Create DNS zone
+Description: Create a Designate zone for the tenant.
+Path parameters:
+  - uuid
+Request body: yes
+
 ### openstack_tenants_create_floating_ip
 POST /api/openstack-tenants/{uuid}/create_floating_ip/
 Summary: Create floating IP for tenant
@@ -22594,6 +22863,13 @@ Request body: yes
 POST /api/openstack-tenants/{uuid}/pull/
 Summary: Synchronize resource state
 Description: Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+Path parameters:
+  - uuid
+
+### openstack_tenants_pull_dns_zones
+POST /api/openstack-tenants/{uuid}/pull_dns_zones/
+Summary: Pull DNS zones
+Description: Trigger job to pull the tenant's DNS zones and recordsets from Designate
 Path parameters:
   - uuid
 

@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.18.dev.20270102073206).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.18.dev.20270102112317).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -287,6 +287,8 @@ waldur_api_client/
 - **openportal-userinfo** (10 endpoints)
 - **openstack** (7 endpoints)
 - **openstack-backups** (11 endpoints)
+- **openstack-dns-recordsets** (10 endpoints)
+- **openstack-dns-zones** (13 endpoints)
 - **openstack-external-networks** (3 endpoints)
 - **openstack-flavors** (5 endpoints)
 - **openstack-floating-ips** (11 endpoints)
@@ -310,7 +312,7 @@ waldur_api_client/
 - **openstack-server-groups** (8 endpoints)
 - **openstack-snapshots** (12 endpoints)
 - **openstack-subnets** (12 endpoints)
-- **openstack-tenants** (23 endpoints)
+- **openstack-tenants** (25 endpoints)
 - **openstack-volume-availability-zones** (3 endpoints)
 - **openstack-volume-types** (5 endpoints)
 - **openstack-volumes** (14 endpoints)
