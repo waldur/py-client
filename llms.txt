@@ -1,6 +1,6 @@
 # Waldur API
 
-> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.18.dev.20270101204358).
+> Auto-generated Python SDK for the Waldur API (version 8.1.5-rc.18.dev.20270102073206).
 > This SDK is generated from an OpenAPI specification using openapi-python-client.
 
 ## Quick Start
@@ -48,11 +48,6 @@ waldur_api_client/
 - **auth-tokens** (4 endpoints)
 - **auth-valimo** (2 endpoints)
 - **autoprovisioning-rules** (8 endpoints)
-- **aws-images** (3 endpoints)
-- **aws-instances** (15 endpoints)
-- **aws-regions** (3 endpoints)
-- **aws-sizes** (3 endpoints)
-- **aws-volumes** (13 endpoints)
 - **backend-resource-requests** (7 endpoints)
 - **backend-resources** (6 endpoints)
 - **billing-total-cost** (1 endpoint)
@@ -99,10 +94,6 @@ waldur_api_client/
 - **database-stats** (1 endpoint)
 - **debug** (18 endpoints)
 - **demo-preset-status** (1 endpoint)
-- **digitalocean-droplets** (15 endpoints)
-- **digitalocean-images** (3 endpoints)
-- **digitalocean-regions** (3 endpoints)
-- **digitalocean-sizes** (3 endpoints)
 - **docs-search** (1 endpoint)
 - **email-logs** (3 endpoints)
 - **event-consumers** (7 endpoints)

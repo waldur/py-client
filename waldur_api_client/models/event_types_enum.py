@@ -50,8 +50,6 @@ class EventTypesEnum(str, Enum):
     CUSTOMER_UPDATE_SUCCEEDED = "customer_update_succeeded"
     CUSTOM_NOTIFICATION = "custom_notification"
     DEDICATED_USER_CREATED = "dedicated_user_created"
-    DROPLET_RESIZE_SCHEDULED = "droplet_resize_scheduled"
-    DROPLET_RESIZE_SUCCEEDED = "droplet_resize_succeeded"
     DR_GATE_CLEARED = "dr_gate_cleared"
     DR_GATE_CREATED = "dr_gate_created"
     DR_GATE_DELETED = "dr_gate_deleted"

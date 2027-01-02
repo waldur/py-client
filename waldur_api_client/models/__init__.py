@@ -328,19 +328,6 @@ from .awarded_resource_limits import AwardedResourceLimits
 from .awarded_resource_request import AwardedResourceRequest
 from .awarded_resource_request_attributes import AwardedResourceRequestAttributes
 from .awarded_resource_request_limits import AwardedResourceRequestLimits
-from .aws_image import AwsImage
-from .aws_instance import AwsInstance
-from .aws_instance_field_enum import AwsInstanceFieldEnum
-from .aws_instance_marketplace_offering_plugin_options_type_0 import AwsInstanceMarketplaceOfferingPluginOptionsType0
-from .aws_instance_request import AwsInstanceRequest
-from .aws_instance_resize_request import AwsInstanceResizeRequest
-from .aws_region import AwsRegion
-from .aws_size import AwsSize
-from .aws_volume import AwsVolume
-from .aws_volume_attach_request import AwsVolumeAttachRequest
-from .aws_volume_field_enum import AwsVolumeFieldEnum
-from .aws_volume_marketplace_offering_plugin_options_type_0 import AwsVolumeMarketplaceOfferingPluginOptionsType0
-from .aws_volume_request import AwsVolumeRequest
 from .backend_id_request import BackendIdRequest
 from .backend_metadata import BackendMetadata
 from .backend_resource import BackendResource
@@ -1029,17 +1016,6 @@ from .diagnose_check import DiagnoseCheck
 from .diagnose_check_status_enum import DiagnoseCheckStatusEnum
 from .diagnose_connectivity_request_request import DiagnoseConnectivityRequestRequest
 from .diagnose_connectivity_response import DiagnoseConnectivityResponse
-from .digital_ocean_droplet import DigitalOceanDroplet
-from .digital_ocean_droplet_field_enum import DigitalOceanDropletFieldEnum
-from .digital_ocean_droplet_marketplace_offering_plugin_options_type_0 import (
-    DigitalOceanDropletMarketplaceOfferingPluginOptionsType0,
-)
-from .digital_ocean_droplet_request import DigitalOceanDropletRequest
-from .digital_ocean_droplet_resize_request import DigitalOceanDropletResizeRequest
-from .digital_ocean_image import DigitalOceanImage
-from .digital_ocean_image_o_enum import DigitalOceanImageOEnum
-from .digital_ocean_region import DigitalOceanRegion
-from .digital_ocean_size import DigitalOceanSize
 from .discarded_answer_file import DiscardedAnswerFile
 from .discount_aggregation_enum import DiscountAggregationEnum
 from .discount_config_request import DiscountConfigRequest
@@ -2752,7 +2728,6 @@ from .patched_attribute_request_default_type_0 import PatchedAttributeRequestDef
 from .patched_awarded_resource_request import PatchedAwardedResourceRequest
 from .patched_awarded_resource_request_attributes import PatchedAwardedResourceRequestAttributes
 from .patched_awarded_resource_request_limits import PatchedAwardedResourceRequestLimits
-from .patched_aws_instance_request import PatchedAwsInstanceRequest
 from .patched_broadcast_message_request import PatchedBroadcastMessageRequest
 from .patched_call_assignment_configuration_request import PatchedCallAssignmentConfigurationRequest
 from .patched_call_coi_configuration_request import PatchedCallCOIConfigurationRequest
@@ -2801,7 +2776,6 @@ from .patched_customer_request_form import PatchedCustomerRequestForm
 from .patched_customer_request_multipart import PatchedCustomerRequestMultipart
 from .patched_customer_service_account_request import PatchedCustomerServiceAccountRequest
 from .patched_dependency_request import PatchedDependencyRequest
-from .patched_digital_ocean_droplet_request import PatchedDigitalOceanDropletRequest
 from .patched_dr_gate_request import PatchedDRGateRequest
 from .patched_dr_gate_request_secret_names import PatchedDRGateRequestSecretNames
 from .patched_dr_profile_request import PatchedDRProfileRequest
@@ -4581,7 +4555,6 @@ from .vmware_virtual_machine_marketplace_offering_plugin_options_type_0 import (
 )
 from .vmware_virtual_machine_request import VmwareVirtualMachineRequest
 from .volume_attach_request import VolumeAttachRequest
-from .volume_type_enum import VolumeTypeEnum
 from .volume_type_mapping import VolumeTypeMapping
 from .volume_type_mapping_request import VolumeTypeMappingRequest
 from .volume_type_response import VolumeTypeResponse
@@ -5014,19 +4987,6 @@ __all__ = (
     "AwardedResourceRequest",
     "AwardedResourceRequestAttributes",
     "AwardedResourceRequestLimits",
-    "AwsImage",
-    "AwsInstance",
-    "AwsInstanceFieldEnum",
-    "AwsInstanceMarketplaceOfferingPluginOptionsType0",
-    "AwsInstanceRequest",
-    "AwsInstanceResizeRequest",
-    "AwsRegion",
-    "AwsSize",
-    "AwsVolume",
-    "AwsVolumeAttachRequest",
-    "AwsVolumeFieldEnum",
-    "AwsVolumeMarketplaceOfferingPluginOptionsType0",
-    "AwsVolumeRequest",
     "BackendIdRequest",
     "BackendMetadata",
     "BackendResource",
@@ -5705,15 +5665,6 @@ __all__ = (
     "DiagnoseCheckStatusEnum",
     "DiagnoseConnectivityRequestRequest",
     "DiagnoseConnectivityResponse",
-    "DigitalOceanDroplet",
-    "DigitalOceanDropletFieldEnum",
-    "DigitalOceanDropletMarketplaceOfferingPluginOptionsType0",
-    "DigitalOceanDropletRequest",
-    "DigitalOceanDropletResizeRequest",
-    "DigitalOceanImage",
-    "DigitalOceanImageOEnum",
-    "DigitalOceanRegion",
-    "DigitalOceanSize",
     "DiscardedAnswerFile",
     "DiscountAggregationEnum",
     "DiscountConfigRequest",
@@ -7336,7 +7287,6 @@ __all__ = (
     "PatchedAwardedResourceRequest",
     "PatchedAwardedResourceRequestAttributes",
     "PatchedAwardedResourceRequestLimits",
-    "PatchedAwsInstanceRequest",
     "PatchedBroadcastMessageRequest",
     "PatchedCallAssignmentConfigurationRequest",
     "PatchedCallCOIConfigurationRequest",
@@ -7385,7 +7335,6 @@ __all__ = (
     "PatchedCustomerRequestMultipart",
     "PatchedCustomerServiceAccountRequest",
     "PatchedDependencyRequest",
-    "PatchedDigitalOceanDropletRequest",
     "PatchedDRGateRequest",
     "PatchedDRGateRequestSecretNames",
     "PatchedDRProfileRequest",
@@ -9099,7 +9048,6 @@ __all__ = (
     "VmwareVirtualMachineMarketplaceOfferingPluginOptionsType0",
     "VmwareVirtualMachineRequest",
     "VolumeAttachRequest",
-    "VolumeTypeEnum",
     "VolumeTypeMapping",
     "VolumeTypeMappingRequest",
     "VolumeTypeResponse",
